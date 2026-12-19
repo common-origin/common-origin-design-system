@@ -416,8 +416,8 @@ useEffect(() => {
           'semantic.border.focusOffset',
           'component.input.disabled.backgroundColor',
           'component.input.disabled.borderColor',
-          'semantic.space.200',
-          'semantic.space.300',
+          'semantic.size.control.lg',
+          'semantic.space.inset.md',
           'semantic.motion.duration.moderate',
           'semantic.motion.easing.standard'
         ]

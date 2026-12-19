@@ -332,7 +332,7 @@ describe('Menu', () => {
       const user = userEvent.setup()
       render(<Example />)
       await user.click(trigger())
-      expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveStyle({ minHeight: tokens.semantic.size.row.sm })
+      expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveStyle({ minHeight: tokens.semantic.size.control.sm })
     })
   })
 

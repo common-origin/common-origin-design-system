@@ -163,7 +163,7 @@ export const listItemDocs: ComponentDocumentation = {
   ],
 
   tokens: [
-    'semantic.size.row.md',
+    'semantic.size.control.lg',
     'semantic.size.icon.lg',
     'semantic.space.100',
     'semantic.space.200',

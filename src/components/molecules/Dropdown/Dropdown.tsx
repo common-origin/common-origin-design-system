@@ -12,7 +12,6 @@ const { semantic: { border, elevation, motion, space }, component: { input, fiel
 // their content (decision 0034). The small vertical padding only matters when a long
 // label wraps; a single line is shorter than the minimum.
 const controlPaddingX = tokens.semantic.space.inset.lg
-const controlPaddingY = space[200]
 const controlHeight = tokens.semantic.size.control.lg
 const { duration, easing } = motion
 
@@ -50,7 +49,7 @@ const DropdownTrigger = styled.button.withConfig({
   justify-content: space-between;
   box-sizing: border-box; /* the min-height includes the border, without relying on a global reset */
   min-height: ${controlHeight};
-  padding: ${controlPaddingY} ${controlPaddingX};
+  padding: 0 ${controlPaddingX}; /* no vertical padding: the height is the step (decision 0061) */
   background-color: ${input.default.backgroundColor};
   border: ${input.default.borderWidth} solid ${({ $hasError }) =>
     $hasError ? input.error.borderColor : input.default.borderColor
@@ -146,7 +145,10 @@ const DropdownOption = styled.button.withConfig({
   gap: ${space[200]};
   box-sizing: border-box; /* the min-height includes the border, without relying on a global reset */
   min-height: ${controlHeight};
-  padding: ${controlPaddingY} ${controlPaddingX};
+  /* An option can wrap, so it keeps inset.sm above and below. One line plus that padding and the
+     1px separator stays under the step (8 + 24 + 8 + 1 = 41px at default, 33px in compact), so a
+     single line is the step and a wrapped label still has room (decision 0061) */
+  padding: ${tokens.semantic.space.inset.sm} ${controlPaddingX};
   border: none;
   font: ${input.default.font};
   color: ${input.default.textColor};

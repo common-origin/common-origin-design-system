@@ -70,8 +70,9 @@ export default function DensityGuidePage() {
                   <Typography variant="body" color="subdued">
                     Control heights move one 8px step: compact 24, 32 and 40px for small, medium and large; default
                     32, 40 and 48px; comfortable 40, 48 and 56px. The padding inside controls moves one step with them.
-                    Rows follow too: dense rows such as navigation items are 24, 32 and 40px; list rows 40, 48 and
-                    56px; two-line rows 64, 72 and 80px. Text, colour, radius and layout spacing stay the same.
+                    Rows, tabs and Checkbox rows are on the same scale: menu items and Checkbox rows take the small
+                    height, navigation rows the medium and list rows and tabs the large, so everything in a region
+                    lines up. Text, colour, radius and layout spacing stay the same.
                   </Typography>
 
                   <Typography variant="h3">When to use it</Typography>
@@ -89,8 +90,8 @@ export default function DensityGuidePage() {
                   </Typography>
 
                   <Typography variant="caption" color="subdued">
-                    Decisions 0032 (token modes), 0034 (control heights), 0041 (CSS variables) and 0051 (row heights and
-                    targets) in the design system
+                    Decisions 0032 (token modes), 0034 (control heights), 0041 (CSS variables), 0051 (dense targets) and 0061
+                    (one height scale) in the design system
                     foundation.
                   </Typography>
                 </Stack>

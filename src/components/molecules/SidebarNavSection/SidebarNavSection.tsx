@@ -69,7 +69,7 @@ const Header = styled.div`
   display: flex;
   align-items: center;
   gap: ${space[100]};
-  min-height: ${size.row.sm};
+  min-height: ${size.control.sm};
 `
 
 // The label's look: quiet, small and muted, so the items lead
@@ -100,7 +100,7 @@ const Disclosure = styled.button.withConfig({
   flex: 1;
   min-width: 0;
   box-sizing: border-box;
-  min-height: ${size.row.sm};
+  min-height: ${size.control.sm};
   padding: 0 ${space.inset.md} 0 ${ROW_INSET};
   border: none;
   border-radius: ${rowRadius};

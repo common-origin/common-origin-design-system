@@ -93,6 +93,7 @@ export const dropdownDocs: ComponentDocumentation = {
     // Input component tokens
     'semantic.size.control.lg', // Minimum height (decision 0034)
     'semantic.space.inset.lg',
+    'semantic.space.inset.sm', // Option padding above and below (decision 0061)
     'component.input.default.backgroundColor',
     'semantic.surface.overlay',
     'component.input.default.borderWidth',
@@ -655,7 +656,7 @@ export const dropdownDocs: ComponentDocumentation = {
       'Error State Visibility: Error state communicated through border color (visual), aria-invalid attribute (programmatic), and error text (both)',
       'High Contrast Support: Focus outlines, borders, error indicators, and hover states work in Windows High Contrast and similar modes',
       'Motion Sensitivity: With prefers-reduced-motion set, the menu fades without sliding and the chevron flips instantly',
-      'Touch Accessibility: Adequate touch targets (44px minimum) and touch-friendly interaction patterns',
+      'Target size: the trigger and options are at least the large control height, 48px at default and 40px in compact, above the WCAG 2.2 AA 24px minimum (decision 0061)',
       'Error Prevention: Validates option selection and provides clear feedback for invalid states',
       'Cognitive Accessibility: Clear visual hierarchy, predictable behavior, optional labels for context, and helpful error messages'
     ],

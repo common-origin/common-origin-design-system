@@ -27,7 +27,7 @@ export const sidebarNavSectionDocs: ComponentDocumentation = {
   tokens: [
     'semantic.typography.caption',
     'semantic.color.text.muted',
-    'semantic.size.row.sm',
+    'semantic.size.control.sm',
     'semantic.space.100',
     'semantic.space.inset.md',
     'semantic.size.control.md',

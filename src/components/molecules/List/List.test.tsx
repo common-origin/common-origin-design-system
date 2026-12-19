@@ -163,7 +163,7 @@ describe('ListItem', () => {
 
     it('takes its minimum height from the single-line row token (decision 0051)', () => {
       render(<ListItem primary="Primary" data-testid="item" />)
-      expect(getComputedStyle(screen.getByTestId('item')).minHeight).toBe(tokens.semantic.size.row.md)
+      expect(getComputedStyle(screen.getByTestId('item')).minHeight).toBe(tokens.semantic.size.control.lg)
     })
   })
 

@@ -366,8 +366,9 @@ const Row = styled.div.withConfig({
   align-items: center;
   gap: ${space[200]};
   box-sizing: border-box;
-  min-height: ${size.row.sm};
-  padding: ${space.inset.xs} ${space.inset.md};
+  /* One height scale, no vertical padding: the row is its step and centres its content (decision 0061) */
+  min-height: ${size.control.sm};
+  padding: 0 ${space.inset.md};
   font: ${typography.small};
   color: ${({ $destructive }) => ($destructive ? color.text.danger : color.text.default)};
   cursor: ${({ $disabled }) => ($disabled ? 'not-allowed' : 'pointer')};

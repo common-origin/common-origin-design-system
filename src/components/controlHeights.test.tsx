@@ -9,6 +9,8 @@ import { AgentInput } from './molecules/AgentInput'
 import { Button } from './atoms/Button'
 import { IconButton } from './atoms/IconButton'
 import { Chip, FilterChip, InputChip } from './atoms/Chip'
+import { TabBar } from './molecules/TabBar'
+import { Checkbox } from './molecules/Checkbox'
 
 // Controls take their height from size.control as a minimum, including the border, and
 // centre their content (decision 0034). Fields are size.control.lg; Button and IconButton
@@ -127,5 +129,61 @@ describe('chip heights', () => {
     expectChipHeight(screen.getByTestId('boolean'))
     expectChipHeight(screen.getByTestId('input'))
     expectChipHeight(screen.getByTestId('dismissible'))
+  })
+})
+
+// Rows and controls share one height scale, a step for each job, and nothing on it has vertical
+// padding that could make a single line taller than its step (decision 0061).
+describe('one height scale (decision 0061)', () => {
+  const { sm } = tokens.semantic.size.control
+
+  function expectStep(element: HTMLElement, step: string) {
+    const style = getComputedStyle(element)
+    expect(style.minHeight).toBe(step)
+    expect(style.paddingTop).toBe('0px')
+    expect(style.paddingBottom).toBe('0px')
+  }
+
+  it("Dropdown's trigger has no vertical padding, and its options keep a little padding under their step", () => {
+    render(
+      <Dropdown
+        label="Fruit"
+        value=""
+        onChange={() => {}}
+        options={[{ id: 'apple', label: 'Apple' }]}
+      />
+    )
+    const trigger = document.querySelector('[aria-haspopup="listbox"]') as HTMLElement
+    expectStep(trigger, lg)
+    fireEvent.click(trigger)
+    // An option can wrap, so it keeps inset.sm above and below, under its step with the separator
+    screen.getAllByRole('option').forEach((option) => {
+      const style = getComputedStyle(option)
+      expect(style.minHeight).toBe(lg)
+      expect(style.paddingTop).toBe(tokens.semantic.space.inset.sm)
+      expect(style.paddingBottom).toBe(tokens.semantic.space.inset.sm)
+    })
+  })
+
+  it("SearchField's field has no vertical padding", () => {
+    render(<SearchField value="" onChange={() => {}} placeholder="Search" />)
+    expectStep(screen.getByPlaceholderText('Search').parentElement as HTMLElement, lg)
+  })
+
+  it('TabBar tabs are size.control.lg', () => {
+    render(
+      <TabBar
+        tabs={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }]}
+        activeTab="a"
+        onTabChange={() => {}}
+      />
+    )
+    screen.getAllByRole('tab').forEach((tab) => expectStep(tab, lg))
+  })
+
+  it('Checkbox rows are size.control.sm', () => {
+    render(<Checkbox label="Remember me" />)
+    const row = screen.getByLabelText('Remember me').closest('label') as HTMLElement
+    expect(getComputedStyle(row).minHeight).toBe(sm)
   })
 })

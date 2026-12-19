@@ -142,7 +142,7 @@ const StyledListItem = styled.li.withConfig({
 }>`
   display: flex;
   flex-direction: column;
-  min-height: ${semantic.size.row.md};
+  min-height: ${semantic.size.control.lg}; /* decision 0061 */
   position: relative;
   
   /* Disable user selection for interactive items */

@@ -200,7 +200,7 @@ export const checkboxDocs: ComponentDocumentation = {
 
   tokens: [
     'component.checkbox.box.size',
-    'component.checkbox.row.minHeight',
+    'semantic.size.control.sm',
     'component.field.helperText.typography',
     'component.field.helperText.color',
     'component.field.helperText.colorError',
@@ -250,7 +250,7 @@ export const checkboxDocs: ComponentDocumentation = {
       'Helper text and error messages linked via aria-describedby for context',
       'Supports required attribute for form validation',
       'Indeterminate state properly set on input element for screen reader support',
-      '48px minimum touch target for mobile accessibility (8px grid aligned)',
+      'Each row is at least the small control height: 32px at default and 24px in compact, the WCAG 2.2 AA target size (decision 0061)',
       'Focus outline visible and meets 2px minimum thickness requirement',
     ],
     keyboardNavigation:
@@ -264,7 +264,7 @@ export const checkboxDocs: ComponentDocumentation = {
       'A checkbox consists of a hidden native input, custom visual checkbox, label text, and optional helper/error text',
     diagram: `
 ┌────────────────────────────────────────────┐
-│ Checkbox Container (48px min-height)      │
+│ Checkbox Container (size.control.sm)      │
 │ ┌────────┐  ┌─────────────────────────┐   │
 │ │        │  │ Label Text              │   │
 │ │ [✓]    │  │                         │   │
