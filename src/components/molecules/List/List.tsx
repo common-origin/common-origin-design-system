@@ -1,7 +1,6 @@
 import React from 'react'
 import styled from 'styled-components'
 import tokens from '@/lib/cssTokens'
-import { ListSpacingContext, type ListSpacing } from './ListContext'
 
 const { semantic } = tokens
 
@@ -16,14 +15,6 @@ export interface ListProps {
    * @default true
    */
   dividers?: boolean
-  
-  /**
-   * Density of the list's items: their padding. A ListItem's own `spacing` overrides it (#77).
-   * @default 'comfortable'
-   * @deprecated Set density on a region with `data-co-density` instead: rows follow it (P9,
-   * decision 0051). `spacing` still sets the padding, but not the height, until it's removed in 4.0.
-   */
-  spacing?: ListSpacing
   
   /**
    * Additional CSS class name
@@ -57,13 +48,11 @@ const StyledList = styled.ul.withConfig({
 export const List = ({
   children,
   dividers = true,
-  spacing = 'comfortable',
   className,
   'data-testid': dataTestId,
   ...props
 }: ListProps) => {
   return (
-    <ListSpacingContext.Provider value={spacing}>
       <StyledList
         $dividers={dividers}
         className={className}
@@ -73,7 +62,6 @@ export const List = ({
       >
         {children}
       </StyledList>
-    </ListSpacingContext.Provider>
   )
 }
 

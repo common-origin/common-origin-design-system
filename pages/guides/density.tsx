@@ -8,7 +8,7 @@ const PageWrapper = styled.div`
   margin: 0 auto;
 `
 
-// Three columns side by side, stacking on narrow screens
+// Two columns side by side, stacking on narrow screens
 const Columns = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -30,7 +30,7 @@ export default function DensityGuidePage() {
         <title>Density | Common Origin Design System</title>
         <meta
           name="description"
-          content="How to make a region of a product compact or comfortable with data-co-density in the Common Origin Design System."
+          content="How to make a region of a product compact with data-co-density in the Common Origin Design System."
         />
       </Head>
       <Layout>
@@ -56,7 +56,6 @@ export default function DensityGuidePage() {
                   <Columns>
                     <DensityPreview density="compact" />
                     <DensityPreview density="default" />
-                    <DensityPreview density="comfortable" />
                   </Columns>
 
                   <Typography variant="h3">Set it up</Typography>
@@ -68,8 +67,9 @@ export default function DensityGuidePage() {
 
                   <Typography variant="h3">What changes</Typography>
                   <Typography variant="body" color="subdued">
-                    Control heights move one 8px step: compact 24, 32 and 40px for small, medium and large; default
-                    32, 40 and 48px; comfortable 40, 48 and 56px. The padding inside controls moves one step with them.
+                    There are two densities, compact and default. Control heights move one 8px step: compact 24, 32
+                    and 40px for small, medium and large; default 32, 40 and 48px. The padding inside controls moves
+                    one step with them.
                     Rows, tabs and Checkbox rows are on the same scale: menu items and Checkbox rows take the small
                     height, navigation rows the medium and list rows and tabs the large, so everything in a region
                     lines up. Text, colour, radius and layout spacing stay the same.
@@ -78,15 +78,14 @@ export default function DensityGuidePage() {
                   <Typography variant="h3">When to use it</Typography>
                   <Typography variant="body" color="subdued">
                     Use compact for dense, data-heavy work: tables, filters and toolbars in A2UI, where people scan
-                    and act on many rows. Use comfortable for occasional, focused tasks and for touch-first screens.
-                    Leave editorial pages at default.
+                    and act on many rows. Leave editorial pages, occasional tasks and touch-first screens at default.
                   </Typography>
 
                   <Typography variant="h3">Accessibility</Typography>
                   <Typography variant="body" color="subdued">
                     Compact never makes a control or row smaller than 24px, the minimum pointer target (WCAG 2.2, 2.5.8),
                     on any kind of pointer, touch included. That&apos;s what lets dense products fit, so for screens
-                    used mainly by touch, prefer default or comfortable.
+                    used mainly by touch, prefer default.
                   </Typography>
 
                   <Typography variant="caption" color="subdued">

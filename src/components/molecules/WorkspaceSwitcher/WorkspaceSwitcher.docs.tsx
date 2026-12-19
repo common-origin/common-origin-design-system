@@ -40,7 +40,6 @@ export const workspaceSwitcherDocs: ComponentDocumentation = {
     'semantic.size.icon.sm',
     'semantic.size.avatar.xs',
     'component.sidebarNav.switcher.typography',
-    'component.sidebarNav.item.gap',
     'semantic.space.200',
     'semantic.space.inset.xs',
     'semantic.space.inset.sm',

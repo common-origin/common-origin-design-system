@@ -12,7 +12,7 @@ import { ROW_INSET } from '../SidebarNavItem/sidebarNavMotion'
 const { semantic, component } = tokens
 const { space, color, motion, radius, size, border, typography } = semantic
 // Interim tokens that follow density in a SidebarNav (issue 396, decision 0060)
-const { item, switcher } = component.sidebarNav
+const { switcher } = component.sidebarNav
 
 export interface Workspace {
   /** Identifies the workspace in `value` and `onChange` */
@@ -51,7 +51,7 @@ const Trigger = styled.button.withConfig({
 })<{ $collapsed: boolean; $inNav: boolean }>`
   display: flex;
   align-items: center;
-  gap: ${({ $inNav }) => ($inNav ? item.gap : space[200])};
+  gap: ${space[200]};
   box-sizing: border-box;
   width: 100%;
   min-width: 0;

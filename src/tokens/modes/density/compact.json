@@ -12,17 +12,6 @@
         "lg": {
           "$value": "{base.dimension.10}"
         }
-      },
-      "row": {
-        "sm": {
-          "$value": "{base.dimension.6}"
-        },
-        "md": {
-          "$value": "{base.dimension.10}"
-        },
-        "lg": {
-          "$value": "{base.dimension.16}"
-        }
       }
     },
     "space": {
@@ -53,9 +42,6 @@
       "item": {
         "typography": {
           "$value": "{semantic.typography.small}"
-        },
-        "gap": {
-          "$value": "{semantic.space.200}"
         }
       },
       "switcher": {

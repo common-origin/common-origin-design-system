@@ -30,7 +30,7 @@ The owner chose to fix it for SidebarNav now, localised in component tokens and 
 
 ## Decision
 
-1. **Three interim component tokens, overridden by density directly** in `src/tokens/modes/density/compact.json` and `comfortable.json`:
+1. **Three interim component tokens, overridden by density directly** in `src/tokens/modes/density/compact.json` and `comfortable.json`: <!-- verify-docs-ignore: comfortable.json was removed in 4.0 (0061) -->
    - `component.sidebarNav.item.typography`: `typography.small` in compact, `typography.body` otherwise. SidebarNavItem's label reads it.
    - `component.sidebarNav.switcher.typography`: `typography.label` in compact, semibold at body size otherwise (built from `fontWeight.semibold`, `semantic.fontSize.md`, `lineHeight.normal` and `fontFamily.body`). WorkspaceSwitcher's name reads it inside a SidebarNav.
    - `component.sidebarNav.item.gap`: `space.200`, and `space.300` in comfortable. The gap between an item's icon and label, and between the switcher's Avatar and name. **The one exception to 0022 rule 1**, while [#402](https://github.com/common-origin/common-origin-design-system/issues/402) is open.

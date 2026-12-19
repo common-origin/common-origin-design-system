@@ -25,7 +25,7 @@ export const NAV_PADDING = space[200]
 
 /**
  * The rail's width: a row as wide as it's tall (size.control.md, decision 0059), with the nav's padding
- * on each side, so it follows density: 48, 56 and 64px (decision 0060)
+ * on each side, so it follows density: 48px in compact and 56px at default (decisions 0060, 0061)
  */
 export const RAIL_WIDTH = `calc(${size.control.md} + 2 * ${NAV_PADDING})`
 

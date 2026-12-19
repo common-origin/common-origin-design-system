@@ -6,7 +6,7 @@ import { expect, test, type Page } from '@playwright/test'
 const nav = (page: Page, name = 'Default') => page.getByRole('navigation', { name })
 const highlight = (page: Page, name = 'Default') => nav(page, name).locator('[data-sidebar-highlight]')
 // The rail is a square row plus the nav's padding, so it follows density (0060)
-const RAIL: Record<string, number> = { Compact: 48, Default: 56, Comfortable: 64 }
+const RAIL: Record<string, number> = { Compact: 48, Default: 56 }
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/fixtures/sidebar-nav')
@@ -75,12 +75,11 @@ test('a section hides and shows its items, animating their height', async ({ pag
   await expect.poll(async () => (await list.boundingBox())!.height).toBe(open)
 })
 
-test('rows are 32px in compact, 40px in default and 48px in comfortable (0059)', async ({ page }) => {
+test('rows are 32px in compact and 40px at default (0059, 0061)', async ({ page }) => {
   const heights = async (name: string) =>
     nav(page, name).locator('[data-sidebar-row]').evaluateAll((rows) => rows.map((row) => row.getBoundingClientRect().height))
   expect(new Set(await heights('Compact'))).toEqual(new Set([32]))
   expect(new Set(await heights('Default'))).toEqual(new Set([40]))
-  expect(new Set(await heights('Comfortable'))).toEqual(new Set([48]))
 })
 
 test('a badge of any width stays inside its row, expanded and in the rail, in each density', async ({ page }) => {
@@ -92,7 +91,7 @@ test('a badge of any width stays inside its row, expanded and in the rail, in ea
       const box = row.getBoundingClientRect()
       return badge.left >= box.left && badge.right <= box.right && badge.top >= box.top && badge.bottom <= box.bottom
     })
-  for (const name of ['Default', 'Compact', 'Comfortable']) {
+  for (const name of ['Default', 'Compact']) {
     expect(await inside(name)).toBe(true)
     await nav(page, name).getByRole('button', { name: 'Collapse sidebar' }).click()
     await expect.poll(async () => Math.round((await nav(page, name).boundingBox())!.width)).toBe(RAIL[name])
@@ -101,7 +100,7 @@ test('a badge of any width stays inside its row, expanded and in the rail, in ea
 })
 
 test('in the rail every row is the rail\'s width, so its rounded corners show on both sides', async ({ page }) => {
-  for (const name of ['Default', 'Compact', 'Comfortable']) {
+  for (const name of ['Default', 'Compact']) {
     await nav(page, name).getByRole('button', { name: 'Collapse sidebar' }).click()
     await expect.poll(async () => Math.round((await nav(page, name).boundingBox())!.width)).toBe(RAIL[name])
     const tooWide = await nav(page, name).evaluate((el) => {
@@ -115,7 +114,7 @@ test('in the rail every row is the rail\'s width, so its rounded corners show on
 })
 
 test('the workspace switcher and the toggles are as tall as the rows, in each density (0059)', async ({ page }) => {
-  for (const [name, height] of [['Compact', 32], ['Default', 40], ['Comfortable', 48]] as const) {
+  for (const [name, height] of [['Compact', 32], ['Default', 40]] as const) {
     const switcher = await nav(page, name).getByRole('button', { name: /Creamery Ops/ }).boundingBox()
     expect(Math.round(switcher!.height)).toBe(height)
     for (const toggle of ['Collapse sidebar', 'Expand sidebar']) {
@@ -130,7 +129,7 @@ test('the workspace switcher and the toggles are as tall as the rows, in each de
 })
 
 test('the switcher lines up with the rows: its avatar on their icons, its name with their labels', async ({ page }) => {
-  for (const name of ['Compact', 'Default', 'Comfortable']) {
+  for (const name of ['Compact', 'Default']) {
     const offsets = await nav(page, name).evaluate((el) => {
       const trigger = el.querySelector('button[aria-haspopup]')!
       const avatar = trigger.querySelector('[data-size]')!.getBoundingClientRect()
@@ -156,11 +155,10 @@ test('without the collapse toggle, the header content spans the nav like the row
   expect(gap).toBe(0)
 })
 
-test('text, gap and padding follow density: 14px text in compact, a 12px gap and 16px padding in comfortable (0060)', async ({ page }) => {
+test('text and padding follow density, and the gap is 8px in both: 14px text in compact (0060, 0061)', async ({ page }) => {
   const expected = {
     Compact: { font: '14px', weight: '400', switcherFont: '14px', switcherWeight: '600', gap: 8, left: 8, right: 8 },
     Default: { font: '16px', weight: '400', switcherFont: '16px', switcherWeight: '600', gap: 8, left: 12, right: 12 },
-    Comfortable: { font: '16px', weight: '400', switcherFont: '16px', switcherWeight: '600', gap: 12, left: 16, right: 16 },
   }
   for (const [name, want] of Object.entries(expected)) {
     const got = await nav(page, name).evaluate((el) => {
@@ -185,7 +183,7 @@ test('text, gap and padding follow density: 14px text in compact, a 12px gap and
 })
 
 test('in the rail, each density\'s icons are centred and in the same place as when expanded', async ({ page }) => {
-  for (const name of ['Compact', 'Default', 'Comfortable']) {
+  for (const name of ['Compact', 'Default']) {
     const iconX = () =>
       nav(page, name).evaluate((el) => {
         const icon = el.querySelector('[data-sidebar-row] svg')!.getBoundingClientRect()
@@ -205,7 +203,7 @@ test('in the rail, each density\'s icons are centred and in the same place as wh
 })
 
 test('section headers line up with the items: the caret on their icons, the label with their labels (0060)', async ({ page }) => {
-  for (const name of ['Compact', 'Default', 'Comfortable']) {
+  for (const name of ['Compact', 'Default']) {
     const offsets = await nav(page, name).evaluate((el) => {
       const disclosure = el.querySelector('button[aria-controls]')!
       const caret = disclosure.querySelector('svg')!.getBoundingClientRect()

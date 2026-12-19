@@ -58,7 +58,7 @@ const Row = styled.a.withConfig({
 })<{ $current: boolean; $glide: boolean }>`
   display: flex;
   align-items: center;
-  gap: ${item.gap};
+  gap: ${space[200]};
   box-sizing: border-box;
   width: 100%;
   /* The row's height is the medium control height, with the content centred (as controls, 0034):
@@ -117,7 +117,7 @@ const Inner = styled.span.withConfig({
      insets and, beside an icon, the icon and its gap */
   width: calc(
     var(${EXPANDED_WIDTH_VAR}, 0px) - var(${SCROLLBAR_VAR}, 0px) - 2 * ${NAV_PADDING} - ${ROW_INSET} - ${space.inset.md}
-      ${({ $withIcon }) => ($withIcon ? `- ${size.icon.sm} - ${item.gap}` : '')}
+      ${({ $withIcon }) => ($withIcon ? `- ${size.icon.sm} - ${space[200]}` : '')}
   );
 `
 

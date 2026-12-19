@@ -27,7 +27,6 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
   tokens: [
     'semantic.size.control.md',
     'semantic.size.icon.sm',
-    'component.sidebarNav.item.gap',
     'component.sidebarNav.item.typography',
     'semantic.space.200',
     'semantic.space.inset.md',
@@ -94,7 +93,7 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
       'An item with a badge is named with it, such as "Chats, 3 unread", in both layouts',
       'aria-current="page" marks only links: a button item is never the current page',
       'Long labels truncate visually; the full label is always the accessible name',
-      '32px tall in compact, 40px in default and 48px in comfortable, above the 24px minimum target (decisions 0039, 0059)',
+      '32px tall in compact and 40px at default, above the 24px minimum target (decisions 0039, 0059)',
     ],
     keyboardNavigation: 'Tab moves between items; Enter follows a link or activates a button',
     focusManagement: 'The system focus ring, drawn inside the row so a scrolling list does not clip it',

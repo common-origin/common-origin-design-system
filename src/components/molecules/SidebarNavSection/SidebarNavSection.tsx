@@ -14,10 +14,9 @@ import { Fold, ROW_INSET } from '../SidebarNavItem/sidebarNavMotion'
 // (reduced motion, or a background tab)
 const COLLAPSE_MS = parseInt(tokenValues.semantic.motion.duration.moderate, 10)
 
-const { semantic, component } = tokens
+const { semantic } = tokens
 const { space, color, motion, size, border, typography } = semantic
 // The items' icon-to-label gap, an interim token that follows density (issue 396, decision 0060)
-const { item } = component.sidebarNav
 
 export interface SidebarNavSectionProps {
   /** The section's visible label, which also names its list */
@@ -96,7 +95,7 @@ const Disclosure = styled.button.withConfig({
   align-items: center;
   /* The caret is the items' icon size, so with their inset and gap it sits on their icon column and
      the label starts where theirs do */
-  gap: ${item.gap};
+  gap: ${space[200]};
   flex: 1;
   min-width: 0;
   box-sizing: border-box;

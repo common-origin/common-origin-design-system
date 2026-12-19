@@ -32,7 +32,7 @@ export const sidebarNavSectionDocs: ComponentDocumentation = {
     'semantic.space.inset.md',
     'semantic.size.control.md',
     'semantic.size.icon.sm',
-    'component.sidebarNav.item.gap',
+    'semantic.space.200',
     'semantic.radius.md',
     'semantic.border.default',
     'semantic.border.focus',

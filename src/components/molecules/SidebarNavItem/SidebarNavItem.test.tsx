@@ -107,10 +107,10 @@ describe('SidebarNavItem', () => {
       expect(screen.getByRole('link', { name: 'Home' })).toHaveStyle({ minHeight: tokens.semantic.size.control.md })
     })
 
-    it('takes its gap and right padding from the tokens that follow density (0060)', () => {
+    it('takes its gap from space.200 and its right padding from the inset that follows density', () => {
       renderItem()
       expect(screen.getByRole('link', { name: 'Home' })).toHaveStyle({
-        gap: tokens.component.sidebarNav.item.gap,
+        gap: tokens.semantic.space[200],
         paddingRight: tokens.semantic.space.inset.md,
       })
     })
