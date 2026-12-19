@@ -100,13 +100,6 @@ export const listDocs: ComponentDocumentation = {
       description: 'Whether to show divider lines between list items. Defaults to true for clear visual separation.'
     },
     {
-      name: 'spacing',
-      type: "'compact' | 'comfortable'",
-      required: false,
-      default: 'comfortable',
-      description: 'Deprecated: set density on a region with data-co-density instead, and rows follow it (decision 0051). Still sets the items\' padding, but not their height, until it is removed in 4.0.'
-    },
-    {
       name: 'className',
       type: 'string',
       required: false,
@@ -130,7 +123,7 @@ export const listDocs: ComponentDocumentation = {
   examples: [
     {
       name: 'Basic List',
-      description: 'A simple list with primary text and default spacing',
+      description: 'A simple list with primary text',
       code: `<List>
   <ListItem primary="Apples" />
   <ListItem primary="Bananas" />

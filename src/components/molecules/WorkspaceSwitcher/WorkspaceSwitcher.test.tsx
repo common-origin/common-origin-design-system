@@ -29,7 +29,7 @@ describe('WorkspaceSwitcher', () => {
   it("in a SidebarNav, takes the rows' gap and right padding, which follow density (0060)", () => {
     render(<Switcher inNav />)
     expect(screen.getByRole('button', { name: 'Creamery Ops' })).toHaveStyle({
-      gap: tokens.component.sidebarNav.item.gap,
+      gap: tokens.semantic.space[200],
       paddingRight: tokens.semantic.space.inset.md,
       font: tokens.component.sidebarNav.switcher.typography,
     })

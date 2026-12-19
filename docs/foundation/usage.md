@@ -68,7 +68,7 @@ The components read these same variables, each with its resolved value as the fa
 
 ### Density
 
-A product can make any region compact or comfortable: load `tokens.css` once, then set `data-co-density` on an element, and every control inside it takes that density. Regions nest, and `data-co-density="default"` resets one.
+A product can make any region compact: load `tokens.css` once, then set `data-co-density` on an element, and every control inside it takes that density. Regions nest, and `data-co-density="default"` resets one.
 
 ```tsx
 <section data-co-density="compact">
@@ -76,7 +76,7 @@ A product can make any region compact or comfortable: load `tokens.css` once, th
 </section>
 ```
 
-Density changes control heights by one 8px step (compact 24 / 32 / 40px, default 32 / 40 / 48px, comfortable 40 / 48 / 56px) and the padding inside controls by one step. Text, colour, rows and layout spacing don't change, and compact never goes below the 24px pointer target ([0032](decisions/0032-token-modes.md), [0034](decisions/0034-control-heights.md)). Without `tokens.css`, everything renders at the default density. The docs site's density guide shows the three side by side.
+Density changes control heights by one 8px step (compact 24 / 32 / 40px, default 32 / 40 / 48px) and the padding inside controls by one step. Rows share the same height scale, so they move with it ([0061](decisions/0061-two-densities-one-height-scale.md)). Text, colour and layout spacing don't change, and compact never goes below the 24px pointer target ([0032](decisions/0032-token-modes.md), [0034](decisions/0034-control-heights.md)). Without `tokens.css`, everything renders at the default density. The docs site's density guide shows the two side by side.
 
 ### Dark theme
 

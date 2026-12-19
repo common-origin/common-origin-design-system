@@ -9,11 +9,10 @@
   },
   "modifiers": {
     "density": {
-      "description": "Control heights, control insets and row heights for a region, set with data-co-density on any element (decisions 0032, 0034 and 0051). Layout spacing doesn't change.",
+      "description": "The one height scale (size.control) and the inset inside it for a region: compact or default, set with data-co-density on any element (decisions 0032, 0034, 0051 and 0061). Layout spacing doesn't change.",
       "contexts": {
         "compact": [{ "$ref": "modes/density/compact.json" }],
-        "default": [],
-        "comfortable": [{ "$ref": "modes/density/comfortable.json" }]
+        "default": []
       },
       "default": "default"
     },

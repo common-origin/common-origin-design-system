@@ -694,17 +694,6 @@
           "$type": "typography",
           "$description": "Alert title style (h6), adjusted by title.lineHeight."
         },
-        "fontWeight": {
-          "$value": "{semantic.fontWeight.semibold}",
-          "$type": "fontWeight",
-          "$description": "Alert title weight.",
-          "$deprecated": "h6 is semibold since decision 0050, so the title takes its weight from title.typography. Use semantic.fontWeight.semibold. Removed in 4.0.",
-          "$extensions": {
-            "studio.commonorigin": {
-              "replacedBy": "semantic.fontWeight.semibold"
-            }
-          }
-        },
         "lineHeight": {
           "$value": "{semantic.lineHeight.tight}",
           "$type": "dimension",
@@ -826,11 +815,6 @@
     "sidebarNav": {
       "$type": "dimension",
       "width": {
-        "rail": {
-          "$value": "{semantic.size.1400}",
-          "$description": "Width of a collapsed SidebarNav, the icon rail: the tallest dense row (size.row.sm, in comfortable) with an inset on each side.",
-          "$deprecated": "SidebarNav now works out its rail from the row height, semantic.size.control.md, plus its padding on each side: 48, 56 and 64px across the densities (decision 0060). Removed in 4.0."
-        },
         "narrow": {
           "$value": "{semantic.size.5600}",
           "$description": "Width of an expanded SidebarNav with width=\"narrow\": short labels."
@@ -849,10 +833,6 @@
           "$value": "{semantic.typography.body}",
           "$type": "typography",
           "$description": "Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060)."
-        },
-        "gap": {
-          "$value": "{semantic.space.200}",
-          "$description": "Interim (issue 396), replaced by a semantic icon-to-label gap that follows density (issue 402): the gap between a SidebarNav item's icon and label, a section header's caret and label, and the WorkspaceSwitcher's Avatar and name. space.200, and space.300 in comfortable, where density overrides it. The one exception to decision 0022's no component spacing tokens (decision 0060)."
         }
       },
       "switcher": {
@@ -927,12 +907,6 @@
           "$value": "{semantic.radius.sm}",
           "$description": "Corner radius of the Checkbox box: one step tighter than the control radius, so the small box stays square and never reads as a Radio."
         }
-      },
-      "row": {
-        "minHeight": {
-          "$value": "{semantic.size.800}",
-          "$description": "No longer read: Checkbox and Radio rows use semantic.size.control.sm (decision 0061). Removed in 4.0 (issue 406)."
-        }
       }
     },
     "emptyState": {
@@ -965,34 +939,6 @@
         "maxWidth": {
           "$value": "{semantic.size.7500}",
           "$description": "Widest EmptyState's actions area grows, so buttons don't stretch."
-        }
-      }
-    },
-    "listItem": {
-      "$type": "dimension",
-      "expandedIndent": {
-        "compact": {
-          "$value": "{semantic.size.1200}",
-          "$description": "Indent of a compact ListItem's expanded content, aligning it with the label.",
-          "$deprecated": "ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0."
-        },
-        "comfortable": {
-          "$value": "{semantic.size.1500}",
-          "$description": "Left indent of a comfortable ListItem's expanded content.",
-          "$deprecated": "ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0."
-        }
-      }
-    },
-    "transactionListItem": {
-      "$type": "dimension",
-      "minHeight": {
-        "$value": "{semantic.size.1800}",
-        "$description": "Minimum height of a TransactionListItem row, so rows line up in a list.",
-        "$deprecated": "Two-line rows share semantic.size.row.lg, which follows density (decision 0051). Removed in 4.0.",
-        "$extensions": {
-          "studio.commonorigin": {
-            "replacedBy": "semantic.size.row.lg"
-          }
         }
       }
     },

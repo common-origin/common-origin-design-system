@@ -82,14 +82,6 @@ export interface ListItemProps {
   destructive?: boolean
   
   /**
-   * Density of this item. Defaults to the parent List's `spacing`, or `comfortable` outside a
-   * List; set it to override the List for this item (#77).
-   * @deprecated Set density on a region with `data-co-density` instead: rows follow it (P9,
-   * decision 0051). `spacing` still sets the padding, but not the height, until it's removed in 4.0.
-   */
-  spacing?: ListSpacing
-  
-  /**
    * Expanded content (shown when expanded=true)
    */
   children?: React.ReactNode
@@ -138,7 +130,7 @@ const StyledListItem = styled.li.withConfig({
   $disabled: boolean
   $selected: boolean
   $destructive: boolean
-  $spacing: 'compact' | 'comfortable'
+  $spacing: ListSpacing
 }>`
   display: flex;
   flex-direction: column;
@@ -168,7 +160,7 @@ const StyledItemContent = styled.div.withConfig({
   $disabled: boolean
   $selected: boolean
   $destructive: boolean
-  $spacing: 'compact' | 'comfortable'
+  $spacing: ListSpacing
 }>`
   display: flex;
   align-items: flex-start;
@@ -249,7 +241,7 @@ const StyledChevronIcon = styled.div.withConfig({
 const StyledExpandedContent = styled.div.withConfig({
   shouldForwardProp: (prop) => !prop.startsWith('$')
 })<{
-  $spacing: 'compact' | 'comfortable'
+  $spacing: ListSpacing
   $expanded: boolean
 }>`
   /* The panel opens on a grid row that grows from 0fr to 1fr, so it animates to the content's
@@ -307,7 +299,6 @@ export const ListItem = ({
   disabled = false,
   selected = false,
   destructive = false,
-  spacing: spacingProp,
   children,
   className,
   'data-testid': dataTestId,
@@ -318,8 +309,7 @@ export const ListItem = ({
   onKeyDown: customOnKeyDown,
   ...props
 }: ListItemProps) => {
-  const listSpacing = useContext(ListSpacingContext)
-  const spacing = spacingProp ?? listSpacing
+  const spacing = useContext(ListSpacingContext)
   const isInteractive = interactive || expandable || customRole === 'option'
   const contentRole = customRole === 'option' ? undefined : (isInteractive ? 'button' : undefined)
   const ariaExpanded = expandable ? expanded : undefined
@@ -351,10 +341,9 @@ export const ListItem = ({
   }
   
   return (
-    // The List's spacing is for its own items: reset it for this item's content, so components
-    // built on ListItem (ActionSheet, even through its portal) and expanded content keep their own
-    // density. A nested List provides its own spacing (#77)
-    <ListSpacingContext.Provider value="comfortable">
+    // ActionSheet's and SearchField's tighter padding is for their own rows: reset it for this
+    // item's content, so components inside an expanded row keep theirs
+    <ListSpacingContext.Provider value="default">
       <StyledListItem
         $interactive={isInteractive}
         $disabled={disabled}

@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { List, ListItem } from './index'
+import { ListSpacingContext, type ListSpacing } from './ListContext'
 import tokens from '@/styles/tokens.json'
 import { Stack } from '../../atoms/Stack'
 import { Typography } from '../../atoms/Typography'
@@ -72,64 +73,40 @@ describe('List', () => {
     })
   })
 
-  // List's spacing reaches items that don't set their own; an item's own spacing wins (#77)
-  describe('Spacing Prop', () => {
+  // List's public spacing prop went in 4.0 (decision 0061): rows follow the region's density.
+  // ActionSheet and SearchField keep a tighter inset for their own rows through an internal context
+  describe('Row padding', () => {
     const { space } = tokens.semantic
-    const comfortable = `${space[300]} ${space[400]}`
-    const compact = `${space[200]} ${space[300]}`
+    const standard = `${space[300]} ${space[400]}`
+    const tight = `${space[200]} ${space[300]}`
     // The padding is on the item's content row, the list item's first child
     const paddingOf = (name: string) => screen.getByText(name).closest('[role="listitem"]')?.firstElementChild
 
-    it('uses comfortable spacing by default', () => {
+    it('pads every item the same, in a list or alone', () => {
       render(
-        <List>
-          <ListItem primary="Item 1" />
-        </List>
+        <>
+          <List>
+            <ListItem primary="Item 1" />
+          </List>
+          <ListItem primary="Alone" />
+        </>
       )
-      expect(paddingOf('Item 1')).toHaveStyle({ padding: comfortable })
+      expect(paddingOf('Item 1')).toHaveStyle({ padding: standard })
+      expect(paddingOf('Alone')).toHaveStyle({ padding: standard })
     })
 
-    it('gives its items compact spacing', () => {
+    it('takes the tighter internal inset only for its own rows, not ListItems inside its content', () => {
       render(
-        <List spacing="compact">
-          <ListItem primary="Item 1" />
-          <ListItem primary="Item 2" />
-        </List>
+        <ListSpacingContext.Provider value="compact">
+          <List>
+            <ListItem primary="Row" expandable expanded>
+              <ListItem primary="Inside the row" />
+            </ListItem>
+          </List>
+        </ListSpacingContext.Provider>
       )
-      expect(paddingOf('Item 1')).toHaveStyle({ padding: compact })
-      expect(paddingOf('Item 2')).toHaveStyle({ padding: compact })
-    })
-
-    it('lets an item override the list', () => {
-      render(
-        <List spacing="compact">
-          <ListItem primary="Compact" />
-          <ListItem primary="Comfortable" spacing="comfortable" />
-        </List>
-      )
-      expect(paddingOf('Compact')).toHaveStyle({ padding: compact })
-      expect(paddingOf('Comfortable')).toHaveStyle({ padding: comfortable })
-    })
-
-    it('reaches only its own items, not ListItems inside an item\'s content', () => {
-      render(
-        <List spacing="compact">
-          <ListItem primary="Row" expandable expanded>
-            <ListItem primary="Inside the row" />
-            <List spacing="compact">
-              <ListItem primary="Nested list item" />
-            </List>
-          </ListItem>
-        </List>
-      )
-      expect(paddingOf('Row')).toHaveStyle({ padding: compact })
-      expect(paddingOf('Inside the row')).toHaveStyle({ padding: comfortable })
-      expect(paddingOf('Nested list item')).toHaveStyle({ padding: compact })
-    })
-
-    it('keeps comfortable spacing for an item outside a list', () => {
-      render(<ListItem primary="Alone" />)
-      expect(paddingOf('Alone')).toHaveStyle({ padding: comfortable })
+      expect(paddingOf('Row')).toHaveStyle({ padding: tight })
+      expect(paddingOf('Inside the row')).toHaveStyle({ padding: standard })
     })
   })
 })
@@ -323,28 +300,32 @@ describe('ListItem', () => {
 
     it('insets expanded content by the row\'s own insets, so it follows density (decision 0051)', () => {
       const { inset } = tokens.semantic.space
-      const panel = (spacing: 'compact' | 'comfortable') => {
+      const panel = (spacing: ListSpacing) => {
         const { unmount } = render(
-          <ListItem primary="Item" expandable expanded spacing={spacing}>
-            <span>Details</span>
-          </ListItem>
+          <ListSpacingContext.Provider value={spacing}>
+            <ListItem primary="Item" expandable expanded>
+              <span>Details</span>
+            </ListItem>
+          </ListSpacingContext.Provider>
         )
         const style = getComputedStyle(expandedPanel('Details'))
         const margins = [style.marginLeft, style.marginRight, style.marginBottom]
         unmount()
         return margins
       }
-      expect(panel('comfortable')).toEqual([inset.lg, inset.lg, inset.md])
+      expect(panel('default')).toEqual([inset.lg, inset.lg, inset.md])
       expect(panel('compact')).toEqual([inset.md, inset.md, inset.sm])
     })
 
     it('pads expanded content evenly by the row\'s side inset, and keeps it still on the x axis', () => {
       const { inset } = tokens.semantic.space
-      const horizontal = (spacing: 'compact' | 'comfortable', expanded: boolean) => {
+      const horizontal = (spacing: ListSpacing, expanded: boolean) => {
         const { unmount } = render(
-          <ListItem primary="Item" expandable expanded={expanded} spacing={spacing}>
-            <span>Details</span>
-          </ListItem>
+          <ListSpacingContext.Provider value={spacing}>
+            <ListItem primary="Item" expandable expanded={expanded}>
+              <span>Details</span>
+            </ListItem>
+          </ListSpacingContext.Provider>
         )
         const style = getComputedStyle(expandedPanel('Details'))
         const values = [style.paddingLeft, style.paddingRight, style.marginLeft, style.marginRight]
@@ -352,7 +333,7 @@ describe('ListItem', () => {
         return values
       }
       // Equal sides, no extra indent, and the same open and closed, so nothing slides sideways
-      for (const [spacing, side] of [['comfortable', inset.lg], ['compact', inset.md]] as const) {
+      for (const [spacing, side] of [['default', inset.lg], ['compact', inset.md]] as const) {
         expect(horizontal(spacing, true)).toEqual([side, side, side, side])
         expect(horizontal(spacing, false)).toEqual([side, side, side, side])
       }
@@ -437,20 +418,6 @@ describe('ListItem', () => {
       render(<ListItem primary="Not Selected" interactive />)
       const button = screen.getByRole('button')
       expect(button).not.toHaveAttribute('aria-current')
-    })
-  })
-
-  describe('Spacing Variants', () => {
-    it('uses comfortable spacing by default', () => {
-      render(<ListItem primary="Default spacing" data-testid="comfortable-item" />)
-      const item = screen.getByTestId('comfortable-item')
-      expect(item).toBeInTheDocument()
-    })
-
-    it('applies compact spacing correctly', () => {
-      render(<ListItem primary="Compact" spacing="compact" data-testid="compact-item" />)
-      const item = screen.getByTestId('compact-item')
-      expect(item).toBeInTheDocument()
     })
   })
 

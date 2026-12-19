@@ -3,7 +3,7 @@ import { Button, Dropdown, IconButton, Stack, TextField, Typography } from '../c
 
 // The same controls in one density context (decision 0032, #191), for the density guide and its
 // browser test. Docs site only: not part of the package.
-export type Density = 'compact' | 'default' | 'comfortable'
+export type Density = 'compact' | 'default'
 
 const options = [
   { id: 'all', label: 'All accounts' },

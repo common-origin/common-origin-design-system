@@ -1,9 +1,11 @@
 import { createContext } from 'react'
 
-export type ListSpacing = 'compact' | 'comfortable'
+export type ListSpacing = 'compact' | 'default'
 
 /**
- * The spacing a List gives its items (#77). A ListItem without its own `spacing` uses it; outside
- * a List it's `comfortable`. Internal: not exported from the package.
+ * The padding inside the rows that ActionSheet and SearchField build from ListItem: `compact` is
+ * one inset step tighter. Internal: not exported from the package, and not density, which a
+ * product sets on a region with `data-co-density` (P9, decision 0061). List's public `spacing`
+ * prop was removed in 4.0.
  */
-export const ListSpacingContext = createContext<ListSpacing>('comfortable')
+export const ListSpacingContext = createContext<ListSpacing>('default')

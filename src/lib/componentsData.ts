@@ -48,8 +48,6 @@ import { sliderDocs } from '@/components/molecules/Slider/Slider.docs'
 import { textFieldDocs } from '@/components/molecules/TextField/TextField.docs'
 import { moneyDisplayDocs } from '@/components/atoms/MoneyDisplay/MoneyDisplay.docs'
 import { emptyStateDocs } from '@/components/molecules/EmptyState/EmptyState.docs'
-import { dateGroupDocs } from '@/components/molecules/DateGroup/DateGroup.docs'
-import { transactionListItemDocs } from '@/components/molecules/TransactionListItem/TransactionListItem.docs'
 import { accountCardDocs } from '@/components/molecules/AccountCard/AccountCard.docs'
 import { categoryLabelDocs } from '@/components/atoms/CategoryLabel/CategoryLabel.docs'
 import { aiLabelDocs } from '@/components/atoms/AILabel/AILabel.docs'
@@ -183,8 +181,6 @@ export const staticComponentsData: ComponentData[] = [
   convertDocumentationToLegacyFormat(textFieldDocs),
   convertDocumentationToLegacyFormat(moneyDisplayDocs),
   convertDocumentationToLegacyFormat(emptyStateDocs),
-  convertDocumentationToLegacyFormat(dateGroupDocs),
-  convertDocumentationToLegacyFormat(transactionListItemDocs),
   convertDocumentationToLegacyFormat(accountCardDocs),
   convertDocumentationToLegacyFormat(categoryLabelDocs),
   convertDocumentationToLegacyFormat(statusLabelDocs),

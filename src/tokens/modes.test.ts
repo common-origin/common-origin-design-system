@@ -109,26 +109,20 @@ describe('density (#191)', () => {
     return rem(resolve(`var(${name})`, context === 'default' ? new Map() : block('density', context)))
   }
   const control = height('control')
-  const row = height('row')
 
   it('shifts control heights one 8px step per context (decision 0034)', () => {
     expect(['sm', 'md', 'lg'].map((step) => control('compact', step))).toEqual([24, 32, 40])
     expect(['sm', 'md', 'lg'].map((step) => control('default', step))).toEqual([32, 40, 48])
-    expect(['sm', 'md', 'lg'].map((step) => control('comfortable', step))).toEqual([40, 48, 56])
   })
 
   it('keeps every compact control at least 24px, the WCAG 2.5.8 minimum target', () => {
     expect(Math.min(...['sm', 'md', 'lg'].map((step) => control('compact', step)))).toBeGreaterThanOrEqual(24)
   })
 
-  it('shifts row heights per context, keeping today\'s rows at default (decision 0051)', () => {
-    expect(['sm', 'md', 'lg'].map((step) => row('compact', step))).toEqual([24, 40, 64])
-    expect(['sm', 'md', 'lg'].map((step) => row('default', step))).toEqual([32, 48, 72])
-    expect(['sm', 'md', 'lg'].map((step) => row('comfortable', step))).toEqual([40, 56, 80])
-  })
-
-  it('keeps every compact row at least 24px on every pointer type (decision 0051)', () => {
-    expect(Math.min(...['sm', 'md', 'lg'].map((step) => row('compact', step)))).toBeGreaterThanOrEqual(24)
+  // Two contexts and one height scale: rows and controls share size.control (decision 0061)
+  it('has only the compact and default contexts', () => {
+    expect(css).not.toMatch(/data-co-density="comfortable"/)
+    expect(css).not.toMatch(/--co-semantic-size-row-/)
   })
 })
 

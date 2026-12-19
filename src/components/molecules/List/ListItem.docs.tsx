@@ -140,13 +140,6 @@ export const listItemDocs: ComponentDocumentation = {
       description: 'Custom keyboard event handler. When provided, overrides default Enter/Space behavior.'
     },
     {
-      name: 'spacing',
-      type: "'compact' | 'comfortable'",
-      required: false,
-      default: "the List's spacing, or 'comfortable'",
-      description: 'Deprecated: set density on a region with data-co-density instead, and rows follow it (decision 0051). Still sets the padding, but not the height, until it is removed in 4.0. Defaults to the parent List\'s spacing (comfortable outside a List).'
-    },
-    {
       name: 'className',
       type: 'string',
       required: false,
@@ -282,7 +275,7 @@ export const listItemDocs: ComponentDocumentation = {
     parts: [
       {
         name: 'Icon Container',
-        description: 'Optional 24x24px container for the leading icon, with right margin that depends on spacing'
+        description: 'Optional 24x24px container for the leading icon, with a right margin'
       },
       {
         name: 'Text Content',

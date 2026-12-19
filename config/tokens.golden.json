@@ -817,7 +817,6 @@
       },
       "title": {
         "typography": "600 1.125rem/1.5rem 'Inter', sans-serif",
-        "fontWeight": "600",
         "lineHeight": "1.25rem"
       },
       "message": {
@@ -862,14 +861,12 @@
     },
     "sidebarNav": {
       "width": {
-        "rail": "3.5rem",
         "narrow": "14rem",
         "default": "16rem",
         "wide": "18.75rem"
       },
       "item": {
-        "typography": "400 1rem/1.5rem 'Inter', sans-serif",
-        "gap": "0.5rem"
+        "typography": "400 1rem/1.5rem 'Inter', sans-serif"
       },
       "switcher": {
         "typography": "600 1rem/1.5rem 'Inter', sans-serif"
@@ -903,9 +900,6 @@
       "box": {
         "size": "1.25rem",
         "borderRadius": "0.25rem"
-      },
-      "row": {
-        "minHeight": "2rem"
       }
     },
     "emptyState": {
@@ -921,15 +915,6 @@
       "actions": {
         "maxWidth": "18.75rem"
       }
-    },
-    "listItem": {
-      "expandedIndent": {
-        "compact": "3rem",
-        "comfortable": "3.75rem"
-      }
-    },
-    "transactionListItem": {
-      "minHeight": "4.5rem"
     },
     "status": {
       "pending": {
@@ -1038,8 +1023,6 @@
       "800": "2rem",
       "1200": "3rem",
       "1400": "3.5rem",
-      "1500": "3.75rem",
-      "1800": "4.5rem",
       "2000": "5rem",
       "3000": "7.5rem",
       "4500": "11.25rem",
@@ -1056,11 +1039,6 @@
         "sm": "2rem",
         "md": "2.5rem",
         "lg": "3rem"
-      },
-      "row": {
-        "sm": "2rem",
-        "md": "3rem",
-        "lg": "4.5rem"
       },
       "overlay": {
         "sm": "25rem",

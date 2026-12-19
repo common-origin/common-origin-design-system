@@ -229,20 +229,6 @@
           "$description": "Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061)."
         }
       },
-      "row": {
-        "sm": {
-          "$value": "{base.dimension.8}",
-          "$description": "No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406)."
-        },
-        "md": {
-          "$value": "{base.dimension.12}",
-          "$description": "No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406)."
-        },
-        "lg": {
-          "$value": "{base.dimension.18}",
-          "$description": "Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406)."
-        }
-      },
       "overlay": {
         "sm": {
           "$value": "{base.dimension.100}",
@@ -356,14 +342,6 @@
       "1400": {
         "$value": "{base.dimension.14}",
         "$description": "Size step for the collapsed SidebarNav rail: one icon row with an inset on each side."
-      },
-      "1500": {
-        "$value": "{base.dimension.15}",
-        "$description": "Size step for the comfortable ListItem expanded indent."
-      },
-      "1800": {
-        "$value": "{base.dimension.18}",
-        "$description": "Size step for tall rows, such as the TransactionListItem minimum height."
       },
       "2000": {
         "$value": "{base.dimension.20}",

@@ -216,7 +216,7 @@ for (const [name, modifier] of Object.entries(resolver.modifiers)) {
   const reset = keepDescriptions(tiers(), new Set())
   blocks.push(await modeBlock(`[data-co-${name}="${modifier.default}"]`, reset, all, extraDeclarations(modifier, modifier.default)))
   // Every block declares every token any context changes, so contexts nest: a compact region
-  // inside a comfortable one gets compact's value even where compact matches the default
+  // inside a default one gets compact's value even where the outer context set something else
   for (const { context, tokens } of contexts) {
     blocks.push(await modeBlock(`[data-co-${name}="${context}"]`, tokens, all, extraDeclarations(modifier, context)))
     // A context's resolved values, shaped like tokens.json, for tools that show them (the docs

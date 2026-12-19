@@ -7,7 +7,6 @@ import { MoneyDisplay } from './atoms/MoneyDisplay'
 import { Alert } from './molecules/Alert'
 import { Dropdown } from './molecules/Dropdown'
 import { SearchField } from './molecules/SearchField'
-import { TransactionListItem } from './molecules/TransactionListItem'
 
 expect.extend(toHaveNoViolations)
 
@@ -73,19 +72,5 @@ describe('icon announcements', () => {
   it('SearchField names its loading icon and hides its search icon', () => {
     const { container } = render(<SearchField value="" onChange={() => {}} loading aria-label="Search products" />)
     expect(announcedImages(container)).toEqual(['Loading'])
-  })
-
-  it('TransactionListItem names its receipt and note indicators', () => {
-    const { container } = render(
-      <TransactionListItem
-        merchant="Corner Shop"
-        amount={-4.5}
-        date={new Date('2026-10-01')}
-        hasReceipt
-        hasNote
-      />
-    )
-    expect(announcedImages(container)).toEqual(expect.arrayContaining(['Has receipt', 'Has note']))
-    expectNoInternalNames(container)
   })
 })

@@ -11,6 +11,7 @@ import { type IconName } from '../../../types/icons'
 import { Stack } from '../../atoms/Stack/Stack'
 import { Typography } from '../../atoms/Typography/Typography'
 import { ListItem } from '../List/ListItem'
+import { ListSpacingContext } from '../List/ListContext'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
@@ -381,37 +382,38 @@ export const ActionSheet = ({
           </StyledHeader>
         )}
         
-        <StyledActionsList>
-          {actions.map((action, index) => (
-            <React.Fragment key={action.id}>
-              {hasDestructive && index === destructiveIndex && index > 0 && (
-                <Divider size="small" />
-              )}
-              <ListItem
-                primary={action.label}
-                icon={action.icon && (
-                  <Icon
-                    name={action.icon}
-                    size="md"
-                    iconColor={
-                      action.disabled
-                        ? 'disabled'
-                        : action.destructive
-                        ? 'error'
-                        : 'default'
-                    }
-                  />
+        {/* Actions keep a tighter inset than a standalone ListItem; internal, not density (0061) */}
+        <ListSpacingContext.Provider value="compact">
+          <StyledActionsList>
+            {actions.map((action, index) => (
+              <React.Fragment key={action.id}>
+                {hasDestructive && index === destructiveIndex && index > 0 && (
+                  <Divider size="small" />
                 )}
-                interactive
-                onClick={() => handleActionClick(action)}
-                disabled={action.disabled}
-                destructive={action.destructive}
-                // Deprecated prop (0051), kept for this padding until 4.0 removes it
-                spacing="compact"
-              />
-            </React.Fragment>
-          ))}
-        </StyledActionsList>
+                <ListItem
+                  primary={action.label}
+                  icon={action.icon && (
+                    <Icon
+                      name={action.icon}
+                      size="md"
+                      iconColor={
+                        action.disabled
+                          ? 'disabled'
+                          : action.destructive
+                          ? 'error'
+                          : 'default'
+                      }
+                    />
+                  )}
+                  interactive
+                  onClick={() => handleActionClick(action)}
+                  disabled={action.disabled}
+                  destructive={action.destructive}
+                />
+              </React.Fragment>
+            ))}
+          </StyledActionsList>
+        </ListSpacingContext.Provider>
       </StyledActionSheet>
     </>,
     document.body

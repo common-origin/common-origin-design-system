@@ -497,8 +497,6 @@
   --co-semantic-size-800: var(--co-base-dimension-8); /** Size step for compact rows and large labels, such as the Checkbox row. */
   --co-semantic-size-1200: var(--co-base-dimension-12); /** Size step for headers and indents, such as the AccountCard header. */
   --co-semantic-size-1400: var(--co-base-dimension-14); /** Size step for the collapsed SidebarNav rail: one icon row with an inset on each side. */
-  --co-semantic-size-1500: var(--co-base-dimension-15); /** Size step for the comfortable ListItem expanded indent. */
-  --co-semantic-size-1800: var(--co-base-dimension-18); /** Size step for tall rows, such as the TransactionListItem minimum height. */
   --co-semantic-size-2000: var(--co-base-dimension-20); /** Size step for small illustrations, such as the small EmptyState image. */
   --co-semantic-size-3000: var(--co-base-dimension-30); /** Size step for medium illustrations and multi-line inputs: EmptyState, TextArea. */
   --co-semantic-size-4500: var(--co-base-dimension-45); /** Size step for truncation widths, such as a Breadcrumbs label. */
@@ -514,9 +512,6 @@
   --co-semantic-size-control-sm: var(--co-base-dimension-8); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
   --co-semantic-size-control-md: var(--co-base-dimension-10); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
   --co-semantic-size-control-lg: var(--co-base-dimension-12); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-8); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-md: var(--co-base-dimension-12); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-18); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
   --co-semantic-size-overlay-sm: var(--co-base-dimension-100); /** Width of a small Modal, and the default width or height of a Sheet. */
   --co-semantic-size-overlay-md: var(--co-base-dimension-140); /** Width of a medium overlay panel, such as a medium Modal. */
   --co-semantic-size-overlay-lg: var(--co-base-dimension-180); /** Width of a large overlay panel, such as a large Modal. */
@@ -764,7 +759,6 @@
   --co-component-alert-appearance-borderless-border-color-warning: var(--co-semantic-color-border-none); /** Borderless warning alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
   --co-component-alert-appearance-borderless-border-color-info: var(--co-semantic-color-border-none); /** Borderless info alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
   --co-component-alert-appearance-borderless-border-color-success: var(--co-semantic-color-border-none); /** Borderless success alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
-  --co-component-alert-title-font-weight: var(--co-semantic-font-weight-semibold); /** Deprecated: h6 is semibold since decision 0050, so the title takes its weight from title.typography. Use semantic.fontWeight.semibold. Removed in 4.0. */
   --co-component-alert-title-line-height: var(--co-semantic-line-height-tight); /** Alert titles use a tighter line height than h6. */
   --co-component-alert-message-line-height: var(--co-semantic-line-height-tight); /** Alert messages use a tighter line height than body. */
   --co-component-tab-bar-badge-font-weight: var(--co-semantic-font-weight-bold); /** Tab count badges are bold, heavier than caption. */
@@ -782,11 +776,9 @@
   --co-component-code-block-font-family: var(--co-semantic-font-family-monospace); /** Code font. */
   --co-component-code-block-font-size: var(--co-semantic-font-size-xs); /** Code text size. */
   --co-component-code-block-line-height: var(--co-semantic-line-height-tight); /** Code line height. */
-  --co-component-sidebar-nav-width-rail: var(--co-semantic-size-1400); /** Deprecated: SidebarNav now works out its rail from the row height, semantic.size.control.md, plus its padding on each side: 48, 56 and 64px across the densities (decision 0060). Removed in 4.0. */
   --co-component-sidebar-nav-width-narrow: var(--co-semantic-size-5600); /** Width of an expanded SidebarNav with width="narrow": short labels. */
   --co-component-sidebar-nav-width-default: var(--co-semantic-size-6400); /** Width of an expanded SidebarNav with the default width: labels with a trailing count. */
   --co-component-sidebar-nav-width-wide: var(--co-semantic-size-7500); /** Width of an expanded SidebarNav with width="wide": long titles, such as chat history. */
-  --co-component-sidebar-nav-item-gap: var(--co-semantic-space-200); /** Interim (issue 396), replaced by a semantic icon-to-label gap that follows density (issue 402): the gap between a SidebarNav item's icon and label, a section header's caret and label, and the WorkspaceSwitcher's Avatar and name. space.200, and space.300 in comfortable, where density overrides it. The one exception to decision 0022's no component spacing tokens (decision 0060). */
   --co-component-sidebar-nav-switcher-typography: var(--co-semantic-font-weight-semibold) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
   --co-component-slider-thumb-shadow-default: var(--co-semantic-elevation-raised); /** Slider thumb at rest. */
   --co-component-slider-thumb-shadow-hover: var(--co-semantic-elevation-sticky); /** Slider thumb on hover: one step deeper. */
@@ -797,16 +789,12 @@
   --co-component-card-large-max-width: var(--co-semantic-size-19200); /** Widest a CardLarge grows, so its text keeps a readable measure. */
   --co-component-checkbox-box-size: var(--co-semantic-size-500); /** Width and height of the Checkbox and Radio box. */
   --co-component-checkbox-box-border-radius: var(--co-semantic-radius-sm); /** Corner radius of the Checkbox box: one step tighter than the control radius, so the small box stays square and never reads as a Radio. */
-  --co-component-checkbox-row-min-height: var(--co-semantic-size-800); /** No longer read: Checkbox and Radio rows use semantic.size.control.sm (decision 0061). Removed in 4.0 (issue 406). */
   --co-component-empty-state-illustration-small: var(--co-semantic-size-2000); /** Size of the small EmptyState illustration, for empty panels and cards. */
   --co-component-empty-state-illustration-medium: var(--co-semantic-size-3000); /** Size of the medium EmptyState illustration, the default. */
   --co-component-empty-state-illustration-large: var(--co-semantic-size-5000); /** Size of the large EmptyState illustration, for full-page empty states. */
   --co-component-empty-state-max-width: var(--co-semantic-size-10000); /** Widest an EmptyState block grows inside a wide container. */
   --co-component-empty-state-text-max-width: var(--co-semantic-size-9000); /** Widest EmptyState's title and description run, for a readable measure. */
   --co-component-empty-state-actions-max-width: var(--co-semantic-size-7500); /** Widest EmptyState's actions area grows, so buttons don't stretch. */
-  --co-component-list-item-expanded-indent-compact: var(--co-semantic-size-1200); /** Deprecated: ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0. */
-  --co-component-list-item-expanded-indent-comfortable: var(--co-semantic-size-1500); /** Deprecated: ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0. */
-  --co-component-transaction-list-item-min-height: var(--co-semantic-size-1800); /** Deprecated: Two-line rows share semantic.size.row.lg, which follows density (decision 0051). Removed in 4.0. */
   --co-component-status-pending-text: var(--co-semantic-color-text-muted); /** Text and icon of a pending StatusLabel: neutral, because waiting needs no attention (decision 0045). 6.01:1 on white. */
   --co-component-status-pending-background: var(--co-semantic-color-fill-muted); /** Fill of a pending StatusLabel (decision 0045). */
   --co-component-status-completed-text: var(--co-semantic-color-text-success); /** Text and icon of a completed StatusLabel, on its completed background. */
@@ -877,22 +865,17 @@
   --co-component-button-variants-danger-active-background-color: var(--co-semantic-color-fill-danger-pressed); /** Danger Button fill while pressed. */
 }
 
-/* Mode: density (decision 0032). Control heights, control insets and row heights for a region, set with data-co-density on any element (decisions 0032, 0034 and 0051). Layout spacing doesn't change. */
+/* Mode: density (decision 0032). The one height scale (size.control) and the inset inside it for a region: compact or default, set with data-co-density on any element (decisions 0032, 0034, 0051 and 0061). Layout spacing doesn't change. */
 
 [data-co-density="default"] {
   --co-semantic-size-control-sm: var(--co-base-dimension-8);
   --co-semantic-size-control-md: var(--co-base-dimension-10);
   --co-semantic-size-control-lg: var(--co-base-dimension-12);
-  --co-semantic-size-row-sm: var(--co-base-dimension-8);
-  --co-semantic-size-row-md: var(--co-base-dimension-12);
-  --co-semantic-size-row-lg: var(--co-base-dimension-18);
-  --co-semantic-space-inset-xs: var(--co-base-dimension-1);
   --co-semantic-space-inset-sm: var(--co-base-dimension-2);
   --co-semantic-space-inset-md: var(--co-base-dimension-3);
   --co-semantic-space-inset-lg: var(--co-base-dimension-4);
   --co-semantic-space-inset-xl: var(--co-base-dimension-5);
   --co-semantic-space-inset-2xl: var(--co-base-dimension-6);
-  --co-component-sidebar-nav-item-gap: var(--co-semantic-space-200);
   --co-component-sidebar-nav-switcher-typography: var(--co-semantic-font-weight-semibold) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body);
   --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-body);
 }
@@ -901,36 +884,13 @@
   --co-semantic-size-control-sm: var(--co-base-dimension-6); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
   --co-semantic-size-control-md: var(--co-base-dimension-8); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
   --co-semantic-size-control-lg: var(--co-base-dimension-10); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-6); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-md: var(--co-base-dimension-10); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-16); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
-  --co-semantic-space-inset-xs: var(--co-base-dimension-1); /** Tightest padding inside a component, such as around an icon in a small control. */
   --co-semantic-space-inset-sm: var(--co-base-dimension-1); /** Small padding inside a component: chip sides, icon-to-label gaps, compact buttons. */
   --co-semantic-space-inset-md: var(--co-base-dimension-2); /** Medium padding inside a component: form field insides, medium IconButtons. */
   --co-semantic-space-inset-lg: var(--co-base-dimension-3); /** Large padding inside a component: button and input sides, card insides. */
   --co-semantic-space-inset-xl: var(--co-base-dimension-4); /** Generous padding inside a component, such as a prominent call to action. */
   --co-semantic-space-inset-2xl: var(--co-base-dimension-5); /** Largest padding inside a component: large cards, spacious form sections. */
-  --co-component-sidebar-nav-item-gap: var(--co-semantic-space-200); /** Interim (issue 396), replaced by a semantic icon-to-label gap that follows density (issue 402): the gap between a SidebarNav item's icon and label, a section header's caret and label, and the WorkspaceSwitcher's Avatar and name. space.200, and space.300 in comfortable, where density overrides it. The one exception to decision 0022's no component spacing tokens (decision 0060). */
   --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-small); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
   --co-component-sidebar-nav-switcher-typography: var(--co-semantic-typography-label); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
-}
-
-[data-co-density="comfortable"] {
-  --co-semantic-size-control-sm: var(--co-base-dimension-10); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
-  --co-semantic-size-control-md: var(--co-base-dimension-12); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
-  --co-semantic-size-control-lg: var(--co-base-dimension-14); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-10); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-md: var(--co-base-dimension-14); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-20); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
-  --co-semantic-space-inset-xs: var(--co-base-dimension-2); /** Tightest padding inside a component, such as around an icon in a small control. */
-  --co-semantic-space-inset-sm: var(--co-base-dimension-3); /** Small padding inside a component: chip sides, icon-to-label gaps, compact buttons. */
-  --co-semantic-space-inset-md: var(--co-base-dimension-4); /** Medium padding inside a component: form field insides, medium IconButtons. */
-  --co-semantic-space-inset-lg: var(--co-base-dimension-5); /** Large padding inside a component: button and input sides, card insides. */
-  --co-semantic-space-inset-xl: var(--co-base-dimension-6); /** Generous padding inside a component, such as a prominent call to action. */
-  --co-semantic-space-inset-2xl: var(--co-base-dimension-7); /** Largest padding inside a component: large cards, spacious form sections. */
-  --co-component-sidebar-nav-item-gap: var(--co-semantic-space-300); /** Interim (issue 396), replaced by a semantic icon-to-label gap that follows density (issue 402): the gap between a SidebarNav item's icon and label, a section header's caret and label, and the WorkspaceSwitcher's Avatar and name. space.200, and space.300 in comfortable, where density overrides it. The one exception to decision 0022's no component spacing tokens (decision 0060). */
-  --co-component-sidebar-nav-switcher-typography: var(--co-semantic-font-weight-semibold) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
-  --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-body); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
 }
 
 /* Mode: theme (decision 0032). Light or dark colour for a region, set with data-co-theme on any element (decision 0054). Changes colour and shadow only. Each ramp step keeps its job, so the dark context is generated base values only (scripts/generate-palette.mjs): semantic tokens read the same paths in both themes (decision 0056). A product that doesn't set it stays light: tokens.css never follows prefers-color-scheme by itself (#358). */

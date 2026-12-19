@@ -3,7 +3,6 @@ import { axe, toHaveNoViolations } from 'jest-axe'
 import { rowStates, type RowState } from '@/lib/styleUtils'
 import { pseudoClassDeclarations } from '@/test-utils/contrast'
 import { ListItem } from './molecules/List'
-import { TransactionListItem } from './molecules/TransactionListItem'
 import { Dropdown } from './molecules/Dropdown'
 import { SidebarNavItem } from './molecules/SidebarNavItem'
 
@@ -50,13 +49,6 @@ describe('row states', () => {
     const row = screen.getByText('Static').closest('[role="listitem"]')?.firstElementChild as HTMLElement
     expect(pseudoClassDeclarations(row, ':hover')).toBe('')
     expect(pseudoClassDeclarations(row, ':active')).toBe('')
-  })
-
-  it('TransactionListItem (clickable) uses the unselected row states', () => {
-    render(
-      <TransactionListItem merchant="Corner Shop" amount={-4.5} date={new Date('2026-10-01')} onClick={() => {}} />
-    )
-    expectRow(screen.getByRole('button', { name: /Corner Shop/ }), rowStates.unselected)
   })
 
   it('SidebarNavItem uses the unselected row states, and the selected ones for the current page', () => {

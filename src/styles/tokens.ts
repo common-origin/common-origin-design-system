@@ -1272,12 +1272,6 @@ export type Tokens = {
       title: {
         /** Alert title style (h6), adjusted by title.lineHeight. */
         typography: string;
-        /**
-         * Alert title weight.
-         *
-         * @deprecated h6 is semibold since decision 0050, so the title takes its weight from title.typography. Use semantic.fontWeight.semibold. Removed in 4.0.
-         */
-        fontWeight: string;
         /** Alert titles use a tighter line height than h6. */
         lineHeight: string;
       };
@@ -1342,12 +1336,6 @@ export type Tokens = {
     };
     sidebarNav: {
       width: {
-        /**
-         * Width of a collapsed SidebarNav, the icon rail: the tallest dense row (size.row.sm, in comfortable) with an inset on each side.
-         *
-         * @deprecated SidebarNav now works out its rail from the row height, semantic.size.control.md, plus its padding on each side: 48, 56 and 64px across the densities (decision 0060). Removed in 4.0.
-         */
-        rail: string;
         /** Width of an expanded SidebarNav with width="narrow": short labels. */
         narrow: string;
         /** Width of an expanded SidebarNav with the default width: labels with a trailing count. */
@@ -1358,8 +1346,6 @@ export type Tokens = {
       item: {
         /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
         typography: string;
-        /** Interim (issue 396), replaced by a semantic icon-to-label gap that follows density (issue 402): the gap between a SidebarNav item's icon and label, a section header's caret and label, and the WorkspaceSwitcher's Avatar and name. space.200, and space.300 in comfortable, where density overrides it. The one exception to decision 0022's no component spacing tokens (decision 0060). */
-        gap: string;
       };
       switcher: {
         /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
@@ -1405,10 +1391,6 @@ export type Tokens = {
         /** Corner radius of the Checkbox box: one step tighter than the control radius, so the small box stays square and never reads as a Radio. */
         borderRadius: string;
       };
-      row: {
-        /** No longer read: Checkbox and Radio rows use semantic.size.control.sm (decision 0061). Removed in 4.0 (issue 406). */
-        minHeight: string;
-      };
     };
     emptyState: {
       illustration: {
@@ -1429,30 +1411,6 @@ export type Tokens = {
         /** Widest EmptyState's actions area grows, so buttons don't stretch. */
         maxWidth: string;
       };
-    };
-    listItem: {
-      expandedIndent: {
-        /**
-         * Indent of a compact ListItem's expanded content, aligning it with the label.
-         *
-         * @deprecated ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0.
-         */
-        compact: string;
-        /**
-         * Left indent of a comfortable ListItem's expanded content.
-         *
-         * @deprecated ListItem's expanded content no longer has a left indent: it is padded by the row's own inset, semantic.space.inset.md (compact) or semantic.space.inset.lg (comfortable). Removed in 4.0.
-         */
-        comfortable: string;
-      };
-    };
-    transactionListItem: {
-      /**
-       * Minimum height of a TransactionListItem row, so rows line up in a list.
-       *
-       * @deprecated Two-line rows share semantic.size.row.lg, which follows density (decision 0051). Removed in 4.0.
-       */
-      minHeight: string;
     };
     status: {
       pending: {
@@ -1625,10 +1583,6 @@ export type Tokens = {
       '1200': string;
       /** Size step for the collapsed SidebarNav rail: one icon row with an inset on each side. */
       '1400': string;
-      /** Size step for the comfortable ListItem expanded indent. */
-      '1500': string;
-      /** Size step for tall rows, such as the TransactionListItem minimum height. */
-      '1800': string;
       /** Size step for small illustrations, such as the small EmptyState image. */
       '2000': string;
       /** Size step for medium illustrations and multi-line inputs: EmptyState, TextArea. */
@@ -1659,14 +1613,6 @@ export type Tokens = {
         /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
         md: string;
         /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
-        lg: string;
-      };
-      row: {
-        /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-        sm: string;
-        /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
-        md: string;
-        /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
         lg: string;
       };
       overlay: {
