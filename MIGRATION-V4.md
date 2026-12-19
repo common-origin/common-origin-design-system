@@ -2,7 +2,7 @@
 
 4.0 makes density simpler: two contexts, `compact` and `default`, and one height scale, `size.control`, that controls and rows share ([decision 0061](docs/foundation/decisions/0061-two-densities-one-height-scale.md)). It removes the third density, the row height tokens, two components that only a parked product used, and the tokens and prop that 3.x deprecated. The full scope is in [#406](https://github.com/common-origin/common-origin-design-system/issues/406).
 
-Nothing changes at the default density.
+Nothing changes at the default density, apart from ActionSheet actions and SearchField suggestions, which now take the standard ListItem padding (see [Props](#props)).
 
 ## Before you upgrade
 
