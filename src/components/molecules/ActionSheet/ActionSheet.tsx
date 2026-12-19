@@ -11,7 +11,6 @@ import { type IconName } from '../../../types/icons'
 import { Stack } from '../../atoms/Stack/Stack'
 import { Typography } from '../../atoms/Typography/Typography'
 import { ListItem } from '../List/ListItem'
-import { ListSpacingContext } from '../List/ListContext'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
@@ -382,38 +381,35 @@ export const ActionSheet = ({
           </StyledHeader>
         )}
         
-        {/* Actions keep a tighter inset than a standalone ListItem; internal, not density (0061) */}
-        <ListSpacingContext.Provider value="compact">
-          <StyledActionsList>
-            {actions.map((action, index) => (
-              <React.Fragment key={action.id}>
-                {hasDestructive && index === destructiveIndex && index > 0 && (
-                  <Divider size="small" />
+        <StyledActionsList>
+          {actions.map((action, index) => (
+            <React.Fragment key={action.id}>
+              {hasDestructive && index === destructiveIndex && index > 0 && (
+                <Divider size="small" />
+              )}
+              <ListItem
+                primary={action.label}
+                icon={action.icon && (
+                  <Icon
+                    name={action.icon}
+                    size="md"
+                    iconColor={
+                      action.disabled
+                        ? 'disabled'
+                        : action.destructive
+                        ? 'error'
+                        : 'default'
+                    }
+                  />
                 )}
-                <ListItem
-                  primary={action.label}
-                  icon={action.icon && (
-                    <Icon
-                      name={action.icon}
-                      size="md"
-                      iconColor={
-                        action.disabled
-                          ? 'disabled'
-                          : action.destructive
-                          ? 'error'
-                          : 'default'
-                      }
-                    />
-                  )}
-                  interactive
-                  onClick={() => handleActionClick(action)}
-                  disabled={action.disabled}
-                  destructive={action.destructive}
-                />
-              </React.Fragment>
-            ))}
-          </StyledActionsList>
-        </ListSpacingContext.Provider>
+                interactive
+                onClick={() => handleActionClick(action)}
+                disabled={action.disabled}
+                destructive={action.destructive}
+              />
+            </React.Fragment>
+          ))}
+        </StyledActionsList>
       </StyledActionSheet>
     </>,
     document.body

@@ -457,7 +457,7 @@ useEffect(() => {
       },
       {
         name: 'Suggestion Item',
-        description: 'ListItem component with role="option" and a tighter inset than a standalone row, showing primary text and optional secondary description. The highlighted (keyboard-focused) suggestion is grey, background.surface, not the light-blue selected treatment (decision 0029).',
+        description: 'ListItem component with role="option", showing primary text and optional secondary description. The highlighted (keyboard-focused) suggestion is grey, background.surface, not the light-blue selected treatment (decision 0029).',
         tokens: []
       },
       {

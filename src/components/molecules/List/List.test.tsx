@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { List, ListItem } from './index'
-import { ListSpacingContext, type ListSpacing } from './ListContext'
 import tokens from '@/styles/tokens.json'
 import { Stack } from '../../atoms/Stack'
 import { Typography } from '../../atoms/Typography'
@@ -73,12 +72,11 @@ describe('List', () => {
     })
   })
 
-  // List's public spacing prop went in 4.0 (decision 0061): rows follow the region's density.
-  // ActionSheet and SearchField keep a tighter inset for their own rows through an internal context
+  // List's spacing prop went in 4.0 (decision 0061): every row has the same padding, and follows
+  // the region's density
   describe('Row padding', () => {
     const { space } = tokens.semantic
     const standard = `${space[300]} ${space[400]}`
-    const tight = `${space[200]} ${space[300]}`
     // The padding is on the item's content row, the list item's first child
     const paddingOf = (name: string) => screen.getByText(name).closest('[role="listitem"]')?.firstElementChild
 
@@ -93,20 +91,6 @@ describe('List', () => {
       )
       expect(paddingOf('Item 1')).toHaveStyle({ padding: standard })
       expect(paddingOf('Alone')).toHaveStyle({ padding: standard })
-    })
-
-    it('takes the tighter internal inset only for its own rows, not ListItems inside its content', () => {
-      render(
-        <ListSpacingContext.Provider value="compact">
-          <List>
-            <ListItem primary="Row" expandable expanded>
-              <ListItem primary="Inside the row" />
-            </ListItem>
-          </List>
-        </ListSpacingContext.Provider>
-      )
-      expect(paddingOf('Row')).toHaveStyle({ padding: tight })
-      expect(paddingOf('Inside the row')).toHaveStyle({ padding: standard })
     })
   })
 })
@@ -300,32 +284,22 @@ describe('ListItem', () => {
 
     it('insets expanded content by the row\'s own insets, so it follows density (decision 0051)', () => {
       const { inset } = tokens.semantic.space
-      const panel = (spacing: ListSpacing) => {
-        const { unmount } = render(
-          <ListSpacingContext.Provider value={spacing}>
-            <ListItem primary="Item" expandable expanded>
-              <span>Details</span>
-            </ListItem>
-          </ListSpacingContext.Provider>
-        )
-        const style = getComputedStyle(expandedPanel('Details'))
-        const margins = [style.marginLeft, style.marginRight, style.marginBottom]
-        unmount()
-        return margins
-      }
-      expect(panel('default')).toEqual([inset.lg, inset.lg, inset.md])
-      expect(panel('compact')).toEqual([inset.md, inset.md, inset.sm])
+      render(
+        <ListItem primary="Item" expandable expanded>
+          <span>Details</span>
+        </ListItem>
+      )
+      const style = getComputedStyle(expandedPanel('Details'))
+      expect([style.marginLeft, style.marginRight, style.marginBottom]).toEqual([inset.lg, inset.lg, inset.md])
     })
 
     it('pads expanded content evenly by the row\'s side inset, and keeps it still on the x axis', () => {
       const { inset } = tokens.semantic.space
-      const horizontal = (spacing: ListSpacing, expanded: boolean) => {
+      const horizontal = (expanded: boolean) => {
         const { unmount } = render(
-          <ListSpacingContext.Provider value={spacing}>
-            <ListItem primary="Item" expandable expanded={expanded}>
-              <span>Details</span>
-            </ListItem>
-          </ListSpacingContext.Provider>
+          <ListItem primary="Item" expandable expanded={expanded}>
+            <span>Details</span>
+          </ListItem>
         )
         const style = getComputedStyle(expandedPanel('Details'))
         const values = [style.paddingLeft, style.paddingRight, style.marginLeft, style.marginRight]
@@ -333,10 +307,9 @@ describe('ListItem', () => {
         return values
       }
       // Equal sides, no extra indent, and the same open and closed, so nothing slides sideways
-      for (const [spacing, side] of [['default', inset.lg], ['compact', inset.md]] as const) {
-        expect(horizontal(spacing, true)).toEqual([side, side, side, side])
-        expect(horizontal(spacing, false)).toEqual([side, side, side, side])
-      }
+      const side = inset.lg
+      expect(horizontal(true)).toEqual([side, side, side, side])
+      expect(horizontal(false)).toEqual([side, side, side, side])
     })
 
     it('opens on a grid row, with no height cap, so content of any height shows in full (#390)', () => {

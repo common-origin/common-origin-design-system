@@ -26,6 +26,8 @@ Nothing changes at the default density.
 
 In plain JavaScript, `spacing` is ignored: rows take the standard padding.
 
+ActionSheet actions and SearchField suggestions also take the standard ListItem padding now: 12px above and below and 16px at the sides at default, 4px more each way than before. A two-line suggestion is 8px taller.
+
 ## Density
 
 | Removed | Use instead |

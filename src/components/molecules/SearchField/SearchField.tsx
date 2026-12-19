@@ -15,7 +15,6 @@ import { IconButton } from '../../atoms/IconButton/IconButton'
 import { Stack } from '../../atoms/Stack/Stack'
 import { Typography } from '../../atoms/Typography/Typography'
 import { ListItem } from '../List/ListItem'
-import { ListSpacingContext } from '../List/ListContext'
 import tokens from '@/lib/cssTokens'
 import { fieldButtonRadius, rowStates } from '../../../lib/styleUtils'
 
@@ -480,58 +479,55 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
         </StyledInputWrapper>
         
         {showSuggestions && hasItems && (
-          // Suggestions keep a tighter inset than a standalone ListItem; internal, not density (0061)
-          <ListSpacingContext.Provider value="compact">
-            <StyledSuggestionsList
-              ref={listRef}
-              id="search-suggestions"
-              role="listbox"
-            >
-              {!value.trim() && showRecentSearches && recentSearches.length > 0 && (
-                <StyledSectionHeader>Recent Searches</StyledSectionHeader>
-              )}
+          <StyledSuggestionsList
+            ref={listRef}
+            id="search-suggestions"
+            role="listbox"
+          >
+            {!value.trim() && showRecentSearches && recentSearches.length > 0 && (
+              <StyledSectionHeader>Recent Searches</StyledSectionHeader>
+            )}
             
-              {displayItems.map((item, index) => {
-                if (item.type === 'clear') {
-                  return (
-                    <ListItem
-                      key="clear"
-                      role="option"
-                      primary="Clear recent searches"
-                      interactive
-                      onClick={() => handleSuggestionClick(item)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault()
-                          handleSuggestionClick(item)
-                        }
-                      }}
-                    />
-                  )
-                }
-              
-                const suggestion = item.data
-                const isString = typeof suggestion === 'string'
-                const label = isString ? suggestion : suggestion.label
-                const description = !isString ? suggestion.description : undefined
-              
+            {displayItems.map((item, index) => {
+              if (item.type === 'clear') {
                 return (
                   <ListItem
-                    key={isString ? suggestion : suggestion.id}
-                    id={`suggestion-${index}`}
+                    key="clear"
                     role="option"
-                    aria-selected={index === highlightedIndex}
-                    primary={label}
-                    secondary={description}
-                    icon={item.type === 'recent' ? <Icon name="refresh" size="xs" /> : undefined}
+                    primary="Clear recent searches"
                     interactive
-                    data-highlighted={index === highlightedIndex || undefined}
                     onClick={() => handleSuggestionClick(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        handleSuggestionClick(item)
+                      }
+                    }}
                   />
                 )
-              })}
-            </StyledSuggestionsList>
-          </ListSpacingContext.Provider>
+              }
+              
+              const suggestion = item.data
+              const isString = typeof suggestion === 'string'
+              const label = isString ? suggestion : suggestion.label
+              const description = !isString ? suggestion.description : undefined
+              
+              return (
+                <ListItem
+                  key={isString ? suggestion : suggestion.id}
+                  id={`suggestion-${index}`}
+                  role="option"
+                  aria-selected={index === highlightedIndex}
+                  primary={label}
+                  secondary={description}
+                  icon={item.type === 'recent' ? <Icon name="refresh" size="xs" /> : undefined}
+                  interactive
+                  data-highlighted={index === highlightedIndex || undefined}
+                  onClick={() => handleSuggestionClick(item)}
+                />
+              )
+            })}
+          </StyledSuggestionsList>
         )}
       </StyledSearchContainer>
     )
