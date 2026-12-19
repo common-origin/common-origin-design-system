@@ -1406,7 +1406,7 @@ export type Tokens = {
         borderRadius: string;
       };
       row: {
-        /** Minimum height of a Checkbox or Radio row, so the whole row is easy to hit. */
+        /** No longer read: Checkbox and Radio rows use semantic.size.control.sm (decision 0061). Removed in 4.0 (issue 406). */
         minHeight: string;
       };
     };
@@ -1654,19 +1654,19 @@ export type Tokens = {
       /** Invisible hit area of a small control on touch screens, such as the Slider thumb. Not a row or control height: those follow density down to pointerTarget (decision 0051). */
       touchTarget: string;
       control: {
-        /** Minimum height of small controls: small Buttons and IconButtons, buttons inside fields (decision 0034). */
+        /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
         sm: string;
-        /** Minimum height of medium controls: the default IconButton, medium Buttons (decision 0034). */
+        /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
         md: string;
-        /** Minimum height of large controls: text fields, Dropdown, SearchField, the default Button (decision 0034). */
+        /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
         lg: string;
       };
       row: {
-        /** Minimum height of dense single-line rows: menu items, dense table rows. Follows density down to the minimum pointer target (decision 0051). */
+        /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
         sm: string;
-        /** Minimum height of single-line list rows: ListItem and the rows built on it, such as ActionSheet actions and SearchField suggestions. Follows density (decision 0051). */
+        /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
         md: string;
-        /** Minimum height of two-line rows: TransactionListItem. Follows density (decision 0051). */
+        /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
         lg: string;
       };
       overlay: {

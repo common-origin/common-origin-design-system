@@ -95,7 +95,10 @@ const StyledTab = styled.button.withConfig({
   display: inline-flex;
   align-items: center;
   gap: ${semantic.space[200]};
-  padding: ${semantic.space[300]} ${semantic.space[400]};
+  /* The large control height with no vertical padding, so tabs follow density (decision 0061) */
+  box-sizing: border-box;
+  min-height: ${semantic.size.control.lg};
+  padding: 0 ${semantic.space.inset.lg};
   font: ${tokens.component.button.sizes.medium.font};
   white-space: nowrap;
   cursor: ${props => props.$disabled ? 'not-allowed' : 'pointer'};

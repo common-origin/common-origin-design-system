@@ -58,8 +58,8 @@ export const tabBarDocs: ComponentDocumentation = {
     // Tab
     'component.button.sizes.medium.font',
     'semantic.space.200',
-    'semantic.space.300',
-    'semantic.space.400',
+    'semantic.size.control.lg', // Minimum height (decision 0061)
+    'semantic.space.inset.lg',
     'semantic.color.text.muted',
     'semantic.color.text.default',
     'semantic.motion.transition.feedback',
@@ -373,8 +373,8 @@ return (
           'semantic.color.fill.accent-muted-hover',
           'semantic.color.fill.accent-muted-pressed',
           'component.button.sizes.medium.font',
-          'semantic.space.300',
-          'semantic.space.400'
+          'semantic.size.control.lg',
+          'semantic.space.inset.lg'
         ]
       },
       {

@@ -134,7 +134,8 @@ export const StyledCheckbox = styled.span.withConfig({
 
 /**
  * Container for checkbox with proper spacing and alignment
- * 48px min-height for touch target (8px grid aligned)
+ * The small control height, so the row follows density: 24px in compact, 32px at default
+ * (decision 0061)
  */
 export const StyledCheckboxContainer = styled.label.withConfig({
   shouldForwardProp: (prop) => !prop.startsWith('$'),
@@ -143,7 +144,7 @@ export const StyledCheckboxContainer = styled.label.withConfig({
   align-items: center;
   gap: ${tokens.semantic.space[300]};
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
-  min-height: ${tokens.component.checkbox.row.minHeight};
+  min-height: ${tokens.semantic.size.control.sm};
   flex-direction: ${(props) => (props.$labelPosition === 'left' ? 'row-reverse' : 'row')};
   user-select: none;
 `

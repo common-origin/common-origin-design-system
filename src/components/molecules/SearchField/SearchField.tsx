@@ -140,10 +140,10 @@ const StyledInputWrapper = styled.div<StyledSearchContainerProps>`
   align-items: center;
   gap: ${semantic.space[200]};
   /* The field's height comes from size.control.lg as a minimum, matching the other fields
-     (decision 0034); the padding only matters if the content grows past it */
+     (decision 0034), with no vertical padding so density takes it to its step (decision 0061) */
   box-sizing: border-box;
   min-height: ${semantic.size.control.lg};
-  padding: ${semantic.space[200]} ${semantic.space[300]};
+  padding: 0 ${semantic.space.inset.md};
   background-color: ${component.input.default.backgroundColor};
   border: ${component.input.default.borderWidth} solid ${component.input.default.borderColor};
   border-radius: ${component.input.default.borderRadius};

@@ -511,12 +511,12 @@
   --co-semantic-size-19200: var(--co-base-dimension-192); /** Size step for wide content columns, such as CardLarge. */
   --co-semantic-size-pointer-target: var(--co-base-dimension-6); /** Minimum pointer target for a control that's smaller to look at: its invisible hit area (WCAG 2.5.8, decision 0039). On touch screens, use touchTarget. */
   --co-semantic-size-touch-target: var(--co-base-dimension-11); /** Invisible hit area of a small control on touch screens, such as the Slider thumb. Not a row or control height: those follow density down to pointerTarget (decision 0051). */
-  --co-semantic-size-control-sm: var(--co-base-dimension-8); /** Minimum height of small controls: small Buttons and IconButtons, buttons inside fields (decision 0034). */
-  --co-semantic-size-control-md: var(--co-base-dimension-10); /** Minimum height of medium controls: the default IconButton, medium Buttons (decision 0034). */
-  --co-semantic-size-control-lg: var(--co-base-dimension-12); /** Minimum height of large controls: text fields, Dropdown, SearchField, the default Button (decision 0034). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-8); /** Minimum height of dense single-line rows: menu items, dense table rows. Follows density down to the minimum pointer target (decision 0051). */
-  --co-semantic-size-row-md: var(--co-base-dimension-12); /** Minimum height of single-line list rows: ListItem and the rows built on it, such as ActionSheet actions and SearchField suggestions. Follows density (decision 0051). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-18); /** Minimum height of two-line rows: TransactionListItem. Follows density (decision 0051). */
+  --co-semantic-size-control-sm: var(--co-base-dimension-8); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
+  --co-semantic-size-control-md: var(--co-base-dimension-10); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
+  --co-semantic-size-control-lg: var(--co-base-dimension-12); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
+  --co-semantic-size-row-sm: var(--co-base-dimension-8); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-md: var(--co-base-dimension-12); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-lg: var(--co-base-dimension-18); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
   --co-semantic-size-overlay-sm: var(--co-base-dimension-100); /** Width of a small Modal, and the default width or height of a Sheet. */
   --co-semantic-size-overlay-md: var(--co-base-dimension-140); /** Width of a medium overlay panel, such as a medium Modal. */
   --co-semantic-size-overlay-lg: var(--co-base-dimension-180); /** Width of a large overlay panel, such as a large Modal. */
@@ -797,7 +797,7 @@
   --co-component-card-large-max-width: var(--co-semantic-size-19200); /** Widest a CardLarge grows, so its text keeps a readable measure. */
   --co-component-checkbox-box-size: var(--co-semantic-size-500); /** Width and height of the Checkbox and Radio box. */
   --co-component-checkbox-box-border-radius: var(--co-semantic-radius-sm); /** Corner radius of the Checkbox box: one step tighter than the control radius, so the small box stays square and never reads as a Radio. */
-  --co-component-checkbox-row-min-height: var(--co-semantic-size-800); /** Minimum height of a Checkbox or Radio row, so the whole row is easy to hit. */
+  --co-component-checkbox-row-min-height: var(--co-semantic-size-800); /** No longer read: Checkbox and Radio rows use semantic.size.control.sm (decision 0061). Removed in 4.0 (issue 406). */
   --co-component-empty-state-illustration-small: var(--co-semantic-size-2000); /** Size of the small EmptyState illustration, for empty panels and cards. */
   --co-component-empty-state-illustration-medium: var(--co-semantic-size-3000); /** Size of the medium EmptyState illustration, the default. */
   --co-component-empty-state-illustration-large: var(--co-semantic-size-5000); /** Size of the large EmptyState illustration, for full-page empty states. */
@@ -898,12 +898,12 @@
 }
 
 [data-co-density="compact"] {
-  --co-semantic-size-control-sm: var(--co-base-dimension-6); /** Minimum height of small controls: small Buttons and IconButtons, buttons inside fields (decision 0034). */
-  --co-semantic-size-control-md: var(--co-base-dimension-8); /** Minimum height of medium controls: the default IconButton, medium Buttons (decision 0034). */
-  --co-semantic-size-control-lg: var(--co-base-dimension-10); /** Minimum height of large controls: text fields, Dropdown, SearchField, the default Button (decision 0034). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-6); /** Minimum height of dense single-line rows: menu items, dense table rows. Follows density down to the minimum pointer target (decision 0051). */
-  --co-semantic-size-row-md: var(--co-base-dimension-10); /** Minimum height of single-line list rows: ListItem and the rows built on it, such as ActionSheet actions and SearchField suggestions. Follows density (decision 0051). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-16); /** Minimum height of two-line rows: TransactionListItem. Follows density (decision 0051). */
+  --co-semantic-size-control-sm: var(--co-base-dimension-6); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
+  --co-semantic-size-control-md: var(--co-base-dimension-8); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
+  --co-semantic-size-control-lg: var(--co-base-dimension-10); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
+  --co-semantic-size-row-sm: var(--co-base-dimension-6); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-md: var(--co-base-dimension-10); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-lg: var(--co-base-dimension-16); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
   --co-semantic-space-inset-xs: var(--co-base-dimension-1); /** Tightest padding inside a component, such as around an icon in a small control. */
   --co-semantic-space-inset-sm: var(--co-base-dimension-1); /** Small padding inside a component: chip sides, icon-to-label gaps, compact buttons. */
   --co-semantic-space-inset-md: var(--co-base-dimension-2); /** Medium padding inside a component: form field insides, medium IconButtons. */
@@ -916,12 +916,12 @@
 }
 
 [data-co-density="comfortable"] {
-  --co-semantic-size-control-sm: var(--co-base-dimension-10); /** Minimum height of small controls: small Buttons and IconButtons, buttons inside fields (decision 0034). */
-  --co-semantic-size-control-md: var(--co-base-dimension-12); /** Minimum height of medium controls: the default IconButton, medium Buttons (decision 0034). */
-  --co-semantic-size-control-lg: var(--co-base-dimension-14); /** Minimum height of large controls: text fields, Dropdown, SearchField, the default Button (decision 0034). */
-  --co-semantic-size-row-sm: var(--co-base-dimension-10); /** Minimum height of dense single-line rows: menu items, dense table rows. Follows density down to the minimum pointer target (decision 0051). */
-  --co-semantic-size-row-md: var(--co-base-dimension-14); /** Minimum height of single-line list rows: ListItem and the rows built on it, such as ActionSheet actions and SearchField suggestions. Follows density (decision 0051). */
-  --co-semantic-size-row-lg: var(--co-base-dimension-20); /** Minimum height of two-line rows: TransactionListItem. Follows density (decision 0051). */
+  --co-semantic-size-control-sm: var(--co-base-dimension-10); /** Minimum height of small controls and dense rows: small Buttons and IconButtons, buttons inside fields, menu items, Checkbox and Radio rows, SidebarNav section headers (decisions 0034, 0061). */
+  --co-semantic-size-control-md: var(--co-base-dimension-12); /** Minimum height of medium controls and navigation rows: the default IconButton, medium Buttons, SidebarNav items and the WorkspaceSwitcher (decisions 0034, 0059, 0061). */
+  --co-semantic-size-control-lg: var(--co-base-dimension-14); /** Minimum height of large controls, list rows and tabs: text fields, Dropdown and its options, SearchField, the default Button, ListItem and the rows built on it, TabBar tabs (decisions 0034, 0061). */
+  --co-semantic-size-row-sm: var(--co-base-dimension-10); /** No longer read: dense rows use size.control.sm, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-md: var(--co-base-dimension-14); /** No longer read: list rows use size.control.lg, which has the same values (decision 0061). Removed in 4.0 (issue 406). */
+  --co-semantic-size-row-lg: var(--co-base-dimension-20); /** Minimum height of two-line rows: TransactionListItem. Removed with it in 4.0 (decision 0061, issue 406). */
   --co-semantic-space-inset-xs: var(--co-base-dimension-2); /** Tightest padding inside a component, such as around an icon in a small control. */
   --co-semantic-space-inset-sm: var(--co-base-dimension-3); /** Small padding inside a component: chip sides, icon-to-label gaps, compact buttons. */
   --co-semantic-space-inset-md: var(--co-base-dimension-4); /** Medium padding inside a component: form field insides, medium IconButtons. */

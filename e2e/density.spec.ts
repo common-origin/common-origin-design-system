@@ -69,3 +69,49 @@ test('rows move with density and keep today\'s heights at default (decision 0051
   expect(await rows('list-compact-spacing')).toEqual([40, 48, 56])
   expect(await rows('two-line')).toEqual([64, 72, 80])
 })
+
+// One height scale (decision 0061): each job takes a size.control step, with no vertical padding
+// that could make a single line taller than its step. comfortable goes in 4.0 (#406).
+const rowsRegion = (page: Page, density: string) => page.locator(`[data-rows="${density}"]`)
+
+async function scaleHeights(page: Page, density: string) {
+  const r = rowsRegion(page, density)
+  const checkbox = r.getByText(`Remember me ${density}`).locator('xpath=ancestor::label[1]')
+  const search = r.getByPlaceholder(`Search ${density}`).locator('xpath=..')
+  const trigger = region(page, density).locator('[aria-haspopup="listbox"]')
+  await r.getByRole('button', { name: `Actions ${density}` }).click()
+  const menuItem = page.getByRole('menuitem', { name: 'Rename' })
+  const values = {
+    checkbox: await height(checkbox),
+    tab: await height(r.getByRole('tab', { name: 'One' })),
+    search: await height(search),
+    dropdown: await height(trigger),
+    menuItem: await height(menuItem),
+  }
+  await page.keyboard.press('Escape')
+  await expect(menuItem).toBeHidden()
+  return values
+}
+
+test('rows and controls sit on one height scale in each context (decision 0061)', async ({ page }) => {
+  expect(await scaleHeights(page, 'compact')).toEqual({ checkbox: 24, tab: 40, search: 40, dropdown: 40, menuItem: 24 })
+  expect(await scaleHeights(page, 'default')).toEqual({ checkbox: 32, tab: 48, search: 48, dropdown: 48, menuItem: 32 })
+})
+
+test.describe('on a touch screen', () => {
+  test.use({ hasTouch: true, isMobile: true })
+
+  test('compact keeps every row and control at least 24px tall on touch (decisions 0051, 0061)', async ({ page }) => {
+    expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(true)
+    const targets = page.locator(
+      '[data-density-preview="compact"] :is(button, input, [role="combobox"]), [data-rows="compact"] :is(button, input:not([type="checkbox"]), [role="tab"], label, li)'
+    )
+    const heights = await targets.evaluateAll((elements) =>
+      elements
+        .filter((el) => (el as HTMLElement).offsetParent !== null)
+        .map((el) => ({ label: el.getAttribute('aria-label') ?? el.textContent?.trim() ?? el.tagName, height: el.getBoundingClientRect().height }))
+    )
+    expect(heights.length).toBeGreaterThan(5)
+    expect(heights.filter(({ height }) => height < 24)).toEqual([])
+  })
+})
