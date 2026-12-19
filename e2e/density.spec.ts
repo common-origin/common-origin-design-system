@@ -79,6 +79,9 @@ async function scaleHeights(page: Page, density: string) {
   const checkbox = r.getByText(`Remember me ${density}`).locator('xpath=ancestor::label[1]')
   const search = r.getByPlaceholder(`Search ${density}`).locator('xpath=..')
   const trigger = region(page, density).locator('[aria-haspopup="listbox"]')
+  await trigger.click()
+  const option = await height(region(page, density).getByRole('option').first())
+  await page.keyboard.press('Escape')
   await r.getByRole('button', { name: `Actions ${density}` }).click()
   const menuItem = page.getByRole('menuitem', { name: 'Rename' })
   const values = {
@@ -86,6 +89,7 @@ async function scaleHeights(page: Page, density: string) {
     tab: await height(r.getByRole('tab', { name: 'One' })),
     search: await height(search),
     dropdown: await height(trigger),
+    option,
     menuItem: await height(menuItem),
   }
   await page.keyboard.press('Escape')
@@ -94,8 +98,8 @@ async function scaleHeights(page: Page, density: string) {
 }
 
 test('rows and controls sit on one height scale in each context (decision 0061)', async ({ page }) => {
-  expect(await scaleHeights(page, 'compact')).toEqual({ checkbox: 24, tab: 40, search: 40, dropdown: 40, menuItem: 24 })
-  expect(await scaleHeights(page, 'default')).toEqual({ checkbox: 32, tab: 48, search: 48, dropdown: 48, menuItem: 32 })
+  expect(await scaleHeights(page, 'compact')).toEqual({ checkbox: 24, tab: 40, search: 40, dropdown: 40, option: 40, menuItem: 24 })
+  expect(await scaleHeights(page, 'default')).toEqual({ checkbox: 32, tab: 48, search: 48, dropdown: 48, option: 48, menuItem: 32 })
 })
 
 test.describe('on a touch screen', () => {

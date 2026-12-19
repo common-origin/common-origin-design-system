@@ -93,6 +93,7 @@ export const dropdownDocs: ComponentDocumentation = {
     // Input component tokens
     'semantic.size.control.lg', // Minimum height (decision 0034)
     'semantic.space.inset.lg',
+    'semantic.space.inset.sm', // Option padding above and below (decision 0061)
     'component.input.default.backgroundColor',
     'semantic.surface.overlay',
     'component.input.default.borderWidth',

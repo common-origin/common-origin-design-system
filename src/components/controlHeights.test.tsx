@@ -144,7 +144,7 @@ describe('one height scale (decision 0061)', () => {
     expect(style.paddingBottom).toBe('0px')
   }
 
-  it("Dropdown's trigger and options have no vertical padding", () => {
+  it("Dropdown's trigger has no vertical padding, and its options keep a little padding under their step", () => {
     render(
       <Dropdown
         label="Fruit"
@@ -156,7 +156,13 @@ describe('one height scale (decision 0061)', () => {
     const trigger = document.querySelector('[aria-haspopup="listbox"]') as HTMLElement
     expectStep(trigger, lg)
     fireEvent.click(trigger)
-    screen.getAllByRole('option').forEach((option) => expectStep(option, lg))
+    // An option can wrap, so it keeps inset.sm above and below, under its step with the separator
+    screen.getAllByRole('option').forEach((option) => {
+      const style = getComputedStyle(option)
+      expect(style.minHeight).toBe(lg)
+      expect(style.paddingTop).toBe(tokens.semantic.space.inset.sm)
+      expect(style.paddingBottom).toBe(tokens.semantic.space.inset.sm)
+    })
   })
 
   it("SearchField's field has no vertical padding", () => {

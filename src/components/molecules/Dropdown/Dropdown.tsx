@@ -145,7 +145,10 @@ const DropdownOption = styled.button.withConfig({
   gap: ${space[200]};
   box-sizing: border-box; /* the min-height includes the border, without relying on a global reset */
   min-height: ${controlHeight};
-  padding: 0 ${controlPaddingX}; /* no vertical padding: the height is the step (decision 0061) */
+  /* An option can wrap, so it keeps inset.sm above and below. One line plus that padding and the
+     1px separator stays under the step (8 + 24 + 8 + 1 = 41px at default, 33px in compact), so a
+     single line is the step and a wrapped label still has room (decision 0061) */
+  padding: ${tokens.semantic.space.inset.sm} ${controlPaddingX};
   border: none;
   font: ${input.default.font};
   color: ${input.default.textColor};
