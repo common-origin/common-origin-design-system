@@ -1,6 +1,6 @@
 # 0034. Controls take their height from `size.control`, as a minimum
 
-- **Status:** Accepted; point 5 (chips) amended by [0035](0035-chips-have-one-size.md)
+- **Status:** Accepted; point 5 (chips) amended by [0035](0035-chips-have-one-size.md); points 2 and 6 by [0061](0061-two-densities-one-height-scale.md): rows use the scale too, and density has two contexts (24 / 32 / 40px in compact, 32 / 40 / 48px at default)
 - **Date:** 2026-10-11
 - **Decided by:** Ollie (owner)
 - **Principles:** P2, P3, P5, P9

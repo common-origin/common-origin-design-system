@@ -5,6 +5,7 @@
 - **Decided by:** Ollie (owner)
 - **Principles:** P5, P9, P3
 - **Amends:** [0051](0051-row-heights-and-dense-targets.md), for SidebarNav's items only
+- **Amended by:** [0061](0061-two-densities-one-height-scale.md): every row uses `size.control`, so SidebarNav is no longer an exception, and `comfortable` (48px rows) is removed
 - **Issue:** [#395](https://github.com/common-origin/common-origin-design-system/issues/395); density-specific text and spacing follow in [#396](https://github.com/common-origin/common-origin-design-system/issues/396)
 
 ## Context
