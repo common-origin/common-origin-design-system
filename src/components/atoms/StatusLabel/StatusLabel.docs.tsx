@@ -77,7 +77,6 @@ export const statusLabelDocs: ComponentDocumentation = {
     // Typography
     'component.badge.label.typography.small',
     'component.badge.label.typography.medium',
-    'component.badge.label.fontWeight',
     // Border
     'semantic.radius.full',
     // Icon sizes
@@ -269,7 +268,6 @@ export const statusLabelDocs: ComponentDocumentation = {
         tokens: [
           'component.badge.label.typography.small',
           'component.badge.label.typography.medium',
-          'component.badge.label.fontWeight'
         ]
       },
       {

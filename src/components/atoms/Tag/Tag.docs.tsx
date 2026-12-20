@@ -61,7 +61,6 @@ export const tagDocs: ComponentDocumentation = {
     
     // Typography
     'component.badge.label.typography.small',
-    'component.badge.label.fontWeight',
     
     // Spacing
     'semantic.space.100',
@@ -229,7 +228,6 @@ export const tagDocs: ComponentDocumentation = {
         description: 'Text content with appropriate sizing and color contrast',
         tokens: [
           'component.badge.label.typography.small',
-          'component.badge.label.fontWeight',
           'semantic.color.text.default',
           'semantic.color.text.inverse'
         ]

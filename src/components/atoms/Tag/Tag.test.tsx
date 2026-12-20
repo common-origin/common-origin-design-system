@@ -17,9 +17,9 @@ describe('Tag', () => {
   }
 
   describe('Basic Rendering', () => {
-    it('renders its label at the badge-family weight', () => {
+    it('renders its label at the label family weight (0062)', () => {
       renderTag()
-      expect(effectiveFontWeight(screen.getByRole('status'))).toBe(tokens.component.badge.label.fontWeight)
+      expect(effectiveFontWeight(screen.getByRole('status'))).toBe(tokens.semantic.fontWeight.medium)
     })
 
     it('renders without crashing', () => {

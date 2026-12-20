@@ -9,10 +9,9 @@ import { Menu, MenuDivider, MenuGroup, MenuItemRadio } from '../Menu'
 import { useSidebarNav } from '../SidebarNavItem/SidebarNavContext'
 import { ROW_INSET } from '../SidebarNavItem/sidebarNavMotion'
 
-const { semantic, component } = tokens
+const { semantic } = tokens
 const { space, color, motion, radius, size, border, typography } = semantic
 // Interim tokens that follow density in a SidebarNav (issue 396, decision 0060)
-const { switcher } = component.sidebarNav
 
 export interface Workspace {
   /** Identifies the workspace in `value` and `onChange` */
@@ -62,7 +61,7 @@ const Trigger = styled.button.withConfig({
   border: none;
   border-radius: ${radius.md};
   background: none;
-  font: ${({ $inNav }) => ($inNav ? switcher.typography : typography.label)};
+  font: ${typography.labelLarge};
   color: ${color.text.default};
   text-align: left;
   cursor: pointer;

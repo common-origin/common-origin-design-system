@@ -67,9 +67,7 @@ export const codeBlockDocs: ComponentDocumentation = {
     'semantic.space.400', // Copy button offset from the bottom
     'semantic.space.800', // Height of the fade over collapsed code
     'semantic.color.text.default', // Code text
-    'component.codeBlock.fontFamily',
-    'component.codeBlock.fontSize',
-    'component.codeBlock.lineHeight',
+    'semantic.typography.code',
     // Motion
     'semantic.motion.duration.slow', // Expand and collapse
     'semantic.motion.easing.standard',
@@ -842,10 +840,8 @@ export default config`}
           'semantic.border.default',
           'semantic.radius.sm',
           'semantic.space.300',
-          'component.codeBlock.fontFamily',
+          'semantic.typography.code',
           'semantic.color.text.default',
-          'component.codeBlock.fontSize',
-          'component.codeBlock.lineHeight',
           'semantic.motion.duration.slow',
           'semantic.motion.easing.standard'
         ]

@@ -134,13 +134,12 @@ export const textFieldDocs: ComponentDocumentation = {
     'component.field.label.colorDisabled',
     'semantic.space.100',
     'component.field.requiredIndicator.color',
-    'component.field.requiredIndicator.fontWeight',
     'component.field.helperText.typography',
     'component.field.helperText.color',
     'component.field.helperText.colorError',
     // Typography
     'semantic.typography.body',
-    'semantic.typography.label',
+    'semantic.typography.labelMedium',
     'semantic.typography.caption',
     'semantic.fontWeight.bold',
     
@@ -401,7 +400,7 @@ export const textFieldDocs: ComponentDocumentation = {
       {
         name: 'Required Indicator',
         description: 'Red asterisk (*) displayed when required prop is true. Has aria-label="required" for screen readers',
-        tokens: ['component.field.requiredIndicator.color', 'component.field.requiredIndicator.fontWeight'],
+        tokens: ['component.field.requiredIndicator.color'],
       },
       {
         name: 'Input Field',

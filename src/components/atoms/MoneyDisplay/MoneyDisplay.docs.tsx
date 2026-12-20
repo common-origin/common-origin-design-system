@@ -46,13 +46,6 @@ export const moneyDisplayDocs: ComponentDocumentation = {
       description: 'Size variant: small (caption typography), medium (body typography), large (h3 typography), xlarge (h2 typography)'
     },
     {
-      name: 'weight',
-      type: "'regular' | 'medium' | 'bold'",
-      required: false,
-      default: "'regular'",
-      description: 'Font weight for the displayed amount: regular (400), medium (500), bold (700)'
-    },
-    {
       name: 'locale',
       type: 'string',
       required: false,
@@ -129,17 +122,15 @@ export const moneyDisplayDocs: ComponentDocumentation = {
     },
     {
       name: 'Large Balance',
-      description: 'Account balance with large size and bold weight.',
+      description: 'Account balance at the largest size.',
       code: `<MoneyDisplay 
   amount={5280.42} 
   size="xlarge" 
-  weight="bold" 
 />`,
       renderComponent: () => (
         <MoneyDisplay 
           amount={5280.42} 
           size="xlarge" 
-          weight="bold" 
         />
       )
     },
@@ -176,22 +167,6 @@ export const moneyDisplayDocs: ComponentDocumentation = {
           <MoneyDisplay amount={-125.50} variant="negative" />
           <MoneyDisplay amount={1500.00} variant="default" />
           <MoneyDisplay amount={0.00} variant="neutral" />
-        </Stack>
-      )
-    },
-    {
-      name: 'Weight Variants',
-      description: 'Different font weights for emphasis.',
-      code: `<Stack direction="column" gap="md">
-  <MoneyDisplay amount={99.99} weight="regular" />
-  <MoneyDisplay amount={99.99} weight="medium" />
-  <MoneyDisplay amount={99.99} weight="bold" />
-</Stack>`,
-      renderComponent: () => (
-        <Stack direction="column" gap="md">
-          <MoneyDisplay amount={99.99} weight="regular" />
-          <MoneyDisplay amount={99.99} weight="medium" />
-          <MoneyDisplay amount={99.99} weight="bold" />
         </Stack>
       )
     },
@@ -259,7 +234,7 @@ export const moneyDisplayDocs: ComponentDocumentation = {
       },
       {
         name: 'Typography',
-        description: 'Inner Typography component with dynamic variant and font weight for the amount',
+        description: 'Inner Typography component: the text style for its size, unchanged (decision 0062)',
         tokens: [
           'semantic.typography.caption',
           'semantic.typography.body',

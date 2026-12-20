@@ -201,13 +201,11 @@ const StyledContent = styled.div`
 
 const StyledTitle = styled.span`
   font: ${alert.title.typography};
-  line-height: ${alert.title.lineHeight};
   margin: 0;
 `
 
 const StyledMessage = styled.span`
   font: ${alert.message.typography};
-  line-height: ${alert.message.lineHeight};
 `
 
 // The action follows the content, left-aligned with it, so it's read after the message
@@ -368,7 +366,8 @@ export const Alert = ({
 
       {dismissible && (
         <StyledDismissSlot
-          $lineHeight={title ? alert.title.lineHeight : alert.message.lineHeight}
+          // One line of the first text: labelLarge's 24px for a title, small's 20px for a message
+          $lineHeight={title ? semantic.lineHeight.normal : semantic.lineHeight.tight}
         >
           <StyledDismissButton
             iconName="close"

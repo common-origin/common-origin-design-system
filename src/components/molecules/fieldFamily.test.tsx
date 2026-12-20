@@ -27,7 +27,9 @@ describe('field family', () => {
     expect(label).toHaveStyle({ color: field.label.color, fontSize: fontSize(field.label.typography) })
     const asterisk = screen.getByText('*')
     expect(asterisk).toHaveStyle({ color: field.requiredIndicator.color })
-    expect(effectiveFontWeight(asterisk)).toBe(field.requiredIndicator.fontWeight)
+    // The asterisk inherits the label's style unchanged (decision 0062)
+    expect(effectiveFontWeight(asterisk)).toBeUndefined()
+    expect(effectiveFontWeight(label)).toBe(tokens.semantic.fontWeight.medium)
   })
 
   it.each(labelled)('%s spaces the field and label with the field gap tokens', (_, renderField) => {

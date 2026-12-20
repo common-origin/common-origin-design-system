@@ -1,8 +1,9 @@
 import React from 'react'
 import styled from 'styled-components'
 import tokens from '@/lib/cssTokens'
+import { textStyle, type TextStyleName } from '../../../lib/styleUtils'
 
-const { semantic: { typography, color, letterSpacing } } = tokens
+const { semantic: { color } } = tokens
 
 export type TypographyVariant = 
   | 'display' 
@@ -42,28 +43,28 @@ interface StyledTypographyProps {
   $color: TypographyColor
 }
 
-const getTypographyStyles = (variant: TypographyVariant) => {
-  const styles = {
-    display: `font: ${typography.display}; letter-spacing: ${letterSpacing.tighter};`,
-    h1: `font: ${typography.h1}; letter-spacing: ${letterSpacing.tighter};`,
-    h2: `font: ${typography.h2}; letter-spacing: ${letterSpacing.tight};`,
-    h3: `font: ${typography.h3}; letter-spacing: ${letterSpacing.tight};`,
-    h4: `font: ${typography.h4}; letter-spacing: ${letterSpacing.tight};`,
-    h5: `font: ${typography.h5}; letter-spacing: ${letterSpacing.normal};`,
-    h6: `font: ${typography.h6}; letter-spacing: ${letterSpacing.normal};`,
-    subtitle: `font: ${typography.subtitle};`,
-    body: `font: ${typography.body};`,
-    small: `font: ${typography.small};`,
-    overline: `font: ${typography.overline};`,
-    caption: `font: ${typography.caption}; text-transform: uppercase;`,
-    button1: `font: ${tokens.component.button.sizes.large.font};`,
-    button2: `font: ${tokens.component.button.sizes.medium.font};`,
-    button3: `font: ${tokens.component.button.sizes.small.font}; font-weight: ${tokens.component.button.sizes.small.fontWeight};`,
-    label: `font: ${typography.label};`,
-  }
-  
-  return styles[variant] || styles.body
+// Each variant is a text style used unchanged (decision 0062). button1–3 and label are older
+// names for the label family.
+const variantStyle: Record<TypographyVariant, TextStyleName> = {
+  display: 'display',
+  h1: 'h1',
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  h5: 'h5',
+  h6: 'h6',
+  subtitle: 'subtitle',
+  body: 'body',
+  small: 'small',
+  overline: 'overline',
+  caption: 'caption',
+  button1: 'labelLarge',
+  button2: 'labelMedium',
+  button3: 'labelSmall',
+  label: 'labelMedium',
 }
+
+const getTypographyStyles = (variant: TypographyVariant) => textStyle(variantStyle[variant] ?? 'body')
 
 const getTextColor = (colorVariant: TypographyColor) => {
   const colorMap = {

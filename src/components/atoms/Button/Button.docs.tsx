@@ -111,7 +111,6 @@ export const buttonDocs: ComponentDocumentation = {
     'component.button.primary.backgroundColor',
     'component.button.primary.textColor',
     'component.button.primary.borderRadius',
-    'component.button.primary.font',
     // Hover/Active states (primary)
     'component.button.hover.backgroundColor',
     'component.button.active.backgroundColor',
@@ -150,9 +149,9 @@ export const buttonDocs: ComponentDocumentation = {
     'component.button.variants.danger.disabled.backgroundColor',
     'component.button.variants.danger.disabled.textColor',
     // Size variants
-    'component.button.sizes.small.font',
-    'component.button.sizes.medium.font',
-    'component.button.sizes.large.font',
+    'semantic.typography.labelSmall',
+    'semantic.typography.labelMedium',
+    'semantic.typography.labelLarge',
     // Height: size.control as a minimum (decision 0034)
     'semantic.size.control.sm',
     'semantic.size.control.md',
@@ -493,9 +492,9 @@ Variant Colors:
         name: 'Text Content',
         description: 'Button label using size-specific typography. Color inherited from variant.',
         tokens: [
-          'component.button.sizes.small.font',
-          'component.button.sizes.medium.font',
-          'component.button.sizes.large.font'
+          'semantic.typography.labelSmall',
+          'semantic.typography.labelMedium',
+          'semantic.typography.labelLarge'
         ]
       }
     ]

@@ -43,7 +43,7 @@ src/tokens/{base,component,semantic}/index.json
 - Component tokens exist only for departures from the semantic tier, decisions shared by a family (for example `component.badge`, `component.input`), and variant or state matrices.
 - Component tokens reference semantic tokens, never base tokens, and hold design decisions only, never layout mechanics.
 - Sizes: roles that several components share are semantic (`size.touchTarget`, `size.overlay.sm/md/lg`, `size.menu.maxHeight`). A size unique to one component is a component token (for example `component.emptyState.illustration.small`) that references `semantic.size.dimension.<step>`, a scale keyed like `base.dimension` (0.25rem steps) with only the steps in use.
-- Typography parts come from small named semantic scales, which hold only the steps components use: `fontFamily` (body, monospace), `fontSize` (xs–xl), `lineHeight` (none, tight, normal), `letterSpacing` (wide) and `fontWeight`. A component that departs from a typography style, such as Alert's title, combines the style with these parts through its component tokens.
+- Typography parts come from small named semantic scales, which hold only the steps components use: `fontFamily` (body, monospace), `fontSize` (xs–xl), `lineHeight` (none, tight, normal), `letterSpacing` (wide) and `fontWeight`. They build the typography styles, which components use unchanged ([decision 0062](../foundation/decisions/0062-text-styles-are-atoms.md)).
 
 An ESLint rule (`no-restricted-syntax` in `eslint.config.mjs`) fails the lint if a component in `src/components` uses `tokens.base` or destructures `base` from `tokens`. The one exception is `GridSystem`: its `gap*` props are typed as `base.dimension` keys or `auto` (public API), so it looks them up in the base tier until those props accept semantic keys. Before 3.0 they took `base.spacing` keys, the deprecated aliases of `base.dimension` ([#188](https://github.com/common-origin/common-origin-design-system/issues/188)).
 
@@ -165,7 +165,7 @@ The owner approved this direction and the migration plan below in [decision 0017
    | Old type(s) | DTCG `$type` |
    |---|---|
    | `size`, `spacing`, `dimension`, `breakpoint`, `border-radius`/`borderRadius`, `border-width`/`borderWidth`, `font-size`/`fontSize`, `letter-spacing`/`letterSpacing`, `line-height`/`lineHeight` | `dimension` |
-   | unitless line height (`base.lineHeight.none` = `1`, and the tokens that alias it: `semantic.lineHeight.none`, `component.badge.count.lineHeight`, `component.avatar.initials.lineHeight`), `opacity`, `z-index`/`zIndex` | `number` |
+   | unitless line height (`base.lineHeight.none` = `1`, and the tokens that alias it: `semantic.lineHeight.none`), `opacity`, `z-index`/`zIndex` | `number` |
    | `font-family`/`fontFamily`, `font-weight`/`fontWeight`, `duration`, `color` | `fontFamily`, `fontWeight`, `duration`, `color` |
    | `cubic-bezier`/`easing`, `border-style` | `cubicBezier`, `strokeStyle` |
    | `box-shadow`/`boxShadow`, `border`, `transition`, `typography` | `shadow`, `border`, `transition`, `typography` |

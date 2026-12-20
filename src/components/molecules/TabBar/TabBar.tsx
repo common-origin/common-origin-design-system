@@ -99,7 +99,7 @@ const StyledTab = styled.button.withConfig({
   box-sizing: border-box;
   min-height: ${semantic.size.control.lg};
   padding: 0 ${semantic.space.inset.lg};
-  font: ${tokens.component.button.sizes.medium.font};
+  font: ${tokens.semantic.typography.labelMedium};
   white-space: nowrap;
   cursor: ${props => props.$disabled ? 'not-allowed' : 'pointer'};
   border: none;
@@ -184,7 +184,6 @@ const StyledBadge = styled.span`
   height: ${tokens.component.tabBar.badge.size};
   padding: 0 ${semantic.space[100]};
   font: ${tokens.component.tabBar.badge.typography};
-  font-weight: ${tokens.component.tabBar.badge.fontWeight};
   border-radius: ${semantic.radius.full};
   background-color: ${semantic.color.fill.accent};
   color: ${semantic.color.text['on-fill']};

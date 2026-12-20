@@ -60,7 +60,6 @@ const StyledTag = styled.span.withConfig({
   height: ${({ $size }) => size.label[$size]};
   padding: ${({ $size }) => $size === 'small' ? `0 ${space[200]}` : `${space[100]} ${space[200]}`};
   font: ${label.typography.small};
-  font-weight: ${label.fontWeight};
   
   /* Variant styles */
   background-color: ${({ $variant }) => {

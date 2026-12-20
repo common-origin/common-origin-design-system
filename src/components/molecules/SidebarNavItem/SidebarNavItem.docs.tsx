@@ -27,7 +27,7 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
   tokens: [
     'semantic.size.control.md',
     'semantic.size.icon.sm',
-    'component.sidebarNav.item.typography',
+    'semantic.typography.labelMedium',
     'semantic.space.200',
     'semantic.space.inset.md',
     'semantic.radius.md',
@@ -104,7 +104,7 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
     parts: [
       { name: 'Row', description: 'A link or button with the shared row states (0030). Inside SidebarNav its hover is the gliding highlight (0053)', tokens: ['semantic.size.control.md', 'semantic.radius.md'] },
       { name: 'Icon', description: 'Optional, decorative, 16px, in the text colour', tokens: ['semantic.size.icon.sm'] },
-      { name: 'Label', description: 'Truncated to one line: 14px in compact, 16px otherwise (interim, decision 0060)', tokens: ['component.sidebarNav.item.typography'] },
+      { name: 'Label', description: 'Truncated to one line, in labelMedium in both densities (decision 0062)', tokens: ['semantic.typography.labelMedium'] },
       { name: 'Badge', description: 'An accent Badge count at the end of the row for new or unread items; in the rail, a dot centred on the icon\'s top-right corner, clear of the rows around it' },
       { name: 'Meta', description: 'Quiet text at the end, hidden in the rail', tokens: ['semantic.typography.caption', 'semantic.color.text.muted'] },
     ],

@@ -155,10 +155,10 @@ test('without the collapse toggle, the header content spans the nav like the row
   expect(gap).toBe(0)
 })
 
-test('text and padding follow density, and the gap is 8px in both: 14px text in compact (0060, 0061)', async ({ page }) => {
+test('padding follows density; text and the 8px gap do not (0061, 0062)', async ({ page }) => {
   const expected = {
-    Compact: { font: '14px', weight: '400', switcherFont: '14px', switcherWeight: '600', gap: 8, left: 8, right: 8 },
-    Default: { font: '16px', weight: '400', switcherFont: '16px', switcherWeight: '600', gap: 8, left: 12, right: 12 },
+    Compact: { font: '14px', weight: '500', switcherFont: '16px', switcherWeight: '500', gap: 8, left: 8, right: 8 },
+    Default: { font: '14px', weight: '500', switcherFont: '16px', switcherWeight: '500', gap: 8, left: 12, right: 12 },
   }
   for (const [name, want] of Object.entries(expected)) {
     const got = await nav(page, name).evaluate((el) => {

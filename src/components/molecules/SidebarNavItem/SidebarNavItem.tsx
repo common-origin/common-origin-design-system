@@ -1,7 +1,7 @@
 import React from 'react'
 import styled, { css } from 'styled-components'
 import tokens from '@/lib/cssTokens'
-import { interactiveRow, rowRadius } from '../../../lib/styleUtils'
+import { interactiveRow, rowRadius, textStyle } from '../../../lib/styleUtils'
 import { Icon } from '../../atoms/Icon'
 import { Tooltip } from '../../atoms/Tooltip'
 import { Badge } from '../../atoms/Badge'
@@ -9,10 +9,9 @@ import type { IconName } from '../../../types/icons'
 import { useSidebarNav } from './SidebarNavContext'
 import { EXPANDED_WIDTH_VAR, Fold, NAV_PADDING, ROW_INSET, SCROLLBAR_VAR, fade } from './sidebarNavMotion'
 
-const { semantic, component } = tokens
+const { semantic } = tokens
 const { space, color, motion, size, border, typography } = semantic
 // Interim tokens that follow density (issue 396, decision 0060): the label's text and the icon's gap
-const { item } = component.sidebarNav
 
 export interface SidebarNavItemProps {
   /** The item's label. In the rail it becomes the accessible name and shows in a Tooltip. */
@@ -71,7 +70,7 @@ const Row = styled.a.withConfig({
   border: none;
   border-radius: ${rowRadius};
   background: none;
-  font: ${item.typography};
+  ${textStyle('labelMedium')}
   color: ${color.text.default};
   text-align: left;
   text-decoration: none;

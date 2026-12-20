@@ -5,7 +5,6 @@ import tokens from '@/lib/cssTokens'
 
 export type MoneyDisplayVariant = 'default' | 'positive' | 'negative' | 'neutral'
 export type MoneyDisplaySize = 'small' | 'medium' | 'large' | 'xlarge'
-export type MoneyDisplayWeight = 'regular' | 'medium' | 'bold'
 export type MoneyDisplayAlign = 'left' | 'center' | 'right'
 
 export interface MoneyDisplayProps {
@@ -19,8 +18,6 @@ export interface MoneyDisplayProps {
   showSign?: boolean
   /** Size of the amount display */
   size?: MoneyDisplaySize
-  /** Font weight */
-  weight?: MoneyDisplayWeight
   /** Locale for number formatting */
   locale?: string
   /** Align text */
@@ -31,7 +28,6 @@ export interface MoneyDisplayProps {
 
 interface StyledWrapperProps {
   $align: MoneyDisplayAlign
-  $weight: MoneyDisplayWeight
 }
 
 const StyledWrapper = styled.span.withConfig({
@@ -40,7 +36,6 @@ const StyledWrapper = styled.span.withConfig({
   display: inline-flex;
   align-items: center;
   text-align: ${({ $align }) => $align};
-  font-weight: ${({ $weight }) => tokens.semantic.fontWeight[$weight]};
 `
 
 // Map size to Typography variant
@@ -60,7 +55,6 @@ export const MoneyDisplay: React.FC<MoneyDisplayProps> = ({
   variant = 'default',
   showSign = false,
   size = 'medium',
-  weight = 'regular',
   locale = 'en-AU',
   align = 'left',
   'data-testid': dataTestId
@@ -91,7 +85,6 @@ export const MoneyDisplay: React.FC<MoneyDisplayProps> = ({
   return (
     <StyledWrapper
       $align={align}
-      $weight={weight}
       data-testid={dataTestId}
     >
       <Typography

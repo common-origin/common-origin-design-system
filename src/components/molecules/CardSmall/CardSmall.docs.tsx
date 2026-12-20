@@ -68,7 +68,7 @@ export const cardSmallDocs: ComponentDocumentation = {
     'semantic.space.100', // Gap between the title and the subtitle
     'semantic.space.0', // Between the subtitle and meta lines
     'semantic.typography.small', // Title
-    'semantic.typography.label', // Subtitle
+    'semantic.typography.labelMedium', // Subtitle
     // Hover and pressed: the image fades
     'semantic.motion.transition.press',
     'semantic.opacity.hover',

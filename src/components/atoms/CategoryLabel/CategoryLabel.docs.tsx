@@ -90,7 +90,6 @@ export const categoryLabelDocs: ComponentDocumentation = {
     'semantic.space.300', // 12px horizontal padding for large labels
     'component.badge.label.typography.small', // Typography for medium labels
     'component.badge.label.typography.medium', // Typography for large labels
-    'component.badge.label.fontWeight', // Label weight shared by the badge-like family
     'semantic.radius.full', // Fully rounded corners for label shape
     'semantic.border.width.thin', // 1px border for outlined variant
     'semantic.size.icon.xs', // 12px icon size for medium labels
@@ -345,7 +344,6 @@ export const categoryLabelDocs: ComponentDocumentation = {
         tokens: [
           'component.badge.label.typography.small',
           'component.badge.label.typography.medium',
-          'component.badge.label.fontWeight',
           'semantic.color.text.inverse'
         ]
       },

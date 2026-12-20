@@ -116,8 +116,6 @@ const StyledCategoryLabel = styled.span.withConfig({
     : `${space[200]} ${space[300]}`
   };
   font: ${({ $size }) => $size === 'medium' ? label.typography.small : label.typography.medium};
-  /* After the font shorthand, which would otherwise reset it */
-  font-weight: ${label.fontWeight};
   gap: ${space[100]};
   
   /* Variant + Color styles */

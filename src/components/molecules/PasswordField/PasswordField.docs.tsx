@@ -139,13 +139,12 @@ export const passwordFieldDocs: ComponentDocumentation = {
     'component.field.label.colorDisabled',
     'semantic.space.100',
     'component.field.requiredIndicator.color',
-    'component.field.requiredIndicator.fontWeight',
     'component.field.helperText.typography',
     'component.field.helperText.color',
     'component.field.helperText.colorError',
     // Typography
     'component.input.default.font', // Input text
-    'semantic.typography.label',
+    'semantic.typography.labelMedium',
     'semantic.typography.caption',
     'semantic.fontWeight.bold',
     
@@ -381,7 +380,6 @@ export const passwordFieldDocs: ComponentDocumentation = {
           'component.field.label.color',
           'component.field.label.colorDisabled',
           'component.field.requiredIndicator.color',
-          'component.field.requiredIndicator.fontWeight',
           'semantic.space.100',
         ],
       },

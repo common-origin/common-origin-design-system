@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
 import tokens from '@/lib/cssTokens'
+import { textStyle, type TextStyleName } from '../../../lib/styleUtils'
 
 // Destructure tokens
 const { semantic } = tokens
-const { initials } = tokens.component.avatar
 const { color, size } = semantic
 const { radius } = semantic
 
@@ -47,14 +47,19 @@ const AvatarImage = styled.img.withConfig({
 const AvatarInitials = styled.span.withConfig({
   shouldForwardProp: (prop) => !prop.startsWith('$')
 })<StyledAvatarProps>`
-  font-family: ${initials.fontFamily};
-  font-weight: ${initials.fontWeight};
-  font-size: ${({ $size }) => initials.fontSize[$size]};
+  /* Each avatar size takes a text style unchanged (decision 0062); getInitials writes capitals */
+  ${({ $size }) => textStyle(initialsStyle[$size])}
   color: ${color.text.default};
-  line-height: ${initials.lineHeight};
-  text-transform: uppercase;
   user-select: none;
 `
+
+const initialsStyle: Record<StyledAvatarProps['$size'], TextStyleName> = {
+  xs: 'labelSmall',
+  sm: 'labelMedium',
+  md: 'labelLarge',
+  lg: 'h6',
+  xl: 'h5',
+}
 
 // Helper function to get initials from name
 const getInitials = (name: string): string => {

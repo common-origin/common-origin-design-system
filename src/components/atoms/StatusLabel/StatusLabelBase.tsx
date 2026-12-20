@@ -179,7 +179,6 @@ const StyledStatusLabel = styled.span.withConfig({
       height: ${size.height};
       padding: ${size.padding};
       font: ${size.font};
-      font-weight: ${label.fontWeight};
       gap: ${size.gap};
     `
   }}

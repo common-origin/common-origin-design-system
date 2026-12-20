@@ -22,9 +22,9 @@ describe('CategoryLabel Component', () => {
   }
 
   describe('Basic Rendering', () => {
-    it.each(['medium', 'large'] as const)('renders %s labels at the badge-family weight', (size) => {
+    it.each(['medium', 'large'] as const)('renders %s labels at the label family weight (0062)', (size) => {
       const { container } = renderCategoryLabel({ size })
-      expect(effectiveFontWeight(container.firstElementChild!)).toBe(tokens.component.badge.label.fontWeight)
+      expect(effectiveFontWeight(container.firstElementChild!)).toBe(tokens.semantic.fontWeight.medium)
     })
 
     it('renders without crashing', () => {

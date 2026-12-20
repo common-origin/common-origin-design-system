@@ -22,9 +22,9 @@ describe('StatusLabel Component', () => {
   }
 
   describe('Basic Rendering', () => {
-    it.each(['small', 'medium'] as const)('renders %s labels at the badge-family weight', (size) => {
+    it.each(['small', 'medium'] as const)('renders %s labels at the label family weight (0062)', (size) => {
       renderStatusLabel({ size })
-      expect(effectiveFontWeight(screen.getByRole('status'))).toBe(tokens.component.badge.label.fontWeight)
+      expect(effectiveFontWeight(screen.getByRole('status'))).toBe(tokens.semantic.fontWeight.medium)
     })
 
     it('renders without crashing', () => {

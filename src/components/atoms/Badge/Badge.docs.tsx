@@ -86,7 +86,6 @@ export const badgeDocs: ComponentDocumentation = {
     'component.badge.count.minWidth',
     'component.badge.count.height',
     'semantic.space.inset.xs',
-    'component.badge.count.lineHeight',
     'component.badge.ring.width',
     
     // Border
@@ -300,7 +299,6 @@ export const badgeDocs: ComponentDocumentation = {
           'component.badge.count.minWidth',
           'component.badge.count.height',
           'semantic.space.inset.xs',
-          'component.badge.count.lineHeight',
           'component.badge.ring.width',
           'semantic.typography.caption'
         ]

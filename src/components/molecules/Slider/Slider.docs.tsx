@@ -152,7 +152,7 @@ export const sliderDocs: ComponentDocumentation = {
     'semantic.border.width.thick',
     
     // Typography
-    'semantic.typography.label',
+    'semantic.typography.labelMedium',
     'semantic.typography.caption',
     
     // Effects
@@ -381,7 +381,7 @@ export const sliderDocs: ComponentDocumentation = {
         name: 'Label',
         description: 'Text label displayed above the slider with semantic typography',
         tokens: [
-          'semantic.typography.label',
+          'semantic.typography.labelMedium',
           'semantic.color.text.default',
           'semantic.color.text.disabled'
         ]

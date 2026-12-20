@@ -74,7 +74,7 @@ const ErrorActions = styled.div`
 `
 
 const ErrorButton = styled.button`
-  font: ${tokens.component.button.sizes.medium.font};
+  font: ${tokens.semantic.typography.labelMedium};
   padding: ${semantic.space[200]} ${semantic.space[400]};
   background-color: ${semantic.color.fill.muted};
   color: ${semantic.color.text.default};

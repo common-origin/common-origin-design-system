@@ -20,7 +20,7 @@ export const typographyDocs: ComponentDocumentation = {
       type: 'TypographyVariant',
       required: false,
       default: 'body',
-      description: 'Typography variant defining the semantic meaning and style. Options: display, h1-h6, subtitle, body, small, overline, caption, button1-button3, label'
+      description: 'Typography variant defining the semantic meaning and style. Options: display, h1-h6, subtitle, body, small, overline, caption, button1-button3, label. label renders labelMedium, and button1-button3 render labelLarge, labelMedium and labelSmall (decision 0062)'
     },
     {
       name: 'color',
@@ -63,10 +63,13 @@ export const typographyDocs: ComponentDocumentation = {
     'semantic.typography.small',
     'semantic.typography.overline',
     'semantic.typography.caption',
-    'component.button.sizes.large.font',
-    'component.button.sizes.medium.font',
-    'component.button.sizes.small.font',
-    'semantic.typography.label',
+    'semantic.typography.labelLarge',
+    'semantic.typography.labelMedium',
+    'semantic.typography.labelSmall',
+    'semantic.letterSpacing.tighter',
+    'semantic.letterSpacing.tight',
+    'semantic.letterSpacing.normal',
+    'semantic.letterSpacing.wide',
     // Color variant tokens
     'semantic.color.text.default',
     'semantic.color.text.muted',
@@ -260,11 +263,11 @@ export const typographyDocs: ComponentDocumentation = {
     'Heading Hierarchy: Only use one h1 per page, follow logical heading order (h1 → h2 → h3, never skip levels)',
     'Polymorphic Usage: Use "as" prop when visual style needs to differ from semantic meaning (e.g., h3 style as h1 for SEO)',
     'Color Semantics: Color variants carry meaning - use "error" for error states, "success" for confirmations, "subdued" for secondary info',
-    'Button Variants: button1, button2, button3 variants are specifically designed for button component text styling',
+    'Label Variants: label, button1, button2 and button3 render the label family (labelMedium, labelLarge, labelMedium, labelSmall), the medium-weight styles for short UI text (decision 0062)',
     'Design Tokens: All styles derive from semantic typography tokens ensuring consistency across the design system',
     'Default Elements: Component automatically selects appropriate HTML elements: h1-h6 for headings, p for body/subtitle, span for inline text',
-    'Line Height: Body, subtitle, and small variants include enhanced line-height (1.5) for improved readability',
-    'Letter Spacing: Heading variants (display, h1-h6) include letter-spacing tokens for optimal visual hierarchy',
+    'Line Height: Each variant takes the line height in its typography token',
+    'Tracking and Case: Each variant writes its style through textStyle(), which carries its tracking and case: headings are tracked tighter as they grow, overline is uppercase with wide tracking, and every other style, caption included, is in sentence case (decision 0062)',
     'Responsive Design: Typography scales appropriately with browser text scaling and system font size preferences'
   ]
   

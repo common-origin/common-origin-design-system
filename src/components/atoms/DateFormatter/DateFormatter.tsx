@@ -26,7 +26,7 @@ export interface DateFormatterProps {
 }
 
 const TimeStyled = styled.time`
-  font: ${typography.label};
+  font: ${typography.labelMedium};
   color: ${color.text.muted};
 `
 

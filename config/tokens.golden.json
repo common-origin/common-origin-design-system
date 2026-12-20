@@ -538,8 +538,7 @@
       "primary": {
         "backgroundColor": "#222222",
         "textColor": "#fcfcfc",
-        "borderRadius": "0.5rem",
-        "font": "500 1rem/1.5rem 'Inter', sans-serif"
+        "borderRadius": "0.5rem"
       },
       "hover": {
         "backgroundColor": "color-mix(in srgb, #222222, #fcfcfc calc(0.08 * 100%))"
@@ -610,18 +609,6 @@
             "backgroundColor": "rgba(34, 34, 34, 0.059)",
             "textColor": "rgba(34, 34, 34, 0.208)"
           }
-        }
-      },
-      "sizes": {
-        "small": {
-          "font": "400 0.75rem/1rem 'Inter', sans-serif",
-          "fontWeight": "500"
-        },
-        "medium": {
-          "font": "500 0.875rem/1.5rem 'Inter', sans-serif"
-        },
-        "large": {
-          "font": "500 1rem/1.5rem 'Inter', sans-serif"
         }
       }
     },
@@ -747,30 +734,27 @@
       },
       "count": {
         "minWidth": "1rem",
-        "height": "1rem",
-        "lineHeight": "1"
+        "height": "1rem"
       },
       "ring": {
         "width": "0.125rem"
       },
       "borderRadius": "10rem",
       "label": {
-        "fontWeight": "500",
         "typography": {
-          "small": "400 0.75rem/1rem 'Inter', sans-serif",
-          "medium": "400 0.875rem/1.25rem 'Inter', sans-serif"
+          "small": "500 0.75rem/1rem 'Inter', sans-serif",
+          "medium": "500 0.875rem/1.25rem 'Inter', sans-serif"
         }
       }
     },
     "field": {
       "label": {
-        "typography": "600 0.875rem/1.25rem 'Inter', sans-serif",
+        "typography": "500 0.875rem/1.25rem 'Inter', sans-serif",
         "color": "#222222",
         "colorDisabled": "rgba(34, 34, 34, 0.208)"
       },
       "requiredIndicator": {
-        "color": "#c90002",
-        "fontWeight": "700"
+        "color": "#c90002"
       },
       "helperText": {
         "typography": "400 0.75rem/1rem 'Inter', sans-serif",
@@ -816,18 +800,15 @@
         }
       },
       "title": {
-        "typography": "600 1.125rem/1.5rem 'Inter', sans-serif",
-        "lineHeight": "1.25rem"
+        "typography": "500 1rem/1.5rem 'Inter', sans-serif"
       },
       "message": {
-        "typography": "400 1rem/1.5rem 'Inter', sans-serif",
-        "lineHeight": "1.25rem"
+        "typography": "400 0.875rem/1.25rem 'Inter', sans-serif"
       }
     },
     "tabBar": {
       "badge": {
-        "typography": "400 0.75rem/1rem 'Inter', sans-serif",
-        "fontWeight": "700",
+        "typography": "500 0.75rem/1rem 'Inter', sans-serif",
         "size": "1.25rem"
       },
       "scrollbar": {
@@ -836,40 +817,14 @@
     },
     "searchField": {
       "sectionHeader": {
-        "typography": "400 0.75rem/1rem 'Inter', sans-serif",
-        "letterSpacing": "0.125rem"
+        "typography": "700 0.75rem/1rem 'Inter', sans-serif"
       }
-    },
-    "avatar": {
-      "initials": {
-        "fontFamily": "'Inter', sans-serif",
-        "fontWeight": "500",
-        "lineHeight": "1",
-        "fontSize": {
-          "xs": "0.75rem",
-          "sm": "0.875rem",
-          "md": "1rem",
-          "lg": "1.125rem",
-          "xl": "1.25rem"
-        }
-      }
-    },
-    "codeBlock": {
-      "fontFamily": "Menlo, Monaco, Consolas, Courier New, monospace",
-      "fontSize": "0.75rem",
-      "lineHeight": "1.25rem"
     },
     "sidebarNav": {
       "width": {
         "narrow": "14rem",
         "default": "16rem",
         "wide": "18.75rem"
-      },
-      "item": {
-        "typography": "400 1rem/1.5rem 'Inter', sans-serif"
-      },
-      "switcher": {
-        "typography": "600 1rem/1.5rem 'Inter', sans-serif"
       }
     },
     "slider": {
@@ -1209,7 +1164,10 @@
       "small": "400 0.875rem/1.25rem 'Inter', sans-serif",
       "overline": "700 0.75rem/1rem 'Inter', sans-serif",
       "caption": "400 0.75rem/1rem 'Inter', sans-serif",
-      "label": "600 0.875rem/1.25rem 'Inter', sans-serif"
+      "labelSmall": "500 0.75rem/1rem 'Inter', sans-serif",
+      "labelMedium": "500 0.875rem/1.25rem 'Inter', sans-serif",
+      "labelLarge": "500 1rem/1.5rem 'Inter', sans-serif",
+      "code": "400 0.75rem/1.25rem Menlo, Monaco, Consolas, Courier New, monospace"
     },
     "motion": {
       "duration": {
