@@ -42,6 +42,21 @@ const MISUSES: Record<string, [source: string, token: string, property: string]>
     'semantic.color.text.muted',
     'border-color',
   ],
+  // Followed through a shorthand property, even beside a correct use of the same variable
+  throughShorthand: [
+    `const text = color.fill.muted
+     const row = ({ text }: { text: string }) => \`color: \${text};\`
+     export const A = styled.div\`background-color: \${text}; \${row({ text })}\``,
+    'semantic.color.fill.muted',
+    'color',
+  ],
+  // A rest element may take the token, so it can't be told where it goes
+  throughRest: [
+    `const row = ({ background, ...others }: { background: string; text: string }) => \`background-color: \${background}; \${others.text}\`
+     export const A = styled.div\`\${row({ background: color.fill.muted, text: color.fill.muted })}\``,
+    'semantic.color.fill.muted',
+    '?',
+  ],
   // Fails closed: nothing shows where an exported value goes
   unknownProperty: ['export const value = color.text.default', 'semantic.color.text.default', '?'],
 }

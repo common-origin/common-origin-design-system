@@ -142,7 +142,12 @@ export class PropertyFinder {
         (ts.isBinaryExpression(parent) && parent.operatorToken.kind === ts.SyntaxKind.EqualsToken && parent.left === id)
       )
     }
-    return files.flatMap((file) => this.identifiersIn(file).filter((id) => !skip(id) && this.symbolAt(id) === symbol))
+    // A shorthand property (`{ text }`) names the property's symbol; its value is the variable's
+    const refersTo = (id: ts.Identifier) =>
+      ts.isShorthandPropertyAssignment(id.parent)
+        ? this.checker.getShorthandAssignmentValueSymbol(id.parent) === symbol
+        : this.symbolAt(id) === symbol
+    return files.flatMap((file) => this.identifiersIn(file).filter((id) => !skip(id) && refersTo(id)))
   }
 
   /** Follows every use of a name; fails if there are none, or if any one can't be followed */
@@ -170,7 +175,9 @@ export class PropertyFinder {
       const key = each.propertyName ?? each.name
       return !each.dotDotDotToken && (ts.isIdentifier(key) || ts.isStringLiteral(key)) && key.text === keys[0]
     })
-    return element ? this.binding(element.name, keys.slice(1), seen) : []
+    if (element) return this.binding(element.name, keys.slice(1), seen)
+    // A rest element (`...others`) takes every key that isn't named
+    return name.elements.some((each) => each.dotDotDotToken) ? undefined : []
   }
 
   /**
@@ -236,7 +243,7 @@ export class PropertyFinder {
       return this.from(template, keys, seen)
     }
 
-    if (ts.isPropertyAssignment(parent) && parent.initializer === node) {
+    if ((ts.isPropertyAssignment(parent) && parent.initializer === node) || ts.isShorthandPropertyAssignment(parent)) {
       const key = parent.name
       const name = ts.isIdentifier(key) || ts.isStringLiteral(key) ? key.text : undefined
       if (name === undefined) return undefined
