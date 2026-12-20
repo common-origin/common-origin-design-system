@@ -26,7 +26,7 @@ function Switcher({ collapsed = false, inNav, ...props }: Partial<WorkspaceSwitc
 const closed = () => waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
 
 describe('WorkspaceSwitcher', () => {
-  it("in a SidebarNav, takes the rows' gap and right padding, which follow density (0060)", () => {
+  it("in a SidebarNav, takes the rows' gap and right padding, whose padding follows density (0063)", () => {
     render(<Switcher inNav />)
     expect(screen.getByRole('button', { name: 'Creamery Ops' })).toHaveStyle({
       gap: tokens.semantic.space[200],

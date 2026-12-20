@@ -11,7 +11,6 @@ import { ROW_INSET } from '../SidebarNavItem/sidebarNavMotion'
 
 const { semantic } = tokens
 const { space, color, motion, radius, size, border, typography } = semantic
-// Interim tokens that follow density in a SidebarNav (issue 396, decision 0060)
 
 export interface Workspace {
   /** Identifies the workspace in `value` and `onChange` */
@@ -55,7 +54,7 @@ const Trigger = styled.button.withConfig({
   width: 100%;
   min-width: 0;
   /* Sized like SidebarNav's rows (0059), with the content centred. In a SidebarNav it takes their
-     insets, gap and text size too (0060), so in every density it lines up with the rows beneath it */
+     insets and gap too (0061, 0063), so in every density it lines up with the rows beneath it */
   min-height: ${size.control.md};
   padding: ${({ $inNav }) => ($inNav ? `0 ${space.inset.md} 0 ${ROW_INSET}` : `0 ${space.inset.sm}`)};
   border: none;
