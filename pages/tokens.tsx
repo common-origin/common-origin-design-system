@@ -172,26 +172,6 @@ const SpacingSwatch = styled.div<{ $size: string }>`
   box-shadow: ${styleTokens.base.shadow[1]};
 `
 
-const IconSizeSwatch = styled.div<{ $size: string }>`
-  width: ${props => props.$size};
-  height: ${props => props.$size};
-  background-color: ${color.text.muted};
-  border-radius: ${tokens.base.border.radius[1]};
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: ${tokens.semantic.space[200]};
-  vertical-align: middle;
-  box-shadow: ${styleTokens.base.shadow[1]};
-  
-  &::after {
-    content: '★';
-    color: ${color.text.inverse};
-    font-size: calc(${props => props.$size} * 0.6);
-    line-height: 1;
-  }
-`
-
 const FontSample = styled.div<{ $font: string }>`
   font: ${props => props.$font};
   margin: ${tokens.semantic.space[100]} 0;
