@@ -28,6 +28,8 @@ export type TokenRead = {
   from: string[]
   /** For an escape into a call's argument, the called function's name */
   argumentOf?: string
+  /** The node that reads the token: an access, a destructured element or the escaping value */
+  node: ts.Node
 }
 
 export const ROOT = path.resolve(__dirname, '../..')
@@ -208,14 +210,14 @@ export function findTokenReads(program: ts.Program, include: (file: ts.SourceFil
           return kids.get(key) ? [child] : keys === null ? leavesUnder(tree, child) : []
         })
     })
-    reads.push({ ...where(node), paths: [...new Set(paths)], how: keys === null ? 'unresolved key' : 'exact', from })
+    reads.push({ ...where(node), paths: [...new Set(paths)], how: keys === null ? 'unresolved key' : 'exact', from, node })
   }
 
   const recordEscape = (node: ts.Expression | ts.BindingElement, groups: string[], paths: string[]) => {
     const parent = node.parent
     const call = ts.isCallExpression(parent) && parent.arguments.some((argument) => argument === node) ? parent : undefined
     const callee = call && (ts.isIdentifier(call.expression) ? call.expression.text : ts.isPropertyAccessExpression(call.expression) ? call.expression.name.text : undefined)
-    reads.push({ ...where(node), paths: [...new Set(paths)], how: 'escape', from: groups, ...(callee ? { argumentOf: callee } : {}) })
+    reads.push({ ...where(node), paths: [...new Set(paths)], how: 'escape', from: groups, node, ...(callee ? { argumentOf: callee } : {}) })
   }
 
   // Whether a value holding token groups keeps them where it goes next. A position that hands the
