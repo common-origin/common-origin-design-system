@@ -20,7 +20,7 @@ gh issue view <N> --json title,body,projectItems -q '.title, (.projectItems[].st
   gh issue create --title "…" --body "Problem, decision, Done when"
   scripts/project-item.sh <N> Status="In progress" Priority=P2 Category=Bug Size=S
   ```
-  If it belongs to an initiative (Category *Initiative*, currently #187), add it as a sub-issue of that parent.
+  If it belongs to an initiative (an open issue with Category *Initiative*), add it as a sub-issue of that parent.
 
 ## 2. Branch
 
