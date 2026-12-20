@@ -70,7 +70,6 @@ const BadgeIndicator = styled.span.withConfig({
   height: ${props => props.$isDot ? dot.size : count.height};
   padding: ${props => props.$isDot ? '0' : `0 ${semantic.space.inset.xs}`};
   border-radius: ${radius.full};
-  line-height: ${count.lineHeight};
   white-space: nowrap;
   box-shadow: 0 0 0 ${ring.width} ${semantic.surface.base};
   animation: ${scaleIn} ${semantic.motion.duration.moderate} ${semantic.motion.easing.decelerate};
@@ -105,7 +104,6 @@ const BadgeIndicator = styled.span.withConfig({
 // the strong fill, on-fill on the accent fill (decision 0056)
 const Count = styled.span`
   font: ${semantic.typography.caption};
-  text-transform: uppercase;
 `
 
 const ScreenReaderOnly = styled.span`

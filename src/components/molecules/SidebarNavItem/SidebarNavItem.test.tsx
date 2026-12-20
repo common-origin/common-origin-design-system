@@ -115,9 +115,9 @@ describe('SidebarNavItem', () => {
       })
     })
 
-    it('takes its text from the interim token that follows density (0060)', () => {
+    it('takes labelMedium, which density never changes (0062)', () => {
       renderItem()
-      expect(screen.getByRole('link', { name: 'Home' })).toHaveStyle({ font: tokens.component.sidebarNav.item.typography })
+      expect(screen.getByRole('link', { name: 'Home' })).toHaveStyle({ font: tokens.semantic.typography.labelMedium })
     })
   })
 

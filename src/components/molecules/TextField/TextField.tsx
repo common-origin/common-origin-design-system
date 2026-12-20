@@ -78,7 +78,6 @@ const StyledLabel = styled.label`
 
 const StyledRequiredIndicator = styled.span`
   color: ${field.requiredIndicator.color};
-  font-weight: ${field.requiredIndicator.fontWeight};
 `
 
 const StyledHelperText = styled.div<{ $hasError?: boolean }>`

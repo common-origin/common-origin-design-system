@@ -56,7 +56,7 @@ export const tabBarDocs: ComponentDocumentation = {
     'semantic.radius.sm',
     'semantic.radius.md',
     // Tab
-    'component.button.sizes.medium.font',
+    'semantic.typography.labelMedium',
     'semantic.space.200',
     'semantic.size.control.lg', // Minimum height (decision 0061)
     'semantic.space.inset.lg',
@@ -77,7 +77,6 @@ export const tabBarDocs: ComponentDocumentation = {
     // Count badge
     'component.tabBar.badge.size',
     'component.tabBar.badge.typography',
-    'component.tabBar.badge.fontWeight',
     'semantic.radius.full',
     'semantic.color.text.on-fill'
   ],
@@ -372,7 +371,7 @@ return (
           'semantic.color.text.accent',
           'semantic.color.fill.accent-muted-hover',
           'semantic.color.fill.accent-muted-pressed',
-          'component.button.sizes.medium.font',
+          'semantic.typography.labelMedium',
           'semantic.size.control.lg',
           'semantic.space.inset.lg'
         ]
@@ -385,7 +384,6 @@ return (
           'semantic.color.text.on-fill',
           'semantic.radius.full',
           'component.tabBar.badge.typography',
-          'component.tabBar.badge.fontWeight'
         ]
       },
       {

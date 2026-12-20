@@ -882,8 +882,6 @@ export type Tokens = {
         textColor: string;
         /** Corner radius of every Button (visual language: Button uses md). */
         borderRadius: string;
-        /** Button label typography, the same as sizes.large.font. */
-        font: string;
       };
       hover: {
         /** Primary Button fill on hover. */
@@ -983,22 +981,6 @@ export type Tokens = {
             /** Disabled danger Button text and icon colour. */
             textColor: string;
           };
-        };
-      };
-      sizes: {
-        small: {
-          /** Small Button text: the caption style, with button.sizes.small.fontWeight after it. */
-          font: string;
-          /** Weight of small Button text, set after the font: medium, as the other sizes. */
-          fontWeight: string;
-        };
-        medium: {
-          /** Medium Button label typography. */
-          font: string;
-        };
-        large: {
-          /** Large Button label typography. */
-          font: string;
         };
       };
     };
@@ -1172,8 +1154,6 @@ export type Tokens = {
         minWidth: string;
         /** Height of the count Badge indicator on a button, tab or icon. */
         height: string;
-        /** Line height of the count text, so the digits centre in the indicator. */
-        lineHeight: string;
       };
       ring: {
         /** Ring that separates a Badge indicator from the element it sits on. */
@@ -1182,19 +1162,17 @@ export type Tokens = {
       /** Badge indicators are always fully circular. */
       borderRadius: string;
       label: {
-        /** Text weight for the badge-like label family: StatusLabel, CategoryLabel and Tag (decision 0014). Declare it after the typography shorthand, which would otherwise reset it. */
-        fontWeight: string;
         typography: {
-          /** Typography for small labels in the badge-like family (StatusLabel small, CategoryLabel medium, Tag). Combine with label.fontWeight. */
+          /** Text of small labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062). */
           small: string;
-          /** Typography for medium labels in the badge-like family (StatusLabel medium, CategoryLabel large). Combine with label.fontWeight. */
+          /** Text of medium labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062). */
           medium: string;
         };
       };
     };
     field: {
       label: {
-        /** Field label text. */
+        /** Field label text (decision 0062). */
         typography: string;
         /** Field label colour. */
         color: string;
@@ -1204,8 +1182,6 @@ export type Tokens = {
       requiredIndicator: {
         /** Colour of the required-field asterisk. */
         color: string;
-        /** Weight of the required-field asterisk. */
-        fontWeight: string;
       };
       helperText: {
         /** Helper and error text under a field (TextField, PasswordField, NumberInput, Dropdown, Checkbox). One step below the label. */
@@ -1270,24 +1246,18 @@ export type Tokens = {
         };
       };
       title: {
-        /** Alert title style (h6), adjusted by title.lineHeight. */
+        /** Alert title text (decision 0062). */
         typography: string;
-        /** Alert titles use a tighter line height than h6. */
-        lineHeight: string;
       };
       message: {
-        /** Alert message style (body), adjusted by message.lineHeight. */
+        /** Alert message text (decision 0062). */
         typography: string;
-        /** Alert messages use a tighter line height than body. */
-        lineHeight: string;
       };
     };
     tabBar: {
       badge: {
-        /** Tab count badge text. */
+        /** Tab count text (decision 0062). */
         typography: string;
-        /** Tab count badges are bold, heavier than caption. */
-        fontWeight: string;
         /** Height and minimum width of a tab's count badge in TabBar. */
         size: string;
       };
@@ -1298,41 +1268,9 @@ export type Tokens = {
     };
     searchField: {
       sectionHeader: {
-        /** Suggestion-list section header text (shown uppercase). */
+        /** Suggestion-list section header text: the overline style, uppercase with wide tracking (decision 0062). */
         typography: string;
-        /** Tracking for the uppercase section header. */
-        letterSpacing: string;
       };
-    };
-    avatar: {
-      initials: {
-        /** Initials font. */
-        fontFamily: string;
-        /** Initials weight. */
-        fontWeight: string;
-        /** Initials sit on a single line equal to their size. */
-        lineHeight: string;
-        fontSize: {
-          /** Initials in an xs avatar. */
-          xs: string;
-          /** Initials in an sm avatar. */
-          sm: string;
-          /** Initials in an md avatar. */
-          md: string;
-          /** Initials in an lg avatar. */
-          lg: string;
-          /** Initials in an xl avatar. */
-          xl: string;
-        };
-      };
-    };
-    codeBlock: {
-      /** Code font. */
-      fontFamily: string;
-      /** Code text size. */
-      fontSize: string;
-      /** Code line height. */
-      lineHeight: string;
     };
     sidebarNav: {
       width: {
@@ -1342,14 +1280,6 @@ export type Tokens = {
         default: string;
         /** Width of an expanded SidebarNav with width="wide": long titles, such as chat history. */
         wide: string;
-      };
-      item: {
-        /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
-        typography: string;
-      };
-      switcher: {
-        /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
-        typography: string;
       };
     };
     slider: {
@@ -1917,8 +1847,14 @@ export type Tokens = {
       overline: string;
       /** Captions: helper text, metadata and image captions. */
       caption: string;
-      /** Form labels for fields such as TextField and Slider. */
-      label: string;
+      /** Small UI label: small Buttons, small StatusLabel, CategoryLabel and Tag, TabBar counts, xs Avatar initials (decision 0062). */
+      labelSmall: string;
+      /** Medium UI label: medium Buttons, TabBar tabs, field labels, medium StatusLabel, CategoryLabel and Tag, SidebarNav items, sm Avatar initials (decision 0062). */
+      labelMedium: string;
+      /** Large UI label: large Buttons, Alert titles, the WorkspaceSwitcher, md Avatar initials (decision 0062). */
+      labelLarge: string;
+      /** Code: CodeBlock and inline code (decision 0062). */
+      code: string;
     };
     motion: {
       duration: {

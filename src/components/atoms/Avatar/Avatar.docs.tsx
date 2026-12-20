@@ -48,14 +48,11 @@ export const avatarDocs: ComponentDocumentation = {
     'semantic.radius.full',
     'semantic.color.fill.muted',
     'semantic.color.text.default',
-    'component.avatar.initials.fontFamily',
-    'component.avatar.initials.fontWeight',
-    'component.avatar.initials.lineHeight',
-    'component.avatar.initials.fontSize.xs',
-    'component.avatar.initials.fontSize.sm',
-    'component.avatar.initials.fontSize.md',
-    'component.avatar.initials.fontSize.lg',
-    'component.avatar.initials.fontSize.xl'
+    'semantic.typography.labelSmall',
+    'semantic.typography.labelMedium',
+    'semantic.typography.labelLarge',
+    'semantic.typography.h6',
+    'semantic.typography.h5'
   ],
 
   examples: [

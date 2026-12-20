@@ -16,7 +16,7 @@ import { Stack } from '../../atoms/Stack/Stack'
 import { Typography } from '../../atoms/Typography/Typography'
 import { ListItem } from '../List/ListItem'
 import tokens from '@/lib/cssTokens'
-import { fieldButtonRadius, rowStates } from '../../../lib/styleUtils'
+import { fieldButtonRadius, rowStates, textStyle } from '../../../lib/styleUtils'
 
 const { semantic, component } = tokens
 
@@ -218,10 +218,8 @@ const StyledSuggestionsList = styled.ul`
 
 const StyledSectionHeader = styled.div`
   padding: ${semantic.space[200]} ${semantic.space[300]};
-  font: ${tokens.component.searchField.sectionHeader.typography};
+  ${textStyle('overline')}
   color: ${semantic.color.text.muted};
-  text-transform: uppercase;
-  letter-spacing: ${tokens.component.searchField.sectionHeader.letterSpacing};
 `
 
 const debounce = <T extends (...args: any[]) => any>(

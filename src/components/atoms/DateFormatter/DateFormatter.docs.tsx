@@ -39,7 +39,7 @@ export const dateFormatterDocs: ComponentDocumentation = {
   ],
 
   tokens: [
-    'semantic.typography.label',
+    'semantic.typography.labelMedium',
     'semantic.color.text.muted'
   ],
 
@@ -164,7 +164,7 @@ export const dateFormatterDocs: ComponentDocumentation = {
         name: 'TimeStyled',
         description: 'Semantic HTML <time> element with design system typography and color tokens',
         tokens: [
-          'semantic.typography.label',
+          'semantic.typography.labelMedium',
           'semantic.color.text.muted'
         ]
       }

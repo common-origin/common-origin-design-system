@@ -50,7 +50,7 @@ const Table = styled.table`
   }
 
   th {
-    font: ${semantic.typography.label};
+    font: ${semantic.typography.labelMedium};
     color: ${semantic.color.text.muted};
   }
 `

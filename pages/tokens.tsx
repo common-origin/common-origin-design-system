@@ -76,9 +76,8 @@ const TableHeader = styled.th`
   border-bottom: ${border.default};
   padding: ${tokens.semantic.space[300]};
   text-align: left;
-  font: ${tokens.semantic.typography.label};
+  font: ${tokens.semantic.typography.labelMedium};
   color: ${color.text.default};
-  font-weight: 600;
   
   &:not(:last-child) {
     border-right: ${border.default};
@@ -86,7 +85,7 @@ const TableHeader = styled.th`
   
   @media (max-width: ${breakpoint.md}) {
     padding: ${tokens.semantic.space[200]};
-    font: ${tokens.semantic.typography.label};
+    font: ${tokens.semantic.typography.labelMedium};
   }
 `
 

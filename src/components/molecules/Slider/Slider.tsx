@@ -103,7 +103,7 @@ const StyledSliderContainer = styled.div`
 `
 
 const StyledLabel = styled.label<{ $disabled?: boolean }>`
-  font: ${semantic.typography.label};
+  font: ${semantic.typography.labelMedium};
   color: ${({ $disabled }) => 
     $disabled ? semantic.color.text.disabled : semantic.color.text.default
   };

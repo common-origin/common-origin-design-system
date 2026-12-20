@@ -5,7 +5,7 @@
 - **Decided by:** Ollie (owner)
 - **Principles:** P9, P5, P3, P7
 - **Amends:** [0032](0032-token-modes.md) (density may change text, and three component tokens, for SidebarNav only) and [0022](0022-no-component-spacing-tokens.md) rule 1 (one interim component spacing token)
-- **Amended by:** [0061](0061-two-densities-one-height-scale.md): `comfortable` is removed, so the gap is `semantic.space.200` in every context and `component.sidebarNav.item.gap` is removed in 4.0 ([#402](https://github.com/common-origin/common-origin-design-system/issues/402) closed); the rail is 48 / 56px
+- **Amended by:** [0061](0061-two-densities-one-height-scale.md): `comfortable` is removed, so the gap is `semantic.space.200` in every context and `component.sidebarNav.item.gap` is removed in 4.0 ([#402](https://github.com/common-origin/common-origin-design-system/issues/402) closed); the rail is 48 / 56px; [0062](0062-text-styles-are-atoms.md): text doesn't follow density, so SidebarNav items take `labelMedium` and the WorkspaceSwitcher `labelLarge`, and both interim text tokens are removed in 4.0 ([#401](https://github.com/common-origin/common-origin-design-system/issues/401))
 - **Issue:** [#396](https://github.com/common-origin/common-origin-design-system/issues/396)
 
 ## Context

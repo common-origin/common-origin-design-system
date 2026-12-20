@@ -864,9 +864,21 @@
         "$value": "{semantic.fontWeight.regular} {base.fontSize.1}/{base.lineHeight.1} {base.fontFamily.body}",
         "$description": "Captions: helper text, metadata and image captions."
       },
-      "label": {
-        "$value": "{semantic.fontWeight.semibold} {base.fontSize.2}/{base.lineHeight.3} {base.fontFamily.body}",
-        "$description": "Form labels for fields such as TextField and Slider."
+      "labelSmall": {
+        "$value": "{semantic.fontWeight.medium} {base.fontSize.1}/{base.lineHeight.1} {base.fontFamily.body}",
+        "$description": "Small UI label: small Buttons, small StatusLabel, CategoryLabel and Tag, TabBar counts, xs Avatar initials (decision 0062)."
+      },
+      "labelMedium": {
+        "$value": "{semantic.fontWeight.medium} {base.fontSize.2}/{base.lineHeight.3} {base.fontFamily.body}",
+        "$description": "Medium UI label: medium Buttons, TabBar tabs, field labels, medium StatusLabel, CategoryLabel and Tag, SidebarNav items, sm Avatar initials (decision 0062)."
+      },
+      "labelLarge": {
+        "$value": "{semantic.fontWeight.medium} {base.fontSize.3}/{base.lineHeight.4} {base.fontFamily.body}",
+        "$description": "Large UI label: large Buttons, Alert titles, the WorkspaceSwitcher, md Avatar initials (decision 0062)."
+      },
+      "code": {
+        "$value": "{semantic.fontWeight.regular} {base.fontSize.1}/{base.lineHeight.3} {semantic.fontFamily.monospace}",
+        "$description": "Code: CodeBlock and inline code (decision 0062)."
       }
     },
     "motion": {

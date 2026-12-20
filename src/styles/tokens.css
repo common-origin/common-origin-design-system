@@ -668,7 +668,6 @@
   --co-component-button-primary-background-color: var(--co-semantic-color-fill-emphasis); /** Primary Button fill at rest. */
   --co-component-button-primary-text-color: var(--co-semantic-color-text-inverse); /** Text and icon colour on the primary Button. */
   --co-component-button-primary-border-radius: var(--co-semantic-radius-md); /** Corner radius of every Button (visual language: Button uses md). */
-  --co-component-button-primary-font: var(--co-semantic-font-weight-medium) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Button label typography, the same as sizes.large.font. */
   --co-component-button-hover-background-color: color-mix(in srgb, var(--co-semantic-color-fill-emphasis), var(--co-semantic-color-text-inverse) calc(var(--co-semantic-opacity-state-hover) * 100%)); /** Primary Button fill on hover. */
   --co-component-button-active-background-color: color-mix(in srgb, var(--co-semantic-color-fill-emphasis), var(--co-semantic-color-text-inverse) calc(var(--co-semantic-opacity-state-pressed) * 100%)); /** Primary Button fill while pressed. */
   --co-component-button-focus-outline: var(--co-semantic-border-focus); /** Focus ring on every Button. */
@@ -690,9 +689,6 @@
   --co-component-button-variants-accent-disabled-text-color: var(--co-semantic-color-text-disabled); /** Disabled accent Button text and icon colour. */
   --co-component-button-variants-danger-disabled-background-color: var(--co-semantic-color-fill-disabled); /** Disabled danger Button fill. */
   --co-component-button-variants-danger-disabled-text-color: var(--co-semantic-color-text-disabled); /** Disabled danger Button text and icon colour. */
-  --co-component-button-sizes-small-font-weight: var(--co-semantic-font-weight-medium); /** Weight of small Button text, set after the font: medium, as the other sizes. */
-  --co-component-button-sizes-medium-font: var(--co-semantic-font-weight-medium) var(--co-semantic-font-size-sm)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Medium Button label typography. */
-  --co-component-button-sizes-large-font: var(--co-semantic-font-weight-medium) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Large Button label typography. */
   --co-component-chip-close-button-size: var(--co-semantic-size-500); /** Width and height of a chip's close button, which fits inside the chip with room around it. */
   --co-component-chip-default-background-color: var(--co-semantic-color-fill-muted); /** Default chip fill at rest. */
   --co-component-chip-default-text-color: var(--co-semantic-color-text-default); /** Default chip text and icon colour. */
@@ -733,14 +729,11 @@
   --co-component-badge-dot-size: var(--co-semantic-size-200); /** Width and height of the dot Badge indicator on a button, tab or icon. */
   --co-component-badge-count-min-width: var(--co-semantic-size-400); /** Minimum width of the count Badge, so a single digit sits in a circle. */
   --co-component-badge-count-height: var(--co-semantic-size-400); /** Height of the count Badge indicator on a button, tab or icon. */
-  --co-component-badge-count-line-height: var(--co-semantic-line-height-none); /** Line height of the count text, so the digits centre in the indicator. */
   --co-component-badge-ring-width: var(--co-semantic-border-width-thick); /** Ring that separates a Badge indicator from the element it sits on. */
   --co-component-badge-border-radius: var(--co-semantic-radius-full); /** Badge indicators are always fully circular. */
-  --co-component-badge-label-font-weight: var(--co-semantic-font-weight-medium); /** Text weight for the badge-like label family: StatusLabel, CategoryLabel and Tag (decision 0014). Declare it after the typography shorthand, which would otherwise reset it. */
   --co-component-field-label-color: var(--co-semantic-color-text-default); /** Field label colour. */
   --co-component-field-label-color-disabled: var(--co-semantic-color-text-disabled); /** Field label colour when the field is disabled. */
   --co-component-field-required-indicator-color: var(--co-semantic-color-text-danger); /** Colour of the required-field asterisk. */
-  --co-component-field-required-indicator-font-weight: var(--co-semantic-font-weight-bold); /** Weight of the required-field asterisk. */
   --co-component-field-helper-text-color: var(--co-semantic-color-text-muted); /** Helper text colour. */
   --co-component-field-helper-text-color-error: var(--co-semantic-color-text-danger); /** Helper text colour when it describes an error. */
   --co-component-alert-severity-error-background: var(--co-semantic-color-fill-danger-muted); /** Error alert background, in both appearances. */
@@ -759,27 +752,11 @@
   --co-component-alert-appearance-borderless-border-color-warning: var(--co-semantic-color-border-none); /** Borderless warning alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
   --co-component-alert-appearance-borderless-border-color-info: var(--co-semantic-color-border-none); /** Borderless info alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
   --co-component-alert-appearance-borderless-border-color-success: var(--co-semantic-color-border-none); /** Borderless success alert: no visible border, keeping its width so both appearances take the same space (decision 0019). */
-  --co-component-alert-title-line-height: var(--co-semantic-line-height-tight); /** Alert titles use a tighter line height than h6. */
-  --co-component-alert-message-line-height: var(--co-semantic-line-height-tight); /** Alert messages use a tighter line height than body. */
-  --co-component-tab-bar-badge-font-weight: var(--co-semantic-font-weight-bold); /** Tab count badges are bold, heavier than caption. */
   --co-component-tab-bar-badge-size: var(--co-semantic-size-500); /** Height and minimum width of a tab's count badge in TabBar. */
   --co-component-tab-bar-scrollbar-height: var(--co-semantic-size-100); /** Height of the horizontal scrollbar TabBar shows when its tabs overflow. */
-  --co-component-search-field-section-header-letter-spacing: var(--co-semantic-letter-spacing-wide); /** Tracking for the uppercase section header. */
-  --co-component-avatar-initials-font-family: var(--co-semantic-font-family-body); /** Initials font. */
-  --co-component-avatar-initials-font-weight: var(--co-semantic-font-weight-medium); /** Initials weight. */
-  --co-component-avatar-initials-line-height: var(--co-semantic-line-height-none); /** Initials sit on a single line equal to their size. */
-  --co-component-avatar-initials-font-size-xs: var(--co-semantic-font-size-xs); /** Initials in an xs avatar. */
-  --co-component-avatar-initials-font-size-sm: var(--co-semantic-font-size-sm); /** Initials in an sm avatar. */
-  --co-component-avatar-initials-font-size-md: var(--co-semantic-font-size-md); /** Initials in an md avatar. */
-  --co-component-avatar-initials-font-size-lg: var(--co-semantic-font-size-lg); /** Initials in an lg avatar. */
-  --co-component-avatar-initials-font-size-xl: var(--co-semantic-font-size-xl); /** Initials in an xl avatar. */
-  --co-component-code-block-font-family: var(--co-semantic-font-family-monospace); /** Code font. */
-  --co-component-code-block-font-size: var(--co-semantic-font-size-xs); /** Code text size. */
-  --co-component-code-block-line-height: var(--co-semantic-line-height-tight); /** Code line height. */
   --co-component-sidebar-nav-width-narrow: var(--co-semantic-size-5600); /** Width of an expanded SidebarNav with width="narrow": short labels. */
   --co-component-sidebar-nav-width-default: var(--co-semantic-size-6400); /** Width of an expanded SidebarNav with the default width: labels with a trailing count. */
   --co-component-sidebar-nav-width-wide: var(--co-semantic-size-7500); /** Width of an expanded SidebarNav with width="wide": long titles, such as chat history. */
-  --co-component-sidebar-nav-switcher-typography: var(--co-semantic-font-weight-semibold) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
   --co-component-slider-thumb-shadow-default: var(--co-semantic-elevation-raised); /** Slider thumb at rest. */
   --co-component-slider-thumb-shadow-hover: var(--co-semantic-elevation-sticky); /** Slider thumb on hover: one step deeper. */
   --co-component-slider-thumb-shadow-active: var(--co-semantic-elevation-floating); /** Slider thumb while dragging: deepest. */
@@ -828,7 +805,10 @@
   --co-semantic-typography-small: var(--co-semantic-font-weight-regular) var(--co-base-font-size-2)/var(--co-base-line-height-3) var(--co-base-font-family-body); /** Small text: secondary copy and compact controls. */
   --co-semantic-typography-overline: var(--co-semantic-font-weight-bold) var(--co-base-font-size-1)/var(--co-base-line-height-1) var(--co-base-font-family-body); /** A short uppercase label above a heading. */
   --co-semantic-typography-caption: var(--co-semantic-font-weight-regular) var(--co-base-font-size-1)/var(--co-base-line-height-1) var(--co-base-font-family-body); /** Captions: helper text, metadata and image captions. */
-  --co-semantic-typography-label: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-2)/var(--co-base-line-height-3) var(--co-base-font-family-body); /** Form labels for fields such as TextField and Slider. */
+  --co-semantic-typography-label-small: var(--co-semantic-font-weight-medium) var(--co-base-font-size-1)/var(--co-base-line-height-1) var(--co-base-font-family-body); /** Small UI label: small Buttons, small StatusLabel, CategoryLabel and Tag, TabBar counts, xs Avatar initials (decision 0062). */
+  --co-semantic-typography-label-medium: var(--co-semantic-font-weight-medium) var(--co-base-font-size-2)/var(--co-base-line-height-3) var(--co-base-font-family-body); /** Medium UI label: medium Buttons, TabBar tabs, field labels, medium StatusLabel, CategoryLabel and Tag, SidebarNav items, sm Avatar initials (decision 0062). */
+  --co-semantic-typography-label-large: var(--co-semantic-font-weight-medium) var(--co-base-font-size-3)/var(--co-base-line-height-4) var(--co-base-font-family-body); /** Large UI label: large Buttons, Alert titles, the WorkspaceSwitcher, md Avatar initials (decision 0062). */
+  --co-semantic-typography-code: var(--co-semantic-font-weight-regular) var(--co-base-font-size-1)/var(--co-base-line-height-3) var(--co-semantic-font-family-monospace); /** Code: CodeBlock and inline code (decision 0062). */
   --co-semantic-surface-base: var(--co-base-color-surface-page); /** The page: the off-white background everything else sits on (decision 0006). */
   --co-semantic-surface-raised: var(--co-base-color-surface-raised); /** Content raised off the page: cards, inputs, code blocks. Floating layers use surface.overlay. */
   --co-semantic-surface-overlay: var(--co-base-color-surface-overlay); /** Floating layers above raised content: Menu, the Dropdown and SearchField lists, ActionSheet, Modal and Sheet (issue 356). White in light, the same as raised; in the dark theme one step lighter than raised, because shadows barely show on a dark page. */
@@ -837,7 +817,6 @@
   --co-component-button-variants-accent-text-color: var(--co-semantic-color-text-on-fill); /** Text and icon colour on the accent Button. */
   --co-component-button-variants-danger-background-color: var(--co-semantic-color-fill-danger); /** Danger Button fill at rest, for destructive actions. */
   --co-component-button-variants-danger-text-color: var(--co-semantic-color-text-on-fill); /** Text and icon colour on the danger Button. */
-  --co-component-button-sizes-small-font: var(--co-semantic-typography-caption); /** Small Button text: the caption style, with button.sizes.small.fontWeight after it. */
   --co-component-chip-default-font: var(--co-semantic-typography-body); /** Chip label typography, the same as sizes.large.font. */
   --co-component-chip-variants-subtle-background-color: var(--co-semantic-surface-raised); /** Subtle chip fill at rest. */
   --co-component-chip-variants-subtle-hover-background-color: var(--co-semantic-surface-base); /** Subtle chip fill on hover, when it's clickable. */
@@ -845,15 +824,14 @@
   --co-component-chip-sizes-medium-font: var(--co-semantic-typography-small); /** Chip label typography. Every chip uses it: chips have one size (decision 0035). */
   --co-component-input-default-background-color: var(--co-semantic-surface-raised); /** Text input fill: TextField, PasswordField, NumberInput, Dropdown, SearchField, and the Checkbox box. */
   --co-component-input-default-font: var(--co-semantic-typography-body); /** Text input value typography. */
-  --co-component-badge-label-typography-small: var(--co-semantic-typography-caption); /** Typography for small labels in the badge-like family (StatusLabel small, CategoryLabel medium, Tag). Combine with label.fontWeight. */
-  --co-component-badge-label-typography-medium: var(--co-semantic-typography-small); /** Typography for medium labels in the badge-like family (StatusLabel medium, CategoryLabel large). Combine with label.fontWeight. */
-  --co-component-field-label-typography: var(--co-semantic-typography-label); /** Field label text. */
+  --co-component-badge-label-typography-small: var(--co-semantic-typography-label-small); /** Text of small labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062). */
+  --co-component-badge-label-typography-medium: var(--co-semantic-typography-label-medium); /** Text of medium labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062). */
+  --co-component-field-label-typography: var(--co-semantic-typography-label-medium); /** Field label text (decision 0062). */
   --co-component-field-helper-text-typography: var(--co-semantic-typography-caption); /** Helper and error text under a field (TextField, PasswordField, NumberInput, Dropdown, Checkbox). One step below the label. */
-  --co-component-alert-title-typography: var(--co-semantic-typography-h6); /** Alert title style (h6), adjusted by title.lineHeight. */
-  --co-component-alert-message-typography: var(--co-semantic-typography-body); /** Alert message style (body), adjusted by message.lineHeight. */
-  --co-component-tab-bar-badge-typography: var(--co-semantic-typography-caption); /** Tab count badge text. */
-  --co-component-search-field-section-header-typography: var(--co-semantic-typography-caption); /** Suggestion-list section header text (shown uppercase). */
-  --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-body); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
+  --co-component-alert-title-typography: var(--co-semantic-typography-label-large); /** Alert title text (decision 0062). */
+  --co-component-alert-message-typography: var(--co-semantic-typography-small); /** Alert message text (decision 0062). */
+  --co-component-tab-bar-badge-typography: var(--co-semantic-typography-label-small); /** Tab count text (decision 0062). */
+  --co-component-search-field-section-header-typography: var(--co-semantic-typography-overline); /** Suggestion-list section header text: the overline style, uppercase with wide tracking (decision 0062). */
   --co-component-slider-thumb-background: var(--co-semantic-surface-raised); /** Fill of the Slider thumb: the raised surface, white. */
   --co-semantic-color-fill-accent-hover: color-mix(in srgb, var(--co-semantic-color-fill-accent), var(--co-semantic-color-text-on-fill) calc(var(--co-semantic-opacity-state-hover) * 100%)); /** Blue fill of a hovered accent control: fill.accent with text.on-fill mixed in at opacity.state.hover (decision 0048). */
   --co-semantic-color-fill-accent-pressed: color-mix(in srgb, var(--co-semantic-color-fill-accent), var(--co-semantic-color-text-on-fill) calc(var(--co-semantic-opacity-state-pressed) * 100%)); /** Blue fill of a pressed accent control: fill.accent with text.on-fill mixed in at opacity.state.pressed (decision 0048). */
@@ -876,8 +854,6 @@
   --co-semantic-space-inset-lg: var(--co-base-dimension-4);
   --co-semantic-space-inset-xl: var(--co-base-dimension-5);
   --co-semantic-space-inset-2xl: var(--co-base-dimension-6);
-  --co-component-sidebar-nav-switcher-typography: var(--co-semantic-font-weight-semibold) var(--co-semantic-font-size-md)/var(--co-semantic-line-height-normal) var(--co-semantic-font-family-body);
-  --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-body);
 }
 
 [data-co-density="compact"] {
@@ -889,8 +865,6 @@
   --co-semantic-space-inset-lg: var(--co-base-dimension-3); /** Large padding inside a component: button and input sides, card insides. */
   --co-semantic-space-inset-xl: var(--co-base-dimension-4); /** Generous padding inside a component, such as a prominent call to action. */
   --co-semantic-space-inset-2xl: var(--co-base-dimension-5); /** Largest padding inside a component: large cards, spacious form sections. */
-  --co-component-sidebar-nav-item-typography: var(--co-semantic-typography-small); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060). */
-  --co-component-sidebar-nav-switcher-typography: var(--co-semantic-typography-label); /** Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060). */
 }
 
 /* Mode: theme (decision 0032). Light or dark colour for a region, set with data-co-theme on any element (decision 0054). Changes colour and shadow only. Each ramp step keeps its job, so the dark context is generated base values only (scripts/generate-palette.mjs): semantic tokens read the same paths in both themes (decision 0056). A product that doesn't set it stays light: tokens.css never follows prefers-color-scheme by itself (#358). */

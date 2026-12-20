@@ -39,9 +39,9 @@ describe('Alert', () => {
       expect(screen.getByText('Alert Title')).toBeInTheDocument()
     })
 
-    it('renders the title at the semibold weight', () => {
+    it('renders the title in labelLarge, at medium weight (0062)', () => {
       renderAlert({ title: 'Alert Title' })
-      expect(effectiveFontWeight(screen.getByText('Alert Title'))).toBe(tokens.semantic.fontWeight.semibold)
+      expect(effectiveFontWeight(screen.getByText('Alert Title'))).toBe(tokens.semantic.fontWeight.medium)
     })
 
     it('renders both title and message', () => {
@@ -305,14 +305,14 @@ describe('Alert', () => {
       it('lines up with the title when there is one', () => {
         renderAlert({ dismissible: true, title: 'Title', 'data-testid': 'a' })
         const slot = window.getComputedStyle(slotOf('a-dismiss'))
-        expect(slot.height).toBe(tokens.component.alert.title.lineHeight)
+        expect(slot.height).toBe(tokens.semantic.lineHeight.normal)
         expect(slot.alignItems).toBe('center')
       })
 
       it('lines up with the message when there is no title', () => {
         renderAlert({ dismissible: true, 'data-testid': 'a' })
         expect(window.getComputedStyle(slotOf('a-dismiss')).height).toBe(
-          tokens.component.alert.message.lineHeight
+          tokens.semantic.lineHeight.tight
         )
       })
 

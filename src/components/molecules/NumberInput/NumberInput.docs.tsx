@@ -123,7 +123,6 @@ export const numberInputDocs: ComponentDocumentation = {
     'component.field.label.colorDisabled',
     'semantic.space.100',
     'component.field.requiredIndicator.color',
-    'component.field.requiredIndicator.fontWeight',
     'component.field.helperText.typography',
     'component.field.helperText.color',
     'component.field.helperText.colorError',
@@ -150,7 +149,7 @@ export const numberInputDocs: ComponentDocumentation = {
     'component.input.disabled.borderColor',
     
     // Typography & spacing
-    'semantic.typography.label',
+    'semantic.typography.labelMedium',
     'semantic.color.text.default',
     'semantic.color.text.muted',
     'semantic.color.text.danger',
@@ -321,7 +320,7 @@ export const numberInputDocs: ComponentDocumentation = {
       {
         name: 'Label',
         description: 'Optional label text with required indicator if needed. Uses semantic typography token.',
-        tokens: ['component.field.label.typography', 'component.field.label.color', 'component.field.label.colorDisabled', 'semantic.space.100', 'component.field.requiredIndicator.color', 'component.field.requiredIndicator.fontWeight'],
+        tokens: ['component.field.label.typography', 'component.field.label.color', 'component.field.label.colorDisabled', 'semantic.space.100', 'component.field.requiredIndicator.color'],
       },
       {
         name: 'Input Field',

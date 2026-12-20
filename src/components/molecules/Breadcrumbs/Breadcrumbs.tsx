@@ -33,7 +33,6 @@ const BreadcrumbNavStyled = styled.nav`
 `
 
 const BreadcrumbStyled = styled.li`
-  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   gap: ${tokens.semantic.space[200]};

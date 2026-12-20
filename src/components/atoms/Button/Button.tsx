@@ -2,7 +2,7 @@ import React from 'react'
 import styled from 'styled-components'
 import tokens from '@/lib/cssTokens'
 import { Icon, type IconName } from '../Icon'
-import { forcedColorsEdge } from '../../../lib/styleUtils'
+import { forcedColorsEdge, textStyle } from '../../../lib/styleUtils'
 
 const { component: { button }, semantic } = tokens
 // Height comes from size.control as a minimum and the content is centred, so there is no
@@ -158,13 +158,12 @@ const getVariantStyles = ({ $variant }: StyledButtonProps) => {
   `
 }
 
-// Dynamic size styles: font from component tokens, height from size.control (decision 0034)
+// Dynamic size styles: text from the label family (decision 0062), height from size.control (decision 0034)
 const getSizeStyles = ({ $size }: StyledButtonProps) => {
   switch ($size) {
     case 'small':
       return `
-        font: ${button.sizes.small.font};
-        font-weight: ${button.sizes.small.fontWeight};
+        ${textStyle('labelSmall')}
         min-height: ${control.sm};
         padding: 0 ${inset.md};
         /* The smaller icon sits closer to its label than on medium and large */
@@ -172,14 +171,14 @@ const getSizeStyles = ({ $size }: StyledButtonProps) => {
       `
     case 'medium':
       return `
-        font: ${button.sizes.medium.font};
+        ${textStyle('labelMedium')}
         min-height: ${control.md};
         padding: 0 ${inset.lg};
       `
     case 'large':
     default:
       return `
-        font: ${button.sizes.large.font};
+        ${textStyle('labelLarge')}
         min-height: ${control.lg};
         padding: 0 ${inset.lg};
       `

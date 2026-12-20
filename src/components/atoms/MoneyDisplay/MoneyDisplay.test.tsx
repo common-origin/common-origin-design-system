@@ -133,28 +133,6 @@ describe('MoneyDisplay', () => {
     })
   })
 
-  describe('Weight Variants', () => {
-    it('renders with regular weight', () => {
-      renderComponent({ weight: 'regular' })
-      expect(screen.getByText(/100\.50/)).toBeInTheDocument()
-    })
-
-    it('renders with medium weight', () => {
-      renderComponent({ weight: 'medium' })
-      expect(screen.getByText(/100\.50/)).toBeInTheDocument()
-    })
-
-    it('renders with bold weight', () => {
-      renderComponent({ weight: 'bold' })
-      expect(screen.getByText(/100\.50/)).toBeInTheDocument()
-    })
-
-    it.each(['regular', 'medium', 'bold'] as const)('maps the %s weight to its font-weight token', (weight) => {
-      const { container } = renderComponent({ weight })
-      expect(container.firstChild).toHaveStyle({ fontWeight: tokens.semantic.fontWeight[weight] })
-    })
-  })
-
   describe('Alignment', () => {
     it('aligns left by default', () => {
       renderComponent()

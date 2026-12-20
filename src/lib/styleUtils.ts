@@ -169,3 +169,28 @@ const rowForcedColors = ({
     ${disabled ? '' : `&:hover {\n      ${hover}\n    }`}
   }`
 }
+
+// Text styles are atoms (decision 0062): a component writes a style with textStyle() and never
+// changes its weight, size, line height, tracking or case. A style's font comes from its token;
+// its tracking and case live here until composite typography tokens carry them (decision 0017).
+// Every style sets both, so a style never inherits capitals or tracking from its parent.
+export type TextStyleName = Exclude<keyof typeof tokens.semantic.typography, '$type'>
+
+const { typography, letterSpacing } = tokens.semantic
+
+const trackingOf: Partial<Record<TextStyleName, string>> = {
+  display: letterSpacing.tighter,
+  h1: letterSpacing.tighter,
+  h2: letterSpacing.tight,
+  h3: letterSpacing.tight,
+  h4: letterSpacing.tight,
+  overline: letterSpacing.wide,
+}
+
+const uppercase: ReadonlySet<TextStyleName> = new Set<TextStyleName>(['overline'])
+
+export const textStyle = (name: TextStyleName) => `
+  font: ${typography[name]};
+  letter-spacing: ${trackingOf[name] ?? letterSpacing.normal};
+  text-transform: ${uppercase.has(name) ? 'uppercase' : 'none'};
+`

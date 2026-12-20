@@ -124,7 +124,6 @@ export const searchFieldDocs: ComponentDocumentation = {
     'semantic.typography.body',
     'semantic.typography.caption',
     'component.searchField.sectionHeader.typography',
-    'component.searchField.sectionHeader.letterSpacing',
     'semantic.typography.small',
     'semantic.elevation.floating',
     // Motion
@@ -466,7 +465,6 @@ useEffect(() => {
         tokens: [
           'semantic.color.text.muted',
           'component.searchField.sectionHeader.typography',
-          'component.searchField.sectionHeader.letterSpacing'
         ]
       }
     ]

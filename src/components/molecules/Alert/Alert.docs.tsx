@@ -120,9 +120,9 @@ export const alertDocs: ComponentDocumentation = {
 
     // Typography
     'component.alert.title.typography',
-    'component.alert.title.lineHeight',
+    'semantic.lineHeight.normal',
     'component.alert.message.typography',
-    'component.alert.message.lineHeight',
+    'semantic.lineHeight.tight',
 
     // Dismiss button: its glyph sits on the padding edge
     'semantic.size.control.sm',
@@ -556,12 +556,12 @@ export const alertDocs: ComponentDocumentation = {
       {
         name: 'Content',
         description:
-          'Flexible content area with optional title, required message and optional action, in that order. Title uses h6 typography (semibold) with a tighter line height. Message uses body typography. Grows to fill available space.',
+          'Flexible content area with optional title, required message and optional action, in that order. The title is labelLarge and the message small, used unchanged (decision 0062). Grows to fill available space.',
         tokens: [
           'component.alert.title.typography',
-                'component.alert.title.lineHeight',
+                'semantic.lineHeight.normal',
           'component.alert.message.typography',
-          'component.alert.message.lineHeight',
+          'semantic.lineHeight.tight',
           'semantic.space.100'
         ]
       },
@@ -580,8 +580,8 @@ export const alertDocs: ComponentDocumentation = {
         description:
           'IconButton with "close" icon, small size, naked variant, last in the row. Its centre lines up with the first line of content: the title, or the message when there is no title (decision 0019). It sits in the row, in a slot as tall as that line, so text never runs under it. The action is below the content, so the two never share a row (decision 0021). Its glyph sits on the padding edge, mirroring the severity icon. Removes alert from DOM when clicked. Has aria-label="Dismiss alert" for accessibility.',
         tokens: [
-          'component.alert.title.lineHeight',
-          'component.alert.message.lineHeight',
+          'semantic.lineHeight.normal',
+          'semantic.lineHeight.tight',
           'semantic.size.control.sm',
           'semantic.size.icon.sm'
         ]

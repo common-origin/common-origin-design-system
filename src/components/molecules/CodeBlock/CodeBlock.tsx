@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import styled from 'styled-components'
 import { Button } from '../../atoms/Button'
 import tokens from '@/lib/cssTokens'
-import { reducedMotion, visuallyHidden } from '../../../lib/styleUtils'
+import { reducedMotion, textStyle, visuallyHidden } from '../../../lib/styleUtils'
 
 const { semantic: { color, border, motion } } = tokens
 
@@ -34,9 +34,7 @@ const StyledCodeBlock = styled.pre<StyledCodeBlockProps>`
   border: ${border.default};
   border-radius: ${tokens.semantic.radius.sm};
   padding: ${tokens.semantic.space[300]};
-  font-family: ${tokens.component.codeBlock.fontFamily};
-  font-size: ${tokens.component.codeBlock.fontSize};
-  line-height: ${tokens.component.codeBlock.lineHeight};
+  ${textStyle('code')}
   color: ${color.text.default};
   overflow-x: auto;
   overflow-y: ${({ $isExpanded, $needsExpansion }) => 

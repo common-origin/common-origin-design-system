@@ -226,7 +226,6 @@ export const checkboxDocs: ComponentDocumentation = {
 
     // Semantic tokens: the checked and indeterminate box
     'semantic.color.fill.inverse',
-    'semantic.color.fill.inverse',
     'semantic.color.text.inverse',
     'semantic.color.text.danger',
     'semantic.color.text.muted',
@@ -293,7 +292,6 @@ export const checkboxDocs: ComponentDocumentation = {
           'component.input.default.borderColor',
           'component.checkbox.box.borderRadius',
           'component.input.default.borderWidth',
-          'semantic.color.fill.inverse',
           'semantic.color.fill.inverse',
           'semantic.color.text.inverse',
         ],

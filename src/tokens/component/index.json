@@ -16,11 +16,6 @@
           "$value": "{semantic.radius.md}",
           "$type": "dimension",
           "$description": "Corner radius of every Button (visual language: Button uses md)."
-        },
-        "font": {
-          "$value": "{semantic.fontWeight.medium} {semantic.fontSize.md}/{semantic.lineHeight.normal} {semantic.fontFamily.body}",
-          "$type": "typography",
-          "$description": "Button label typography, the same as sizes.large.font."
         }
       },
       "hover": {
@@ -183,34 +178,6 @@
               "$value": "{semantic.color.text.disabled}",
               "$description": "Disabled danger Button text and icon colour."
             }
-          }
-        }
-      },
-      "sizes": {
-        "small": {
-          "font": {
-            "$value": "{semantic.typography.caption}",
-            "$type": "typography",
-            "$description": "Small Button text: the caption style, with button.sizes.small.fontWeight after it."
-          },
-          "fontWeight": {
-            "$value": "{semantic.fontWeight.medium}",
-            "$type": "fontWeight",
-            "$description": "Weight of small Button text, set after the font: medium, as the other sizes."
-          }
-        },
-        "medium": {
-          "font": {
-            "$value": "{semantic.fontWeight.medium} {semantic.fontSize.sm}/{semantic.lineHeight.normal} {semantic.fontFamily.body}",
-            "$type": "typography",
-            "$description": "Medium Button label typography."
-          }
-        },
-        "large": {
-          "font": {
-            "$value": "{semantic.fontWeight.medium} {semantic.fontSize.md}/{semantic.lineHeight.normal} {semantic.fontFamily.body}",
-            "$type": "typography",
-            "$description": "Large Button label typography."
           }
         }
       }
@@ -515,11 +482,6 @@
         "height": {
           "$value": "{semantic.size.400}",
           "$description": "Height of the count Badge indicator on a button, tab or icon."
-        },
-        "lineHeight": {
-          "$type": "number",
-          "$value": "{semantic.lineHeight.none}",
-          "$description": "Line height of the count text, so the digits centre in the indicator."
         }
       },
       "ring": {
@@ -535,20 +497,15 @@
         "$description": "Badge indicators are always fully circular."
       },
       "label": {
-        "fontWeight": {
-          "$value": "{semantic.fontWeight.medium}",
-          "$type": "fontWeight",
-          "$description": "Text weight for the badge-like label family: StatusLabel, CategoryLabel and Tag (decision 0014). Declare it after the typography shorthand, which would otherwise reset it."
-        },
         "typography": {
           "$type": "typography",
           "small": {
-            "$value": "{semantic.typography.caption}",
-            "$description": "Typography for small labels in the badge-like family (StatusLabel small, CategoryLabel medium, Tag). Combine with label.fontWeight."
+            "$value": "{semantic.typography.labelSmall}",
+            "$description": "Text of small labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062)."
           },
           "medium": {
-            "$value": "{semantic.typography.small}",
-            "$description": "Typography for medium labels in the badge-like family (StatusLabel medium, CategoryLabel large). Combine with label.fontWeight."
+            "$value": "{semantic.typography.labelMedium}",
+            "$description": "Text of medium labels in the badge-like family: StatusLabel, CategoryLabel and Tag (decision 0062)."
           }
         }
       }
@@ -556,9 +513,9 @@
     "field": {
       "label": {
         "typography": {
-          "$value": "{semantic.typography.label}",
+          "$value": "{semantic.typography.labelMedium}",
           "$type": "typography",
-          "$description": "Field label text."
+          "$description": "Field label text (decision 0062)."
         },
         "color": {
           "$value": "{semantic.color.text.default}",
@@ -576,11 +533,6 @@
           "$value": "{semantic.color.text.danger}",
           "$type": "color",
           "$description": "Colour of the required-field asterisk."
-        },
-        "fontWeight": {
-          "$value": "{semantic.fontWeight.bold}",
-          "$type": "fontWeight",
-          "$description": "Weight of the required-field asterisk."
         }
       },
       "helperText": {
@@ -690,40 +642,25 @@
       },
       "title": {
         "typography": {
-          "$value": "{semantic.typography.h6}",
+          "$value": "{semantic.typography.labelLarge}",
           "$type": "typography",
-          "$description": "Alert title style (h6), adjusted by title.lineHeight."
-        },
-        "lineHeight": {
-          "$value": "{semantic.lineHeight.tight}",
-          "$type": "dimension",
-          "$description": "Alert titles use a tighter line height than h6."
+          "$description": "Alert title text (decision 0062)."
         }
       },
       "message": {
         "typography": {
-          "$value": "{semantic.typography.body}",
+          "$value": "{semantic.typography.small}",
           "$type": "typography",
-          "$description": "Alert message style (body), adjusted by message.lineHeight."
-        },
-        "lineHeight": {
-          "$value": "{semantic.lineHeight.tight}",
-          "$type": "dimension",
-          "$description": "Alert messages use a tighter line height than body."
+          "$description": "Alert message text (decision 0062)."
         }
       }
     },
     "tabBar": {
       "badge": {
         "typography": {
-          "$value": "{semantic.typography.caption}",
+          "$value": "{semantic.typography.labelSmall}",
           "$type": "typography",
-          "$description": "Tab count badge text."
-        },
-        "fontWeight": {
-          "$value": "{semantic.fontWeight.bold}",
-          "$type": "fontWeight",
-          "$description": "Tab count badges are bold, heavier than caption."
+          "$description": "Tab count text (decision 0062)."
         },
         "size": {
           "$value": "{semantic.size.500}",
@@ -742,74 +679,10 @@
     "searchField": {
       "sectionHeader": {
         "typography": {
-          "$value": "{semantic.typography.caption}",
+          "$value": "{semantic.typography.overline}",
           "$type": "typography",
-          "$description": "Suggestion-list section header text (shown uppercase)."
-        },
-        "letterSpacing": {
-          "$value": "{semantic.letterSpacing.wide}",
-          "$type": "dimension",
-          "$description": "Tracking for the uppercase section header."
+          "$description": "Suggestion-list section header text: the overline style, uppercase with wide tracking (decision 0062)."
         }
-      }
-    },
-    "avatar": {
-      "initials": {
-        "fontFamily": {
-          "$value": "{semantic.fontFamily.body}",
-          "$type": "fontFamily",
-          "$description": "Initials font."
-        },
-        "fontWeight": {
-          "$value": "{semantic.fontWeight.medium}",
-          "$type": "fontWeight",
-          "$description": "Initials weight."
-        },
-        "lineHeight": {
-          "$type": "number",
-          "$value": "{semantic.lineHeight.none}",
-          "$description": "Initials sit on a single line equal to their size."
-        },
-        "fontSize": {
-          "$type": "dimension",
-          "xs": {
-            "$value": "{semantic.fontSize.xs}",
-            "$description": "Initials in an xs avatar."
-          },
-          "sm": {
-            "$value": "{semantic.fontSize.sm}",
-            "$description": "Initials in an sm avatar."
-          },
-          "md": {
-            "$value": "{semantic.fontSize.md}",
-            "$description": "Initials in an md avatar."
-          },
-          "lg": {
-            "$value": "{semantic.fontSize.lg}",
-            "$description": "Initials in an lg avatar."
-          },
-          "xl": {
-            "$value": "{semantic.fontSize.xl}",
-            "$description": "Initials in an xl avatar."
-          }
-        }
-      }
-    },
-    "codeBlock": {
-      "fontFamily": {
-        "$value": "{semantic.fontFamily.monospace}",
-        "$type": "fontFamily",
-        "$description": "Code font."
-      },
-      "fontSize": {
-        "$value": "{semantic.fontSize.xs}",
-        "$type": "dimension",
-        "$description": "Code text size."
-      },
-      "lineHeight": {
-        "$value": "{semantic.lineHeight.tight}",
-        "$type": "dimension",
-        "$description": "Code line height."
       }
     },
     "sidebarNav": {
@@ -826,20 +699,6 @@
         "wide": {
           "$value": "{semantic.size.7500}",
           "$description": "Width of an expanded SidebarNav with width=\"wide\": long titles, such as chat history."
-        }
-      },
-      "item": {
-        "typography": {
-          "$value": "{semantic.typography.body}",
-          "$type": "typography",
-          "$description": "Interim (issue 396), replaced by a semantic text style that follows density (issue 401): a SidebarNav item's label. Body text, and small text in compact, where density overrides it (decision 0060)."
-        }
-      },
-      "switcher": {
-        "typography": {
-          "$value": "{semantic.fontWeight.semibold} {semantic.fontSize.md}/{semantic.lineHeight.normal} {semantic.fontFamily.body}",
-          "$type": "typography",
-          "$description": "Interim (issue 396), replaced by a semantic text style that follows density (issue 401): the WorkspaceSwitcher's name in a SidebarNav. Semibold at the item label's size: body size, and the label style in compact, where density overrides it (decision 0060)."
         }
       }
     },

@@ -93,8 +93,8 @@ A surface pairs with an `elevation` token. `sunken` and `overlay` surfaces join 
 
 ## Typography
 
-- **`typography.*`** is complete text styles: `display`, `h1`–`h6`, `subtitle`, `body`, `small`, `overline`, `caption` and `label`. Use a style wherever one fits. Heading levels follow the page outline, not the size wanted.
-- **The parts** (`fontFamily`, `fontSize`, `lineHeight`, `letterSpacing` and `fontWeight`) are small named scales holding only the steps components use. They're for a component that departs from a style, such as Alert's title, which combines `h6` with `lineHeight.tight` through component tokens ([decision 0014](../foundation/decisions/0014-token-tiers.md)).
+- **`typography.*`** is complete text styles: `display`, `h1`–`h6`, `subtitle`, `body`, `small`, `overline` and `caption`; the label family `labelSmall`, `labelMedium` and `labelLarge` (all medium weight) for short text on controls and indicators; and `code`. Components use a style unchanged, and write it with `textStyle()`, which adds the style's tracking and case: headings are tracked tighter as they grow, and `overline` is the one uppercase style ([decision 0062](../foundation/decisions/0062-text-styles-are-atoms.md)). Use a style wherever one fits. Heading levels follow the page outline, not the size wanted.
+- **The parts** (`fontFamily`, `fontSize`, `lineHeight`, `letterSpacing` and `fontWeight`) are small named scales holding only the steps components use. They build the styles, and `textStyle()` reads `letterSpacing` for each style's tracking. A component never combines a style with a part: a new text job is a new style, with the owner's sign-off ([decision 0062](../foundation/decisions/0062-text-styles-are-atoms.md)).
 - Hierarchy comes from weight and scale, not colour.
 
 ## Motion
