@@ -16,7 +16,6 @@ const COLLAPSE_MS = parseInt(tokenValues.semantic.motion.duration.moderate, 10)
 
 const { semantic } = tokens
 const { space, color, motion, size, border, typography } = semantic
-// The items' icon-to-label gap, an interim token that follows density (issue 396, decision 0060)
 
 export interface SidebarNavSectionProps {
   /** The section's visible label, which also names its list */

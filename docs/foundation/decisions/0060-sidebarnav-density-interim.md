@@ -1,6 +1,6 @@
 # 0060. SidebarNav's text, gap and rail follow density (interim)
 
-- **Status:** Accepted (interim, until [#401](https://github.com/common-origin/common-origin-design-system/issues/401), [#402](https://github.com/common-origin/common-origin-design-system/issues/402) and [#403](https://github.com/common-origin/common-origin-design-system/issues/403) settle the system-wide questions)
+- **Status:** Superseded by [0063](0063-density-changes-semantic-tokens-only.md): density changes semantic tokens only, and the SidebarNav exception is retired ([#403](https://github.com/common-origin/common-origin-design-system/issues/403))
 - **Date:** 2026-11-22
 - **Decided by:** Ollie (owner)
 - **Principles:** P9, P5, P3, P7

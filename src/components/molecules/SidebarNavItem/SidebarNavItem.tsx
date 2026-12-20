@@ -11,7 +11,6 @@ import { EXPANDED_WIDTH_VAR, Fold, NAV_PADDING, ROW_INSET, SCROLLBAR_VAR, fade }
 
 const { semantic } = tokens
 const { space, color, motion, size, border, typography } = semantic
-// Interim tokens that follow density (issue 396, decision 0060): the label's text and the icon's gap
 
 export interface SidebarNavItemProps {
   /** The item's label. In the rail it becomes the accessible name and shows in a Tooltip. */
