@@ -14,6 +14,7 @@ import { ListItem } from '../List/ListItem'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
+import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { 
   semantic: { 
@@ -248,6 +249,9 @@ export const ActionSheet = ({
   'data-testid': dataTestId
 }: ActionSheetProps) => {
   const sheetRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const anchorRef = useRef<HTMLSpanElement>(null)
+  useRegionMotion(anchorRef, [overlayRef, sheetRef])
   const previousActiveElement = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
@@ -336,82 +340,88 @@ export const ActionSheet = ({
   const destructiveIndex = actions.findIndex(a => a.destructive)
   const hasDestructive = destructiveIndex >= 0
   
-  return createPortal(
+  // The anchor stays where the ActionSheet is used, so a data-co-motion region reaches the portal
+  return (
     <>
-      <StyledOverlay onClick={handleOverlayClick} $isExiting={isExiting} />
-      <StyledActionSheet
-        ref={sheetRef}
-        role="dialog"
-        aria-modal="true"
-        aria-hidden={isExiting || undefined}
-        $isExiting={isExiting}
-        aria-labelledby={title ? 'action-sheet-title' : undefined}
-        aria-describedby={description ? 'action-sheet-description' : undefined}
-        data-testid={dataTestId}
-      >
-        {(title || description || showCloseButton) && (
-          <StyledHeader>
-            <StyledHeaderContent>
-              <Stack direction="column" gap={description && title ? 'xs' : 'none'}>
-                {title && (
-                  <div id="action-sheet-title">
-                    <Typography variant="h3">
-                      {title}
-                    </Typography>
-                  </div>
+      <span ref={anchorRef} hidden />
+      {createPortal(
+        <>
+          <StyledOverlay ref={overlayRef} onClick={handleOverlayClick} $isExiting={isExiting} />
+          <StyledActionSheet
+            ref={sheetRef}
+            role="dialog"
+            aria-modal="true"
+            aria-hidden={isExiting || undefined}
+            $isExiting={isExiting}
+            aria-labelledby={title ? 'action-sheet-title' : undefined}
+            aria-describedby={description ? 'action-sheet-description' : undefined}
+            data-testid={dataTestId}
+          >
+            {(title || description || showCloseButton) && (
+              <StyledHeader>
+                <StyledHeaderContent>
+                  <Stack direction="column" gap={description && title ? 'xs' : 'none'}>
+                    {title && (
+                      <div id="action-sheet-title">
+                        <Typography variant="h3">
+                          {title}
+                        </Typography>
+                      </div>
+                    )}
+                    {description && (
+                      <div id="action-sheet-description">
+                        <Typography variant="body" color="subdued">
+                          {description}
+                        </Typography>
+                      </div>
+                    )}
+                  </Stack>
+                </StyledHeaderContent>
+                {showCloseButton && (
+                  <StyledCloseButton
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close"
+                  >
+                    <Icon name="close" size="sm" iconColor="subdued" />
+                  </StyledCloseButton>
                 )}
-                {description && (
-                  <div id="action-sheet-description">
-                    <Typography variant="body" color="subdued">
-                      {description}
-                    </Typography>
-                  </div>
-                )}
-              </Stack>
-            </StyledHeaderContent>
-            {showCloseButton && (
-              <StyledCloseButton
-                type="button"
-                onClick={onClose}
-                aria-label="Close"
-              >
-                <Icon name="close" size="sm" iconColor="subdued" />
-              </StyledCloseButton>
+              </StyledHeader>
             )}
-          </StyledHeader>
-        )}
-        
-        <StyledActionsList>
-          {actions.map((action, index) => (
-            <React.Fragment key={action.id}>
-              {hasDestructive && index === destructiveIndex && index > 0 && (
-                <Divider size="small" />
-              )}
-              <ListItem
-                primary={action.label}
-                icon={action.icon && (
-                  <Icon
-                    name={action.icon}
-                    size="md"
-                    iconColor={
-                      action.disabled
-                        ? 'disabled'
-                        : action.destructive
-                        ? 'error'
-                        : 'default'
-                    }
+            
+            <StyledActionsList>
+              {actions.map((action, index) => (
+                <React.Fragment key={action.id}>
+                  {hasDestructive && index === destructiveIndex && index > 0 && (
+                    <Divider size="small" />
+                  )}
+                  <ListItem
+                    primary={action.label}
+                    icon={action.icon && (
+                      <Icon
+                        name={action.icon}
+                        size="md"
+                        iconColor={
+                          action.disabled
+                            ? 'disabled'
+                            : action.destructive
+                            ? 'error'
+                            : 'default'
+                        }
+                      />
+                    )}
+                    interactive
+                    onClick={() => handleActionClick(action)}
+                    disabled={action.disabled}
+                    destructive={action.destructive}
                   />
-                )}
-                interactive
-                onClick={() => handleActionClick(action)}
-                disabled={action.disabled}
-                destructive={action.destructive}
-              />
-            </React.Fragment>
-          ))}
-        </StyledActionsList>
-      </StyledActionSheet>
-    </>,
-    document.body
+                </React.Fragment>
+              ))}
+            </StyledActionsList>
+          </StyledActionSheet>
+        </>,
+        document.body
+      )}
+    </>
   )
 }

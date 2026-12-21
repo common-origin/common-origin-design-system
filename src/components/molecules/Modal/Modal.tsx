@@ -10,6 +10,7 @@ import { type IconName } from '../../../types/icons'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
+import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { semantic } = tokens
 const { space, color, elevation, motion } = semantic
@@ -238,6 +239,9 @@ export const Modal: React.FC<ModalProps> = ({
   'aria-describedby': ariaDescribedBy,
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const anchorRef = useRef<HTMLSpanElement>(null)
+  useRegionMotion(anchorRef, [overlayRef, dialogRef])
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(dialogRef, isExiting)
@@ -313,6 +317,7 @@ export const Modal: React.FC<ModalProps> = ({
   const modal = (
     <>
       <StyledOverlay
+        ref={overlayRef}
         onClick={handleOverlayClick}
         $isExiting={isExiting}
         data-testid={dataTestId ? `${dataTestId}-overlay` : 'modal-overlay'}
@@ -383,7 +388,13 @@ export const Modal: React.FC<ModalProps> = ({
     </>
   )
 
-  return createPortal(modal, document.body)
+  // The anchor stays where the Modal is used, so a data-co-motion region reaches the portal
+  return (
+    <>
+      <span ref={anchorRef} hidden />
+      {createPortal(modal, document.body)}
+    </>
+  )
 }
 
 Modal.displayName = 'Modal'

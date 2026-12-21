@@ -53,6 +53,23 @@ describe('ActionSheet', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument()
     })
     
+    // The portal leaves the region, so the region is carried to it (#226)
+    it('takes data-co-motion="reduced" from the region it is used in', () => {
+      render(
+        <div data-co-motion="reduced">
+          <ActionSheet {...defaultProps} />
+        </div>
+      )
+      const sheet = screen.getByRole('dialog')
+      expect(sheet).toHaveAttribute('data-co-motion', 'reduced')
+      expect(sheet.previousElementSibling).toHaveAttribute('data-co-motion', 'reduced')
+    })
+
+    it('has no data-co-motion outside a region', () => {
+      renderActionSheet()
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('data-co-motion')
+    })
+
     it('does not render when closed', () => {
       renderActionSheet({ isOpen: false })
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()

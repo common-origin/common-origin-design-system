@@ -15,7 +15,7 @@ When #226 was picked up, that plan didn't fit the code. Only `motion.distance.sm
 
 ## Decision
 
-1. **Components keep their own reduced-motion fallbacks**, written with the `reducedMotion` helper in `src/lib/styleUtils.ts`. The helper applies them under `prefers-reduced-motion: reduce` and inside any element with `data-co-motion="reduced"` (the element itself or an ancestor), so every component that uses it follows the mode with no new tokens. Script that times motion reads `prefersReducedMotion(element)` from the same file.
+1. **Components keep their own reduced-motion fallbacks**, written with the `reducedMotion` helper in `src/lib/styleUtils.ts`. The helper applies them under `prefers-reduced-motion: reduce` and inside any element with `data-co-motion="reduced"` (the element itself or an ancestor), so every component that uses it follows the mode with no new tokens. Script that times motion reads `prefersReducedMotion(element)` from the same file. An overlay that renders into a portal (Modal, ActionSheet) has left the region, so it carries the region over with `useRegionMotion` from `src/lib/useRegionMotion.ts`: a hidden anchor where it's used, and `data-co-motion="reduced"` on its portalled elements when the anchor is in a region.
 2. **Under `reduced`, `motion.distance.*` is 0**, through `tokens.css`: a `[data-co-motion="reduced"]` block and an `@media (prefers-reduced-motion: reduce)` block on `:root`.
 3. **Durations don't change.** They're shared with colour and opacity fades, and a distance of 0 already turns an entrance into a fade.
 4. **Nothing switches motion back on.** A region can force reduced motion, but there is no `data-co-motion="standard"` block that could undo the user's setting (P2).
