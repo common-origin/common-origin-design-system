@@ -3,6 +3,7 @@ import Link from 'next/link'
 import styled from 'styled-components'
 import { useMemo } from 'react'
 import { useRouter } from 'next/router'
+import { useRouterReady } from '../src/page-components/useRouterReady'
 import {
   Box,
   Breadcrumbs,
@@ -123,6 +124,7 @@ export default function Components() {
   )
   // The component shown comes from the URL, so every component has a link (#332)
   const router = useRouter()
+  const routerReady = useRouterReady()
   const requested = typeof router.query.component === 'string' ? router.query.component : undefined
   const activeComponent = sortedComponents.some((comp) => comp.id === requested)
     ? (requested as string)
@@ -149,7 +151,7 @@ export default function Components() {
 
   // The page is prerendered without its query, so wait for the router rather than flash the first
   // component before a deep link's
-  const activeComponentData = router.isReady ? sortedComponents.find(comp => comp.id === activeComponent) : undefined
+  const activeComponentData = routerReady ? sortedComponents.find(comp => comp.id === activeComponent) : undefined
 
   const renderPropsTable = (props: ComponentData['props']) => {
     if (props.length === 0) {
@@ -365,7 +367,7 @@ export default function Components() {
         <section>
           <Container>
             <ComponentsLayout>
-              <DocsSidebar label="Components" sections={sidebarSections} currentId={router.isReady ? activeComponent : ''} />
+              <DocsSidebar label="Components" sections={sidebarSections} currentId={routerReady ? activeComponent : ''} />
 
               <MainContent>
                 {activeComponentData && (

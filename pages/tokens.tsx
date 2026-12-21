@@ -4,6 +4,7 @@ import { darkModeGuide } from '../src/lib/docgen/darkModeGuide'
 import styled from 'styled-components'
 import { Fragment } from 'react'
 import { useRouter } from 'next/router'
+import { useRouterReady } from '../src/page-components/useRouterReady'
 import { DocsSidebar } from '../src/page-components/DocsSidebar'
 import {
   Avatar,
@@ -1031,6 +1032,7 @@ type TokenSection = {
 
 export default function Tokens() {
   const router = useRouter()
+  const routerReady = useRouterReady()
 
   // Only semantic category tokens are displayed
   const navigationTabs = [
@@ -1122,7 +1124,7 @@ export default function Tokens() {
   const activeTab = navigationTabs.some((tab) => tab.id === requested) ? (requested as string) : 'border'
   // The page is prerendered without its query, so wait for the router rather than flash the first
   // category before a deep link's
-  const activeTabData = router.isReady ? navigationTabs.find(tab => tab.id === activeTab) : undefined
+  const activeTabData = routerReady ? navigationTabs.find(tab => tab.id === activeTab) : undefined
 
   const sidebarSections = [
     { items: navigationTabs.map((tab) => ({ id: tab.id, label: tab.label, url: `/tokens?tab=${tab.id}` })) },
@@ -1178,7 +1180,7 @@ export default function Tokens() {
           <Container>
             
             <TokensLayout>
-              <DocsSidebar label="Token categories" sections={sidebarSections} currentId={router.isReady ? activeTab : ''} />
+              <DocsSidebar label="Token categories" sections={sidebarSections} currentId={routerReady ? activeTab : ''} />
 
               <MainContent>
                 <Box my="4xl">
