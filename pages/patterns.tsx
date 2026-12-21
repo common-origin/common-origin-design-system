@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import styled from 'styled-components'
 import { useRouter } from 'next/router'
+import { useRouterReady } from '../src/page-components/useRouterReady'
 import { DocsSidebar } from '../src/page-components/DocsSidebar'
 import {
   Box,
@@ -50,12 +51,13 @@ const PatternSection = styled.div`
 export default function Patterns() {
   // The pattern shown comes from the URL, so every pattern has a link (#332)
   const router = useRouter()
+  const routerReady = useRouterReady()
   const requested = typeof router.query.pattern === 'string' ? router.query.pattern : undefined
   const activePattern = patternsData.some((pattern) => pattern.id === requested) ? (requested as string) : 'data-view'
 
   // The page is prerendered without its query, so wait for the router rather than flash the default
   // pattern before a deep link's
-  const activePatternData = router.isReady ? patternsData.find(pattern => pattern.id === activePattern) : undefined
+  const activePatternData = routerReady ? patternsData.find(pattern => pattern.id === activePattern) : undefined
 
   const sidebarSections = [
     {
@@ -95,7 +97,7 @@ export default function Patterns() {
         <section>
           <Container>
             <PatternsLayout>
-              <DocsSidebar label="Patterns" sections={sidebarSections} currentId={router.isReady ? activePattern : ''} />
+              <DocsSidebar label="Patterns" sections={sidebarSections} currentId={routerReady ? activePattern : ''} />
 
               <MainContent>
                 {activePatternData && PatternComponent && (

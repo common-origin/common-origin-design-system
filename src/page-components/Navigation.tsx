@@ -140,7 +140,9 @@ const MobileCloseButton = styled(IconButton)`
 export const Navigation: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const router = useRouter()
-  const { asPath } = router
+  // The route, not asPath: asPath carries the query (/components?component=…) on the client but
+  // not in the prerendered HTML, so the active link would differ at hydration (#368)
+  const { pathname } = router
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -151,7 +153,7 @@ export const Navigation: React.FC = () => {
       <MobileNavWrapper>
         <Container>
           <MobileNav>
-            <LogoLink href="/" $isActive={asPath === '/'}>
+            <LogoLink href="/" $isActive={pathname === '/'}>
               <ThemedLogo alt="Common Origin Logo" />
             </LogoLink>
             <Stack direction="row" gap="xs" alignItems="center">
@@ -165,19 +167,19 @@ export const Navigation: React.FC = () => {
         <Container>
           <MobileMenuItems>
             <MobileCloseButton onClick={toggleMenu} iconName="close" variant="naked" size="large" aria-label="Close navigation menu" />
-            <LogoLink href="/" $isActive={asPath === '/'}>
+            <LogoLink href="/" $isActive={pathname === '/'}>
               <ThemedLogo alt="Common Origin Logo" />
             </LogoLink>
-            <MobileNavLink href="/components" $isActive={asPath === '/components'}>
+            <MobileNavLink href="/components" $isActive={pathname === '/components'}>
               <Typography variant="h6" color="default">Components</Typography>
             </MobileNavLink>
-            <MobileNavLink href="/patterns" $isActive={asPath === '/patterns'}>
+            <MobileNavLink href="/patterns" $isActive={pathname === '/patterns'}>
               <Typography variant="h6" color="default">Patterns</Typography>
             </MobileNavLink>
-            <MobileNavLink href="/tokens" $isActive={asPath === '/tokens'}>
+            <MobileNavLink href="/tokens" $isActive={pathname === '/tokens'}>
               <Typography variant="h6" color="default">Tokens</Typography>
             </MobileNavLink>
-            <MobileNavLink href="/releases" $isActive={asPath === '/releases'}>
+            <MobileNavLink href="/releases" $isActive={pathname === '/releases'}>
               <Typography variant="h6" color="default">Releases</Typography>
             </MobileNavLink>
           </MobileMenuItems>
@@ -186,21 +188,21 @@ export const Navigation: React.FC = () => {
       <NavigationWrapperDefault>
         <Container>
           <DesktopNav>
-            <LogoLink href="/" $isActive={asPath === '/'}>
+            <LogoLink href="/" $isActive={pathname === '/'}>
               <ThemedLogo alt="Common Origin Logo" />
             </LogoLink>
             <DesktopNavMenu>
-              <DesktopNavLink href="/components" $isActive={asPath === '/components'}>
-                <Typography variant="subtitle" color={asPath === '/components' ? 'default' : 'subdued'}>Components</Typography>
+              <DesktopNavLink href="/components" $isActive={pathname === '/components'}>
+                <Typography variant="subtitle" color={pathname === '/components' ? 'default' : 'subdued'}>Components</Typography>
               </DesktopNavLink>
-              <DesktopNavLink href="/patterns" $isActive={asPath === '/patterns'}>
-                <Typography variant="subtitle" color={asPath === '/patterns' ? 'default' : 'subdued'}>Patterns</Typography>
+              <DesktopNavLink href="/patterns" $isActive={pathname === '/patterns'}>
+                <Typography variant="subtitle" color={pathname === '/patterns' ? 'default' : 'subdued'}>Patterns</Typography>
               </DesktopNavLink>
-              <DesktopNavLink href="/tokens" $isActive={asPath === '/tokens'}>
-                <Typography variant="subtitle" color={asPath === '/tokens' ? 'default' : 'subdued'}>Tokens</Typography>
+              <DesktopNavLink href="/tokens" $isActive={pathname === '/tokens'}>
+                <Typography variant="subtitle" color={pathname === '/tokens' ? 'default' : 'subdued'}>Tokens</Typography>
               </DesktopNavLink>
-              <DesktopNavLink href="/releases" $isActive={asPath === '/releases'}>
-                <Typography variant="subtitle" color={asPath === '/releases' ? 'default' : 'subdued'}>Releases</Typography>
+              <DesktopNavLink href="/releases" $isActive={pathname === '/releases'}>
+                <Typography variant="subtitle" color={pathname === '/releases' ? 'default' : 'subdued'}>Releases</Typography>
               </DesktopNavLink>
               <ThemeMenu />
             </DesktopNavMenu>
