@@ -105,8 +105,8 @@ Every PR raised by an agent must include the following in its description:
 4. **Validation** — confirmation that the pre-PR validation gate passed (see below)
 5. **Open Questions** — any decisions that could not be made with confidence; specific questions for the reviewer
 
-### Labels:
-All agent PRs must be labelled with `copilot`.
+### Who opens PRs:
+The main Claude session opens every PR, following the `ship-issue` skill in `.claude/skills/`. Subagents report back to it instead of opening PRs.
 
 ---
 

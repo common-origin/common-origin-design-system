@@ -5,7 +5,7 @@ description: 'Cut a release of @common-origin/design-system — version-bump PR,
 
 # Release
 
-The flow is in `.github/agents/release.agent.md` (shared with Copilot) and the background in `RELEASE.md`. Read both, then follow them in this session. Release stays a skill rather than a subagent because every step needs Ollie's confirmation in chat.
+The flow is in `.github/agents/release.agent.md` and the background in `RELEASE.md`. Read both, then follow them in this session. Release stays a skill rather than a subagent because every step needs Ollie's confirmation in chat.
 
 ## Claude-specific rules
 

@@ -1,0 +1,27 @@
+name: Work item
+description: A bug, improvement, component or docs change for Claude to pick up. Fill in all three parts and it can go straight to Ready.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What's wrong or missing, and where (component, page, file). Link evidence such as a screenshot, a failing case or a product that needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions (settled)
+      description: What's already decided, citing a principle (P1–P9) or decision record where one applies. Write "None yet" if it still needs research or an owner call; the issue then stays in Backlog.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+      description: The checks that prove it's finished.
+      placeholder: |
+        - …
+        - `npm run check` passes
+    validations:
+      required: true

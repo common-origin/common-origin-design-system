@@ -31,7 +31,7 @@ The script previews the version and asks `Open a release PR for vX.Y.Z? [y/N]` â
 
 ### 4. Get the PR merged
 - Wait for CI (typecheck, test, build including `verify:package`).
-- Review the PR with `/code-review` (it replaced Copilot review on 2026-10-07) and make sure every finding is fixed or answered before merging.
+- Review the PR with `/code-review` and make sure every finding is fixed or answered before merging.
 - Merge only with the user's approval.
 
 ### 5. Tag and publish

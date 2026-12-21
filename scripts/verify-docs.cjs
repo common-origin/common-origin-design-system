@@ -46,10 +46,14 @@ const isRepoPath = candidate => {
   return !fs.existsSync(path.join(root, 'node_modules', candidate.split('/')[0]))
 }
 
+// Other checkouts of this repo (session worktrees) aren't this checkout's docs
+const SKIP_PATHS = new Set([path.join(root, '.claude', 'worktrees')])
+
 const walk = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     if (SKIP_DIRS.has(entry.name)) return []
     const full = path.join(dir, entry.name)
+    if (SKIP_PATHS.has(full)) return []
     return entry.isDirectory() ? walk(full) : [full]
   })
 const allFiles = walk(root)

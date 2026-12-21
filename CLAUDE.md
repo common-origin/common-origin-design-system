@@ -49,7 +49,7 @@ Run `npm run check` (typecheck, lint, tests, `verify:docs`, `build:package`, `ve
 
 ## Agents and skills
 
-Specialist subagents live in `.claude/agents/`. Each is a thin wrapper around the matching `.github/agents/*.md` (shared with Copilot, so the instructions can't drift) that adds tool limits and Claude-specific rules. Subagents report back; this session commits, opens PRs and moves the board.
+Specialist subagents live in `.claude/agents/`. Each is a thin wrapper around the matching `.github/agents/*.md` that adds tool limits and Claude-specific rules. Subagents report back; this session commits, opens PRs and moves the board.
 
 | Subagent | Use for |
 |---|---|
@@ -66,15 +66,21 @@ Skills in `.claude/skills/`: `check` (running the checks), `component-change` (f
 ## Pull requests
 
 - Cite the principle (`P1`–`P9`) or decision behind any visual change, and put `Closes #N` in the body only when the PR finishes the issue. A partial PR must not contain a closing keyword in any form, including "doesn't close #N", because GitHub still auto-closes the issue.
-- **Review every PR with `/code-review`:** run it on the PR (`/code-review <n>`) once it's open, and again after pushing fixes. Fix every finding, or answer it in a PR comment with a reason, and post the review's result on the PR so the record lives there. (This replaced Copilot review on 2026-10-07.)
+- **Review every PR with `/code-review`:** run it on the PR (`/code-review <n>`) once it's open, and again after pushing fixes. Fix every finding, or answer it in a PR comment with a reason, and post the review's result on the PR so the record lives there.
 - **Before merging:** CI is green, and the latest `/code-review` has no unaddressed findings. Merging needs the owner's explicit yes.
 
 ## Project board — keep it current as part of the work
 
-All work is tracked on the [Design System Roadmap project](https://github.com/users/common-origin/projects/1). Its README defines the statuses, fields (Priority, Category, Size, weekly Cycle) and the weekly rhythm. The board is only useful if it's true, so update it when things happen, not afterwards. Use `scripts/project-item.sh <issue> Field=Value …`: it adds the issue to the project if needed and looks up IDs by name. It needs a `gh` token with the `project` scope (`gh auth refresh -s project`).
+All work is tracked on the [Design System Roadmap project](https://github.com/users/common-origin/projects/1). Its README defines the statuses and fields (Priority, Category, Size). There is no cadence: issues are picked up from Ready when the owner has time. The board is only useful if it's true, so update it when things happen, not afterwards. Use `scripts/project-item.sh <issue> Field=Value …`: it adds the issue to the project if needed and looks up IDs by name. It needs a `gh` token with the `project` scope (`gh auth refresh -s project`).
 
-- **Picking up an issue:** only take issues in **Ready**. Ready means the issue states the problem, the settled decisions and *Done when*, so it can be completed without asking questions. When you create the branch, run `scripts/project-item.sh <N> Status="In progress"`, which also puts the issue in the current Cycle. Keep at most 3 items In progress.
+- **Picking up an issue:** only take issues in **Ready**. Ready means the issue states the problem, the settled decisions and *Done when*, so it can be completed without asking questions. When you create the branch, run `scripts/project-item.sh <N> Status="In progress"`. Keep at most 3 items In progress.
 - **No PR without an issue:** every PR except a release version bump starts from an issue, so the board and its *Shipped* view show all the work. For a fix found in passing, raise the issue first; it can go straight to In progress. A partial PR names its issue without a closing keyword (see *Pull requests*).
 - **Opening the PR:** put `Closes #<N>` in the body (the board moves the issue to Done on merge) and run `scripts/project-item.sh <N> Status="In review"`.
 - **Blocked on the owner** (a design or product call, an open question in the foundation): comment the exact ask on the issue, with the options and a recommendation, then run `scripts/project-item.sh <N> Status="Needs owner"`. Don't leave it silently In progress.
 - **Raising a new issue:** add it with every field set, e.g. `scripts/project-item.sh <N> Status=Backlog Priority=P2 Category=Bug Size=S`. Mark it **Ready** only if it meets the Ready bar; otherwise use **Backlog**. If it belongs to an initiative (an open issue with Category *Initiative*), add it as a sub-issue of that parent.
+
+## Working from the phone
+
+The owner runs issues from the Claude app through **Remote Control**: the session runs on the Mac, so the local `gh` login, `scripts/project-item.sh`, the skills and `npm run check` all work as they do at the desk. Permission prompts and closing questions arrive on the phone, so keep each ask self-contained (the issue number, what will happen, one question). The Mac must stay on with the lid open.
+
+Cloud sessions aren't used for this repo's issues: their GitHub proxy blocks the GraphQL API, which `gh issue`, `gh pr` and every board command depend on.

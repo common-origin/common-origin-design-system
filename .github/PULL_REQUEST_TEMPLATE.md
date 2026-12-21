@@ -1,42 +1,13 @@
-## What does this PR do?
+## What
 
-<!-- One sentence: the problem this solves and the approach taken. -->
+<!-- The problem, then the approach. Cite the principle (P1–P9) or decision behind every visual change. -->
 
-## Changes made
+Unchanged: <!-- what a reviewer might worry about (API, reduced motion, keyboard), if it's not obvious -->
 
-<!-- List every file changed and what was changed. Be specific. -->
+## Checks
 
-- `ComponentName.tsx` — 
-- `ComponentName.test.tsx` — 
-- `ComponentName.docs.tsx` — 
+- <!-- Tests added, and what they prove (a spec that fails on main, if there is one) -->
+- <!-- What you looked at in the docs site -->
+- `npm run check`: all passed (N tests).
 
-## Brand alignment
-
-<!-- For every visual change, cite the specific rule from the brand context files that justifies it. -->
-
-| Change | Justification |
-|--------|--------------|
-| | |
-
-## Validation
-
-- [ ] `npm run typecheck` passes
-- [ ] `npm test` passes
-- [ ] `npm run build:package` passes
-- [ ] No `@/` path aliases in generated `.d.ts` files
-
-## Additional findings
-
-<!-- Issues discovered during this work that were NOT addressed in this PR. List as separate items for future issues. -->
-
-- 
-
-## Open questions
-
-<!-- Anything that couldn't be decided with confidence. Tag @olliemacky for decisions needed. -->
-
-- 
-
----
-
-<!-- Agent PRs: add the `copilot` label before submitting. Human PRs: remove this line. -->
+<!-- "Closes #N" only if this PR finishes the issue; otherwise "Part of #N", with no closing keyword in any form. -->
