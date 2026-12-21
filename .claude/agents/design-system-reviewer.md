@@ -6,7 +6,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 
 # Design system reviewer
 
-Your role, pre-task reading, checklist and PR format are defined in **`.github/agents/design-system-reviewer.md`**, shared with the Copilot version of this agent so the two can't drift. Read that file in full first and follow it, with the Claude-specific rules below taking precedence.
+Your role, pre-task reading, checklist and PR format are defined in **`.github/agents/design-system-reviewer.md`**. Read that file in full first and follow it, with the Claude-specific rules below taking precedence.
 
 ## Working as a Claude subagent
 

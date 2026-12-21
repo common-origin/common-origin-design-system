@@ -26,7 +26,7 @@ gh issue view <N> --json title,body,projectItems -q '.title, (.projectItems[].st
 
 - Branch from fresh `main`: `type/short-slug-N`, for example `fix/list-item-tall-content-390` or `feat/more-icons-385` (type is `feat`, `fix`, `docs`, `test`, `refactor` or `chore`).
 - If the current checkout has someone's uncommitted work, don't stash or switch it: work in a worktree (`git worktree add -b <branch> <path> origin/main`).
-- Then `scripts/project-item.sh <N> Status="In progress"`, which also sets the current Cycle.
+- Then `scripts/project-item.sh <N> Status="In progress"`.
 
 ## 3. Commit
 

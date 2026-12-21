@@ -1,5 +1,4 @@
 # CODEOWNERS
-# Every PR requires review from @olliemacky — including all Copilot agent PRs.
-# This ensures no agent change merges without human approval.
+# Every PR needs the owner's review: Claude opens PRs, and the owner says yes before merge.
 
-* @olliemacky
+* @common-origin
