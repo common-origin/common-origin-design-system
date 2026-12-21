@@ -124,11 +124,11 @@ const Disclosure = styled.button.withConfig({
     transform: rotate(${({ $expanded }) => ($expanded ? '0deg' : '-90deg')});
   }
 
-  ${reducedMotion} {
+  ${reducedMotion`
     & > span:first-child {
       transition: none;
     }
-  }
+  `}
 `
 
 // The items' height animates from nothing to their own height with grid rows, so no
@@ -146,10 +146,10 @@ const Collapse = styled.div.withConfig({
     opacity ${motion.duration.moderate} ${motion.easing.decelerate},
     visibility ${motion.duration.moderate} ${motion.easing.decelerate};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: opacity ${motion.duration.fast} ${motion.easing.decelerate},
       visibility ${motion.duration.fast} ${motion.easing.decelerate};
-  }
+  `}
 `
 
 // Clipped only while hidden or moving: once shown, an item's Badge can overhang its row

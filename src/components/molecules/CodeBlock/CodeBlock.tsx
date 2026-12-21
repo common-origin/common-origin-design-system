@@ -43,9 +43,9 @@ const StyledCodeBlock = styled.pre<StyledCodeBlockProps>`
   position: relative;
   transition: max-height ${motion.duration.slow} ${motion.easing.standard};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
   
   ${({ $maxHeight, $isExpanded, $needsExpansion }) => {
     if (!$maxHeight || !$needsExpansion) return ''

@@ -37,6 +37,8 @@ const ALLOWED: Record<string, RegExp> = {
   density: /^semantic\.(size\.control|space\.inset)\./,
   // Colour and shadow only (decision 0054): base colour values, plus semantic colour exceptions
   theme: /^base\.(color\.|shadow\.|opacity\.scrim$)/,
+  // Distance only (#226): durations are shared with colour and opacity fades
+  motion: /^semantic\.motion\.distance\./,
 }
 
 type Node = { [key: string]: unknown }
@@ -61,8 +63,14 @@ describe('the resolver document', () => {
   })
 })
 
+// A mode a user setting turns on has no default block: nothing may switch it back off (#226)
+const hasReset = (modifier: object) =>
+  (modifier as { $extensions?: { 'studio.commonorigin'?: { reset?: boolean } } }).$extensions?.['studio.commonorigin']?.reset !== false
+
 describe.each(Object.entries(resolver.modifiers))('the %s mode', (mode, modifier) => {
   const contexts = Object.entries(modifier.contexts as Record<string, { $ref: string }[]>)
+  // The contexts that have a block in tokens.css
+  const blocks = contexts.filter(([context]) => context !== modifier.default || hasReset(modifier))
 
   it('overrides only the groups it may change, and never the touch target', () => {
     const paths = contexts.flatMap(([, sources]) =>
@@ -72,7 +80,7 @@ describe.each(Object.entries(resolver.modifiers))('the %s mode', (mode, modifier
     expect(paths.filter((path) => !ALLOWED[mode].test(path) || path === 'semantic.size.touchTarget')).toEqual([])
   })
 
-  it.each(contexts.map(([context]) => context))('has a block for %s that redeclares exactly what changes', (context) => {
+  it.each(blocks.map(([context]) => context))('has a block for %s that redeclares exactly what changes', (context) => {
     const overrides = block(mode, context)
     // Everything it redeclares is a real variable
     expect([...overrides.keys()].filter((name) => !root.has(name))).toEqual([])
@@ -89,11 +97,11 @@ describe.each(Object.entries(resolver.modifiers))('the %s mode', (mode, modifier
   // A context nested inside another must override everything the outer one set, or it inherits
   // the outer context's value for tokens it leaves at the default
   it('declares the same variables in every context, so contexts nest', () => {
-    const sets = contexts.map(([context]) => [...block(mode, context).keys()].sort().join(' '))
+    const sets = blocks.map(([context]) => [...block(mode, context).keys()].sort().join(' '))
     expect(new Set(sets).size).toBe(1)
   })
 
-  it('resets every redeclared variable to its :root value in the default block', () => {
+  ;(hasReset(modifier) ? it : it.skip)('resets every redeclared variable to its :root value in the default block', () => {
     const reset = block(mode, modifier.default)
     const others = new Set(contexts.flatMap(([context]) => (context === modifier.default ? [] : [...block(mode, context).keys()])))
     expect([...others].filter((name) => !reset.has(name))).toEqual([])
@@ -229,5 +237,32 @@ describe('theme (#358)', () => {
   it('shares no variable with the density mode', () => {
     const density = new Set(block('density', 'compact').keys())
     expect([...dark.keys()].filter((name) => density.has(name))).toEqual([])
+  })
+})
+
+describe('motion (#226)', () => {
+  const reduced = block('motion', 'reduced')
+  const mediaRoot = () => {
+    const match = css.match(/@media \(prefers-reduced-motion: reduce\) \{\n {2}:root \{([\s\S]*?)\n {2}\}\n\}/)
+    if (!match) throw new Error('no prefers-reduced-motion block in tokens.css')
+    return declarations(match[1])
+  }
+
+  it('sets motion.distance to 0 under reduced, and keeps it at default', () => {
+    expect(resolve('var(--co-semantic-motion-distance-sm)', reduced)).toBe('0')
+    expect(rem(resolve('var(--co-semantic-motion-distance-sm)'))).toBeGreaterThan(0)
+  })
+
+  it('applies the reduced context to the whole page under prefers-reduced-motion', () => {
+    expect([...mediaRoot()]).toEqual([...reduced])
+  })
+
+  it('leaves durations alone: they are shared with colour and opacity fades', () => {
+    expect([...reduced.keys()].filter((name) => !name.startsWith('--co-semantic-motion-distance-'))).toEqual([])
+  })
+
+  // Accessibility wins (P2): a region can force reduced motion, never undo the user's setting
+  it('has no standard block that could switch motion back on', () => {
+    expect(css).not.toMatch(/\[data-co-motion="standard"\]\s*\{/)
   })
 })

@@ -1,4 +1,4 @@
-import { css, keyframes } from 'styled-components'
+import { css, keyframes, type Interpolation, type RuleSet } from 'styled-components'
 import tokens from './cssTokens'
 
 // Breakpoints from the semantic tokens (decision 0014)
@@ -35,9 +35,40 @@ export const forcedColorsEdge = `${forcedColors} {
   border: ${tokens.semantic.border.width.thin} solid currentColor;
 }`
 
-// Wrap fallbacks for people who ask for less motion (decision 0005): movement becomes
-// an instant change or a simple fade. Colour and opacity transitions need no fallback.
-export const reducedMotion = '@media (prefers-reduced-motion: reduce)'
+// Reduced motion (decision 0005): movement becomes an instant change or a simple fade. Colour
+// and opacity transitions need no fallback. It's the motion token mode's `reduced` context
+// (decision 0032, #226): the user's prefers-reduced-motion setting, or data-co-motion="reduced"
+// on the element or any ancestor, which a product sets to force it on a region.
+export const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
+export const reducedMotionSelector = '[data-co-motion="reduced"]'
+
+/**
+ * The reduced-motion form of a component's styles, as a tagged template:
+ * `${reducedMotion\` transition: none; \`}`. The styles apply under the media query and inside
+ * a data-co-motion="reduced" region. :where() keeps the region's rules at the element's own
+ * specificity, the same as the media query's, so both win and lose against the same rules.
+ */
+export function reducedMotion<Props extends object>(
+  strings: TemplateStringsArray,
+  ...interpolations: Interpolation<Props>[]
+): RuleSet<Props> {
+  const styles = css<Props>(strings, ...interpolations)
+  return css<Props>`
+    @media ${reducedMotionQuery} {
+      ${styles}
+    }
+    &:where(${reducedMotionSelector}),
+    :where(${reducedMotionSelector}) & {
+      ${styles}
+    }
+  `
+}
+
+/** Whether an element is in the reduced-motion context, for motion that script times or runs */
+export function prefersReducedMotion(element?: Element | null): boolean {
+  if (element?.closest(reducedMotionSelector)) return true
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(reducedMotionQuery).matches
+}
 
 // No `from` keyframe: the fade starts from the element's current opacity, including a
 // still-running entrance, so closing mid-entrance doesn't jump back to fully visible.

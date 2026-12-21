@@ -84,9 +84,9 @@ const Nav = styled.nav.withConfig({
      moves with everything inside it, decelerating (0037) */
   transition: width ${motion.duration.moderate} ${motion.easing.decelerate};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
 `
 
 // The header holds two toggles in fixed places that cross-fade (issue 348): collapse beside the
@@ -200,9 +200,9 @@ const Highlight = styled.div.withConfig({
     width ${motion.duration.fast} ${motion.easing.decelerate},
     opacity ${motion.duration.fast} ${motion.easing.decelerate}`};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: opacity ${motion.duration.fast} ${motion.easing.decelerate};
-  }
+  `}
 
   ${forcedColors} {
     display: none;

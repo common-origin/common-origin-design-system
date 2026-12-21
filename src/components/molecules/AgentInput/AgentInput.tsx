@@ -303,9 +303,9 @@ const MicListeningRing = styled.span.withConfig({
       animation: ${rotateRing} 1300ms linear infinite;
     `}
 
-  @media (prefers-reduced-motion: reduce) {
+  ${reducedMotion`
     animation: none;
-  }
+  `}
 `
 
 // Maximum suggestions shown (decision 0046, #280)
@@ -355,9 +355,9 @@ const RegionItem = styled.div.withConfig({
   grid-template-rows: 1fr;
   animation: ${regionEnter} ${semantic.motion.duration.moderate} ${semantic.motion.easing.decelerate};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation-name: ${regionFadeIn};
-  }
+  `}
 
   ${({ $exiting, $reducedExit }) =>
     $exiting &&

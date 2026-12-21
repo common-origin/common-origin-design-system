@@ -227,9 +227,9 @@ const StyledThumb = styled.div<{
     }
   }
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
   
   &:hover:not([aria-disabled="true"]) {
     transform: translateX(-50%) scale(1.1);

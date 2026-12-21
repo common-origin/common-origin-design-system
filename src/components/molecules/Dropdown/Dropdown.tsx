@@ -99,9 +99,9 @@ const DropdownIcon = styled.div.withConfig({
     transform: rotate(180deg);
   `}
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
 `
 
 const DropdownMenu = styled.div.withConfig({
@@ -130,9 +130,9 @@ const DropdownMenu = styled.div.withConfig({
   max-height: ${tokens.semantic.size.menu.maxHeight};
   overflow-y: auto;
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transform: none;
-  }
+  `}
 `
 
 const DropdownOption = styled.button.withConfig({

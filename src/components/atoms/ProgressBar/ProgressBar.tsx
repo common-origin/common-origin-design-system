@@ -67,9 +67,9 @@ const ProgressBarFill = styled.div.withConfig({
               height ${motion.duration.moderate} ${motion.easing.standard},
               background-color ${motion.duration.moderate} ${motion.easing.standard};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
 
   /* The fill is the value, so it keeps a fill in forced colours, in the system selection colour (decision 0038) */
   ${forcedColors} {

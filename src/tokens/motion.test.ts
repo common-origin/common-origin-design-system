@@ -78,17 +78,23 @@ describe('component motion', () => {
     // handles reduced motion another way, with the reason given
     const exempt: Record<string, string> = {
       'atoms/Box/Box.tsx': 'transition and hoverTransform are consumer-supplied props',
-      // Chooses its exit when dismissed from prefers-reduced-motion (tested in Alert.test.tsx), so
+      // Chooses its exit when dismissed, from prefersReducedMotion() (tested in Alert.test.tsx), so
       // a preference change mid-exit can't swap animations and flash the faded alert back
       'molecules/Alert/Alert.tsx': 'reduced motion is chosen in JavaScript when the exit starts',
     }
 
     const missing = files
       .filter(({ name, source }) => moves(source) && !exempt[name])
-      // A CSS fallback, not just a matchMedia check in JavaScript
-      .filter(({ source }) => !/\$\{reducedMotion\}|@media \(prefers-reduced-motion/.test(source))
+      // A CSS fallback through the shared helper, not just a matchMedia check in JavaScript. A bare
+      // @media query would miss data-co-motion="reduced" regions (#226)
+      .filter(({ source }) => !/\$\{reducedMotion`/.test(source))
       .map(({ name }) => name)
     expect(missing).toEqual([])
+  })
+
+  // The helper also matches data-co-motion="reduced" regions; a bare media query doesn't (#226)
+  it('writes reduced-motion styles through the reducedMotion helper only', () => {
+    expect(files.filter(({ source }) => /@media\s*\(prefers-reduced-motion/.test(source)).map(({ name }) => name)).toEqual([])
   })
 })
 

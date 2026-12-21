@@ -147,9 +147,9 @@ const StyledDialog = styled.div.withConfig({
 
   ${css<{ $isExiting: boolean }>`animation: ${scaleIn} ${motion.duration.moderate} ${motion.easing.decelerate}${({ $isExiting }) => $isExiting && exitAnimation};`}
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: ${fadeIn} ${motion.duration.moderate} ${motion.easing.decelerate}${({ $isExiting }) => $isExiting && exitAnimation};
-  }
+  `}
 
   /* Auto-fullscreen below md breakpoint (768px) */
   @media (max-width: ${semantic.breakpoint.md}) {

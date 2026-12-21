@@ -155,9 +155,9 @@ const StyledActionSheet = styled.div<{ $isExiting: boolean }>`
   z-index: ${tokens.semantic.layer.modal};
   animation: ${slideUp} ${motion.duration.slow} ${motion.easing.decelerate}${({ $isExiting }) => $isExiting && exitAnimation};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: ${fadeIn} ${motion.duration.slow} ${motion.easing.decelerate}${({ $isExiting }) => $isExiting && exitAnimation};
-  }
+  `}
 
 `
 

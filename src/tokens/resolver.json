@@ -1,7 +1,7 @@
 {
   "name": "Common Origin design tokens",
   "version": "2025.10",
-  "description": "How the token sets and modes combine, in the DTCG 2025.10 Resolver format (decision 0032). config/style-dictionary.config.mjs builds tokens.json, tokens.ts and the :root block of tokens.css from the sets, and a [data-co-density] or [data-co-theme] block in tokens.css for each context.",
+  "description": "How the token sets and modes combine, in the DTCG 2025.10 Resolver format (decision 0032). config/style-dictionary.config.mjs builds tokens.json, tokens.ts and the :root block of tokens.css from the sets, and a [data-co-density], [data-co-theme] or [data-co-motion] block in tokens.css for each context.",
   "sets": {
     "base": { "sources": [{ "$ref": "base/index.json" }] },
     "component": { "sources": [{ "$ref": "component/index.json" }] },
@@ -24,6 +24,15 @@
       },
       "default": "light",
       "$extensions": { "studio.commonorigin": { "declarations": { "color-scheme": "{context}" }, "resolvedJson": true } }
+    },
+    "motion": {
+      "description": "Standard or reduced motion for a region (decisions 0005 and 0032, #226). Reduced follows the user's prefers-reduced-motion setting, and data-co-motion=\"reduced\" forces it on any element. Under reduced, motion.distance is 0, so entrances fade in place; durations don't change. Nothing turns motion back on under the user's setting, so there is no data-co-motion=\"standard\" block.",
+      "contexts": {
+        "standard": [],
+        "reduced": [{ "$ref": "modes/motion/reduced.json" }]
+      },
+      "default": "standard",
+      "$extensions": { "studio.commonorigin": { "reset": false, "media": { "reduced": "(prefers-reduced-motion: reduce)" } } }
     }
   },
   "resolutionOrder": [
@@ -31,6 +40,7 @@
     { "$ref": "#/sets/component" },
     { "$ref": "#/sets/semantic" },
     { "$ref": "#/modifiers/density" },
-    { "$ref": "#/modifiers/theme" }
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/motion" }
   ]
 }

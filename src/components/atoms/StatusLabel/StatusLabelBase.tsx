@@ -164,10 +164,10 @@ const StyledStatusLabel = styled.span.withConfig({
   transition: ${transition.feedback};
 
   /* Under reduced motion the label appears without scaling in, and colours change at once */
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: none;
     transition: none;
-  }
+  `}
 
   /* Forced colours drop the fill, so the label keeps its shape with an edge (decision 0038) */
   ${forcedColorsEdge}

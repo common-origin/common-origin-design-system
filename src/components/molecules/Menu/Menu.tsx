@@ -104,10 +104,10 @@ const Panel = styled.div.withConfig({
   animation: ${enter} ${motion.duration.fast} ${motion.easing.decelerate}
     ${({ $exiting }) => ($exiting ? exitAnimation : css``)};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: ${fade} ${motion.duration.fast} ${motion.easing.decelerate}
       ${({ $exiting }) => ($exiting ? exitAnimation : css``)};
-  }
+  `}
 
   ${forcedColorsEdge}
 

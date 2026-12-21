@@ -210,9 +210,9 @@ const StyledSheet = styled.div.withConfig({
     }
   }}
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: ${fadeIn} ${semantic.motion.duration.moderate} ${semantic.motion.easing.standard}${({ $isExiting }) => $isExiting && exitAnimation};
-  }
+  `}
   
   /* Focus trap styling */
   &:focus {

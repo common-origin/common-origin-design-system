@@ -212,12 +212,23 @@ for (const [name, modifier] of Object.entries(resolver.modifiers)) {
     contexts.push({ context, tokens, changed })
   }
   const all = new Set(contexts.flatMap(({ changed }) => [...changed]))
+  const options = modifier.$extensions?.['studio.commonorigin'] ?? {}
   blocks.push(`/* Mode: ${name} (decision 0032). ${modifier.description} */`)
-  const reset = keepDescriptions(tiers(), new Set())
-  blocks.push(await modeBlock(`[data-co-${name}="${modifier.default}"]`, reset, all, extraDeclarations(modifier, modifier.default)))
+  // The default block resets a nested region. A mode that a user setting can turn on has none
+  // (`reset: false`): motion can't be switched back on under prefers-reduced-motion (#226)
+  if (options.reset !== false) {
+    const reset = keepDescriptions(tiers(), new Set())
+    blocks.push(await modeBlock(`[data-co-${name}="${modifier.default}"]`, reset, all, extraDeclarations(modifier, modifier.default)))
+  }
   // Every block declares every token any context changes, so contexts nest: a compact region
   // inside a default one gets compact's value even where the outer context set something else
   for (const { context, tokens } of contexts) {
+    // A context a user setting chooses (`media`) also applies to the whole page under that query
+    const media = options.media?.[context]
+    if (media) {
+      const root = await modeBlock(':root', tokens, all, extraDeclarations(modifier, context))
+      blocks.push(`@media ${media} {\n${root.trim().replace(/^/gm, '  ')}\n}`)
+    }
     blocks.push(await modeBlock(`[data-co-${name}="${context}"]`, tokens, all, extraDeclarations(modifier, context)))
     // A context's resolved values, shaped like tokens.json, for tools that show them (the docs
     // site's tokens page shows each colour in both themes, #360). Not published in the package.
