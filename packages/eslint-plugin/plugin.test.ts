@@ -137,6 +137,10 @@ tester.run('no-base-tokens', rule('no-base-tokens'), {
       ],
     },
     {
+      code: IMPORT + 'const name = "white"\nconst a = tokens.base.color[name]',
+      errors: [{ message: /^tokens\.base\.color\[…\] is a base token/ }],
+    },
+    {
       // Followed through destructuring
       code: IMPORT + 'const { base } = tokens\nconst a = base.dimension',
       errors: [{ message: 'tokens.base.dimension is a base token, which only builds semantic tokens (P3). Use the semantic token for the job (TOKENS.md lists them by role).' }],
@@ -185,6 +189,16 @@ tester.run('token-role', rule('token-role'), {
     {
       code: IMPORT + 'const A = styled.div<{ $on: boolean }>`color: ${({ $on }) => ($on ? tokens.semantic.color.border.focus : "inherit")};`',
       errors: [{ message: /^tokens\.semantic\.color\.border\.focus is a border colour, not for color/ }],
+    },
+    {
+      // A property after another interpolation in the same declaration
+      code: IMPORT + 'const A = styled.div`border: ${(p) => p.w} solid ${tokens.semantic.color.text.default};`',
+      errors: [{ message: /^tokens\.semantic\.color\.text\.default is a text colour, not for border/ }],
+    },
+    {
+      // A computed key: judged by the part before it
+      code: IMPORT + 'const style = (tone: string) => ({ backgroundColor: tokens.semantic.color.border[tone] })',
+      errors: [{ message: /^tokens\.semantic\.color\.border\[…\] is a border colour, not for background-color/ }],
     },
     {
       // A divider drawn as a box: the message names the component

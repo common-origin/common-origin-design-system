@@ -1,5 +1,5 @@
 'use strict'
-const { coloursIn, normaliseColour, keyName, propertyOf, propertyBefore, isCssTemplate } = require('../lib/css.cjs')
+const { coloursIn, normaliseColour, keyName, propertyOf, propertyBefore, isCssTemplate, PLACEHOLDER } = require('../lib/css.cjs')
 const { roleOf, familiesFor } = require('../lib/roles.cjs')
 const { display } = require('../lib/tokenPaths.cjs')
 
@@ -64,7 +64,7 @@ module.exports = (data) => ({
             .slice(0, index)
             .map((quasi) => quasi.value.raw)
             .concat(raw.slice(0, match.index))
-            .join('${}')
+            .join(PLACEHOLDER)
           const written = propertyBefore(before)
           const property = written && COLOUR_PROPERTY.test(written) ? written : null
           if (css || property) report(node, match[0], property)

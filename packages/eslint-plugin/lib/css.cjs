@@ -46,6 +46,10 @@ function keyName(property) {
   return null
 }
 
+// Stands in for an interpolation when reading a template's text: no brace or semicolon, so it
+// doesn't end the declaration it sits in (`border: ${width} solid ${colour}`)
+const PLACEHOLDER = '\u0000'
+
 /** The property a template position writes to, from the template text before it */
 function propertyBefore(text) {
   const declaration = text.split(/[;{}]/).pop()
@@ -82,7 +86,7 @@ function propertyOf(node) {
   if (parent.type === 'TemplateLiteral') {
     const index = parent.expressions.indexOf(child)
     if (index < 0) return null
-    return propertyBefore(parent.quasis.slice(0, index + 1).map((quasi) => quasi.value.raw).join('${}'))
+    return propertyBefore(parent.quasis.slice(0, index + 1).map((quasi) => quasi.value.raw).join(PLACEHOLDER))
   }
   return null
 }
@@ -123,4 +127,5 @@ module.exports = {
   propertyBefore,
   isCssTemplate,
   declarationsIn,
+  PLACEHOLDER,
 }
