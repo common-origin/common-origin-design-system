@@ -10,6 +10,9 @@ export const responsiveGridDocs: ComponentDocumentation = {
   description: 'A grid of equal columns whose column count and gaps change from each breakpoint up. Use it for lists of cards or tiles; use Grid and GridCol when items need different spans.',
   category: 'Layout',
   tier: 'Layout',
+  whenToUse: "for a grid of equal tiles, such as cards, whose column count and gaps change with screen width.",
+  whenNotToUse: "when items need different widths (use Grid with GridCol) or for one row or column (use Stack).",
+  related: ["GridSystem", "CardSmall", "CardLarge"],
   parentId: 'grid-system',
   props: [
     { name: 'cols', type: 'number', required: true, description: 'Number of columns below the sm breakpoint (the base column count)' },

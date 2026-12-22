@@ -24,6 +24,9 @@ export const inlineAlertDocs: ComponentDocumentation = {
     'A short, local message that sits next to what it is about: between paragraphs, below a field or in a table cell (decision 0019). A severity icon and text in the severity colour, with no background or border. It replaces Alert\'s deprecated inline prop. For a title, an action or a dismiss button, use Alert.',
   category: 'Feedback',
   tier: 'Molecule',
+  whenToUse: "for a short message beside what it's about: below a field, between paragraphs or in a table cell.",
+  whenNotToUse: "for a message about a whole page or task, or one that needs a title or action (use Alert); for a field's validation error, use the field's own error prop.",
+  related: ["Alert", "TextField", "StatusLabel"],
   parentId: 'alert',
 
   props: [

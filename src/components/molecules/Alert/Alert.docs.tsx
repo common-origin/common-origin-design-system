@@ -13,6 +13,9 @@ export const alertDocs: ComponentDocumentation = {
     'A flexible alert component for displaying important messages, warnings, errors, and informational content to users. Used for system feedback, validation messages, and contextual help.',
   category: 'Feedback',
   tier: 'Molecule',
+  whenToUse: "for a message about a whole page, section or task: a system status, an error that blocks the task, or a confirmation, with an optional title and action.",
+  whenNotToUse: "for a short message next to one field, paragraph or cell (use InlineAlert), or for a confirmation that needs a decision (use Modal).",
+  related: ["InlineAlert", "EmptyState", "Modal"],
 
   props: [
     {

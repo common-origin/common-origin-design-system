@@ -9,6 +9,9 @@ export const textFieldDocs: ComponentDocumentation = {
   description: 'A text input field with label, helper text, error messaging, and comprehensive accessibility support for form data entry.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for a line or more of free text in a form, with a visible label, helper text and errors.",
+  whenNotToUse: "for a password (use PasswordField), a number (use NumberInput), a search with suggestions (use SearchField), a message to an agent (use AgentInput), or a choice from set options (use Dropdown).",
+  related: ["PasswordField", "NumberInput", "SearchField"],
 
   props: [
     {

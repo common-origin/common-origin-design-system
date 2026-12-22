@@ -9,6 +9,9 @@ export const avatarDocs: ComponentDocumentation = {
   description: 'Display user profile pictures with fallback to initials. Supports multiple sizes and graceful degradation when images fail to load. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Content',
   tier: 'Atom',
+  whenToUse: "to show a person or workspace by picture, falling back to initials.",
+  whenNotToUse: "for a decorative image (use Picture) or an icon (use Icon).",
+  related: ["WorkspaceSwitcher", "Picture", "Icon"],
   
   // Props extracted with full type safety from AvatarProps interface
   props: [

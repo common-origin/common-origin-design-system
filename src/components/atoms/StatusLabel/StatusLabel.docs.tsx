@@ -8,6 +8,9 @@ export const statusLabelDocs: ComponentDocumentation = {
   description: 'Conveys the status of something, such as a transaction or task (decision 0018). Uses only the status colour tokens and always shows its text, with the status icon (or, at the small size, the status shape), so status is never conveyed by colour alone (decision 0045). Not interactive. Announces status changes through an ARIA live region. Replaces StatusBadge, removed in 3.0.',
   category: 'Labels',
   tier: 'Atom',
+  whenToUse: "to show the status of something, such as a payment or task, with a status colour, icon and text.",
+  whenNotToUse: "for a category (use CategoryLabel), for a count of new items (use Badge) or for a message (use InlineAlert).",
+  related: ["CategoryLabel", "Badge", "InlineAlert"],
   
   props: [
     {

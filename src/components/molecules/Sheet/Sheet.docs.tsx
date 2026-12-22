@@ -9,6 +9,9 @@ export const sheetDocs: ComponentDocumentation = {
   description: 'A sliding panel overlay component that can appear from any edge of the viewport, ideal for navigation menus, filters, forms, or additional content.',
   category: 'Overlays',
   tier: 'Molecule',
+  whenToUse: "for a panel that slides in from an edge of the screen over the page, such as filters, a form or navigation on small screens.",
+  whenNotToUse: "for a centred task that needs a decision (use Modal) or for a list of actions (use ActionSheet).",
+  related: ["Modal", "ActionSheet"],
   
   props: [
     {

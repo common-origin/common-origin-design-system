@@ -9,6 +9,9 @@ export const emptyStateDocs: ComponentDocumentation = {
   description: 'Engaging empty state component with illustration, clear message, and actionable CTAs. Provides friendly guidance when content is unavailable, searches return no results, or errors occur. Composes from Stack, Icon, Typography, and Button atoms.',
   category: 'Feedback',
   tier: 'Molecule',
+  whenToUse: "in place of content that isn't there yet or a search with no results, saying why and offering a next step.",
+  whenNotToUse: "for an error or warning about the page (use Alert) or while content is loading.",
+  related: ["Alert", "Button"],
   
   props: [
     {

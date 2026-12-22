@@ -10,6 +10,9 @@ export const pictureDocs: ComponentDocumentation = {
   description: 'Responsive image component for displaying images with optional click interactions. Framework-agnostic and suitable for any React application. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Content',
   tier: 'Atom',
+  whenToUse: "to show an image that adapts to its container, optionally clickable.",
+  whenNotToUse: "for a person's or workspace's image (use Avatar) or an icon (use Icon).",
+  related: ["Avatar", "CardLarge", "Icon"],
   
   props: [
     {

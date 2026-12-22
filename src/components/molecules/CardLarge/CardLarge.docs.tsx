@@ -7,6 +7,9 @@ export const cardLargeDocs: ComponentDocumentation = {
   description: 'Displays large card content with title, subtitle, labels, and cover image. Content-agnostic.',
   category: 'Content',
   tier: 'Molecule',
+  whenToUse: "for a prominent tile linking to a piece of content, with a large cover image, title, subtitle and labels.",
+  whenNotToUse: "in dense lists or for small thumbnails (use CardSmall or List), or for an account's balance (use AccountCard).",
+  related: ["CardSmall", "FeatureBlock", "ResponsiveGrid"],
   props: [
     {
       name: 'title',
@@ -23,7 +26,7 @@ export const cardLargeDocs: ComponentDocumentation = {
     {
       name: 'subtitle',
       type: 'string',
-      required: true,
+      required: false,
       description: 'Subtitle or secondary text for the card'
     },
     {

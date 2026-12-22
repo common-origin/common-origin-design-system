@@ -9,6 +9,9 @@ export const gridColDocs: ComponentDocumentation = {
   description: 'A column inside a Grid. It spans a number of the grid\'s columns and can change its span and order from each breakpoint up.',
   category: 'Layout',
   tier: 'Layout',
+  whenToUse: "for one column inside a Grid, spanning and reordering per breakpoint.",
+  whenNotToUse: "outside a Grid, or in a ResponsiveGrid (its children don't need it).",
+  related: ["GridSystem", "ResponsiveGrid"],
   parentId: 'grid-system',
   props: [
     { name: 'span', type: 'number', required: false, default: 'undefined', description: 'Number of columns to span' },

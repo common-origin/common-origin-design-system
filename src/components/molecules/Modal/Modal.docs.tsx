@@ -86,6 +86,9 @@ export const modalDocs: ComponentDocumentation = {
     'A centred dialog overlay for focused tasks such as confirmations, forms, and detail views. Features a title, close button, scrollable body, and optional structured footer actions. Auto-fullscreen on mobile viewports (< 768 px).',
   category: 'Overlays',
   tier: 'Molecule',
+  whenToUse: "for a task or confirmation that needs the user's attention before they go on, in a centred dialog.",
+  whenNotToUse: "for content that can sit beside the page (use Sheet or Popover) or for a message that doesn't need a decision (use Alert).",
+  related: ["Sheet", "ActionSheet", "Popover"],
 
   // ---------------------------------------------------------------------------
   // Props

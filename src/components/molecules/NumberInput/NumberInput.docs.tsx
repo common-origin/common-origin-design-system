@@ -7,6 +7,9 @@ export const numberInputDocs: ComponentDocumentation = {
   description: 'A numeric input field with stepper buttons for incrementing and decrementing values, with full WCAG 2.2 AA compliance.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for a number the user types or steps up and down, with optional min, max and step.",
+  whenNotToUse: "for a value picked along a range (use Slider) or for free text (use TextField).",
+  related: ["TextField", "Slider"],
   
   props: [
     {

@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import styled from 'styled-components'
-import { useMemo } from 'react'
+import { Fragment, useMemo } from 'react'
 import { useRouter } from 'next/router'
 import { useRouterReady } from '../src/page-components/useRouterReady'
 import {
@@ -398,6 +398,36 @@ export default function Components() {
                         </Box>
                       )}
                     </Box>
+
+                    <ComponentSection>
+                      <Stack gap="md" direction="column">
+                        <Typography variant="h3" color="default">
+                          When to use it
+                        </Typography>
+                        {/* The same guidance agents read in COMPONENTS.md (decision 0066) */}
+                        <Stack gap="sm" direction="column">
+                          <Typography variant="body">
+                            <strong>Use it</strong> {activeComponentData.whenToUse}
+                          </Typography>
+                          <Typography variant="body">
+                            <strong>Don&apos;t use it</strong> {activeComponentData.whenNotToUse}
+                          </Typography>
+                          <Typography variant="body">
+                            <strong>Related:</strong>{' '}
+                            {activeComponentData.related.map((related, index) => (
+                              <Fragment key={related.name}>
+                                {index > 0 && ', '}
+                                {related.id ? (
+                                  <GuideLink href={`/components?component=${related.id}`}>{related.name}</GuideLink>
+                                ) : (
+                                  related.name
+                                )}
+                              </Fragment>
+                            ))}
+                          </Typography>
+                        </Stack>
+                      </Stack>
+                    </ComponentSection>
 
                     <ComponentSection>
                       <Stack gap="md" direction="column">

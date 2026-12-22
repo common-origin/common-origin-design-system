@@ -11,6 +11,9 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
     'One row of a SidebarNav: a link to a page, or a button for an action such as "New chat". It shows an optional icon, the label (truncated to one line) and optional trailing content, and marks the current page. In a collapsed SidebarNav it shows its icon only, with the label as its name and in a Tooltip.',
   category: 'Navigation',
   tier: 'Molecule',
+  whenToUse: "for one link or action row inside a SidebarNav.",
+  whenNotToUse: "outside a SidebarNav; for rows of content use ListItem.",
+  related: ["SidebarNav", "SidebarNavSection", "ListItem"],
 
   props: [
     { name: 'label', type: 'string', required: true, description: 'The item\'s label. In the rail it becomes the accessible name and shows in a Tooltip.' },

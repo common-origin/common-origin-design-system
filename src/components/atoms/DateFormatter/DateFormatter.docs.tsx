@@ -8,6 +8,9 @@ export const dateFormatterDocs: ComponentDocumentation = {
   description: 'Utility atom for consistent date formatting throughout the application. Uses date-fns for reliable parsing and formatting of ISO date strings with customizable format patterns.',
   category: 'Data display',
   tier: 'Atom',
+  whenToUse: "to show a date from an ISO string in a consistent format.",
+  whenNotToUse: "for amounts or numbers (use MoneyDisplay or Typography).",
+  related: ["MoneyDisplay", "Typography"],
   
   props: [
     {

@@ -66,6 +66,9 @@ export const agentInputDocs: ComponentDocumentation = {
     'A chat-style input that grows from one line to six as the user types, with right-aligned in-field icon controls for voice capture and send, an optional soft character limit, live status feedback, an active listening ring around the mic button, and auto-submit on final transcripts.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for the message box of a conversation with an agent, with voice input, send and the review bar for the agent's proposals.",
+  whenNotToUse: "for ordinary form text (use TextField) or search (use SearchField).",
+  related: ["SuggestionChip", "AILabel", "TextField"],
 
   props: [
     {

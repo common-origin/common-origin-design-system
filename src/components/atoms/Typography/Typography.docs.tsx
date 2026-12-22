@@ -12,6 +12,9 @@ export const typographyDocs: ComponentDocumentation = {
   description: 'Semantic text component with predefined styles and color variants using design tokens. Provides consistent typography hierarchy across the design system. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Content',
   tier: 'Atom',
+  whenToUse: "for every piece of text, with a text style and colour from the system, so headings and body text stay consistent.",
+  whenNotToUse: "for code samples (use CodeBlock) or amounts (use MoneyDisplay); never set text sizes or colours by hand.",
+  related: ["CodeBlock", "MoneyDisplay", "DateFormatter"],
   
   // Props extracted with full type safety from TypographyProps interface
   props: [

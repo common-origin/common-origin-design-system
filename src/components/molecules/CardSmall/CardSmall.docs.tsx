@@ -13,6 +13,9 @@ export const cardSmallDocs: ComponentDocumentation = {
   description: 'A small, content-agnostic card component with title, picture, subtitle, meta, and link. Features hover effects and responsive image handling.',
   category: 'Content',
   tier: 'Molecule',
+  whenToUse: "for a compact tile linking to a piece of content, with a picture, title, subtitle and meta.",
+  whenNotToUse: "as the main feature on a page (use CardLarge or FeatureBlock) or for rows of data (use List).",
+  related: ["CardLarge", "List", "ResponsiveGrid"],
   
   props: [
     {
@@ -24,7 +27,7 @@ export const cardSmallDocs: ComponentDocumentation = {
     {
       name: 'picture',
       type: 'string',
-      required: true,
+      required: false,
       description: 'URL or path to the card image. Component returns null if not provided.'
     },
     {

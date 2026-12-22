@@ -10,6 +10,9 @@ export const dividerDocs: ComponentDocumentation = {
   description: 'Semantic content divider with customizable visual styling and orientation. Provides clear visual breaks between content sections both horizontally and vertically while maintaining screen reader compatibility. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Layout',
   tier: 'Atom',
+  whenToUse: "to separate groups of content with a line, horizontally or vertically.",
+  whenNotToUse: "for space alone (use Stack's gap) or around every item in a list (List already separates its rows).",
+  related: ["Stack", "List"],
   
   // Props extracted with full type safety from DividerProps interface
   props: [

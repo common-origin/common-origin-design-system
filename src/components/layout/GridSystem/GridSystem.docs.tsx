@@ -7,9 +7,13 @@ import { Typography } from '../../atoms/Typography'
 export const gridSystemDocs: ComponentDocumentation = {
   id: 'grid-system',
   name: 'GridSystem',
+  component: 'Grid',
   description: 'CSS Grid layout components: Grid (a fixed column grid, whose props are listed here), GridCol (a column that spans and reorders, per breakpoint) and ResponsiveGrid (a grid whose column count and gaps change per breakpoint). GridCol and ResponsiveGrid have their own pages below this one.',
   category: 'Layout',
   tier: 'Layout',
+  whenToUse: "for a fixed grid of columns, with GridCol children that span and reorder per breakpoint.",
+  whenNotToUse: "for equal tiles whose column count changes with width (use ResponsiveGrid) or a simple row or column (use Stack).",
+  related: ["GridCol", "ResponsiveGrid", "Stack"],
   props: [
     { name: 'cols', type: 'number', required: false, default: '12', description: 'Number of equal columns' },
     { name: 'gap', type: "keyof Tokens['base']['dimension'] | 'auto'", required: false, default: 'undefined', description: 'Gap between rows and columns' },

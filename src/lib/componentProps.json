@@ -1,0 +1,3638 @@
+{
+  "ai-label": [
+    {
+      "name": "kind",
+      "type": "\"suggested\" | \"removal\"",
+      "required": false,
+      "default": "'suggested'",
+      "description": "What the agent proposes for the item: \"Suggested\" (a change or addition) or \"Will be removed\". The wording is fixed so it reads the same in every product."
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Label-scale size (decision 0018): small (20px) for dense lists, medium (24px) elsewhere."
+    },
+    {
+      "name": "explanation",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "What the agent did and why, written by the product. When it is set, the label is a button that opens it in a Popover; without it, the label is plain text."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "alert": [
+    {
+      "name": "variant",
+      "type": "'error' | 'warning' | 'info' | 'success'",
+      "required": false,
+      "default": "'info'",
+      "description": "Severity, affecting the background, border colour, text and icon (decision 0045). Error (a cross in a hexagon, danger) for critical issues, warning (`!` in a triangle, yellow) for cautions, info (`i` in a square, accent) for tips, success (a tick in a circle) for confirmations. Each variant has a fixed status icon that always displays; it is decorative, because the title and message say the status."
+    },
+    {
+      "name": "appearance",
+      "type": "'outlined' | 'borderless'",
+      "required": false,
+      "default": "'outlined'",
+      "description": "Whether the severity border is drawn (decision 0019). outlined: only for alerts at the top: a page-level alert at the top of the page, an alert at the top of the content area, and an error summary. borderless: every other alert, including alerts inside content and at the bottom of a page; the severity tint, icon and title colour carry the severity. Both take the same space (borderless keeps a transparent border)."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Alert message content. Can be text, elements, or complex components."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Optional title/heading displayed above the message for better structure and scannability."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show close/dismiss button. When clicked, the alert fades out, then its space collapses (300ms in total; with prefers-reduced-motion it only fades, for 150ms). It is then removed from the DOM and onDismiss is called."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback function invoked after the alert is dismissed via the close button, once its exit animation has finished and it has been removed."
+    },
+    {
+      "name": "action",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional action button or component, such as \"Undo\" or \"Retry\". It sits below the message, left-aligned with it, so it is read after the message (decision 0021)."
+    },
+    {
+      "name": "ariaLive",
+      "type": "'polite' | 'assertive' | 'off'",
+      "required": false,
+      "default": "'polite'",
+      "description": "ARIA live region behavior for screen readers. polite for non-urgent announcements, assertive for important time-sensitive information, off to not announce."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing. Dismiss button receives \"{data-testid}-dismiss\"."
+    }
+  ],
+  "inline-alert": [
+    {
+      "name": "variant",
+      "type": "\"success\" | \"warning\" | \"info\" | \"error\"",
+      "required": false,
+      "default": "'info'",
+      "description": "Severity, shown by the icon and the text colour: text.error, text.warning, text.interactive (info) or text.success."
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Size on the label scale (decision 0018): small (20px minimum height, 12px text) for dense places such as tables; medium (24px, 14px text) for forms and content. Medium shows the status icon; small shows the status shape, because a 12px outline icon is too small to read (decision 0045). The message can wrap."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The message: short text only. No title, action or dismiss button; use Alert for those. With no message, InlineAlert renders an empty live region (no icon, no height), so it can stay mounted and announce a message set later."
+    },
+    {
+      "name": "ariaLive",
+      "type": "'polite' | 'assertive' | 'off'",
+      "required": false,
+      "default": "'polite'",
+      "description": "How urgently a change is announced: polite (after the current speech), assertive (interrupting) or off. It applies to every severity: errors use role=\"alert\" and the others role=\"status\", but the aria-live value sets the urgency, so use assertive for an error that must interrupt."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Element id. When the message gives feedback about a control, the control references this id with aria-describedby."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "avatar": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Full name of the person. Used for accessibility (alt text), initials generation (first & last name), and fallback display"
+    },
+    {
+      "name": "picture",
+      "type": "string",
+      "required": false,
+      "description": "Profile picture URL. Supports common image formats. Falls back to initials on load error or missing URL"
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "required": false,
+      "default": "md",
+      "description": "Size variant: xs (24px), sm (32px), md (48px), lg (64px), xl (96px). Affects both dimensions and initial text size"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for automated testing"
+    }
+  ],
+  "badge": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The component to wrap with the badge (Button, IconButton, Avatar, Chip, etc.)"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Number to display in the badge. Badge is hidden when 0 (unless dot variant is used)"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "99",
+      "description": "Maximum number to display before showing \"99+\" format"
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"accent\"",
+      "required": false,
+      "default": "\"default\"",
+      "description": "Visual style. A badge means new or unread items (decision 0045): \"accent\" is the blue highlight and \"default\" the count on the strongest neutral fill. A badge's colour alone can't carry a status, so a count of items with a status uses StatusLabel (\"3 failed\")."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show only a dot indicator instead of a count number. Always visible when true"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Custom screen reader label. Defaults to \"{count} notification(s)\" or \"New notification indicator\" for dot variant"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class for custom styling"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the root element"
+    }
+  ],
+  "tooltip": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The tooltip's text. In label mode it repeats the name the trigger already has."
+    },
+    {
+      "name": "kind",
+      "type": "'label' | 'description'",
+      "required": false,
+      "default": "'label'",
+      "description": "label shows the trigger's existing accessible name and is hidden from assistive technology, so the name isn't announced twice. description adds non-essential help, linked to the trigger with aria-describedby."
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "required": false,
+      "default": "'top'",
+      "description": "The side of the trigger it opens on. It flips to the opposite side when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\"",
+      "required": false,
+      "default": "'center'",
+      "description": "Where it lines up along the trigger's edge. It shifts to stay inside the viewport."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Turns the tooltip off while keeping the trigger where it is, such as when the label it repeats is visible. Changing it never remounts the trigger."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactElement",
+      "required": true,
+      "description": "One focusable element: the trigger. In label mode it must already have an accessible name."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the tooltip bubble"
+    }
+  ],
+  "box": [
+    {
+      "name": "display",
+      "type": "'block' | 'inline' | 'inline-block' | 'flex' | 'inline-flex' | 'none'",
+      "required": false,
+      "description": "CSS display property"
+    },
+    {
+      "name": "flexDirection",
+      "type": "'row' | 'column' | 'row-reverse' | 'column-reverse'",
+      "required": false,
+      "description": "Flex direction when display is flex"
+    },
+    {
+      "name": "justifyContent",
+      "type": "'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly'",
+      "required": false,
+      "description": "Main axis alignment for flex layouts"
+    },
+    {
+      "name": "alignItems",
+      "type": "'flex-start' | 'flex-end' | 'center' | 'stretch' | 'baseline'",
+      "required": false,
+      "description": "Cross axis alignment for flex layouts"
+    },
+    {
+      "name": "flexWrap",
+      "type": "'nowrap' | 'wrap' | 'wrap-reverse'",
+      "required": false,
+      "description": "Flex wrap behavior"
+    },
+    {
+      "name": "gap",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Gap between flex/grid children using layout tokens"
+    },
+    {
+      "name": "m",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin on all sides using layout spacing tokens"
+    },
+    {
+      "name": "mt",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin top using layout spacing tokens"
+    },
+    {
+      "name": "mr",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin right using layout spacing tokens"
+    },
+    {
+      "name": "mb",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin bottom using layout spacing tokens"
+    },
+    {
+      "name": "ml",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin left using layout spacing tokens"
+    },
+    {
+      "name": "mx",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin horizontal (left & right) using layout spacing tokens"
+    },
+    {
+      "name": "my",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Margin vertical (top & bottom) using layout spacing tokens"
+    },
+    {
+      "name": "p",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding on all sides using layout spacing tokens"
+    },
+    {
+      "name": "pt",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding top using layout spacing tokens"
+    },
+    {
+      "name": "pr",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding right using layout spacing tokens"
+    },
+    {
+      "name": "pb",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding bottom using layout spacing tokens"
+    },
+    {
+      "name": "pl",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding left using layout spacing tokens"
+    },
+    {
+      "name": "px",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding horizontal (left & right) using layout spacing tokens"
+    },
+    {
+      "name": "py",
+      "type": "BoxSpace",
+      "required": false,
+      "description": "Padding vertical (top & bottom) using layout spacing tokens"
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "required": false,
+      "description": "CSS width property"
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "description": "CSS height property"
+    },
+    {
+      "name": "maxWidth",
+      "type": "string",
+      "required": false,
+      "description": "CSS max-width property"
+    },
+    {
+      "name": "maxHeight",
+      "type": "string",
+      "required": false,
+      "description": "CSS max-height property"
+    },
+    {
+      "name": "minWidth",
+      "type": "string",
+      "required": false,
+      "description": "CSS min-width property"
+    },
+    {
+      "name": "minHeight",
+      "type": "string",
+      "required": false,
+      "description": "CSS min-height property"
+    },
+    {
+      "name": "position",
+      "type": "'static' | 'relative' | 'absolute' | 'fixed' | 'sticky'",
+      "required": false,
+      "description": "CSS position property"
+    },
+    {
+      "name": "top",
+      "type": "string",
+      "required": false,
+      "description": "CSS top property for positioned elements"
+    },
+    {
+      "name": "right",
+      "type": "string",
+      "required": false,
+      "description": "CSS right property for positioned elements"
+    },
+    {
+      "name": "bottom",
+      "type": "string",
+      "required": false,
+      "description": "CSS bottom property for positioned elements"
+    },
+    {
+      "name": "left",
+      "type": "string",
+      "required": false,
+      "description": "CSS left property for positioned elements"
+    },
+    {
+      "name": "borderRadius",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"circle\"",
+      "required": false,
+      "description": "Border radius using design tokens"
+    },
+    {
+      "name": "border",
+      "type": "keyof Tokens['semantic']['color']['border']",
+      "required": false,
+      "description": "Border using semantic border color tokens"
+    },
+    {
+      "name": "borderTop",
+      "type": "keyof Tokens['semantic']['color']['border']",
+      "required": false,
+      "description": "Top border using semantic border color tokens"
+    },
+    {
+      "name": "borderRight",
+      "type": "keyof Tokens['semantic']['color']['border']",
+      "required": false,
+      "description": "Right border using semantic border color tokens"
+    },
+    {
+      "name": "borderBottom",
+      "type": "keyof Tokens['semantic']['color']['border']",
+      "required": false,
+      "description": "Bottom border using semantic border color tokens"
+    },
+    {
+      "name": "borderLeft",
+      "type": "keyof Tokens['semantic']['color']['border']",
+      "required": false,
+      "description": "Left border using semantic border color tokens"
+    },
+    {
+      "name": "bg",
+      "type": "BoxBackground",
+      "required": false,
+      "description": "Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The old keys (default, subtle, surface and the rest of semantic.color.background) were removed in 3.0."
+    },
+    {
+      "name": "color",
+      "type": "keyof Tokens['semantic']['color']['text']",
+      "required": false,
+      "description": "Text color using semantic text color tokens"
+    },
+    {
+      "name": "shadow",
+      "type": "keyof Tokens['semantic']['elevation']",
+      "required": false,
+      "description": "Box shadow using a semantic elevation token: none, raised, floating, overlay, sticky or inset"
+    },
+    {
+      "name": "hoverShadow",
+      "type": "keyof Tokens['semantic']['elevation']",
+      "required": false,
+      "description": "Elevation token applied on hover: none, raised, floating, overlay, sticky or inset"
+    },
+    {
+      "name": "hoverTransform",
+      "type": "string",
+      "required": false,
+      "description": "CSS transform applied on hover. Keep movement subtle and pair it with transition (P6)"
+    },
+    {
+      "name": "transition",
+      "type": "string",
+      "required": false,
+      "description": "CSS transition. Build it from semantic.motion duration and easing tokens rather than literal values"
+    },
+    {
+      "name": "cursor",
+      "type": "'auto' | 'default' | 'pointer' | 'wait' | 'text' | 'move' | 'help' | 'not-allowed'",
+      "required": false,
+      "description": "CSS cursor property"
+    },
+    {
+      "name": "overflow",
+      "type": "'visible' | 'hidden' | 'scroll' | 'auto'",
+      "required": false,
+      "description": "CSS overflow property"
+    },
+    {
+      "name": "overflowX",
+      "type": "'visible' | 'hidden' | 'scroll' | 'auto'",
+      "required": false,
+      "description": "CSS overflow-x property"
+    },
+    {
+      "name": "overflowY",
+      "type": "'visible' | 'hidden' | 'scroll' | 'auto'",
+      "required": false,
+      "description": "CSS overflow-y property"
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "HTML element to render as (polymorphic component)"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content to render inside the box"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "HTML id attribute"
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline CSS styles object"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing"
+    },
+    {
+      "name": "onClick",
+      "type": "(event: React.MouseEvent) => void",
+      "required": false,
+      "description": "Click handler. Prefer a Button or Link; if Box must be clickable, render it as a native interactive element with as, or also set role, tabIndex and onKeyDown"
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(event: React.KeyboardEvent) => void",
+      "required": false,
+      "description": "Key handler, needed for keyboard support when onClick is set on a non-interactive element"
+    },
+    {
+      "name": "tabIndex",
+      "type": "number",
+      "required": false,
+      "description": "Tab order. Use 0 to make an interactive Box focusable"
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "description": "ARIA role, for example \"button\" when Box is made interactive"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name. Only use it with a role that supports naming"
+    }
+  ],
+  "breadcrumbs": [
+    {
+      "name": "breadcrumbs",
+      "type": "Breadcrumb[]",
+      "required": true,
+      "description": "Array of breadcrumb items defining the navigation path. Each item requires: label (display text) and url (navigation link). Interface: { label: string, url: string }"
+    },
+    {
+      "name": "linkComponent",
+      "type": "React.ComponentType<any>",
+      "required": false,
+      "description": "Custom link component for client-side routing (e.g., Next.js Link, React Router Link). When provided, internal URLs will use this component. External URLs always use standard <a> tags. When not provided, all URLs use standard <a> tags"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing purposes"
+    }
+  ],
+  "button": [
+    {
+      "name": "variant",
+      "type": "\"accent\" | \"danger\" | \"primary\" | \"secondary\" | \"naked\"",
+      "required": false,
+      "default": "primary",
+      "description": "Visual style variant: accent (blue, the call to action above primary; at most one per view), primary (dark, the main action), secondary (gray, supporting actions), naked (transparent, minimal), danger (red, destructive actions)."
+    },
+    {
+      "name": "size",
+      "type": "'small' | 'medium' | 'large'",
+      "required": false,
+      "default": "medium",
+      "description": "Size variant affecting height (32, 40 or 48px minimum), font size and icon size. Small for compact spaces, large for prominence"
+    },
+    {
+      "name": "iconName",
+      "type": "IconName",
+      "required": false,
+      "description": "Icon displayed before button text. Automatically inherits text color and scales with size (small→xs, medium→sm, large→md icons)"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "description": "Navigation URL when purpose=\"link\". Uses standard <a> tag by default, or custom linkComponent if provided"
+    },
+    {
+      "name": "linkComponent",
+      "type": "React.ComponentType<any>",
+      "required": false,
+      "description": "Custom link component for client-side routing (e.g., Next.js Link, React Router Link). Receives href, target, children and any other anchor attributes (id, aria-*, rel, event handlers), which it should pass to the <a> it renders. data-testid stays on the styled content inside it. When not provided, uses standard <a> tag"
+    },
+    {
+      "name": "purpose",
+      "type": "'button'",
+      "required": false,
+      "default": "button",
+      "description": "Semantic purpose: \"button\" renders <button> element, \"link\" renders <a> element (or custom linkComponent wrapper)"
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "required": false,
+      "description": "Link target attribute for link purpose buttons (_blank for new tab, _self for same tab)"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Button content - typically text, but can include additional elements"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables button interaction and applies disabled styling. Communicated to assistive technologies",
+      "inherited": true
+    },
+    {
+      "name": "onClick",
+      "type": "(event: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void",
+      "required": false,
+      "description": "Click handler. Also applies to link purpose, with or without linkComponent: it runs on the link, and calling event.preventDefault() stops the navigation",
+      "inherited": true
+    },
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "required": false,
+      "default": "button",
+      "description": "HTML button type for form interactions when purpose=\"button\"",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "HTML id attribute, applied to the rendered button or link (with linkComponent, passed to the link component)"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for automated testing"
+    }
+  ],
+  "cardlarge": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Title of the card"
+    },
+    {
+      "name": "excerpt",
+      "type": "string",
+      "required": true,
+      "description": "Short description or excerpt for the card"
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Subtitle or secondary text for the card"
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": false,
+      "description": "Array of labels for categorization or metadata"
+    },
+    {
+      "name": "picture",
+      "type": "string",
+      "required": true,
+      "description": "URL of the picture for the card"
+    },
+    {
+      "name": "onImageClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback function when the cover image is clicked"
+    },
+    {
+      "name": "imageHref",
+      "type": "string",
+      "required": false,
+      "description": "URL for the cover image when used as a link"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the root element"
+    }
+  ],
+  "cardsmall": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Title of the card"
+    },
+    {
+      "name": "picture",
+      "type": "string",
+      "required": false,
+      "description": "URL or path to the card image. Component returns null if not provided."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Subtitle or secondary text"
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "required": false,
+      "description": "Meta information or label"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Link URL for the card. Uses standard <a> tag by default, or custom linkComponent if provided"
+    },
+    {
+      "name": "linkComponent",
+      "type": "React.ComponentType<any>",
+      "required": false,
+      "description": "Custom link component for client-side routing (e.g., Next.js Link, React Router Link). Receives href and children props. When not provided, uses standard <a> tag"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the root element"
+    }
+  ],
+  "checkbox": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The label text displayed next to the checkbox"
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the checkbox is checked (controlled component)"
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the checkbox is in an indeterminate state, useful for \"select all\" scenarios where some but not all items are selected"
+    },
+    {
+      "name": "labelPosition",
+      "type": "'left' | 'right'",
+      "required": false,
+      "default": "'right'",
+      "description": "Position of the label relative to the checkbox"
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Helper text displayed below the checkbox to provide additional context"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message to display. When provided, the checkbox enters an error state with red border and error text"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the checkbox is disabled and cannot be interacted with"
+    },
+    {
+      "name": "onChange",
+      "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback function fired when the checkbox state changes"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the checkbox is required in a form",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Custom ID for the checkbox input. Auto-generated if not provided",
+      "inherited": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Name attribute for form submission",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Value attribute for form submission",
+      "inherited": true
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of element(s) that describe the checkbox. Automatically includes helper text and error IDs"
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLInputElement>",
+      "required": false,
+      "description": "Ref forwarded to the underlying input element",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the input element (passed through with the other input attributes)",
+      "inherited": true
+    }
+  ],
+  "chip": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content to display inside the chip, typically a short text label."
+    },
+    {
+      "name": "variant",
+      "type": "ChipVariant",
+      "required": false,
+      "default": "default",
+      "description": "Visual style. The static Chip has one: chips have no emphasis levels (decision 0016)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Applies disabled styling and aria-disabled."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the chip element."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label when the visible text alone is not enough, such as abbreviated content."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of an element that further describes the chip."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "description": "ARIA role override. A static chip has no role by default."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Legacy alternative to children, used when children is not provided. Prefer children."
+    }
+  ],
+  "input-chip": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Label describing the applied filter, typically a short key-value string such as \"Status: Active\" or \"Date: Last 30 days\". When children is a string and onDismiss is provided, it is used to generate the close button's accessible label (e.g. \"Remove Status: Active\"). If children is not a string, the close button label falls back to \"Remove filter\"."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the filter is in its selected/applied state. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. Typically true for filters that are actively filtering results, false for filter options that exist but are not yet applied."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback fired when the user removes the filter. When provided, a close (×) button is rendered on the right. Not called when the chip is disabled."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Prevents dismissal: the close button is disabled and aria-disabled is set on the container. A disabled chip uses the disabled colour tokens (component.chip.variants.subtle.disabled), whether or not it is selected; a selected disabled chip keeps its checkmark, in the disabled colour. Use when a filter is temporarily locked (e.g. while a network request is in flight)."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "default": "status",
+      "description": "ARIA role override for the chip container. Defaults to \"status\" which causes screen readers to announce the chip as status information without requiring user focus. Override only when a different semantic is required by the parent context."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label for the chip container. Override the default visible text when extra context is needed, for example when the chip label uses abbreviations."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of an element that provides additional context for this filter chip, such as a description of what the filter affects."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier placed on the chip container. The close button receives this value suffixed with \"-close\" (e.g. \"status-filter-close\") for independent targeting in automated tests."
+    }
+  ],
+  "filter-chip": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Label displayed inside the chip. Typically a short string describing the filter option (e.g. \"Articles\", \"Videos\"). Also used to construct the accessible label when aria-label is not provided."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": true,
+      "description": "Controls the checked state of the chip. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. This is a controlled prop — the parent is responsible for toggling it via the onClick handler."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the chip is clicked or activated via keyboard (Space or Enter). Use this to toggle the selected state in the parent component. Not called when the chip is disabled."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Prevents interaction. A disabled chip uses the disabled colour tokens (component.chip.variants.subtle.disabled), whether or not it is selected; a selected disabled chip keeps its checkmark, in the disabled colour. When disabled, the chip is removed from the tab order and onClick is not called. aria-disabled is set to communicate the state to assistive technologies."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label for screen readers when the visible text alone is insufficient. If the chip label is abbreviated (e.g. \"Vid.\" instead of \"Videos\"), use this to provide the full label."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of an element that provides additional description for this chip. Useful when grouped chips share a common instruction element (e.g. \"Select all content types that apply\")."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for locating the chip in automated tests. Makes it easy to assert checked state and simulate toggle interactions in test suites."
+    }
+  ],
+  "suggestion-chip": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The suggestion text. It is also the button's accessible name. Keep it short; a long suggestion wraps inside the chip rather than being cut off."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": true,
+      "description": "Called when the suggestion is picked. Put its text in the input and focus it; never send it (decision 0046)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables the chip. A native disabled button: not focusable and not clickable."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "chipgroup": [
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": true,
+      "description": "Array of text labels to display as individual chips. Each string becomes a separate chip with automatic spacing and wrapping"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing the entire chip group container"
+    }
+  ],
+  "codeblock": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The code content to display with preserved whitespace and formatting. Accepts multi-line strings with proper indentation, line breaks, and spacing that will be rendered exactly as provided for accurate code representation."
+    },
+    {
+      "name": "showCopyButton",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Controls the visibility of the copy-to-clipboard button. When true, displays an accessible button that copies the entire code content to the user's clipboard with visual feedback and screen reader announcements."
+    },
+    {
+      "name": "onCopy",
+      "type": "() => void",
+      "required": false,
+      "description": "Optional callback function executed when the code is successfully copied to clipboard. Useful for analytics tracking, user feedback, or triggering additional actions in response to copy events."
+    },
+    {
+      "name": "maxHeight",
+      "type": "number",
+      "required": false,
+      "description": "Maximum height in pixels before content is collapsed. When set and content exceeds this height, enables expand/collapse functionality with a \"Show more/Show less\" button. Ideal for displaying long code examples without overwhelming the page layout."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Initial expanded state when maxHeight is set. When true, the code block starts fully expanded. When false (default), starts collapsed to the maxHeight with a gradient overlay indicating more content is available."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for automated test location and interaction verification. Also used as the aria-controls value for the expand button, linking the button to the code block for assistive technologies."
+    }
+  ],
+  "container": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The content to be wrapped and constrained by the container. Accepts any valid React elements including text, components, and complex layouts. Container provides responsive width constraints while preserving semantic meaning of child elements."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Unique identifier for testing purposes. Used to locate the component in automated tests and accessibility audits. Follows standard testing conventions for consistent test implementation."
+    }
+  ],
+  "picture": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Title of the content - used for alt text and accessibility"
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": "Image source URL or path"
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback function when image is clicked (renders as button)"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "URL for image link (renders as anchor tag)"
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "default": "1300",
+      "description": "Image width in pixels for optimization"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "default": "630",
+      "description": "Image height in pixels for optimization"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "date-formatter": [
+    {
+      "name": "dateString",
+      "type": "string",
+      "required": true,
+      "description": "ISO 8601 date string to be formatted (e.g., \"2023-12-25T10:30:00.000Z\")"
+    },
+    {
+      "name": "formatString",
+      "type": "string",
+      "required": false,
+      "description": "date-fns format pattern (e.g. \"MMM dd, yyyy\", \"HH:mm\", \"yyyy-MM-dd\"). Used in absolute mode, and for older dates in smart and relative modes. Defaults to \"yyyy\" in absolute mode and \"MMMM dd, yyyy\" in the other modes."
+    },
+    {
+      "name": "mode",
+      "type": "\"absolute\" | \"smart\"",
+      "required": false,
+      "default": "'absolute'",
+      "description": "\"absolute\" always uses formatString. \"smart\" shows \"Today\", \"Yesterday\" or the day name for dates this week (weeks start on Monday), and formats older dates with formatString, or \"MMMM dd, yyyy\" if none is given. \"relative\", an alias of \"smart\", was removed in 3.0."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "featureblock": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Title of the feature block"
+    },
+    {
+      "name": "excerpt",
+      "type": "string",
+      "required": true,
+      "description": "Short description or excerpt of the feature"
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": true,
+      "description": "Array of labels for categorization"
+    },
+    {
+      "name": "coverImage",
+      "type": "string",
+      "required": true,
+      "description": "URL of the cover image for the feature block"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "required": true,
+      "description": "Publication date of the feature"
+    },
+    {
+      "name": "onReadMore",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback function when Read More button is clicked"
+    },
+    {
+      "name": "readMoreHref",
+      "type": "string",
+      "required": false,
+      "description": "URL for Read More button when used as a link"
+    },
+    {
+      "name": "readMoreText",
+      "type": "string",
+      "required": false,
+      "description": "Custom text for the Read More button (defaults to \"Read more\")"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the root element"
+    }
+  ],
+  "dropdown": [
+    {
+      "name": "options",
+      "type": "DropdownOption[]",
+      "required": true,
+      "description": "Array of selectable options. Each option requires: id (unique identifier), label (display text), and optional value (additional data). Interface: { id: string, label: string, value?: any }"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Currently selected option ID (controlled component). Use empty string for no selection. Must match an option.id or be empty"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Selection change handler. Called with selected option.id when user makes selection. Required for controlled component behavior"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "Select an option",
+      "description": "Text displayed when no option is selected (value is empty string). Should be descriptive of the expected selection"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables all user interaction, applies disabled styling, and communicates disabled state to assistive technologies"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class names applied to the dropdown container for custom styling extensions"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label text displayed above dropdown. Creates proper form structure with htmlFor association. Recommended for accessibility and UX"
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Helper text displayed below the dropdown to provide additional context or instructions. Hidden when error is present"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message displayed below the dropdown. When present, applies error styling to the dropdown border and takes precedence over helperText"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing, applied to the root element"
+    }
+  ],
+  "icon": [
+    {
+      "name": "name",
+      "type": "IconName",
+      "required": true,
+      "description": "Icon name: a key of iconSet (add, arrowDown, menu, play and so on)"
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
+      "required": false,
+      "default": "lg",
+      "description": "Size variant from 12px (xs) to 48px (2xl). Uses semantic.size.icon tokens for consistent scaling"
+    },
+    {
+      "name": "iconColor",
+      "type": "'default' | 'emphasis' | 'subdued' | 'disabled' | 'inverse' | 'interactive' | 'error' | 'success' | 'warning' | 'inherit'",
+      "required": false,
+      "default": "default",
+      "description": "Semantic color variant. Use \"inherit\" to inherit color from parent text context"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Makes the icon meaningful: it is announced as an image with this name. Without aria-label or title the icon is decorative and hidden from assistive technology. Use a human-readable name, never the internal icon name (the icon's ariaLabelDefault in iconSet is a starting point)"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Like aria-label, and also shown as a tooltip. aria-label wins if both are given"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing purposes"
+    }
+  ],
+  "iconbutton": [
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'naked'",
+      "required": true,
+      "description": "Visual style variant determining the button's appearance and semantic meaning. Primary for main actions, secondary for supporting actions, and naked for minimal visual weight while maintaining functionality."
+    },
+    {
+      "name": "size",
+      "type": "'small' | 'medium' | 'large'",
+      "required": false,
+      "default": "medium",
+      "description": "Size variant affecting button dimensions, touch target size, and contained icon proportions. Ensures appropriate interaction area for different use cases and device contexts."
+    },
+    {
+      "name": "iconName",
+      "type": "IconName",
+      "required": true,
+      "description": "Name of the icon to display from the design system icon library. Must be a valid icon identifier that exists in the icon data registry for proper rendering and accessibility."
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "description": "Optional URL for navigation functionality. When provided, the button will navigate to the specified location using appropriate methods (internal navigation or external links with security considerations)."
+    },
+    {
+      "name": "onClick",
+      "type": "(event: React.MouseEvent<HTMLButtonElement>) => void",
+      "required": false,
+      "description": "Click handler function executed when the button is activated via mouse click, keyboard interaction, or assistive technology. Provides programmatic control over button behavior.",
+      "inherited": true
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": true,
+      "description": "Required accessible label that describes the button's purpose for screen reader users. Critical for accessibility since icon-only buttons lack visible text content that conveys meaning to assistive technologies."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "References the ID of an element that provides additional description or context about the button's function, enhancing screen reader understanding for complex interactions."
+    },
+    {
+      "name": "aria-expanded",
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates whether the button controls content that can be expanded (true) or collapsed (false). Essential for dropdown, accordion, and collapsible content interactions."
+    },
+    {
+      "name": "aria-pressed",
+      "type": "boolean",
+      "required": false,
+      "description": "Indicates the pressed state for toggle-style buttons. Use true for active/selected state, false for inactive, and omit for non-toggle buttons to maintain proper state communication."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables button interaction and applies appropriate visual styling. Uses native button disabled semantics so pointer and keyboard activation are automatically blocked.",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for automated test location and interaction. Supports consistent test implementation across the component lifecycle and integration testing scenarios."
+    }
+  ],
+  "list": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "ListItem components to display in the list. Each child should be a ListItem for proper styling and semantics."
+    },
+    {
+      "name": "dividers",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to show divider lines between list items. Defaults to true for clear visual separation."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class name for the list element."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "menu": [
+    {
+      "name": "trigger",
+      "type": "React.ReactElement",
+      "required": true,
+      "description": "The element that opens the menu, such as a Button or IconButton. It gets aria-haspopup, aria-expanded and aria-controls, and names the menu. It can be wrapped in a Tooltip."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "MenuItem, MenuItemRadio, MenuItemCheckbox, MenuGroup and MenuDivider"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the menu is open (controlled). Use with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the menu starts open (uncontrolled)"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when the menu opens or closes"
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "required": false,
+      "default": "'bottom'",
+      "description": "The side of the trigger it opens on. It flips when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\"",
+      "required": false,
+      "default": "'start'",
+      "description": "Where it lines up along the trigger's edge"
+    },
+    {
+      "name": "matchTriggerWidth",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Makes the menu at least as wide as its trigger, for a full-width trigger such as WorkspaceSwitcher's. It still grows with its content up to 300px, and is never narrower than 180px."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the menu"
+    }
+  ],
+  "popover": [
+    {
+      "name": "trigger",
+      "type": "React.ReactElement",
+      "required": true,
+      "description": "The button that opens it. It gets aria-haspopup=\"dialog\", aria-expanded and aria-controls, and names the popover unless label is set. It can be wrapped in a Tooltip."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The content: text, and links or buttons if it needs them"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "A name for the popover, when the trigger's own name doesn't describe it"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether it is open (controlled). Use with onOpenChange."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether it starts open (uncontrolled)"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when it opens or closes"
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "required": false,
+      "default": "'bottom'",
+      "description": "The side of the trigger it opens on. It flips when there is no room."
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"start\" | \"end\"",
+      "required": false,
+      "default": "'start'",
+      "description": "Where it lines up along the trigger's edge"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the popover"
+    }
+  ],
+  "sidebar-nav-item": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The item's label. In the rail it becomes the accessible name and shows in a Tooltip."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "A leading icon. Items without one are hidden in the rail."
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "required": false,
+      "description": "Where the item goes. With a url the item is a link (using SidebarNav's linkComponent for internal URLs); without one it's a button."
+    },
+    {
+      "name": "onClick",
+      "type": "(event: React.MouseEvent) => void",
+      "required": false,
+      "description": "Called when the item is activated. Without a url, the item is a button."
+    },
+    {
+      "name": "current",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "The page the user is on: aria-current=\"page\" and the light-blue selected treatment."
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "required": false,
+      "description": "Quiet text at the end of the row, such as \"3/10\". Hidden in the rail."
+    },
+    {
+      "name": "badge",
+      "type": "number | 'dot'",
+      "required": false,
+      "description": "New or unread items: a count, or a dot. Shown as an accent Badge count at the end of the row, as a dot on the icon's top-right corner in the rail, and added to the item's name."
+    },
+    {
+      "name": "badgeLabel",
+      "type": "string",
+      "required": false,
+      "default": "\"{count} new\", or \"new\" for a dot",
+      "description": "How the badge reads in the item's name, such as \"3 unread\""
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the item's link or button"
+    }
+  ],
+  "sidebar-nav-section": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The section's visible label, which also names its list"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The section's SidebarNavItems"
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the label is a disclosure button that shows and hides the items"
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the items are shown (controlled). Use with onExpandedChange."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether the items start shown (uncontrolled)"
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expanded: boolean) => void",
+      "required": false,
+      "description": "Called when a collapsible section is shown or hidden"
+    },
+    {
+      "name": "action",
+      "type": "React.ReactElement",
+      "required": false,
+      "description": "One action for the section, such as a small naked IconButton. Hidden in the rail."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the section"
+    }
+  ],
+  "workspace-switcher": [
+    {
+      "name": "workspaces",
+      "type": "Workspace[]",
+      "required": true,
+      "description": "The workspaces to choose from"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The current workspace's id"
+    },
+    {
+      "name": "onChange",
+      "type": "(id: string) => void",
+      "required": true,
+      "description": "Called with a workspace's id when it's chosen"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'Workspaces'",
+      "description": "The label of the workspaces group in the menu"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Actions after the workspaces, such as a MenuItem for \"Create workspace\""
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the trigger"
+    }
+  ],
+  "sidebar-nav": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the navigation landmark, such as \"Main\""
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "SidebarNavItems and SidebarNavSections, in order. Consecutive items form one list. The body scrolls when it's too tall."
+    },
+    {
+      "name": "header",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content above the body, such as a WorkspaceSwitcher. The collapse toggle sits beside it."
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content below the body, such as an upgrade prompt. Hidden in the rail."
+    },
+    {
+      "name": "width",
+      "type": "\"default\" | \"narrow\" | \"wide\"",
+      "required": false,
+      "default": "'default'",
+      "description": "The expanded width: 224, 256 or 300px. Collapsed, it's always the rail: 48, 56 or 64px, following density."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether it's the icon rail (controlled). Use with onCollapsedChange."
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether it starts as the rail (uncontrolled). Saving the state between visits is the product's job."
+    },
+    {
+      "name": "onCollapsedChange",
+      "type": "(collapsed: boolean) => void",
+      "required": false,
+      "description": "Called when the toggle collapses or expands it"
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether it has a collapse toggle. Turn it off where it can't collapse, such as inside a Sheet."
+    },
+    {
+      "name": "linkComponent",
+      "type": "SidebarNavContextValue['linkComponent']",
+      "required": false,
+      "description": "A router's link component, such as Next's Link, used by every item for internal URLs"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the nav"
+    }
+  ],
+  "list-item": [
+    {
+      "name": "primary",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Main text content displayed prominently. Can be a string or React elements for custom formatting."
+    },
+    {
+      "name": "secondary",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional secondary text displayed below primary content in a smaller, subdued style. Perfect for descriptions or metadata."
+    },
+    {
+      "name": "badge",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional component displayed on the right side, typically a Chip, Badge, or count indicator."
+    },
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional icon component displayed on the left side in a 24x24px container."
+    },
+    {
+      "name": "expandable",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the item can expand to reveal additional content. Shows a rotating chevron indicator."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Controlled expansion state. Only applies when expandable is true."
+    },
+    {
+      "name": "onToggle",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback fired when an expandable item is clicked or activated with Enter or Space. Required for controlled expansion. When set on an expandable item, it replaces onClick rather than firing alongside it."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the item is clickable. Adds hover states, a button role on the item's content, and makes it focusable."
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Click handler, also triggered by Enter and Space. Set interactive as well: onClick alone does not make the item focusable or give it a button role, so it would be mouse-only. On an expandable item with onToggle, onToggle is called instead and onClick is not."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables interaction while maintaining visual context. Applies 50% opacity and aria-disabled."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks the item as currently selected with a subtle background highlight. Sets aria-current on the item's content element."
+    },
+    {
+      "name": "destructive",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Applies destructive/danger styling with error color text. Used for delete or remove actions in action sheets and menus."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content revealed when item is expanded. Rendered with even padding on a subtle background."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "required": false,
+      "default": "\"listitem\"",
+      "description": "Custom ARIA role. Useful for combobox patterns where role=\"option\" is required."
+    },
+    {
+      "name": "aria-selected",
+      "type": "boolean",
+      "required": false,
+      "description": "ARIA selected state, used with role=\"option\" for combobox/listbox patterns."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Custom element ID for ARIA references like aria-activedescendant."
+    },
+    {
+      "name": "tabIndex",
+      "type": "number",
+      "required": false,
+      "description": "Custom tab index for focus management. Overrides default behavior."
+    },
+    {
+      "name": "onKeyDown",
+      "type": "(e: React.KeyboardEvent) => void",
+      "required": false,
+      "description": "Custom keyboard event handler. When provided, overrides default Enter/Space behavior."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS class name for the list item element."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "progressbar": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "Progress value from 0 to 100 representing the percentage of completion. Values outside this range are automatically clamped. Supports decimal values for precise progress tracking."
+    },
+    {
+      "name": "variant",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "horizontal",
+      "description": "Orientation variant determining the direction of progress visualization. Horizontal for standard progress bars in forms and uploads, vertical for side panels, dashboards, or space-constrained layouts."
+    },
+    {
+      "name": "color",
+      "type": "'success' | 'error' | 'default'",
+      "required": false,
+      "default": "default",
+      "description": "Fill colour. Default is the strongest neutral fill (near-black in light, near-white in dark), like Slider (decision 0029), for standard progress; success for completed tasks; error for failed operations."
+    },
+    {
+      "name": "height",
+      "type": "'sm' | 'md' | 'lg' | 'xl'",
+      "required": false,
+      "default": "md",
+      "description": "Height size for horizontal progress bars using design system tokens. sm (0.25rem/4px) for subtle indicators, md (0.5rem/8px) for standard use, lg (1rem/16px) for prominent displays, xl (1.25rem/20px) for high visibility."
+    },
+    {
+      "name": "width",
+      "type": "'sm' | 'md' | 'lg' | 'xl'",
+      "required": false,
+      "default": "md",
+      "description": "Width size for vertical progress bars using design system tokens. sm (0.25rem/4px) for subtle indicators, md (0.5rem/8px) for standard use, lg (1rem/16px) for prominent displays, xl (1.25rem/20px) for high visibility."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "'Progress' (when aria-labelledby is not set)",
+      "description": "Accessible name that says what is progressing, e.g. \"Upload progress\". Always provide this or aria-labelledby: the \"Progress\" fallback keeps the bar named, but does not tell screen reader users what is progressing."
+    },
+    {
+      "name": "aria-labelledby",
+      "type": "string",
+      "required": false,
+      "description": "ID of a visible element that names the progress bar, such as the label text above it. Use this instead of aria-label when a visible label exists."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for automated test location and progress value verification. Supports consistent testing patterns across progress bar variants and states."
+    }
+  ],
+  "divider": [
+    {
+      "name": "variant",
+      "type": "'default' | 'strong' | 'minimal'",
+      "required": false,
+      "description": "Visual style variant affecting line weight and visibility"
+    },
+    {
+      "name": "size",
+      "type": "'small' | 'medium' | 'large' | 'xlarge'",
+      "required": false,
+      "description": "Size variation affecting spacing around divider"
+    },
+    {
+      "name": "orientation",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "default": "horizontal",
+      "description": "Orientation of the divider - horizontal for top/bottom spacing, vertical for left/right spacing"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing"
+    }
+  ],
+  "stack": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Child elements to arrange in the stack layout"
+    },
+    {
+      "name": "direction",
+      "type": "\"row\" | \"column\"",
+      "required": false,
+      "default": "row",
+      "description": "Flex direction - row for horizontal layout, column for vertical layout"
+    },
+    {
+      "name": "alignItems",
+      "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"stretch\" | \"baseline\"",
+      "required": false,
+      "default": "initial",
+      "description": "Cross-axis alignment: center (middle), flex-start (start), flex-end (end), stretch (full width/height), baseline (text baseline)"
+    },
+    {
+      "name": "justifyContent",
+      "type": "\"flex-start\" | \"flex-end\" | \"center\" | \"space-between\" | \"space-around\" | \"space-evenly\"",
+      "required": false,
+      "default": "initial",
+      "description": "Main-axis alignment and distribution: center, start/end positioning, or space distribution patterns"
+    },
+    {
+      "name": "gap",
+      "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\"",
+      "required": false,
+      "default": "md",
+      "description": "Spacing between child elements using semantic layout spacing tokens. Range from none (0px) to 6xl (96px)"
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Allow children to wrap to new lines when container width is exceeded (flex-wrap: wrap)"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing purposes"
+    }
+  ],
+  "tag": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Text content or elements to display within the tag"
+    },
+    {
+      "name": "variant",
+      "type": "'default' | 'emphasis'",
+      "required": false,
+      "default": "'default'",
+      "description": "Tag is neutral metadata: default, or emphasis (the strongest neutral fill) to stand out. Status belongs to StatusLabel (decision 0029). success, warning, error and interactive were removed in 3.0."
+    },
+    {
+      "name": "border",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to display a border around the tag"
+    },
+    {
+      "name": "size",
+      "type": "'small' | 'medium'",
+      "required": false,
+      "default": "'medium'",
+      "description": "Height on the decision 0018 label scale: small (20px) for dense layouts such as table rows and toolbars, medium (24px) for standard use. Both sizes use the same type; small drops the vertical padding. The height includes padding and border."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "typography": [
+    {
+      "name": "variant",
+      "type": "TypographyVariant",
+      "required": false,
+      "default": "body",
+      "description": "Typography variant defining the semantic meaning and style. Options: display, h1-h6, subtitle, body, small, overline, caption, button1-button3, label. label renders labelMedium, and button1-button3 render labelLarge, labelMedium and labelSmall (decision 0062)"
+    },
+    {
+      "name": "color",
+      "type": "\"default\" | \"success\" | \"warning\" | \"emphasis\" | \"inverse\" | \"disabled\" | \"subdued\" | \"interactive\" | \"error\"",
+      "required": false,
+      "default": "default",
+      "description": "Color variant for the text. Options: default, emphasis, subdued, inverse, disabled, interactive, error, success, warning"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Content to render - text or other React nodes"
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "required": false,
+      "description": "HTML element to render as (overrides default semantic element). Defaults vary by variant: h1-h6 for headings, p for body/subtitle, span for others"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Data test id for testing purposes"
+    }
+  ],
+  "grid-system": [
+    {
+      "name": "cols",
+      "type": "number",
+      "required": false,
+      "default": "12",
+      "description": "Number of equal columns"
+    },
+    {
+      "name": "gap",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns"
+    },
+    {
+      "name": "gapX",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns"
+    },
+    {
+      "name": "gapY",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom className for the root element"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier, applied to the root element"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Grid items, usually GridCol"
+    }
+  ],
+  "grid-col": [
+    {
+      "name": "span",
+      "type": "number",
+      "required": false,
+      "description": "Number of columns to span"
+    },
+    {
+      "name": "spanSm",
+      "type": "number",
+      "required": false,
+      "description": "Columns to span from the sm breakpoint up"
+    },
+    {
+      "name": "spanMd",
+      "type": "number",
+      "required": false,
+      "description": "Columns to span from the md breakpoint up"
+    },
+    {
+      "name": "spanLg",
+      "type": "number",
+      "required": false,
+      "description": "Columns to span from the lg breakpoint up"
+    },
+    {
+      "name": "spanXl",
+      "type": "number",
+      "required": false,
+      "description": "Columns to span from the xl breakpoint up"
+    },
+    {
+      "name": "order",
+      "type": "number",
+      "required": false,
+      "description": "CSS order of the column; 0 is allowed"
+    },
+    {
+      "name": "orderSm",
+      "type": "number",
+      "required": false,
+      "description": "CSS order from the sm breakpoint up"
+    },
+    {
+      "name": "orderMd",
+      "type": "number",
+      "required": false,
+      "description": "CSS order from the md breakpoint up"
+    },
+    {
+      "name": "orderLg",
+      "type": "number",
+      "required": false,
+      "description": "CSS order from the lg breakpoint up"
+    },
+    {
+      "name": "orderXl",
+      "type": "number",
+      "required": false,
+      "description": "CSS order from the xl breakpoint up"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom className for the root element"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier, applied to the root element"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Column content"
+    }
+  ],
+  "responsive-grid": [
+    {
+      "name": "cols",
+      "type": "number",
+      "required": true,
+      "description": "Number of columns below the sm breakpoint (the base column count)"
+    },
+    {
+      "name": "colsSm",
+      "type": "number",
+      "required": false,
+      "description": "Number of columns from the sm breakpoint up"
+    },
+    {
+      "name": "colsMd",
+      "type": "number",
+      "required": false,
+      "description": "Number of columns from the md breakpoint up"
+    },
+    {
+      "name": "colsLg",
+      "type": "number",
+      "required": false,
+      "description": "Number of columns from the lg breakpoint up"
+    },
+    {
+      "name": "colsXl",
+      "type": "number",
+      "required": false,
+      "description": "Number of columns from the xl breakpoint up"
+    },
+    {
+      "name": "gap",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns"
+    },
+    {
+      "name": "gapSm",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns from the sm breakpoint up"
+    },
+    {
+      "name": "gapMd",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns from the md breakpoint up"
+    },
+    {
+      "name": "gapLg",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns from the lg breakpoint up"
+    },
+    {
+      "name": "gapXl",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows and columns from the xl breakpoint up"
+    },
+    {
+      "name": "gapX",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns"
+    },
+    {
+      "name": "gapXSm",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns from the sm breakpoint up"
+    },
+    {
+      "name": "gapXMd",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns from the md breakpoint up"
+    },
+    {
+      "name": "gapXLg",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns from the lg breakpoint up"
+    },
+    {
+      "name": "gapXXl",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between columns from the xl breakpoint up"
+    },
+    {
+      "name": "gapY",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows"
+    },
+    {
+      "name": "gapYSm",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows from the sm breakpoint up"
+    },
+    {
+      "name": "gapYMd",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows from the md breakpoint up"
+    },
+    {
+      "name": "gapYLg",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows from the lg breakpoint up"
+    },
+    {
+      "name": "gapYXl",
+      "type": "GridGap",
+      "required": false,
+      "description": "Gap between rows from the xl breakpoint up"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Custom className for the root element"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier, applied to the root element"
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "Grid items"
+    }
+  ],
+  "number-input": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label text displayed above the input field"
+    },
+    {
+      "name": "value",
+      "type": "number | ''",
+      "required": false,
+      "description": "Current value for controlled component. Can be a number or empty string."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | ''",
+      "required": false,
+      "description": "Default value for uncontrolled component"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number | '', event: ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback function fired when the value changes. Receives the new numeric value or empty string."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "Minimum allowed value. Prevents decrementing below this value."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Maximum allowed value. Prevents incrementing above this value."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Increment/decrement step value. Supports decimals (e.g., 0.1, 0.5, 5)."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Helper text displayed below the input to provide additional guidance"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message to display. Overrides helper text when present."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the field is required. Adds visual indicator and ARIA attributes."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the input is disabled. Prevents all interaction."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Placeholder text shown when the input is empty",
+      "inherited": true
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "auto-generated",
+      "description": "Unique identifier for the input. Auto-generated if not provided."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label for screen readers. Falls back to label prop.",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "password-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label text associated with the password input field for accessibility and user guidance"
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Supplementary text providing password requirements or additional context. Hidden when error is displayed"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message to display. When present, sets aria-invalid and shows error text with role=\"alert\""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks the field as required, displays a visual indicator (*) and sets aria-required attribute"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables user interaction and applies disabled styling with reduced opacity"
+    },
+    {
+      "name": "showToggle",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to display the password visibility toggle button. Toggle uses eye/eyeSlash icons"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "auto-generated",
+      "description": "Unique identifier for the input element. Auto-generated if not provided for accessibility relationships"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Placeholder text displayed when the input is empty. Should not replace label",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled value of the password input. Use with onChange for controlled component pattern",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial value for uncontrolled component usage",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "(event: ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when password input value changes",
+      "inherited": true
+    },
+    {
+      "name": "onBlur",
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when input loses focus, commonly used for validation",
+      "inherited": true
+    },
+    {
+      "name": "onFocus",
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when input receives focus",
+      "inherited": true
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "required": false,
+      "description": "Hint for browser autofill behavior (e.g., \"current-password\", \"new-password\")",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": "Maximum number of characters allowed",
+      "inherited": true
+    },
+    {
+      "name": "minLength",
+      "type": "number",
+      "required": false,
+      "description": "Minimum number of characters required for validation",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "sheet": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "description": "Controls whether the sheet is visible. Required to be controlled by parent component."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Callback fired when the sheet should close (overlay click, ESC key, etc.)."
+    },
+    {
+      "name": "position",
+      "type": "'top' | 'right' | 'bottom' | 'left'",
+      "required": false,
+      "default": "'right'",
+      "description": "Which edge of the viewport the sheet slides in from. Determines animation direction and layout."
+    },
+    {
+      "name": "variant",
+      "type": "'sheet' | 'drawer'",
+      "required": false,
+      "default": "'sheet'",
+      "description": "Visual variant: 'sheet' is edge-to-edge, 'drawer' has margins and rounded corners for a floating effect."
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "required": false,
+      "default": "semantic.size.overlay.sm ('25rem', 400px)",
+      "description": "Width of the sheet (applies to left and right positions). Can be px, rem, %, or any valid CSS width."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "required": false,
+      "default": "semantic.size.overlay.sm ('25rem', 400px)",
+      "description": "Height of the sheet (applies to top and bottom positions). Can be px, rem, %, or any valid CSS height."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to display inside the sheet. Can be any valid React elements."
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether clicking the overlay backdrop should close the sheet. Set to false to require explicit close action."
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether pressing the ESC key should close the sheet. Set to false to prevent keyboard closing."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Title for the sheet, used as the aria-label for screen readers if aria-label is not provided."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label for screen readers. Overrides the title prop if both are provided."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of an element that describes the sheet for screen readers."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for the sheet element. Also creates a {value}-overlay testid for the backdrop."
+    }
+  ],
+  "slider": [
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "default": "0",
+      "description": "Minimum value of the slider range"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "default": "100",
+      "description": "Maximum value of the slider range"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "default": "1",
+      "description": "Step increment for value changes when using the keyboard or dragging a thumb"
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "Controlled value for single slider mode. When provided, component operates in controlled mode"
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "default": "min",
+      "description": "Default value for uncontrolled single slider mode"
+    },
+    {
+      "name": "rangeValue",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Controlled values [min, max] for range slider mode. Presence of this prop enables range mode"
+    },
+    {
+      "name": "defaultRangeValue",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Default values for uncontrolled range slider mode. Enables range mode when provided"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": "Callback fired when the value changes in single slider mode. Receives the new value"
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(values: [number, number]) => void",
+      "required": false,
+      "description": "Callback fired when values change in range slider mode. Receives array of [min, max] values. Presence of this prop enables range mode"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the slider is disabled. Prevents all interactions and applies disabled styling"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Label text displayed above the slider. Also used for ARIA labeling"
+    },
+    {
+      "name": "showValueLabel",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to show value label(s) above the thumb(s)"
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "default": "(val) => val.toString()",
+      "description": "Custom formatter function for displaying values in labels and ARIA attributes"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the slider. Falls back to label prop if not provided"
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of element providing additional description for the slider"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "text-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Visible label text associated with the input field for accessibility and user guidance"
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Supplementary text providing additional context or instructions. Hidden when error is displayed"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error message to display. When present, sets aria-invalid and shows error text with role=\"alert\""
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Marks the field as required, displays a visual indicator (*) and sets aria-required attribute"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables user interaction and applies disabled styling with reduced opacity"
+    },
+    {
+      "name": "type",
+      "type": "'text' | 'email' | 'tel' | 'url' | 'search'",
+      "required": false,
+      "default": "'text'",
+      "description": "HTML input type affecting keyboard behavior on mobile devices and browser validation"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "auto-generated",
+      "description": "Unique identifier for the input element. Auto-generated if not provided for accessibility relationships"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "Placeholder text displayed when the input is empty. Should not replace label",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled value of the input. Use with onChange for controlled component pattern",
+      "inherited": true
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial value for uncontrolled component usage",
+      "inherited": true
+    },
+    {
+      "name": "onChange",
+      "type": "(event: ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when input value changes",
+      "inherited": true
+    },
+    {
+      "name": "onBlur",
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when input loses focus, commonly used for validation",
+      "inherited": true
+    },
+    {
+      "name": "onFocus",
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Callback fired when input receives focus",
+      "inherited": true
+    },
+    {
+      "name": "autoComplete",
+      "type": "string",
+      "required": false,
+      "description": "Hint for browser autofill behavior (e.g., \"username\", \"email\", \"tel\")",
+      "inherited": true
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": "Maximum number of characters allowed",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "money-display": [
+    {
+      "name": "amount",
+      "type": "number",
+      "required": true,
+      "description": "The monetary amount to display (positive or negative)"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "default": "'AUD'",
+      "description": "Currency code (ISO 4217 format like AUD, USD, EUR)"
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"positive\" | \"negative\" | \"neutral\"",
+      "required": false,
+      "default": "'default'",
+      "description": "Visual variant: default (no sign unless showSign), positive (a + sign in the success colour, for credits and income), negative (a − sign in the danger colour, for debits and expenses), neutral (muted text, for information)."
+    },
+    {
+      "name": "showSign",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Show a + sign, in the success colour, on positive amounts. Negative amounts always show their − sign, in the danger colour."
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\" | \"large\" | \"xlarge\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Size variant: small (caption typography), medium (body typography), large (h3 typography), xlarge (h2 typography)"
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "'en-AU'",
+      "description": "Locale for number formatting (affects decimal separator, thousands separator, currency symbol position)"
+    },
+    {
+      "name": "align",
+      "type": "\"center\" | \"left\" | \"right\"",
+      "required": false,
+      "default": "'left'",
+      "description": "Text alignment for the amount display"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "empty-state": [
+    {
+      "name": "illustration",
+      "type": "\"search\" | \"error\" | \"transactions\" | \"notifications\" | \"empty\" | \"custom\"",
+      "required": false,
+      "default": "'empty'",
+      "description": "Predefined illustration type. Each type shows an appropriate icon for the context."
+    },
+    {
+      "name": "customIllustration",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Custom illustration component or SVG to display instead of predefined icons"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Main heading text explaining the empty state"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Descriptive text providing context and guidance for what to do next"
+    },
+    {
+      "name": "action",
+      "type": "EmptyStateAction",
+      "required": false,
+      "description": "Primary call-to-action button with label, click handler, optional variant and icon"
+    },
+    {
+      "name": "secondaryAction",
+      "type": "EmptyStateAction",
+      "required": false,
+      "description": "Secondary action button (rendered as naked variant) with label and click handler"
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"success\" | \"error\"",
+      "required": false,
+      "default": "'default'",
+      "description": "Visual variant affecting illustration color: default (neutral), error (red), success (green)"
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\" | \"large\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Size variant affecting illustration size, heading size, and overall spacing"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing. Also prefixes action button test IDs."
+    }
+  ],
+  "account-card": [
+    {
+      "name": "accountType",
+      "type": "\"checking\" | \"savings\" | \"credit\" | \"investment\" | \"loan\"",
+      "required": true,
+      "description": "Type of account determining the icon displayed in the header"
+    },
+    {
+      "name": "accountName",
+      "type": "string",
+      "required": true,
+      "description": "Display name of the account shown as h4 heading"
+    },
+    {
+      "name": "balance",
+      "type": "number",
+      "required": true,
+      "description": "Account balance displayed in large xlarge size with bold weight"
+    },
+    {
+      "name": "accountNumber",
+      "type": "string",
+      "required": false,
+      "description": "Last 4 digits of account number shown as •••• 1234 in subdued caption text"
+    },
+    {
+      "name": "trend",
+      "type": "\"neutral\" | \"up\" | \"down\"",
+      "required": false,
+      "description": "Trend direction showing balance change with directional arrow icon"
+    },
+    {
+      "name": "trendValue",
+      "type": "string",
+      "required": false,
+      "description": "Trend value text (e.g., \"+2.5%\" or \"$150\") displayed with trend icon"
+    },
+    {
+      "name": "action",
+      "type": "AccountCardAction",
+      "required": false,
+      "description": "Primary action button with label, click handler, optional icon and variant"
+    },
+    {
+      "name": "secondaryAction",
+      "type": "AccountCardAction",
+      "required": false,
+      "description": "Secondary action button (defaults to naked variant) with label and click handler"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "default": "'AUD'",
+      "description": "Currency code for balance display (passed to MoneyDisplay component)"
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "Click handler making entire card interactive with hover, active, and focus states"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier. Propagates to balance and action buttons with suffixes."
+    }
+  ],
+  "category-label": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The category label content to display inside the label. Typically a short category name like \"Shopping\", \"Food\", \"Transport\", or \"Entertainment\"."
+    },
+    {
+      "name": "color",
+      "type": "\"olive\" | \"periwinkle\" | \"rose\" | \"magenta\" | \"gray\"",
+      "required": false,
+      "default": "'periwinkle'",
+      "description": "The category colour: one of four display colours, which carry no meaning, or gray for uncategorised items (decision 0043). Pick any colour per category, and keep it consistent across a product. The old names (blue, purple, pink, yellow, green, red, orange) were removed in 3.0: blue is periwinkle, purple is magenta, pink, red and orange are rose, and yellow and green are olive."
+    },
+    {
+      "name": "variant",
+      "type": "\"filled\" | \"outlined\" | \"minimal\"",
+      "required": false,
+      "default": "'filled'",
+      "description": "The visual style variant. Filled for high emphasis (solid background), outlined for medium emphasis (bordered), minimal for low emphasis (subtle background)."
+    },
+    {
+      "name": "size",
+      "type": "\"medium\" | \"large\"",
+      "required": false,
+      "default": "'large'",
+      "description": "The size of the label affecting height, padding, and typography, on the decision 0018 scale. Medium (24px) for compact layouts like transaction list items, large (32px) for standard use in forms and headers. CategoryBadge small is CategoryLabel medium, and CategoryBadge medium is CategoryLabel large."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "Optional icon name to display before the label. Icons provide visual reinforcement of category meaning. Icon size automatically adjusts based on label size."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible label, announced instead of the visible text and icon, for example \"Category: Food & Dining\". It is rendered as visually hidden text and the visible content is hidden from assistive technology, because the label has no role that can carry a name (#78). Without it, screen readers read the visible text."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for automated test location and interaction verification. Supports consistent testing patterns across different label states and variants."
+    }
+  ],
+  "status-label": [
+    {
+      "name": "status",
+      "type": "\"pending\" | \"completed\" | \"failed\" | \"cancelled\" | \"processing\" | \"scheduled\"",
+      "required": true,
+      "description": "The status, which sets the colour, the icon and the default label (decision 0045). Completed is success, failed is danger and processing is accent (in progress). Pending, scheduled and cancelled are neutral, told apart by their icon and label."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "Derived from status type",
+      "description": "Custom label text overriding the default status label. Use for localization or context-specific messaging while maintaining semantic status colors."
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Height: small (20px) for compact layouts, medium (24px) for standard use. Medium shows the status icon. A 12px outline icon is too small to read, so small shows the status shape instead (a circle for completed, a hexagon for failed, a half-filled circle for processing), and the neutral statuses show text only (decision 0045)."
+    },
+    {
+      "name": "liveRegion",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Enables ARIA live region for screen reader announcements when status changes. Set to false for static status displays that don't update dynamically: this sets aria-live=\"off\", because role=\"status\" is otherwise announced politely."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "\"Status: {label}\"",
+      "description": "Accessible label. It names the status and, because a live region announces its content rather than its name, it also replaces the announced content: the visible text and icon are hidden from assistive technology (#78). Defaults to \"Status: {label}\", with the visible text announced."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for automated test location and interaction verification."
+    }
+  ],
+  "tab-bar": [
+    {
+      "name": "tabs",
+      "type": "Tab[]",
+      "required": true,
+      "description": "Array of tab configurations. Each tab requires id and label. Optional badge (number) and disabled (boolean) properties available."
+    },
+    {
+      "name": "activeTab",
+      "type": "string",
+      "required": true,
+      "description": "ID of the currently active tab. Must match one of the tab IDs in the tabs array."
+    },
+    {
+      "name": "onTabChange",
+      "type": "(tabId: string) => void",
+      "required": true,
+      "description": "Callback function invoked when user selects a different tab. Receives the selected tab ID. Not called for disabled tabs."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Testing identifier for the tablist container. Individual tabs get auto-generated IDs: {data-testid}-tab-{tabId}."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "\"Tab navigation\"",
+      "description": "Accessible label for the tablist. Helps screen reader users understand the purpose of the tab group."
+    }
+  ],
+  "search-field": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "Current search value (controlled component)"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "Callback when the search value changes"
+    },
+    {
+      "name": "suggestions",
+      "type": "Suggestion[]",
+      "required": false,
+      "description": "Array of suggestion objects to display when user types. Each suggestion has id, label, optional description and category."
+    },
+    {
+      "name": "showRecentSearches",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to show recent searches when input is empty"
+    },
+    {
+      "name": "recentSearches",
+      "type": "string[]",
+      "required": false,
+      "description": "Array of recent search terms to display when input is empty"
+    },
+    {
+      "name": "onSuggestionSelect",
+      "type": "(suggestion: Suggestion | string) => void",
+      "required": false,
+      "description": "Callback when a suggestion or recent search is selected. Receives either a Suggestion object or string."
+    },
+    {
+      "name": "onClearRecentSearches",
+      "type": "() => void",
+      "required": false,
+      "description": "Callback to clear recent searches. When provided, shows \"Clear recent searches\" button."
+    },
+    {
+      "name": "debounceMs",
+      "type": "number",
+      "required": false,
+      "default": "300",
+      "description": "Debounce delay in milliseconds for internal value updates"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "\"Search...\"",
+      "description": "Placeholder text shown when input is empty"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the search field is disabled"
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether to show loading indicator (refresh icon)"
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "default": "\"Search\"",
+      "description": "Accessible label for screen readers"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "action-sheet": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "description": "Controls whether the action sheet is visible"
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Callback when the action sheet should close"
+    },
+    {
+      "name": "actions",
+      "type": "Action[]",
+      "required": true,
+      "description": "Array of action objects. Each has id, label, optional icon, destructive flag, disabled flag, and onSelect callback."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "Optional title displayed at the top of the action sheet"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Optional description text shown below the title"
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether clicking the overlay backdrop closes the sheet"
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether pressing Escape key closes the sheet"
+    },
+    {
+      "name": "showCloseButton",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Whether to show the close button in the header"
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing"
+    }
+  ],
+  "agent-input": [
+    {
+      "name": "onSubmit",
+      "type": "(payload: SubmitPayload) => void | Promise<void>",
+      "required": true,
+      "description": "Submission callback for text and voice-final sends, called on Enter, Send click, and a final voice transcript when enabled. Submit contract: when it resolves, the field clears if it still holds the submitted text (a follow-up typed while submitting is kept); when it rejects, the text stays so the user can retry. The field stays editable while it runs."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false,
+      "description": "While submitting, turns Send into a Stop button and lets Escape in the field stop. Cancel the request here; onSubmit then settles as usual. Without it, Send is disabled while submitting."
+    },
+    {
+      "name": "review",
+      "type": "AgentInputReview",
+      "required": false,
+      "description": "The review bar above the field (decision 0046). In the proposal state it shows your summary, then Accept (primary) and Discard (secondary); once applied, \"Changes applied\" with Undo (naked). Review first when the agent's change edits or removes something the user wrote or chose, or touches several items; apply straight away with Undo only for one item when nothing the user wrote is removed. Undo has no timer: remove it on the next change, a new request, or leaving the view. Mark the proposed content itself with the AI marker. Focus doesn't move when a proposal arrives; it is announced politely. Give each proposal a new id (a request or response id works): a new id while a proposal is open is announced as \"Proposal updated.\", even when the summary is the same (decision 0047). Write summaries that say what changed, such as \"3 changes: Tuesday is now fish\", so sighted users can tell proposals apart too."
+    },
+    {
+      "name": "suggestions",
+      "type": "string[]",
+      "required": false,
+      "description": "Prompt starters or follow-ups, rendered as SuggestionChips above the field while it is empty and no proposal is open. At most three are shown (more log a development warning). Picking one fills the field and focuses it with the caret at the end; it never sends."
+    },
+    {
+      "name": "onSuggestionSelect",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": "Called with a suggestion's text after it fills the field. Optional: filling happens without it (through onChange when the field is controlled)."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<{ focus: (options?: { cursor?: 'start' | 'end' | 'all' }) => void; clear: () => void }>",
+      "required": false,
+      "description": "Imperative handle (AgentInputHandle) for focusing or clearing the field from product controls. focus({ cursor: 'end' }) puts the caret after text prefilled through value in the same handler.",
+      "inherited": true
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled input value. Use with onChange for controlled mode."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "default": "''",
+      "description": "Initial value for uncontrolled mode."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Fires when typed text changes or when component updates text after voice interactions."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "'Ask a question'",
+      "description": "Placeholder shown in the text input."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": "Soft character limit for the submitted text (trimmed, spaces collapsed). Typing and pasting past it are allowed, so nothing is silently cut off; over the limit, Send and Enter do nothing, the field is aria-invalid, and the status line asks the user to shorten the message. A counter appears from 80% of the limit. Unlike TextField, which uses the native hard limit, a prompt keeps everything the user pasted (P2)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Disables text entry, mic control, and send action."
+    },
+    {
+      "name": "isSubmitting",
+      "type": "boolean",
+      "required": false,
+      "description": "External submitting state. If omitted, submitting state is inferred from async onSubmit resolution. The field stays editable while submitting; only Send is disabled (or becomes Stop with onStop)."
+    },
+    {
+      "name": "enableVoice",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Enables Web Speech API voice capture when the browser supports it, with a voice icon control inside the input on the right. Where the API is unsupported (Firefox, many WebViews) the mic is hidden and nothing is shown in its place. Off by default since 3.0: turn it on when the product handles voice."
+    },
+    {
+      "name": "autoSubmitOnVoiceFinal",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "Automatically submits non-empty final transcript with source=\"voice-final\"."
+    },
+    {
+      "name": "voiceLanguage",
+      "type": "string",
+      "required": false,
+      "default": "'en-AU'",
+      "description": "Language passed to speech recognition (for example en-AU)."
+    },
+    {
+      "name": "noSpeechTimeoutMs",
+      "type": "number",
+      "required": false,
+      "default": "8000",
+      "description": "Milliseconds to wait before no-speech guidance is shown and listening is stopped."
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "default": "''",
+      "description": "Hint in the status line while idle or typing, in the product's voice. The status line is empty by default."
+    },
+    {
+      "name": "statusMessage",
+      "type": "string",
+      "required": false,
+      "description": "Overrides the status line in every non-error state (idle, typing, listening, submitting), for example to report what the agent changed."
+    },
+    {
+      "name": "errorMessage",
+      "type": "string",
+      "required": false,
+      "description": "Shown whenever it is set, in any state, styled as an error and announced by the status live region. Use it for request errors; clear it when the user retries. It also replaces the built-in submission and voice error text."
+    },
+    {
+      "name": "onVoiceStart",
+      "type": "() => void",
+      "required": false,
+      "description": "Fires when voice listening starts."
+    },
+    {
+      "name": "onVoiceStop",
+      "type": "() => void",
+      "required": false,
+      "description": "Fires when voice listening stops manually or due to completion/error."
+    },
+    {
+      "name": "onVoiceInterim",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": "Fires as interim transcript updates are received."
+    },
+    {
+      "name": "onVoiceFinal",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": "Fires when a final transcript is captured."
+    },
+    {
+      "name": "onVoiceError",
+      "type": "(error: AgentInputVoiceError) => void",
+      "required": false,
+      "description": "Fires when voice recognition fails or times out."
+    },
+    {
+      "name": "docked",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Sticks the input to the bottom of its scroll container on the sticky layer (decision 0013), over a full-width band of page background (decision 0006) so content scrolling behind it doesn't show beside the field or under the status line. Render it as the last child of the scrolling content, so the content's end stays visible above it. Its bottom padding clears the phone's home indicator when the page's viewport meta sets viewport-fit=cover."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "default": "'Agent input'",
+      "description": "Accessible label announced for the input control."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier for automated testing."
+    }
+  ],
+  "modal": [
+    {
+      "name": "isOpen",
+      "type": "boolean",
+      "required": true,
+      "description": "Controls whether the modal is visible. When false the component renders nothing and body scroll is restored."
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "Callback invoked when the modal should close — triggered by the close button, overlay click, or Escape key."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Title displayed in the modal header. Also used as the default aria-label for the dialog."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Body content rendered inside the scrollable content area."
+    },
+    {
+      "name": "size",
+      "type": "\"small\" | \"medium\" | \"large\"",
+      "required": false,
+      "default": "'medium'",
+      "description": "Width preset: small (400 px), medium (560 px), large (720 px). All sizes auto-switch to fullscreen below the md breakpoint (768 px)."
+    },
+    {
+      "name": "actions",
+      "type": "ModalAction[]",
+      "required": false,
+      "description": "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'."
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "When true, clicking the backdrop overlay calls onClose."
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "required": false,
+      "default": "true",
+      "description": "When true, pressing the Escape key calls onClose."
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier propagated to sub-elements: overlay (-overlay), close button (-close), body (-body), footer (-footer), and actions (-action-N)."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Custom accessible label for the dialog. Falls back to the title prop."
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "ID of an element that describes the modal content for assistive technologies."
+    }
+  ]
+}

@@ -33,6 +33,9 @@ export const suggestionChipDocs: ComponentDocumentation = {
     'Offers text to put in an agent input: a prompt starter or a follow-up. Picking it fills the input so the user can edit before sending; it never sends or runs a command. It is the Suggestion chip type from decision 0046, the one chip that acts on click. Outlined, with no selected state. In agent interfaces, pass suggestions to AgentInput, which renders these chips for you.',
   category: 'Actions',
   tier: 'Atom',
+  whenToUse: "to offer a prompt or follow-up that fills an AgentInput, so the user can edit it before sending.",
+  whenNotToUse: "for an action that runs at once (use Button) or for a filter (use FilterChip).",
+  related: ["AgentInput", "ChipGroup", "AILabel"],
 
   props: [
     {

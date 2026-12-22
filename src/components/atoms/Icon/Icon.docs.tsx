@@ -22,6 +22,9 @@ export const iconDocs: ComponentDocumentation = {
   description: 'Displays SVG icons with consistent sizing and semantic color variants. Draws each icon inline from iconSet, in currentColor: Lucide\'s 2px line icons and the system\'s own drawings (decision 0058). WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Content',
   tier: 'Atom',
+  whenToUse: "to show an icon from the system's set next to text, or alone with an aria-label when it carries meaning.",
+  whenNotToUse: "as a control (use IconButton), or to show a status alone (use StatusLabel, which pairs the icon with text).",
+  related: ["IconButton", "Button", "StatusLabel"],
   
   // Props extracted with full type safety from IconProps interface
   props: [

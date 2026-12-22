@@ -15,6 +15,9 @@ export const buttonDocs: ComponentDocumentation = {
   description: 'Interactive button component with various styles, sizes, and states. Supports both button and link purposes for semantic flexibility. Includes icon support with automatic color inheritance and size scaling. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Actions',
   tier: 'Atom',
+  whenToUse: "for an action, or a link styled as an action, with a text label: submitting a form, opening a dialog, starting a task.",
+  whenNotToUse: "for an action with only an icon (use IconButton), a list of actions from one trigger (use Menu), or a link inside running text (use a plain link).",
+  related: ["IconButton", "Menu", "ActionSheet"],
   
   // Props extracted with full type safety from BaseButtonProps interface
   props: [

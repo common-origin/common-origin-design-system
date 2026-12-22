@@ -10,6 +10,9 @@ export const progressBarDocs: ComponentDocumentation = {
   description: 'A visual indicator component for displaying completion progress or task status. Supports both horizontal and vertical orientations with multiple color variants for different states. Designed for file uploads, loading states, task completion, and any scenario requiring visual progress feedback. Features comprehensive accessibility support with ARIA attributes and WCAG 2.2 AA compliance.',
   category: 'Feedback',
   tier: 'Atom',
+  whenToUse: "to show how far a task with a known length has got, such as an upload or a step count.",
+  whenNotToUse: "for a value the user sets (use Slider) or for a status (use StatusLabel).",
+  related: ["Slider", "StatusLabel"],
   
   // Props extracted with full type safety from ProgressBarProps interface
   props: [

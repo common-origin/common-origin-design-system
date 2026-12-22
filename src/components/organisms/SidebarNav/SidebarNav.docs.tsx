@@ -69,6 +69,9 @@ export const sidebarNavDocs: ComponentDocumentation = {
     'A product\'s sidebar navigation: a header (such as a WorkspaceSwitcher), a scrolling body of SidebarNavItems and SidebarNavSections, and a footer. It collapses to an icon rail, and one highlight glides to the row under the pointer or keyboard focus. Row heights follow density on the region around it; the width is a prop. On small screens, place it in a Sheet.',
   category: 'Navigation',
   tier: 'Organism',
+  whenToUse: "for a product's main navigation down the side of the screen, with an optional header, sections and footer, collapsible to a rail.",
+  whenNotToUse: "for switching views within a page (use TabBar), for a hierarchy trail (use Breadcrumbs), or for a short list of actions (use Menu).",
+  related: ["SidebarNavItem", "SidebarNavSection", "WorkspaceSwitcher"],
 
   props: [
     { name: 'label', type: 'string', required: true, description: 'Names the navigation landmark, such as "Main"' },

@@ -7,6 +7,9 @@ export const footerDocs: ComponentDocumentation = {
   description: 'Site footer organism that provides consistent branding and navigation. Features responsive layout with logo link and emphasizes brand identity.',
   category: 'Navigation',
   tier: 'Organism',
+  whenToUse: 'at the foot of every page of the docs site.',
+  whenNotToUse: 'in a product: it belongs to the docs site, not the package.',
+  related: [],
   
   // Props extracted with full type safety from FooterProps interface
   props: [
