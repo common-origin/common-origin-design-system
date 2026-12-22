@@ -4,7 +4,7 @@ import tokens from '../../../lib/cssTokens'
 import { exitAnimation, forcedColorsEdge, reducedMotion } from '../../../lib/styleUtils'
 import { usePresence } from '../../../lib/usePresence'
 import { laidOutElement, type FloatingAlign, type FloatingSide } from '../../../lib/floatingPosition'
-import { useFloatingLayer, useIsomorphicLayoutEffect } from '../../../lib/useFloatingLayer'
+import { AVAILABLE_HEIGHT_VAR, useFloatingLayer, useIsomorphicLayoutEffect } from '../../../lib/useFloatingLayer'
 
 const { semantic } = tokens
 const { space, color, motion, radius, size, elevation, border, typography } = semantic
@@ -70,9 +70,9 @@ const Panel = styled.div.withConfig({
   width: max-content;
   /* The small overlay width, and never wider than the viewport less its margins */
   max-width: min(${size.overlay.sm}, calc(100vw - 2 * ${space[200]}));
-  /* Never taller than the viewport either: long content or a zoomed page scrolls inside it, since
-     scrolling the page closes it */
-  max-height: calc(100vh - 2 * ${space[200]});
+  /* Never taller than the room beside the trigger, or the viewport: long content or a zoomed page
+     scrolls inside it, since scrolling the page closes it */
+  max-height: min(calc(100vh - 2 * ${space[200]}), var(${AVAILABLE_HEIGHT_VAR}, 100vh));
   overflow-y: auto;
   padding: ${space.inset.md};
   background-color: ${semantic.surface.overlay};

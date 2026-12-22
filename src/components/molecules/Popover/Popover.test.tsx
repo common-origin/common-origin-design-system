@@ -205,6 +205,29 @@ describe('Popover', () => {
       const style = getComputedStyle(screen.getByRole('dialog'))
       expect(style.overflowY).toBe('auto')
       expect(style.maxHeight).toMatch(/100vh/)
+      expect(style.maxHeight).toContain('--co-floating-available-height')
+    })
+
+    it('fits the room between the trigger and the viewport edge on its side', async () => {
+      const user = userEvent.setup()
+      const rect = (top: number, height: number) =>
+        ({ top, bottom: top + height, left: 100, right: 200, width: 100, height, x: 100, y: top, toJSON: () => ({}) }) as DOMRect
+      render(<Example />)
+      jest.spyOn(trigger(), 'getBoundingClientRect').mockReturnValue(rect(400, 32))
+      jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+        return this.getAttribute('role') === 'dialog' ? rect(0, 600) : rect(400, 32)
+      })
+      Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 })
+      try {
+        await user.click(trigger())
+        const dialog = screen.getByRole('dialog')
+        // 600px doesn't fit below (360px) and there's more room above, so it flips: 400px above the
+        // trigger, less the 4px gap and the 8px margin
+        expect(dialog.dataset.side).toBe('top')
+        expect(dialog.style.getPropertyValue('--co-floating-available-height')).toBe('388px')
+      } finally {
+        jest.restoreAllMocks()
+      }
     })
 
     it('closes when focus moves past its content', async () => {
