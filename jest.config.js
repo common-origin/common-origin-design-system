@@ -35,7 +35,7 @@ const customJestConfig = {
   ],
   modulePathIgnorePatterns: ['<rootDir>/.claude/worktrees/'],
   transform: {
-    '^.+\\.(js|jsx|ts|tsx)$': ['babel-jest', { 
+    '^.+\\.(js|jsx|mjs|ts|tsx)$': ['babel-jest', { 
       presets: ['next/babel'],
       plugins: [
         ['babel-plugin-styled-components', {

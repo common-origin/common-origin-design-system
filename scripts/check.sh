@@ -113,12 +113,12 @@ excerpt() {
 # the generated files (the build is deterministic, so up-to-date files are left untouched).
 tokens_up_to_date() {
   local before after
-  before="$(cat src/styles/tokens.* 2>/dev/null | shasum)"
+  before="$(cat src/styles/tokens.* TOKENS.md 2>/dev/null | shasum)"
   npm run build:tokens || return 1
-  after="$(cat src/styles/tokens.* 2>/dev/null | shasum)"
+  after="$(cat src/styles/tokens.* TOKENS.md 2>/dev/null | shasum)"
   if [ "$before" != "$after" ]; then
-    echo "build:tokens changed src/styles/: the generated token files didn't match the sources. They are now rebuilt; review and commit them."
-    git status --short src/styles
+    echo "build:tokens changed src/styles/ or TOKENS.md: the generated token files didn't match the sources. They are now rebuilt; review and commit them."
+    git status --short src/styles TOKENS.md
     return 1
   fi
 }

@@ -9,6 +9,7 @@
   "files": [
     "dist/",
     "README.md",
+    "TOKENS.md",
     "LICENSE"
   ],
   "engines": {

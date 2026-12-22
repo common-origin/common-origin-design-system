@@ -47,6 +47,15 @@ const text = tokens.semantic.color.text.default
 
 Use semantic tokens (`tokens.semantic.*`) in product code. Base tokens are building blocks for the token system itself.
 
+### For agents
+
+The package includes `TOKENS.md`, generated from the tokens with each release ([0033](decisions/0033-token-descriptions.md)). It lists every semantic token with what it's for, its value, its CSS variable, what a colour is designed to sit on with the contrast in both themes, and any deprecation, plus the naming grammar and the rule to use only listed tokens, never raw values. Point a coding agent at it from your project's agent instructions, for example in `CLAUDE.md`:
+
+```md
+Style with @common-origin/design-system tokens only.
+Read node_modules/@common-origin/design-system/TOKENS.md before choosing one.
+```
+
 ### CSS custom properties
 
 For CSS that doesn't go through styled-components, import the tokens as custom properties once, at the root of the app:
