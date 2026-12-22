@@ -189,6 +189,24 @@ describe('Popover', () => {
       }
     })
 
+    it('returns focus from the panel to the trigger when the trigger closes it', () => {
+      render(<Example />)
+      fireEvent.click(trigger())
+      expect(screen.getByRole('dialog')).toHaveFocus()
+      // Safari doesn't focus a button on a press, so focus is still in the panel at the click
+      fireEvent.click(trigger())
+      expect(trigger()).toHaveFocus()
+    })
+
+    it('scrolls inside itself rather than running past the viewport', async () => {
+      const user = userEvent.setup()
+      render(<Example />)
+      await user.click(trigger())
+      const style = getComputedStyle(screen.getByRole('dialog'))
+      expect(style.overflowY).toBe('auto')
+      expect(style.maxHeight).toMatch(/100vh/)
+    })
+
     it('closes when focus moves past its content', async () => {
       const user = userEvent.setup()
       render(<Example />)

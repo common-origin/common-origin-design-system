@@ -70,6 +70,10 @@ const Panel = styled.div.withConfig({
   width: max-content;
   /* The small overlay width, and never wider than the viewport less its margins */
   max-width: min(${size.overlay.sm}, calc(100vw - 2 * ${space[200]}));
+  /* Never taller than the viewport either: long content or a zoomed page scrolls inside it, since
+     scrolling the page closes it */
+  max-height: calc(100vh - 2 * ${space[200]});
+  overflow-y: auto;
   padding: ${space.inset.md};
   background-color: ${semantic.surface.overlay};
   color: ${color.text.default};
@@ -216,7 +220,9 @@ export const Popover = ({
   const onClick = (event: React.MouseEvent) => {
     if (panelRef.current?.contains(event.target as Node)) return
     if (isOpen) {
-      close({ returnFocus: false })
+      // Focus in the panel goes back to the trigger: Safari doesn't focus a button on a press, so
+      // it would otherwise be lost when the panel unmounts
+      close({ returnFocus: Boolean(panelRef.current?.contains(document.activeElement)) })
     } else {
       openedFromTrigger.current = true
       setOpen(true)

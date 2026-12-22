@@ -98,7 +98,7 @@ export const popoverDocs: ComponentDocumentation = {
       { name: 'Trigger', description: 'Any button. Wrapped without a box of its own, so it can also carry a Tooltip' },
       {
         name: 'Panel',
-        description: 'Menu\'s floating panel: the raised surface, a decorative outline, floating elevation and a medium radius, with inset padding. It sizes to its content up to the small overlay width (400px), and never wider than the viewport. It drops in over duration.fast and only fades under reduced motion.',
+        description: 'Menu\'s floating panel: the raised surface, a decorative outline, floating elevation and a medium radius, with inset padding. It sizes to its content up to the small overlay width (400px), never wider or taller than the viewport; taller content scrolls inside it. It drops in over duration.fast and only fades under reduced motion.',
         tokens: ['semantic.surface.overlay', 'semantic.border.default', 'semantic.elevation.floating', 'semantic.size.overlay.sm', 'semantic.space.inset.md'],
       },
     ],
