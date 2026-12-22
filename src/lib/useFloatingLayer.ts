@@ -13,6 +13,13 @@ const supportsPopover = () => typeof HTMLElement !== 'undefined' && 'showPopover
 /** The trigger's width in px, set on the floating element when `matchAnchorWidth` is on */
 export const ANCHOR_WIDTH_VAR = '--co-floating-anchor-width'
 
+/**
+ * The height in px between the trigger and the viewport's edge on the side the floating element
+ * took, less the gap and margin. Set on every placement on the top or bottom side, so a floating
+ * element's CSS can cap its height to fit and scroll inside.
+ */
+export const AVAILABLE_HEIGHT_VAR = '--co-floating-available-height'
+
 const remToPx = (value: string) =>
   parseFloat(value) * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16)
 
@@ -66,15 +73,16 @@ export function useFloatingLayer({
       if (matchAnchorWidth) floating.style.setProperty(ANCHOR_WIDTH_VAR, `${anchor.width}px`)
       else floating.style.removeProperty(ANCHOR_WIDTH_VAR)
       const { width, height } = floating.getBoundingClientRect()
-      const position = placeFloating({
-        anchor,
-        floating: { width, height },
-        side,
-        align,
-        offset: remToPx(tokenValues.semantic.space[100]),
-        viewport: { width: window.innerWidth, height: window.innerHeight },
-        margin: remToPx(tokenValues.semantic.space[200]),
-      })
+      const offset = remToPx(tokenValues.semantic.space[100])
+      const margin = remToPx(tokenValues.semantic.space[200])
+      const viewport = { width: window.innerWidth, height: window.innerHeight }
+      const position = placeFloating({ anchor, floating: { width, height }, side, align, offset, viewport, margin })
+      if (position.side === 'top' || position.side === 'bottom') {
+        const room = position.side === 'top' ? anchor.top : viewport.height - anchor.bottom
+        floating.style.setProperty(AVAILABLE_HEIGHT_VAR, `${Math.max(0, Math.floor(room - offset - margin))}px`)
+      } else {
+        floating.style.removeProperty(AVAILABLE_HEIGHT_VAR)
+      }
       floating.style.top = `${position.top}px`
       floating.style.left = `${position.left}px`
       floating.dataset.side = position.side

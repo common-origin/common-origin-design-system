@@ -27,6 +27,7 @@ import { iconDocs } from '@/components/atoms/Icon/Icon.docs'
 import { iconButtonDocs } from '@/components/atoms/IconButton/IconButton.docs'
 import { listDocs } from '@/components/molecules/List/List.docs'
 import { menuDocs } from '@/components/molecules/Menu/Menu.docs'
+import { popoverDocs } from '@/components/molecules/Popover/Popover.docs'
 import { sidebarNavItemDocs } from '@/components/molecules/SidebarNavItem/SidebarNavItem.docs'
 import { sidebarNavSectionDocs } from '@/components/molecules/SidebarNavSection/SidebarNavSection.docs'
 import { workspaceSwitcherDocs } from '@/components/molecules/WorkspaceSwitcher/WorkspaceSwitcher.docs'
@@ -50,7 +51,7 @@ import { moneyDisplayDocs } from '@/components/atoms/MoneyDisplay/MoneyDisplay.d
 import { emptyStateDocs } from '@/components/molecules/EmptyState/EmptyState.docs'
 import { accountCardDocs } from '@/components/molecules/AccountCard/AccountCard.docs'
 import { categoryLabelDocs } from '@/components/atoms/CategoryLabel/CategoryLabel.docs'
-import { aiLabelDocs } from '@/components/atoms/AILabel/AILabel.docs'
+import { aiLabelDocs } from '@/components/molecules/AILabel/AILabel.docs'
 import { statusLabelDocs } from '@/components/atoms/StatusLabel/StatusLabel.docs'
 import { tabBarDocs } from '@/components/molecules/TabBar/TabBar.docs'
 import { searchFieldDocs } from '@/components/molecules/SearchField/SearchField.docs'
@@ -161,6 +162,7 @@ export const staticComponentsData: ComponentData[] = [
   convertDocumentationToLegacyFormat(iconButtonDocs),
   convertDocumentationToLegacyFormat(listDocs),
   convertDocumentationToLegacyFormat(menuDocs),
+  convertDocumentationToLegacyFormat(popoverDocs),
   convertDocumentationToLegacyFormat(sidebarNavItemDocs),
   convertDocumentationToLegacyFormat(sidebarNavSectionDocs),
   convertDocumentationToLegacyFormat(workspaceSwitcherDocs),
