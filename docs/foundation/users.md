@@ -7,7 +7,7 @@ The system is built for two kinds of user, equally:
 - **Humans** — developers building with the system, and the people using the products they build.
 - **Agents** — AI agents that build products with the system, and agentic products where people work alongside AI.
 
-Both need the same things in different forms: accurate docs, unambiguous rules, stable APIs, and a record of why decisions were made. The agentic side is less mature and has its own body of work: [#22](https://github.com/common-origin/common-origin-design-system/issues/22).
+Both need the same things in different forms: accurate docs, unambiguous rules, stable APIs, and a record of why decisions were made. The agentic side is less mature and has its own body of work: agentic components in [#22](https://github.com/common-origin/common-origin-design-system/issues/22), and how agents learn the system in [0066](decisions/0066-agent-ready-system.md).
 
 ## Products built on the system
 

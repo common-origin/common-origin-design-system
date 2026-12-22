@@ -1,0 +1,59 @@
+# 0066. Agents learn the system from generated files, a shipped skill and lint, and evals prove it
+
+- **Status:** Accepted
+- **Date:** 2026-12-23
+- **Decided by:** Ollie (owner): one initiative; the manifest before any MCP server; required intent fields on every component; the ESLint plugin as its own package; support for future A2UI products. The staging follows the research write-up.
+- **Principles:** P2, P3, P4, P7, P8
+- **Builds on:** [0033](0033-token-descriptions.md) (token descriptions and the generated `TOKENS.md`)
+- **Issue:** [#424](https://github.com/common-origin/common-origin-design-system/issues/424), with sub-issues [#425](https://github.com/common-origin/common-origin-design-system/issues/425)–[#430](https://github.com/common-origin/common-origin-design-system/issues/430) and [#22](https://github.com/common-origin/common-origin-design-system/issues/22)
+
+## Context
+
+Agents are a primary user of the system ([users](../users.md)): they build products with it, and a system they can't use correctly is incomplete. Since [0033](0033-token-descriptions.md), agents can learn the tokens from a generated `TOKENS.md` in the package. They can't learn the components the same way:
+
+- Each component's props are written by hand in its `.docs.tsx` and can drift from its TypeScript types.
+- Nothing says when to use a component, when not to, or which components it relates to.
+- The skills and lint guards in this repository serve work on the system itself; nothing reaches an agent working in a product.
+- Nothing shows whether an agent builds a correct screen with the system.
+
+Research in December 2026 ([write-up](https://claude.ai/artifact/EZH3ECYhyzAE5MRDdxf7p8)) found the leading systems converge on the same layers:
+
+1. one structured source;
+2. generated context files;
+3. a packaged skill;
+4. an MCP server (Atlassian, Primer, Carbon, Shopify, Storybook, Figma, shadcn);
+5. lint whose messages tell the agent how to fix the code;
+6. evals that score agents on real tasks.
+
+Two findings shaped the order:
+
+- In Atlassian's test, agents used a static design file far less often than an MCP server: about 30% against 80% of the time.
+- Sanity found that lint with autofix improved agents more than adding prose docs.
+
+## Decision
+
+1. **One initiative, five stages, in this order.** Each stage is useful by itself:
+    1. **A component manifest** ([#425](https://github.com/common-origin/common-origin-design-system/issues/425)). It is generated from the TypeScript source (props, types, defaults, JSDoc) and merged with each `.docs.tsx`. It ships in the package as `components.json` and a generated `COMPONENTS.md`, with a CI freshness check like `TOKENS.md`'s. The docs site's prop tables read it. <!-- verify-docs-ignore: planned generated files -->
+    2. **An agent skill** ([#426](https://github.com/common-origin/common-origin-design-system/issues/426)), shipped in the package so it matches the installed version.
+    3. **An ESLint plugin for products** ([#427](https://github.com/common-origin/common-origin-design-system/issues/427)). It is built from this repository's guards, and every message names the token or component to use instead.
+    4. **Evals** ([#428](https://github.com/common-origin/common-origin-design-system/issues/428)). Agents get real screen tasks, with and without the earlier stages, and are scored on builds, lint errors, components reused and accessibility.
+    5. **An MCP server only if the evals show the need** ([#429](https://github.com/common-origin/common-origin-design-system/issues/429)).
+2. **Generated, never hand-written.** What agents read comes from the source: the types, the `.docs.tsx` objects and the tokens. An MCP server or catalogue serves that data; it never holds a second copy. This is why the manifest comes before any server.
+3. **Every component says when to use it.** `ComponentDocumentation` gains three required fields:
+    - when to use the component;
+    - when not to, naming the alternative;
+    - related components.
+
+    They are filled in batches by docs-site group ([0057](0057-docs-groups-by-purpose.md)). A test fails if any registered component lacks them.
+4. **The ESLint plugin is its own package**, `@common-origin/eslint-plugin`. The main package gains no ESLint dependency (P8), and the plugin is versioned and released on its own (P7). An MCP server, if adopted, would be a third package.
+5. **The system supports A2UI products.** The A2UI proof of concept is parked and is no longer a consumer, but future products on Google's A2UI protocol should be able to use the system. An A2UI catalogue, generated from the manifest and limited to components fit for runtime assembly ([#430](https://github.com/common-origin/common-origin-design-system/issues/430)), follows once [#22](https://github.com/common-origin/common-origin-design-system/issues/22) settles the agentic patterns and the manifest ships.
+6. **The agent-facing scope of other issues moves here.** #425 takes over two pieces of earlier work:
+    - from #22: component intent metadata, relationships and discovery (#22 keeps the agentic components);
+    - from [#238](https://github.com/common-origin/common-origin-design-system/issues/238): the generated-prop-docs and agent-metadata topics (#238 keeps visual regression).
+
+## Consequences
+
+- Prop tables on the docs site can no longer drift from the code once they read the manifest.
+- About 56 components need three short entries each, written by hand: the main cost of stage 1.
+- The release process gains a second package in stage 3; the `release` skill needs a path for it.
+- Stages 2 and 3 are proven in a product, Meal Agent first. Stage 4 sets a baseline, and each later change to what agents read should move its score.
