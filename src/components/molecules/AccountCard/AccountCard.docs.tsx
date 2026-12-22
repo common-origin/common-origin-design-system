@@ -9,6 +9,9 @@ export const accountCardDocs: ComponentDocumentation = {
   description: 'Feature-rich account card displaying account type, name, balance, trend indicator, and action buttons. Minimum 300x200px with elevation shadow and optional interactive states. Ideal for dashboard account overviews and financial summaries.',
   category: 'Data display',
   tier: 'Molecule',
+  whenToUse: "to summarise a financial account: its name, type, balance and trend, with actions.",
+  whenNotToUse: "for other content (use CardSmall or CardLarge).",
+  related: ["MoneyDisplay", "CardSmall"],
   
   props: [
     {

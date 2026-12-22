@@ -10,6 +10,9 @@ export const listItemDocs: ComponentDocumentation = {
   description: 'A single row in a List, with a primary label and optional secondary text, leading icon, trailing badge, and expandable content. Items can be static, interactive, selected, disabled or destructive. Always render ListItems inside a List, which provides the list semantics and dividers. List has more patterns, including expandable items and a combobox.',
   category: 'Data display',
   tier: 'Molecule',
+  whenToUse: "for one row inside a List.",
+  whenNotToUse: "outside a List, or as a row of a SidebarNav (use SidebarNavItem).",
+  related: ["List", "SidebarNavItem"],
   parentId: 'list',
 
   props: [

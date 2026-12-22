@@ -51,9 +51,12 @@ Use semantic tokens (`tokens.semantic.*`) in product code. Base tokens are build
 
 The package includes `TOKENS.md`, generated from the tokens with each release ([0033](decisions/0033-token-descriptions.md)). It lists every semantic token with what it's for, its value, its CSS variable, what a colour is designed to sit on with the contrast in both themes, and any deprecation, plus the naming grammar and the rule to use only listed tokens, never raw values. Point a coding agent at it from your project's agent instructions, for example in `CLAUDE.md`:
 
+It also includes `COMPONENTS.md` and `components.json`, generated from the component source and docs ([0066](decisions/0066-agent-ready-system.md)). For every component they give what it's for, when to use it and when not to, related components, its props with types taken from the TypeScript source, its accessibility notes and an example. `components.json` holds the same data for tools.
+
 ```md
-Style with @common-origin/design-system tokens only.
-Read node_modules/@common-origin/design-system/TOKENS.md before choosing one.
+Build UI from @common-origin/design-system components, styled with its tokens only.
+Read node_modules/@common-origin/design-system/COMPONENTS.md before choosing a component,
+and node_modules/@common-origin/design-system/TOKENS.md before choosing a token.
 ```
 
 ### CSS custom properties

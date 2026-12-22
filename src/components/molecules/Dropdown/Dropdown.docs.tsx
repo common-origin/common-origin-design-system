@@ -16,6 +16,9 @@ export const dropdownDocs: ComponentDocumentation = {
   description: 'A fully accessible dropdown component for selecting from a list of options. Features keyboard navigation, click-outside detection, smooth animations, and consistent design system integration.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "to choose one value from a list of options in a form.",
+  whenNotToUse: "for actions (use Menu), for a few options that fit on screen (use Checkbox, FilterChip or TabBar), or to search a long list (use SearchField).",
+  related: ["Menu", "SearchField", "TextField"],
   
   props: [
     {

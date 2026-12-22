@@ -8,6 +8,9 @@ export const passwordFieldDocs: ComponentDocumentation = {
   description: 'A secure password input field with visibility toggle, label, helper text, error messaging, and comprehensive accessibility support for authentication and password entry forms.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for a password, with a button to show or hide it.",
+  whenNotToUse: "for any other text (use TextField).",
+  related: ["TextField"],
 
   props: [
     {

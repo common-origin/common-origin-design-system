@@ -52,6 +52,9 @@ export const chipDocs: ComponentDocumentation = {
   description: 'A static, non-interactive label for tags, categories and metadata. Chips are classified by job, not emphasis (decision 0016): Chip is a static label, FilterChip toggles a filter on and off, and InputChip is a removable value such as an applied filter. For a clickable action, use a Button.',
   category: 'Labels',
   tier: 'Atom',
+  whenToUse: "for a static label of a category or piece of metadata, such as a recipe's cuisine.",
+  whenNotToUse: "for anything the user clicks: a filter (use FilterChip), a removable value (use InputChip) or a prompt (use SuggestionChip); for status, use StatusLabel.",
+  related: ["Tag", "FilterChip", "ChipGroup"],
 
   props: [
     {

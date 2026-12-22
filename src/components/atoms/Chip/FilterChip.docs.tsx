@@ -83,6 +83,9 @@ export const filterChipDocs: ComponentDocumentation = {
     'A toggleable chip for multi-select filter controls. The entire chip body is clickable — clicking or pressing Space/Enter toggles between selected and unselected states. Shows a checkmark icon when selected. Announces as a checkbox to assistive technologies. Called BooleanChip before 3.0 (decision 0016).',
   category: 'Inputs',
   tier: 'Atom',
+  whenToUse: "for a filter the user toggles on and off, usually several side by side in a ChipGroup.",
+  whenNotToUse: "for a form choice that is submitted later (use Checkbox), a filter already applied that can be removed (use InputChip), or a single navigation choice (use TabBar).",
+  related: ["ChipGroup", "InputChip", "Checkbox"],
 
   props: [
     {

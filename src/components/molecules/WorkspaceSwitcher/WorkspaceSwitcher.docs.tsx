@@ -27,6 +27,9 @@ export const workspaceSwitcherDocs: ComponentDocumentation = {
     'Shows the current workspace and switches between workspaces, from a SidebarNav header. Built on Menu: a labelled group of the workspaces as radio items, then any actions. In the rail it shows the Avatar only, with the name in a Tooltip.',
   category: 'Navigation',
   tier: 'Molecule',
+  whenToUse: "in a SidebarNav header to show the current workspace and switch to another.",
+  whenNotToUse: "for any other choice (use Menu or Dropdown).",
+  related: ["SidebarNav", "Menu", "Avatar"],
   props: [
     { name: 'workspaces', type: '{ id, name, picture?, description? }[]', required: true, description: 'The workspaces to choose from' },
     { name: 'value', type: 'string', required: true, description: "The current workspace's id" },

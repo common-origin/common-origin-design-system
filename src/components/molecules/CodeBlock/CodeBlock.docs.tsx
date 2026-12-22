@@ -9,6 +9,9 @@ export const codeBlockDocs: ComponentDocumentation = {
   description: 'A comprehensive code display component optimized for developer documentation and technical content. Features syntax-preserved formatting, modern clipboard integration, expandable/collapsible content for long code blocks, and enhanced accessibility support. Designed for technical documentation, API references, code tutorials, and developer onboarding experiences with WCAG 2.2 AA compliance.',
   category: 'Content',
   tier: 'Molecule',
+  whenToUse: "to show code or terminal output the reader may copy, with a copy button and optional collapsing.",
+  whenNotToUse: "for a short piece of code inside a sentence (use a `code` element).",
+  related: ["Typography"],
   
   // Props extracted with full type safety from CodeBlockProps interface
   props: [

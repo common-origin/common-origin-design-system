@@ -9,6 +9,9 @@ export const stackDocs: ComponentDocumentation = {
   description: 'Flexbox-based layout component for arranging elements in rows or columns with consistent spacing. Provides flexible alignment and gap controls using design tokens. WCAG 2.2 AA compliant with comprehensive accessibility testing.',
   category: 'Layout',
   tier: 'Atom',
+  whenToUse: "to lay out items in a row or column with a token gap and alignment: most layout inside a component or section.",
+  whenNotToUse: "for a column grid (use GridSystem), a page's width (use Container), or a property Stack doesn't have (use Box).",
+  related: ["Box", "GridSystem", "Container"],
   
   // Props extracted with full type safety from StackProps interface
   props: [

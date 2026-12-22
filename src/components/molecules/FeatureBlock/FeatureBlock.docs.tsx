@@ -8,6 +8,9 @@ export const featureBlockDocs: ComponentDocumentation = {
   description: 'Displays a feature block with title, excerpt, labels, and cover image.',
   category: 'Content',
   tier: 'Molecule',
+  whenToUse: "for a large editorial block featuring one piece of content: a cover image, title, excerpt and labels.",
+  whenNotToUse: "for a grid of items (use CardLarge or CardSmall in a ResponsiveGrid).",
+  related: ["CardLarge", "CardSmall"],
   props: [
     {
       name: 'title',
@@ -24,7 +27,7 @@ export const featureBlockDocs: ComponentDocumentation = {
     {
       name: 'labels',
       type: 'string[]',
-      required: false,
+      required: true,
       description: 'Array of labels for categorization'
     },
     {

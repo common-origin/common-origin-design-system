@@ -9,6 +9,9 @@ export const chipGroupDocs: ComponentDocumentation = {
   description: 'Collection of related chips with consistent spacing and wrapping behavior. Perfect for displaying tags, categories, or filter options.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "to lay out several chips of one kind with consistent spacing and wrapping, and to group them for assistive technology.",
+  whenNotToUse: "for a single chip, or to mix chips of different kinds in one group.",
+  related: ["FilterChip", "InputChip", "Chip"],
   
   // Props extracted with full type safety from ChipGroupProps interface
   props: [

@@ -7,6 +7,9 @@ export const sliderDocs: ComponentDocumentation = {
   description: 'An accessible slider component for selecting single values or ranges with keyboard, mouse, touch and pen support',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "to pick a value or a range along a scale, where the exact number matters less than its position.",
+  whenNotToUse: "where the user needs an exact number (use NumberInput) or to show progress (use ProgressBar).",
+  related: ["NumberInput", "ProgressBar"],
   
   props: [
     {

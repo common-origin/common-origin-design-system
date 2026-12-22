@@ -52,6 +52,16 @@ export interface ComponentDocumentation {
   /** How the component is built, matching its folder in src/components */
   tier: ComponentTier
   parentId?: string
+  /** The exported component whose props this page lists, when it isn't `name` (GridSystem lists Grid's) */
+  component?: string
+
+  // Agent guidance (decision 0066), in the component manifest and on the docs page
+  /** One or two sentences: the job this component does, finishing "Use it…" (to show, for, when…) */
+  whenToUse: string
+  /** One or two sentences: where it's the wrong choice, naming the component to use instead */
+  whenNotToUse: string
+  /** Names of related components with docs pages: alternatives, parts and common companions */
+  related: string[]
   
   // Written by hand; nothing is extracted from the source
   props?: PropInfo[]

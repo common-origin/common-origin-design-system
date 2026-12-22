@@ -9,6 +9,9 @@ export const containerDocs: ComponentDocumentation = {
   description: 'A responsive layout component that provides consistent page widths with automatic centering and progressive enhancement. Implements mobile-first design principles with semantic spacing tokens and optimized content readability across all viewport sizes. WCAG 2.2 AA compliant with comprehensive accessibility testing and semantic HTML structure.',
   category: 'Layout',
   tier: 'Atom',
+  whenToUse: "to set a page's or section's maximum width, centred, with the standard side margins.",
+  whenNotToUse: "to arrange items inside a page (use Stack or GridSystem).",
+  related: ["GridSystem", "Stack", "Box"],
   
   // Props extracted with full type safety from ContainerProps interface
   props: [

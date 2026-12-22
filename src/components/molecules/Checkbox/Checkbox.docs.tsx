@@ -9,6 +9,9 @@ export const checkboxDocs: ComponentDocumentation = {
     'A binary selection input component with integrated label, helper text, and error messaging. Supports indeterminate state for "select all" scenarios.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for an on/off choice in a form, or to choose any number of options from a short list, each with a visible label.",
+  whenNotToUse: "for one choice of several (use a Menu radio item or Dropdown), for a setting that applies at once outside a form, or to filter content (use FilterChip).",
+  related: ["Dropdown", "FilterChip", "TextField"],
 
   props: [
     {

@@ -9,6 +9,9 @@ export const moneyDisplayDocs: ComponentDocumentation = {
   description: 'Displays monetary amounts with locale-aware currency formatting (Intl.NumberFormat). A signed amount carries its sign as text, + or − (a true minus, U+2212), so the sign survives copying and is read as plus or minus; the success or danger colour repeats it, and colour is never the only cue (decision 0045).',
   category: 'Data display',
   tier: 'Atom',
+  whenToUse: "to show an amount of money, formatted for its currency and locale, signed for credits and debits.",
+  whenNotToUse: "for plain numbers or counts (use Typography).",
+  related: ["AccountCard", "Typography"],
   
   props: [
     {

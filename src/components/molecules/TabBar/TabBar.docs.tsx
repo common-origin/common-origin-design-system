@@ -8,6 +8,9 @@ export const tabBarDocs: ComponentDocumentation = {
   description: 'An accessible tabbed navigation component with keyboard support and optional count badges. Implements the WAI-ARIA tablist pattern with a roving tabindex. TabBar has one look (decision 0020): the selected tab takes the light-blue selected treatment (fill and blue text) with a blue underline. The variant prop was removed in 3.0 (decision 0020).',
   category: 'Navigation',
   tier: 'Molecule',
+  whenToUse: "to switch between a few views of the same content on one page.",
+  whenNotToUse: "for a product's main navigation (use SidebarNav) or for steps in a process.",
+  related: ["SidebarNav", "FilterChip"],
 
   props: [
     {

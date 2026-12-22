@@ -11,6 +11,9 @@ export const tagDocs: ComponentDocumentation = {
   description: 'A static, non-interactive label used to categorize elements or objects in the UI. Tags help users quickly identify and understand content classification.',
   category: 'Labels',
   tier: 'Atom',
+  whenToUse: "for a static label that classifies content, such as a topic or type.",
+  whenNotToUse: "for something the user clicks (use FilterChip or InputChip), for a status (use StatusLabel) or for a colour-coded category (use CategoryLabel).",
+  related: ["Chip", "CategoryLabel", "StatusLabel"],
   
   props: [
     {

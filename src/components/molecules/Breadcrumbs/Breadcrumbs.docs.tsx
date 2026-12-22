@@ -15,6 +15,9 @@ export const breadcrumbsDocs: ComponentDocumentation = {
   description: 'Navigation component that shows the hierarchical location of the current page within the site structure. Provides wayfinding functionality with proper semantic markup and accessibility support for screen readers and keyboard navigation.',
   category: 'Navigation',
   tier: 'Molecule',
+  whenToUse: "to show where a page sits in a hierarchy of pages, with links back to its parents.",
+  whenNotToUse: "for steps in a process, for switching views on one page (use TabBar) or for a product's main navigation (use SidebarNav).",
+  related: ["SidebarNav", "TabBar"],
   
   props: [
     {

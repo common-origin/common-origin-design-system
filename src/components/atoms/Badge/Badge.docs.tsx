@@ -11,6 +11,9 @@ export const badgeDocs: ComponentDocumentation = {
   description: 'A notification indicator that wraps components to show counts or presence status',
   category: 'Labels',
   tier: 'Atom',
+  whenToUse: "to show a count of new or unread items, or a dot for something new, on a control such as an IconButton.",
+  whenNotToUse: "to convey a status (use StatusLabel) or to label a category (use CategoryLabel or Tag).",
+  related: ["IconButton", "StatusLabel", "TabBar"],
   
   props: [
     {

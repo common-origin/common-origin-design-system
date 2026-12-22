@@ -48,6 +48,9 @@ export const inputChipDocs: ComponentDocumentation = {
     'A removable value, such as an applied filter, with an optional selected state (a checkmark, with the light-blue fill and blue text when enabled; disabled colours when disabled). The chip body is non-interactive. When onDismiss is provided, a close button lets the user remove the value. Announces as a status element to screen readers. Formerly FilterChip, which is now a deprecated alias (decision 0016).',
   category: 'Inputs',
   tier: 'Atom',
+  whenToUse: "for a value the user has added and can remove, such as an applied filter or a chosen recipient.",
+  whenNotToUse: "to toggle a filter on and off (use FilterChip) or for a static label (use Chip).",
+  related: ["FilterChip", "Chip", "ChipGroup"],
 
   props: [
     {

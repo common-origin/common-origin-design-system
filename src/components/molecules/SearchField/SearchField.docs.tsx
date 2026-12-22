@@ -11,6 +11,9 @@ export const searchFieldDocs: ComponentDocumentation = {
   description: 'A search input with autocomplete, suggestions, and recent searches. Includes debouncing and full keyboard navigation support.',
   category: 'Inputs',
   tier: 'Molecule',
+  whenToUse: "for search, with suggestions and recent searches as the user types.",
+  whenNotToUse: "for a plain text value (use TextField) or a message to an agent (use AgentInput).",
+  related: ["TextField", "Dropdown"],
   
   props: [
     {

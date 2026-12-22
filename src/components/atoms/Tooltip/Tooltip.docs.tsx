@@ -10,6 +10,9 @@ export const tooltipDocs: ComponentDocumentation = {
     'A short label or hint that appears beside a control on hover or keyboard focus. Use it to show the name of an icon-only control, such as an IconButton or a collapsed sidebar item, or to add non-essential help. It renders in the browser\'s top layer, so it is never clipped by a scrolling container and always sits above the page and any Modal.',
   category: 'Overlays',
   tier: 'Atom',
+  whenToUse: "to name an icon-only control, such as an IconButton or a collapsed SidebarNavItem, or to add a short hint that the user can do without.",
+  whenNotToUse: "for anything the user needs to read or act on, such as an error, a link or rich content (use Popover, InlineAlert or visible text); it never shows on touch.",
+  related: ["IconButton", "Popover", "SidebarNavItem"],
 
   props: [
     {
@@ -39,6 +42,13 @@ export const tooltipDocs: ComponentDocumentation = {
       required: false,
       default: "'center'",
       description: 'Where it lines up along the trigger\'s edge. It shifts to stay inside the viewport.',
+    },
+    {
+      name: 'disabled',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Turns the tooltip off while keeping the trigger where it is, such as when the label it repeats is visible. Changing it never remounts the trigger.',
     },
     {
       name: 'children',

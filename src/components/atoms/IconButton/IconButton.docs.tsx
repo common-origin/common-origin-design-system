@@ -10,6 +10,9 @@ export const iconButtonDocs: ComponentDocumentation = {
   description: 'A versatile interactive button component that displays only an icon with comprehensive accessibility support. Essential for space-efficient interfaces while maintaining full usability for all users. Features mandatory ARIA labeling, keyboard navigation, state management, and WCAG 2.2 AA compliance with automated accessibility testing.',
   category: 'Actions',
   tier: 'Atom',
+  whenToUse: "for an action shown as an icon alone, where the icon is well known, such as close, more or send; it always needs an aria-label.",
+  whenNotToUse: "where a text label fits and the action isn't obvious from an icon (use Button).",
+  related: ["Button", "Tooltip", "Menu"],
   
   // Props extracted with full type safety from IconButtonProps interface
   props: [

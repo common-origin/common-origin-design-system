@@ -7,6 +7,9 @@ export const heroBannerDocs: ComponentDocumentation = {
   description: 'Main hero banner organism that showcases the brand identity with video background, headline content, and navigation buttons. Features responsive grid layout and accessibility considerations.',
   category: 'Content',
   tier: 'Organism',
+  whenToUse: 'at the top of the home page of the docs site.',
+  whenNotToUse: 'in a product: it belongs to the docs site, not the package.',
+  related: [],
   
   // Props extracted with full type safety from HeroBannerProps interface
   props: [

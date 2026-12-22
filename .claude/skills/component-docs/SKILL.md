@@ -10,10 +10,11 @@ Each component's docs page is its `Name.docs.tsx` object, rendered by `pages/com
 ## Rules
 
 - **Read the component source first.** Document what the code does, not what the docs used to say. Every prop in the props interface appears, with an accurate type, `required` and `default`.
-- **Required fields:** `id`, `name`, `description`, `category` (the docs-site group by purpose, from `COMPONENT_GROUPS` in `src/lib/componentGroups.ts`: the group for the job someone uses it for, not how it works, per [0057](../../../docs/foundation/decisions/0057-docs-groups-by-purpose.md); if none clearly fits, ask the owner), `tier` (matching its folder: `Atom`, `Molecule`, `Organism` or `Layout`), `props`, `tokens`, `examples` (at least 3, each with `code` and `renderComponent`, real use cases), `accessibility`, `anatomy` (ASCII diagram plus parts, each with its tokens).
+- **Required fields:** `id`, `name`, `description`, `category` (the docs-site group by purpose, from `COMPONENT_GROUPS` in `src/lib/componentGroups.ts`: the group for the job someone uses it for, not how it works, per [0057](../../../docs/foundation/decisions/0057-docs-groups-by-purpose.md); if none clearly fits, ask the owner), `tier` (matching its folder: `Atom`, `Molecule`, `Organism` or `Layout`), `whenToUse`, `whenNotToUse` (naming the component to use instead) and `related` (names of components with docs pages) ([0066](../../../docs/foundation/decisions/0066-agent-ready-system.md)), `props`, `tokens`, `examples` (at least 3, each with `code` and `renderComponent`, real use cases), `accessibility`, `anatomy` (ASCII diagram plus parts, each with its tokens).
 - **Tokens are exact paths** from `src/styles/tokens.json`, one per styled reference the component uses. Put explanations in comments or anatomy parts, not in the path string.
 - **Examples** import only from the package's components, never from `src/page-components/` or `src/patterns/`.
-- **Registration:** import the docs object in `src/lib/componentsData.ts` and add it to `staticComponentsData` through `convertDocumentationToLegacyFormat`. Deprecated components aren't registered.
+- **Registration:** import the docs object in `src/lib/componentsData.ts` and add it to `componentDocs`. Deprecated components aren't registered.
+- **Manifest:** run `npm run build:components` and commit `components.json` and `COMPONENTS.md`. It fails, naming the prop, when the docs and the props type disagree: a prop missing from the docs, a documented prop the component doesn't take, or `required` that doesn't match. A page whose `name` isn't the export it documents sets `component` (GridSystem documents `Grid`).
 
 ## Validate
 

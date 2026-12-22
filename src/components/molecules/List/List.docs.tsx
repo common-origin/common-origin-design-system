@@ -82,6 +82,9 @@ export const listDocs: ComponentDocumentation = {
   description: 'A flexible list component for displaying structured content with interactive states, expandable sections, badges, and secondary information. Designed for versatile data presentation including shopping lists, recipe ingredients, settings menus, and search results. Features comprehensive accessibility support with proper ARIA attributes, keyboard navigation, and minimum 44px touch targets.',
   category: 'Data display',
   tier: 'Molecule',
+  whenToUse: "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.",
+  whenNotToUse: "for navigation in a sidebar (use SidebarNav), for actions from a button (use Menu), or for a grid of cards (use ResponsiveGrid).",
+  related: ["ListItem", "SidebarNav", "Menu"],
   
   props: [
     // List props

@@ -12,6 +12,9 @@ export const popoverDocs: ComponentDocumentation = {
     'A panel of content that opens beside a button and stays until the user dismisses it: a non-modal disclosure (decision 0065). Focus moves into it, so it can hold links and buttons. Escape, a press outside or moving focus away closes it. It renders in the browser\'s top layer, so no scrolling container clips it. AILabel uses it for its explanation. For a list of actions, use Menu; for a short hint on hover, Tooltip; for a task that blocks the page, Modal.',
   category: 'Overlays',
   tier: 'Molecule',
+  whenToUse: "to show a panel of content beside a button that stays open until dismissed, such as an explanation with a link.",
+  whenNotToUse: "for a short label on hover (use Tooltip), for actions (use Menu), or for a task that needs the user's full attention (use Modal).",
+  related: ["Tooltip", "Menu", "AILabel"],
 
   props: [
     { name: 'trigger', type: 'ReactElement', required: true, description: 'The button that opens it. It gets aria-haspopup="dialog", aria-expanded and aria-controls, and names the popover unless label is set. It can be wrapped in a Tooltip.' },

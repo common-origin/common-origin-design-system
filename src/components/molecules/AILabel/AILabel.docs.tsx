@@ -17,6 +17,9 @@ export const aiLabelDocs: ComponentDocumentation = {
     "Marks content an agent has proposed but the user hasn't accepted yet: the AI icon and a fixed label in the AI colour. \"Suggested\" for a change or addition, \"Will be removed\" for a removal. Place it on each changed item while AgentInput's review bar shows the proposal, and remove it when the proposal is accepted or discarded (decision 0046). AI is shown with its icon and a label, never colour alone (decision 0043). Give it an explanation, and the label becomes a button that opens what the agent did and why in a Popover.",
   category: 'Labels',
   tier: 'Molecule',
+  whenToUse: "on each item an agent has proposed but the user hasn't accepted, while the review bar shows the proposal (decision 0046).",
+  whenNotToUse: "for content that is already accepted, or to say a product uses AI in general; once accepted, content carries no label.",
+  related: ["AgentInput", "SuggestionChip", "Popover"],
 
   props: [
     {

@@ -247,6 +247,9 @@ export const actionSheetDocs: ComponentDocumentation = {
   description: 'A bottom sheet modal component for displaying a list of actions. Includes focus trap, keyboard navigation, and proper accessibility support.',
   category: 'Actions',
   tier: 'Molecule',
+  whenToUse: "for a list of actions in a sheet from the bottom of the screen, mostly on touch screens.",
+  whenNotToUse: "on large screens where actions open beside their button (use Menu), or for content and forms (use Sheet or Modal).",
+  related: ["Menu", "Sheet", "Modal"],
   
   props: [
     {
