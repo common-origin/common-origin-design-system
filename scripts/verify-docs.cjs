@@ -20,8 +20,9 @@ const root = path.resolve(__dirname, '..')
 const scripts = require(path.join(root, 'package.json')).scripts
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage', 'out'])
-// Generated history, not guidance
-const SKIP_FILES = new Set(['CHANGELOG.md'])
+// Generated files: CHANGELOG.md is history, not guidance, and TOKENS.md (#202) is built from the
+// tokens, whose names (such as `radius.md`) aren't paths
+const SKIP_FILES = new Set(['CHANGELOG.md', 'TOKENS.md'])
 // Top-level folders of this repo: a path starting with one must exist
 const TOP_LEVEL_DIRS = fs
   .readdirSync(root, { withFileTypes: true })
