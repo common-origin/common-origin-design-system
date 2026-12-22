@@ -23,21 +23,31 @@ import tokens from '@/styles/tokens.json'
 import styleTokens from '@/lib/cssTokens'
 import darkTokens from '@/styles/tokens.theme-dark.json'
 import semanticSource from '@/tokens/semantic/index.json'
+import { measure } from '@/tokens/pairings'
 
-// The token source carries each token's description and deprecation (decision 0033). The page
-// shows the tokens in use under decision 0031's names and leaves deprecated names out.
+// The token source carries each token's description, deprecation and pairings (decision 0033,
+// #203). The page shows every semantic token with its description, any deprecation with its
+// replacement, and a colour's pairings with their contrast, computed from the tokens in each theme.
 type SourceNode = { [key: string]: SourceNode | string | undefined }
 const sourceAt = (path: string) =>
   path.split('.').reduce<SourceNode | undefined>((node, key) => node?.[key] as SourceNode | undefined, semanticSource as unknown as SourceNode)
-const sourceDescription = (path: string) => {
-  const description = sourceAt(path)?.$description
-  return typeof description === 'string' ? description : undefined
-}
-/** The tokens of a group that aren't deprecated, without nested groups */
-const inUse = (path: string, group: Record<string, unknown>) =>
-  Object.fromEntries(
-    Object.entries(group).filter(([key, value]) => typeof value === 'string' && sourceAt(`${path}.${key}`)?.$deprecated === undefined)
-  )
+/** The tokens of a group, without nested groups */
+const ownTokens = (group: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(group).filter(([, value]) => typeof value === 'string'))
+
+type PairingRow = { on: string; floor: number; light: number; dark: number }
+const pairingsByToken = (() => {
+  const light = measure(tokens)
+  const dark = measure(darkTokens)
+  const byToken = new Map<string, PairingRow[]>()
+  light.forEach((pairing, i) => {
+    const row = { on: pairing.on, floor: pairing.floor, light: pairing.ratio, dark: dark[i].ratio }
+    byToken.set(pairing.token, [...(byToken.get(pairing.token) ?? []), row])
+  })
+  return byToken
+})()
+const shortName = (path: string) => path.replace(/^semantic\./, '')
+const ratio = (value: number) => `${value.toFixed(2)}:1`
 
 const { base: { breakpoint }, semantic: { color, border } } = styleTokens
 
@@ -161,6 +171,84 @@ const ThemedColor = ({ theme, path, value }: { theme: 'light' | 'dark'; path: st
     <TokenValue>{value ?? '—'}</TokenValue>
   </ThemeValue>
 )
+
+const PairingTable = styled.table`
+  border-collapse: collapse;
+  margin-top: ${tokens.semantic.space[100]};
+  font: ${tokens.semantic.typography.caption};
+  color: ${color.text.muted};
+
+  caption {
+    text-align: left;
+    padding-bottom: ${tokens.semantic.space[100]};
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0 ${tokens.semantic.space[300]} 0 0;
+    font: ${tokens.semantic.typography.caption};
+  }
+
+  /* The token table's row borders reach any td inside it; this outweighs that selector */
+  &&& th,
+  &&& td {
+    border: none;
+  }
+
+  th {
+    font-weight: ${tokens.semantic.fontWeight.medium};
+  }
+
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+`
+
+/**
+ * A token's notes from the source: its description, any deprecation with its replacement, and for
+ * a colour, what it pairs with and the contrast in each theme
+ */
+const TokenNotes = ({ path }: { path: string }) => {
+  const source = sourceAt(path)
+  const description = source?.$description
+  const deprecated = source?.$deprecated
+  const extensions = (source?.$extensions as SourceNode | undefined)?.['studio.commonorigin'] as SourceNode | undefined
+  const replacedBy = extensions?.replacedBy
+  const pairs = pairingsByToken.get(path)
+  return (
+    <Stack direction="column" gap="xs">
+      {typeof description === 'string' && <TokenValue>{description}</TokenValue>}
+      {deprecated !== undefined && (
+        <TokenValue>
+          <strong>Deprecated.</strong> {typeof deprecated === 'string' ? deprecated : ''}
+          {typeof replacedBy === 'string' && <> Use <code>{shortName(replacedBy)}</code>.</>}
+        </TokenValue>
+      )}
+      {pairs && (
+        <PairingTable>
+          <caption>Pairs with, at {pairs[0].floor}:1 or more</caption>
+          <thead>
+            <tr>
+              <th scope="col">On</th>
+              <th scope="col">Light</th>
+              <th scope="col">Dark</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pairs.map((pair) => (
+              <tr key={pair.on}>
+                <th scope="row"><code>{shortName(pair.on)}</code></th>
+                <td>{ratio(pair.light)}</td>
+                <td>{ratio(pair.dark)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </PairingTable>
+      )}
+    </Stack>
+  )
+}
 
 const SpacingSwatch = styled.div<{ $size: string }>`
   width: ${props => props.$size};
@@ -338,7 +426,7 @@ const renderColorTokensTable = (colorTokens: any, categoryName: string, idPrefix
                   <ThemedColor theme="dark" path={tokenPath} value={darkValueAt(tokenPath)} />
                 </TableCell>
                 <TableCell>
-                  <TokenValue>{(path && sourceDescription(`${path}.${key}`)) || getColorUsageDescription(idPrefix, key)}</TokenValue>
+                  <TokenNotes path={tokenPath} />
                 </TableCell>
               </TableRow>
             )
@@ -406,7 +494,7 @@ const renderSpacingTokensTable = (spacingTokens: any, title: string, path: strin
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{sourceDescription(`${path}.${key}`) ?? 'Semantic spacing value'}</TokenValue>
+                <TokenNotes path={`${path}.${key}`} />
               </TableCell>
               <TableCell>
                 <SpacingSwatch $size={value as string} />
@@ -443,7 +531,7 @@ const renderIconSizeTokensTable = (iconSizeTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{getIconSizeUsageDescription(key)}</TokenValue>
+                <TokenNotes path={`semantic.size.icon.${key}`} />
               </TableCell>
               <TableCell>
                 <Icon size={key as 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'} name="message" iconColor="default" />
@@ -480,7 +568,7 @@ const renderTypographyTokensTable = (typographyTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{getTypographyUsageDescription(key)}</TokenValue>
+                <TokenNotes path={`semantic.typography.${key}`} />
               </TableCell>
               <TableCell>
                 <FontSample $font={value as string}>
@@ -522,7 +610,7 @@ const renderBorderTokensTable = (borderTokens: Record<string, unknown>, radiusTo
                   <TokenValue>{value as string}</TokenValue>
                 </TableCell>
                 <TableCell>
-                  <TokenValue>{sourceDescription(`semantic.border.${key}`) ?? getBorderUsageDescription(key)}</TokenValue>
+                  <TokenNotes path={`semantic.border.${key}`} />
                 </TableCell>
                 <TableCell>
                   <BorderSample $border={value as string}>
@@ -593,7 +681,7 @@ const renderGenericTokensTable = (tokenObj: any, categoryName: string, prefix: s
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{sourceDescription(`${prefix.startsWith('semantic.') ? prefix : `semantic.${prefix}`}.${key}`) ?? getGenericUsageDescription(prefix, key)}</TokenValue>
+                <TokenNotes path={`${prefix.startsWith('semantic.') ? prefix : `semantic.${prefix}`}.${key}`} />
               </TableCell>
             </TableRow>
           ))}
@@ -644,18 +732,6 @@ const renderShadowTokensTable = (shadowTokens: any) => {
 
 // Helper function to render elevation tokens as table
 const renderElevationTokensTable = (elevationTokens: any) => {
-  const getElevationDescription = (key: string): string => {
-    const descriptions: Record<string, string> = {
-      'none': 'Flat surfaces, default state',
-      'inset': 'Sunken/pressed states, input fields, wells',
-      'raised': 'Cards, buttons with subtle depth',
-      'floating': 'Tooltips, popovers, dropdowns',
-      'overlay': 'Modals, dialogs, action sheets',
-      'sticky': 'Fixed headers, sticky navigation'
-    }
-    return descriptions[key] || 'Elevation level'
-  }
-
   return (
     <Box mb="7xl">
       <Typography variant="h3" color="default">Elevation</Typography>
@@ -678,7 +754,7 @@ const renderElevationTokensTable = (elevationTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{getElevationDescription(key)}</TokenValue>
+                <TokenNotes path={`semantic.elevation.${key}`} />
               </TableCell>
               <TableCell>
                 <ElevationSample $elevation={value as string}>
@@ -717,7 +793,7 @@ const renderMotionTokensTable = (motionTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{sourceDescription(`semantic.motion.transition.${key}`) ?? getMotionUsageDescription(key)}</TokenValue>
+                <TokenNotes path={`semantic.motion.transition.${key}`} />
               </TableCell>
               <TableCell>
                 <MotionSample $transition={value as string}>
@@ -756,7 +832,7 @@ const renderAvatarSizeTokensTable = (avatarSizeTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{getAvatarSizeUsageDescription(key)}</TokenValue>
+                <TokenNotes path={`semantic.size.avatar.${key}`} />
               </TableCell>
               <TableCell>
                 <Avatar size={key as 'xs' | 'sm' | 'md' | 'lg' | 'xl'} name="C O" />
@@ -833,7 +909,7 @@ const renderZIndexTokensTable = (zIndexTokens: any, title = 'Z-Index', prefix = 
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
-                <TokenValue>{sourceDescription(`${prefix}.${key}`) ?? getZIndexUsageDescription(key)}</TokenValue>
+                <TokenNotes path={`${prefix}.${key}`} />
               </TableCell>
               <TableCell>
                 <ZIndexSample $zIndex={value as string}>
@@ -851,86 +927,6 @@ const renderZIndexTokensTable = (zIndexTokens: any, title = 'Z-Index', prefix = 
 
 
 // Usage description helpers
-const getColorUsageDescription = (category: string, key: string): string => {
-  const descriptions: Record<string, Record<string, string>> = {
-    'color-text': {
-      'default': 'Primary text content',
-      'emphasis': 'Important text that needs emphasis',
-      'subdued': 'Secondary or supporting text',
-      'inverse': 'Text on dark backgrounds',
-      'disabled': 'Disabled or inactive text',
-      'interactive': 'Links and interactive text',
-      'error': 'Error messages and validation',
-      'success': 'Success messages and confirmations',
-      'warning': 'Warning messages and alerts'
-    },
-    'color-border': {
-      'default': 'Standard borders and dividers',
-      'subtle': 'Subtle borders and separators',
-      'strong': 'Strong borders for emphasis',
-      'interactive': 'Interactive element borders',
-      'error': 'Error state borders',
-      'success': 'Success state borders',
-      'warning': 'Warning state borders'
-    },
-    'color-icon': {
-      'default': 'Standard icon color',
-      'emphasis': 'Important or emphasized icons',
-      'subdued': 'Secondary or supporting icons',
-      'disabled': 'Disabled or inactive icons',
-      'inverse': 'Icons on dark backgrounds',
-      'interactive': 'Interactive icons and buttons',
-      'error': 'Error state icons',
-      'success': 'Success state icons',
-      'warning': 'Warning state icons'
-    }
-  }
-  
-  return descriptions[category]?.[key] || 'Design token usage'
-}
-
-const getTypographyUsageDescription = (key: string): string => {
-  const descriptions: Record<string, string> = {
-    'h1': 'Main page headings',
-    'h2': 'Section headings',
-    'h3': 'Subsection headings',
-    'h4': 'Component headings',
-    'h5': 'Small headings',
-    'h6': 'Caption headings',
-    'body': 'Body text and paragraphs',
-    'caption': 'Small supporting text',
-    'code': 'Code snippets and technical text',
-    'display': 'Large display text'
-  }
-  
-  return descriptions[key] || 'Typography style'
-}
-
-const getIconSizeUsageDescription = (key: string): string => {
-  const descriptions: Record<string, string> = {
-    'xs': 'Extra small icons for tight spaces and inline text',
-    'sm': 'Small icons for compact UI elements',
-    'md': 'Medium icons for general use (default)',
-    'lg': 'Large icons for emphasis and headers',
-    'xl': 'Extra large icons for prominent features',
-    '2xl': 'Largest icons for hero sections and branding'
-  }
-  
-  return descriptions[key] || 'Icon sizing'
-}
-
-const getBorderUsageDescription = (key: string): string => {
-  const descriptions: Record<string, string> = {
-    'default': 'Standard component borders',
-    'subtle': 'Subtle dividers and separators',
-    'strong': 'Emphasized borders',
-    'focus': 'Focus indicators',
-    'tooltip': 'Tooltip borders'
-  }
-  
-  return descriptions[key] || 'Border style'
-}
-
 const getShadowUsageDescription = (key: string): string => {
   const descriptions: Record<string, string> = {
     '1': 'Subtle elevation (cards)',
@@ -943,32 +939,6 @@ const getShadowUsageDescription = (key: string): string => {
   }
   
   return descriptions[key] || 'Shadow effect'
-}
-
-const getMotionUsageDescription = (key: string): string => {
-  const descriptions: Record<string, string> = {
-    'transition': 'Generic transition settings',
-    'fast': 'Fast transitions for subtle interactions',
-    'normal': 'Standard transitions for most interactions',
-    'slow': 'Slow transitions for emphasized interactions',
-    'hover': 'Hover state transitions',
-    'focus': 'Focus state transitions',
-    'interactive': 'Interactive element transitions'
-  }
-  
-  return descriptions[key] || 'Motion effect'
-}
-
-const getAvatarSizeUsageDescription = (key: string): string => {
-  const descriptions: Record<string, string> = {
-    'xs': 'Extra small avatars for inline use',
-    'sm': 'Small avatars for compact lists',
-    'md': 'Medium avatars for general use',
-    'lg': 'Large avatars for profiles',
-    'xl': 'Extra large avatars for headers'
-  }
-  
-  return descriptions[key] || 'Avatar sizing'
 }
 
 const getOpacityUsageDescription = (key: string): string => {
@@ -991,32 +961,6 @@ const getOpacityUsageDescription = (key: string): string => {
   }
   
   return descriptions[key] || 'Opacity level'
-}
-
-const getZIndexUsageDescription = (key: string): string => {
-  // Semantic layers, in stacking order (decision 0013). Each pairs with an elevation token.
-  const descriptions: Record<string, string> = {
-    sticky: 'Sticky and fixed chrome: sticky headers, navigation bars. Pairs with elevation.sticky',
-    dropdown: 'Floating menus: Dropdown, SearchField suggestions. Pairs with elevation.floating',
-    overlay: 'Panels over the page and their backdrop: Sheet. Pairs with elevation.overlay',
-    modal: 'Blocking dialogs and their backdrop: Modal, ActionSheet. Pairs with elevation.overlay',
-  }
-
-  return descriptions[key] || 'Base z-index step: use a semantic layer instead'
-}
-
-const getGenericUsageDescription = (prefix: string, _key: string): string => {
-  if (prefix.includes('fontSize')) return 'Font size value'
-  if (prefix.includes('fontWeight')) return 'Font weight value'
-  if (prefix.includes('lineHeight')) return 'Line height value'
-  if (prefix.includes('letterSpacing')) return 'Letter spacing value'
-  if (prefix.includes('radius')) return 'Border radius value'
-  if (prefix.includes('width')) return 'Border width value'
-  if (prefix.includes('size')) return 'Size value'
-  if (prefix.includes('duration')) return 'Animation duration'
-  if (prefix.includes('easing')) return 'Animation easing function'
-  if (prefix.includes('breakpoint')) return 'Responsive breakpoint'
-  return 'Design token value'
 }
 
 // One table on a tab: `type` picks the render helper, the other fields are its inputs
@@ -1043,7 +987,7 @@ export default function Tokens() {
       label: 'Border',
       isHeader: true,
       content: [
-        { id: 'border-styles', type: 'border', data: inUse('semantic.border', tokens.semantic.border), radius: tokens.semantic.radius, title: 'Border Style' },
+        { id: 'border-styles', type: 'border', data: ownTokens(tokens.semantic.border), radius: tokens.semantic.radius, title: 'Border Style' },
       ]
     },
     {
@@ -1065,10 +1009,15 @@ export default function Tokens() {
       isHeader: true,
       content: [
         { id: 'surface', type: 'color', data: tokens.semantic.surface, title: 'Surface', path: 'semantic.surface' },
-        { id: 'color-text', type: 'color', data: inUse('semantic.color.text', tokens.semantic.color.text), title: 'Text', path: 'semantic.color.text' },
-        { id: 'color-fill', type: 'color', data: inUse('semantic.color.fill', tokens.semantic.color.fill), title: 'Fill', path: 'semantic.color.fill' },
-        { id: 'color-border', type: 'color', data: inUse('semantic.color.border', tokens.semantic.color.border), title: 'Border', path: 'semantic.color.border' },
-        { id: 'color-icon', type: 'color', data: inUse('semantic.color.icon', tokens.semantic.color.icon), title: 'Icon', path: 'semantic.color.icon' },
+        { id: 'color-text', type: 'color', data: ownTokens(tokens.semantic.color.text), title: 'Text', path: 'semantic.color.text' },
+        { id: 'color-fill', type: 'color', data: ownTokens(tokens.semantic.color.fill), title: 'Fill', path: 'semantic.color.fill' },
+        { id: 'color-border', type: 'color', data: ownTokens(tokens.semantic.color.border), title: 'Border', path: 'semantic.color.border' },
+        { id: 'color-icon', type: 'color', data: ownTokens(tokens.semantic.color.icon), title: 'Icon', path: 'semantic.color.icon' },
+        { id: 'color-category', type: 'color', data: ownTokens(tokens.semantic.color.category), title: 'Category', path: 'semantic.color.category' },
+        { id: 'color-data', type: 'color', data: ownTokens(tokens.semantic.color.data), title: 'Data', path: 'semantic.color.data' },
+        { id: 'color-data-categorical', type: 'color', data: ownTokens(tokens.semantic.color.data.categorical), title: 'Data: categorical', path: 'semantic.color.data.categorical' },
+        { id: 'color-data-diverging', type: 'color', data: ownTokens(tokens.semantic.color.data.diverging.balance), title: 'Data: diverging', path: 'semantic.color.data.diverging.balance' },
+        { id: 'color-data-sequential', type: 'color', data: ownTokens(tokens.semantic.color.data.sequential.periwinkle), title: 'Data: sequential', path: 'semantic.color.data.sequential.periwinkle' },
       ]
     },
     {
@@ -1078,9 +1027,9 @@ export default function Tokens() {
       label: 'Motion',
       isHeader: true,
       content: [
-        { id: 'motion-transition', type: 'motion', data: inUse('semantic.motion.transition', tokens.semantic.motion.transition), title: 'Transition' },
-        { id: 'motion-duration', type: 'generic', data: inUse('semantic.motion.duration', tokens.semantic.motion.duration), title: 'Duration', prefix: 'motion.duration' },
-        { id: 'motion-easing', type: 'generic', data: inUse('semantic.motion.easing', tokens.semantic.motion.easing), title: 'Easing', prefix: 'motion.easing' },
+        { id: 'motion-transition', type: 'motion', data: ownTokens(tokens.semantic.motion.transition), title: 'Transition' },
+        { id: 'motion-duration', type: 'generic', data: ownTokens(tokens.semantic.motion.duration), title: 'Duration', prefix: 'motion.duration' },
+        { id: 'motion-easing', type: 'generic', data: ownTokens(tokens.semantic.motion.easing), title: 'Easing', prefix: 'motion.easing' },
         { id: 'motion-distance', type: 'generic', data: tokens.semantic.motion.distance, title: 'Distance', prefix: 'motion.distance' },
       ]
     },
@@ -1102,7 +1051,7 @@ export default function Tokens() {
       label: 'Spacing',
       isHeader: true,
       content: [
-        { id: 'space', type: 'spacing', data: inUse('semantic.space', tokens.semantic.space), title: 'Space', path: 'semantic.space' },
+        { id: 'space', type: 'spacing', data: ownTokens(tokens.semantic.space), title: 'Space', path: 'semantic.space' },
         { id: 'space-inset', type: 'spacing', data: tokens.semantic.space.inset, title: 'Inset', path: 'semantic.space.inset' },
       ]
     },
@@ -1113,7 +1062,7 @@ export default function Tokens() {
       label: 'Typography',
       isHeader: true,
       content: [
-        { id: 'semantic-typography', type: 'typography', data: inUse('semantic.typography', tokens.semantic.typography), title: 'Typography Style' },
+        { id: 'semantic-typography', type: 'typography', data: ownTokens(tokens.semantic.typography), title: 'Typography Style' },
         { id: 'semantic-font-weight', type: 'generic', data: tokens.semantic.fontWeight, title: 'Font Weight', prefix: 'semantic.fontWeight' },
       ]
     },
@@ -1206,9 +1155,14 @@ export default function Tokens() {
                         <a href={activeTabData.docs}>How to choose {activeTabData.label.toLowerCase()} tokens</a>
                       </Typography>
                       {activeTabData.id === 'color' && (
-                        <Typography variant="small" color="subdued">
-                          <Link href={darkModeGuide.href}>{darkModeGuide.label}</Link>
-                        </Typography>
+                        <>
+                          <Typography variant="small" color="subdued">
+                            <Link href={darkModeGuide.href}>{darkModeGuide.label}</Link>
+                          </Typography>
+                          <Typography variant="small" color="subdued">
+                            Each colour lists what it&apos;s designed to sit on, with the contrast in each theme, computed from the tokens. Over a translucent fill, it&apos;s the lowest over the three surfaces.
+                          </Typography>
+                        </>
                       )}
                     </Stack>
                   </Box>

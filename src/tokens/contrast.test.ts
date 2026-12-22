@@ -3,6 +3,8 @@ import { readFileSync } from 'fs'
 import lightTokens from '@/styles/tokens.json'
 import darkTokens from '@/styles/tokens.theme-dark.json'
 import { contrastRatio, opaque } from '../test-utils/contrast'
+import { measure, pairings } from './pairings'
+import semantic from './semantic/index.json'
 
 // Both themes, resolved (#359). One set of colour rules makes the same pairings in each theme
 // (decision 0056), so every pairing below runs against both.
@@ -73,16 +75,6 @@ describe.each(themes)('token contrast (%s)', (theme, tokens) => {
     })
   })
 
-  // The AI marker's text and icon (decision 0046) on every surface and the AI role's fills
-  it('keeps AI text at 4.5:1 and the AI icon at 3:1 or more on every surface and the AI fills', () => {
-    const { text, icon } = tokens.semantic.color
-    const { ai } = tokens.base.color
-    for (const background of [...surfaces, ai[100], ai[200], ai[300], ai[400], ai[500]]) {
-      expect(contrast(text.ai, background)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(icon.ai, background)).toBeGreaterThanOrEqual(3)
-    }
-  })
-
   // Each hue step has the grey step's job and its contrast with the backdrop (decision 0044), so
   // the grey ramp's floors hold in every hue
   describe.each(['accent', 'success', 'warning', 'serious', 'danger', 'ai', 'olive', 'periwinkle', 'rose', 'magenta'] as const)(
@@ -124,67 +116,49 @@ describe.each(themes)('token contrast (%s)', (theme, tokens) => {
     }
   )
 
-  // Chart colours (decision 0043): marks that carry a series or a value clear 3:1 on every
-  // surface, so they meet SC 1.4.11. The pale ends of the sequential and diverging scales are
-  // exempt: they stand for values near the bottom or the middle, and charts label them.
+  // Every semantic pairing (decision 0033, #203): the paths each colour's pairsWith lists, at the
+  // WCAG minimum, 4.5:1 for text and 3:1 for icons, borders and marks. The docs tokens page shows
+  // the same numbers from the same data
+  describe('the semantic pairings', () => {
+    const measured = measure(tokens)
+    const ratio = (token: string, on: string) =>
+      measured.find((pairing) => pairing.token === `semantic.color.${token}` && pairing.on === on)?.ratio
+
+    it('meet their floor', () => {
+      expect(measured.length).toBeGreaterThan(100)
+      const problems = measured
+        .filter((pairing) => pairing.ratio < pairing.floor)
+        .map((pairing) => `${pairing.token} on ${pairing.on}: ${pairing.ratio.toFixed(2)}:1, below ${pairing.floor}:1`)
+      expect(problems).toEqual([])
+    })
+
+    // Icons that stand in for text keep text's 4.5:1 (decisions 0048, 0056)
+    it.each(['icon.muted', 'icon.inverse', 'icon.on-fill'])('keeps %s at 4.5:1 or more wherever it pairs', (token) => {
+      const own = measured.filter((pairing) => pairing.token === `semantic.color.${token}`)
+      expect(own.length).toBeGreaterThan(0)
+      for (const pairing of own) expect(pairing.ratio).toBeGreaterThanOrEqual(4.5)
+    })
+
+    // Primary text keeps light's 15:1 on the page (decision 0048)
+    it('keeps primary text at 15:1 or more on the page', () => {
+      expect(ratio('text.default', 'semantic.surface.base')).toBeGreaterThanOrEqual(15)
+    })
+  })
+
+  // Chart colours (decision 0043): the pairings above hold the series and diverging marks at 3:1.
+  // The pale ends of the sequential and diverging scales are exempt: they stand for values near the
+  // bottom or the middle, and charts label them.
   describe('the data colours', () => {
     const { data } = tokens.semantic.color
 
-    it('keeps positive, negative and every categorical series at 3:1 or more on every surface', () => {
-      for (const colour of [data.positive, data.negative, ...Object.values(data.categorical)]) {
-        for (const background of surfaces) expect(contrast(colour, background)).toBeGreaterThanOrEqual(3)
-      }
-    })
-
-    it('keeps the coloured diverging steps at 3:1 or more, around a neutral centre', () => {
-      const { balance } = data.diverging
-      for (const step of ['1', '2', '4', '5'] as const) {
-        for (const background of surfaces) expect(contrast(balance[step], background)).toBeGreaterThanOrEqual(3)
-      }
-      expect(balance['3']).toBe(gray[300])
+    it('keeps a neutral centre on the diverging scale', () => {
+      expect(data.diverging.balance['3']).toBe(gray[300])
     })
 
     it('moves the sequential scale further from the backdrop step by step', () => {
       const steps = (['1', '2', '3', '4', '5'] as const).map((step) => contrast(data.sequential.periwinkle[step], backdrop))
       steps.slice(1).forEach((value, i) => expect(value).toBeGreaterThan(steps[i]))
     })
-  })
-
-  // Text and icons have two levels from the grey ramp, and emphasis comes from weight (decision 0048).
-  // Primary text keeps light's 15:1 on the page; every surface meets P2
-  it('keeps primary and secondary text and icons at their contrast floors', () => {
-    const { text, icon } = tokens.semantic.color
-    expect(contrast(text.default, surface.base)).toBeGreaterThanOrEqual(15)
-    for (const background of surfaces) {
-      expect(contrast(text.default, background)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(text.muted, background)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(icon.muted, background)).toBeGreaterThanOrEqual(4.5)
-    }
-  })
-
-  // Inverse content sits on the strong fill, and on-fill content on the solid role fills, whose
-  // ink is set for 4.5:1 or more in both themes (decision 0056)
-  it('keeps inverse text on the strong fill and on-fill text on the solid fills at 4.5:1 or more', () => {
-    const { text, icon, fill } = tokens.semantic.color
-    for (const strong of [fill.emphasis, fill.inverse]) {
-      expect(contrast(text.inverse, strong)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(icon.inverse, strong)).toBeGreaterThanOrEqual(4.5)
-    }
-    for (const solid of [fill.accent, fill.danger, fill.success, fill.warning, fill.serious]) {
-      expect(contrast(text['on-fill'], solid)).toBeGreaterThanOrEqual(4.5)
-      expect(contrast(icon['on-fill'], solid)).toBeGreaterThanOrEqual(4.5)
-    }
-  })
-
-  // CategoryLabel (#115): filled puts inverse content on the -strong fill (the 1100 step); outlined
-  // and minimal put -text on the surfaces and the -muted fill
-  it.each(['gray', 'olive', 'periwinkle', 'rose', 'magenta'] as const)('keeps the %s category label at 4.5:1 or more', (hue) => {
-    const { text, category } = tokens.semantic.color
-    expect(contrast(text.inverse, category[`${hue}-strong`])).toBeGreaterThanOrEqual(4.5)
-    // The -muted fill is translucent, so it's checked over every surface it can sit on
-    for (const background of [...surfaces, ...surfaces.map((under) => opaque(category[`${hue}-muted`], under))]) {
-      expect(contrast(category[`${hue}-text`], background)).toBeGreaterThanOrEqual(4.5)
-    }
   })
 
   // Inverse content is the page end of the grey ramp (decision 0049)
@@ -234,5 +208,35 @@ describe('token contrast (either theme)', () => {
         .map(() => file)
     )
     expect(missing).toEqual([])
+  })
+})
+
+// Pairings are data and contrast is computed, never typed (decision 0033)
+describe('pairsWith (decision 0033)', () => {
+  type Source = { [key: string]: Source | string | undefined }
+  const sourceAt = (path: string) =>
+    path.split('.').reduce<Source | undefined>((node, key) => node?.[key] as Source | undefined, semantic as unknown as Source)
+
+  it('points at semantic colours that exist and are not deprecated', () => {
+    const problems = pairings().flatMap(({ token, on }) => {
+      const target = sourceAt(on)
+      if (!target || typeof target !== 'object' || !('$value' in target)) return [`${token}: pairsWith ${on} doesn't exist`]
+      if (target.$deprecated !== undefined) return [`${token}: pairsWith ${on} is deprecated`]
+      if (!/^semantic\.(color|surface)\./.test(on)) return [`${token}: pairsWith ${on} isn't a semantic colour`]
+      return []
+    })
+    expect(problems).toEqual([])
+  })
+
+  it('leaves measured ratios out of the semantic descriptions', () => {
+    const typed: string[] = []
+    const walk = (node: Source, path: string[]) => {
+      for (const [key, child] of Object.entries(node)) {
+        if (key === '$description' && typeof child === 'string' && /\d\.\d\d:1/.test(child)) typed.push(path.join('.'))
+        else if (!key.startsWith('$') && child && typeof child === 'object') walk(child, [...path, key])
+      }
+    }
+    walk(semantic as unknown as Source, [])
+    expect(typed).toEqual([])
   })
 })
