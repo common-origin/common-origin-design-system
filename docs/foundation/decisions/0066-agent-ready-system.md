@@ -16,7 +16,7 @@ Agents are a primary user of the system ([users](../users.md)): they build produ
 - The skills and lint guards in this repository serve work on the system itself; nothing reaches an agent working in a product.
 - Nothing shows whether an agent builds a correct screen with the system.
 
-Research in December 2026 ([write-up](https://claude.ai/artifact/EZH3ECYhyzAE5MRDdxf7p8)) found the leading systems converge on the same layers:
+Research in December 2026 found the leading systems converge on the same layers (sources below; the owner's full write-up is linked from #424):
 
 1. one structured source;
 2. generated context files;
@@ -30,6 +30,14 @@ Two findings shaped the order:
 - In Atlassian's test, agents used a static design file far less often than an MCP server: about 30% against 80% of the time.
 - Sanity found that lint with autofix improved agents more than adding prose docs.
 
+Sources, read 2026-12-22:
+
+- Atlassian: [teaching AI to speak our design language](https://www.atlassian.com/blog/ai-at-work/teaching-ai-to-speak-our-design-language) and [testing portable design context](https://www.atlassian.com/blog/how-we-build/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice) (the 30% and 80% figures)
+- [Sanity: design system evals](https://www.sanity.io/engineering/design-system-evals)
+- MCP servers: [Primer](https://primer.style/product/getting-started/foundations/mcp), [Carbon](https://carbondesignsystem.com/developing/carbon-mcp/overview/), [Shopify Polaris](https://shopify.dev/docs/api/polaris/using-mcp), [Storybook](https://storybook.js.org/docs/ai/manifests), [Figma Code Connect](https://figma.com/blog/the-benefits-of-code-connect-in-mcp), [shadcn/ui](https://ui.shadcn.com/docs/mcp)
+- Skills in packages: [TanStack Intent](https://tanstack.com/intent/latest)
+- Runtime UI: [A2UI 1.0](https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/)
+
 ## Decision
 
 1. **One initiative, five stages, in this order.** Each stage is useful by itself:
@@ -38,7 +46,7 @@ Two findings shaped the order:
     3. **An ESLint plugin for products** ([#427](https://github.com/common-origin/common-origin-design-system/issues/427)). It is built from this repository's guards, and every message names the token or component to use instead.
     4. **Evals** ([#428](https://github.com/common-origin/common-origin-design-system/issues/428)). Agents get real screen tasks, with and without the earlier stages, and are scored on builds, lint errors, components reused and accessibility.
     5. **An MCP server only if the evals show the need** ([#429](https://github.com/common-origin/common-origin-design-system/issues/429)).
-2. **Generated, never hand-written.** What agents read comes from the source: the types, the `.docs.tsx` objects and the tokens. An MCP server or catalogue serves that data; it never holds a second copy. This is why the manifest comes before any server.
+2. **One source, no second copy.** What agents read is generated from the source: the TypeScript types, the tokens, and the `.docs.tsx` objects, where people write the guidance (including the fields in point 3). Nothing agents read is kept by hand outside that source. An MCP server or catalogue serves the generated data; it never holds a copy of its own. This is why the manifest comes before any server.
 3. **Every component says when to use it.** `ComponentDocumentation` gains three required fields:
     - when to use the component;
     - when not to, naming the alternative;
