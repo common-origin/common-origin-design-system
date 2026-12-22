@@ -176,7 +176,7 @@
       "default": {
         "$type": "border",
         "$value": "{base.border.width.1} {base.border.style.solid} {semantic.color.border.default}",
-        "$description": "Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. 1.53:1 on white, so never a control edge (decision 0025)."
+        "$description": "Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. Below 3:1, so never a control edge (decision 0025)."
       },
       "focus": {
         "$type": "border",
@@ -398,61 +398,187 @@
       "text": {
         "default": {
           "$value": "{base.color.gray.1200}",
-          "$description": "Primary text: body copy, labels and headings. 15.91:1 on white, 15.51:1 on the page."
+          "$description": "Primary text: body copy, labels and headings.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "inverse": {
           "$value": "{base.color.gray.100}",
-          "$description": "Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. 15.51:1 on fill.emphasis. Text on a coloured fill uses text.on-fill."
+          "$description": "Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. Text on a coloured fill uses text.on-fill.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.color.fill.emphasis",
+                "semantic.color.fill.inverse",
+                "semantic.color.category.gray-strong",
+                "semantic.color.category.olive-strong",
+                "semantic.color.category.periwinkle-strong",
+                "semantic.color.category.rose-strong",
+                "semantic.color.category.magenta-strong"
+              ]
+            }
+          }
         },
         "on-fill": {
           "$value": "{base.color.ink.light}",
-          "$description": "Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills. 6.00:1 on fill.accent."
+          "$description": "Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.color.fill.accent",
+                "semantic.color.fill.danger",
+                "semantic.color.fill.success",
+                "semantic.color.fill.warning",
+                "semantic.color.fill.serious"
+              ]
+            }
+          }
         },
         "disabled": {
           "$value": "{base.color.gray-alpha.700}",
-          "$description": "Text of disabled controls, translucent so it stays right on tinted surfaces. 1.53:1 on white: disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders."
+          "$description": "Text of disabled controls, translucent so it stays right on tinted surfaces. Disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders."
         },
         "success": {
           "$value": "{base.color.success.1100}",
-          "$description": "Success text, such as InlineAlert success messages. 5.99:1 on white."
+          "$description": "Success text, such as InlineAlert success messages.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.success-muted"
+              ]
+            }
+          }
         },
         "warning": {
           "$value": "{base.color.warning.1100}",
-          "$description": "Warning text, such as InlineAlert warnings (0043: warning is yellow). 6.01:1 on white."
+          "$description": "Warning text, such as InlineAlert warnings (0043: warning is yellow).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.warning-muted"
+              ]
+            }
+          }
         },
         "muted": {
           "$value": "{base.color.gray.1100}",
-          "$description": "Secondary text: helper text, metadata, timestamps. 6.01:1 on white, and at least 4.5:1 on every background and fill step (decision 0040)."
+          "$description": "Secondary text: helper text, metadata, timestamps. At least 4.5:1 on every background and fill step (decision 0040).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.muted",
+                "semantic.color.fill.default",
+                "semantic.color.fill.default-hover",
+                "semantic.color.fill.default-pressed"
+              ]
+            }
+          }
         },
         "accent": {
           "$value": "{base.color.accent.1100}",
-          "$description": "Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003). 6.00:1 on white."
+          "$description": "Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.accent-muted",
+                "semantic.color.fill.accent-muted-hover",
+                "semantic.color.fill.accent-muted-pressed"
+              ]
+            }
+          }
         },
         "danger": {
           "$value": "{base.color.danger.1100}",
-          "$description": "Error text: field error messages, InlineAlert errors. 6.03:1 on white."
+          "$description": "Error text: field error messages, InlineAlert errors.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.danger-muted"
+              ]
+            }
+          }
         },
         "ai": {
           "$value": "{base.color.ai.1100}",
-          "$description": "AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043). 5.99:1 on white, 5.68:1 on the page."
+          "$description": "AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.ai-muted"
+              ]
+            }
+          }
         },
         "serious": {
           "$value": "{base.color.serious.1100}",
-          "$description": "Serious-warning text: between warning and danger (decisions 0043, 0045). 6.04:1 on white."
+          "$description": "Serious-warning text: between warning and danger (decisions 0043, 0045).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.serious-muted"
+              ]
+            }
+          }
         }
       },
       "border": {
         "default": {
           "$value": "{base.color.gray.700}",
-          "$description": "Default border colour for dividers and decorative outlines only (decision 0040). 1.53:1 on white, below the 3:1 a control edge needs; use color.border.input for that (decision 0025)."
+          "$description": "Default border colour for dividers and decorative outlines only (decision 0040). Below the 3:1 a control edge needs; use color.border.input for that (decision 0025)."
         },
         "success": {
           "$value": "{base.color.success.800}",
-          "$description": "Green border for success outlines, such as an outlined success Alert. 3.18:1 on white (decision 0025)."
+          "$description": "Green border for success outlines, such as an outlined success Alert (decision 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "warning": {
           "$value": "{base.color.warning.800}",
-          "$description": "Yellow border for warning outlines, such as an outlined warning Alert. 3.19:1 on white (decision 0025)."
+          "$description": "Yellow border for warning outlines, such as an outlined warning Alert (decision 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "none": {
           "$value": "{base.color.transparent}",
@@ -460,91 +586,281 @@
         },
         "input": {
           "$value": "{base.color.gray.800}",
-          "$description": "Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox. 3.19:1 on white and the page (decision 0025)."
+          "$description": "Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox (decision 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "input-hover": {
           "$value": "{base.color.gray.1100}",
-          "$description": "Edge of a hovered control, such as a hovered text input or Dropdown. 6.01:1 on white, a clear step from rest that stays apart from the focus ring."
+          "$description": "Edge of a hovered control, such as a hovered text input or Dropdown: a clear step from rest that stays apart from the focus ring.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "focus": {
           "$value": "{base.color.gray.1200}",
-          "$description": "The focus ring, and rings that mark the current item, such as on CardSmall (0029). 15.91:1 on white."
+          "$description": "The focus ring, and rings that mark the current item, such as on CardSmall (0029).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "accent": {
           "$value": "{base.color.accent.800}",
-          "$description": "Blue border for selected items; never decoration (0003). 3.21:1 on white (decision 0025)."
+          "$description": "Blue border for selected items; never decoration (decisions 0003, 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "danger": {
           "$value": "{base.color.danger.800}",
-          "$description": "Border of an invalid field and other error outlines. 3.18:1 on white (decision 0025)."
+          "$description": "Border of an invalid field and other error outlines (decision 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "serious": {
           "$value": "{base.color.serious.800}",
-          "$description": "Orange border for serious-warning outlines. 3.21:1 on white (decision 0025)."
+          "$description": "Orange border for serious-warning outlines (decision 0025).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "ai": {
           "$value": "{base.color.ai.800}",
-          "$description": "Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043). 3.20:1 on white."
+          "$description": "Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043).",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         }
       },
       "icon": {
         "default": {
           "$value": "{base.color.gray.1200}",
-          "$description": "Default icon colour, matching text.default. 15.91:1 on white."
+          "$description": "Default icon colour, matching text.default.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "disabled": {
           "$value": "{base.color.gray-alpha.700}",
-          "$description": "Icons and other foreground marks in disabled controls, matching text.disabled. 1.53:1 on white."
+          "$description": "Icons and other foreground marks in disabled controls, matching text.disabled."
         },
         "inverse": {
           "$value": "{base.color.gray.100}",
-          "$description": "Icons on the emphasis and inverse fills, matching text.inverse."
+          "$description": "Icons on the emphasis and inverse fills, matching text.inverse.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.color.fill.emphasis",
+                "semantic.color.fill.inverse",
+                "semantic.color.category.gray-strong",
+                "semantic.color.category.olive-strong",
+                "semantic.color.category.periwinkle-strong",
+                "semantic.color.category.rose-strong",
+                "semantic.color.category.magenta-strong"
+              ]
+            }
+          }
         },
         "on-fill": {
           "$value": "{base.color.ink.light}",
-          "$description": "Icons on coloured fills, matching text.on-fill."
+          "$description": "Icons on coloured fills, matching text.on-fill.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.color.fill.accent",
+                "semantic.color.fill.danger",
+                "semantic.color.fill.success",
+                "semantic.color.fill.warning",
+                "semantic.color.fill.serious"
+              ]
+            }
+          }
         },
         "success": {
           "$value": "{base.color.success.1100}",
-          "$description": "Success icons, such as in Alert and EmptyState. 5.99:1 on white. (InlineAlert’s icon takes the text colour instead.)"
+          "$description": "Success icons, such as in Alert and EmptyState. (InlineAlert’s icon takes the text colour instead.)",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.success-muted"
+              ]
+            }
+          }
         },
         "warning": {
           "$value": "{base.color.warning.1100}",
-          "$description": "Warning icons, such as in Alert. 6.01:1 on white. (InlineAlert’s icon takes the text colour instead.)"
+          "$description": "Warning icons, such as in Alert. (InlineAlert’s icon takes the text colour instead.)",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.warning-muted"
+              ]
+            }
+          }
         },
         "muted": {
           "$value": "{base.color.gray.1100}",
-          "$description": "Secondary icons, such as list item and empty-state icons, matching text.muted. 6.01:1 on white."
+          "$description": "Secondary icons, such as list item and empty-state icons, matching text.muted.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.muted",
+                "semantic.color.fill.default",
+                "semantic.color.fill.default-hover",
+                "semantic.color.fill.default-pressed"
+              ]
+            }
+          }
         },
         "accent": {
           "$value": "{base.color.accent.1100}",
-          "$description": "Blue icons in links and selected items, in every state, matching color.text.accent. 6.00:1 on white."
+          "$description": "Blue icons in links and selected items, in every state, matching color.text.accent.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.accent-muted",
+                "semantic.color.fill.accent-muted-hover",
+                "semantic.color.fill.accent-muted-pressed"
+              ]
+            }
+          }
         },
         "danger": {
           "$value": "{base.color.danger.1100}",
-          "$description": "Error icons, such as in Alert and EmptyState. 6.03:1 on white."
+          "$description": "Error icons, such as in Alert and EmptyState.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.danger-muted"
+              ]
+            }
+          }
         },
         "ai": {
           "$value": "{base.color.ai.1100}",
-          "$description": "The AI icon on AI-generated content and agent actions (0043, 0046), next to its label. 5.99:1 on white, 5.68:1 on the page."
+          "$description": "The AI icon on AI-generated content and agent actions (0043, 0046), next to its label.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.ai-muted"
+              ]
+            }
+          }
         },
         "serious": {
           "$value": "{base.color.serious.1100}",
-          "$description": "Serious-warning icons, matching color.text.serious. 6.04:1 on white."
+          "$description": "Serious-warning icons, matching color.text.serious.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.fill.serious-muted"
+              ]
+            }
+          }
         }
       },
       "category": {
         "gray": {
           "$value": "{base.color.gray.800}",
-          "$description": "Gray category (decision 0043: neutral, for uncategorised or \"other\"): the outline of an outlined CategoryLabel. 3.19:1 on white."
+          "$description": "Gray category (decision 0043: neutral, for uncategorised or \"other\"): the outline of an outlined CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "gray-strong": {
           "$value": "{base.color.gray.1100}",
-          "$description": "Strong step of the gray category: the fill of a filled CategoryLabel, with white text at 6.01:1."
+          "$description": "Strong step of the gray category: the fill of a filled CategoryLabel, with text.inverse on it."
         },
         "gray-text": {
           "$value": "{base.color.gray.1100}",
-          "$description": "Text and icons of an outlined or minimal gray CategoryLabel. 6.01:1 on white, 5.37:1 on gray-muted."
+          "$description": "Text and icons of an outlined or minimal gray CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.category.gray-muted"
+              ]
+            }
+          }
         },
         "gray-muted": {
           "$value": "{base.color.gray-alpha.300}",
@@ -552,15 +868,34 @@
         },
         "olive": {
           "$value": "{base.color.olive.800}",
-          "$description": "Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.18:1 on white."
+          "$description": "Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "olive-strong": {
           "$value": "{base.color.olive.1100}",
-          "$description": "Strong step of the olive category: the fill of a filled CategoryLabel, with white text at 6.02:1."
+          "$description": "Strong step of the olive category: the fill of a filled CategoryLabel, with text.inverse on it."
         },
         "olive-text": {
           "$value": "{base.color.olive.1100}",
-          "$description": "Text and icons of an outlined or minimal olive CategoryLabel. 6.02:1 on white, 5.39:1 on olive-muted."
+          "$description": "Text and icons of an outlined or minimal olive CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.category.olive-muted"
+              ]
+            }
+          }
         },
         "olive-muted": {
           "$value": "{base.color.olive-alpha.300}",
@@ -568,15 +903,34 @@
         },
         "periwinkle": {
           "$value": "{base.color.periwinkle.800}",
-          "$description": "Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white."
+          "$description": "Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "periwinkle-strong": {
           "$value": "{base.color.periwinkle.1100}",
-          "$description": "Strong step of the periwinkle category: the fill of a filled CategoryLabel, with white text at 6.00:1."
+          "$description": "Strong step of the periwinkle category: the fill of a filled CategoryLabel, with text.inverse on it."
         },
         "periwinkle-text": {
           "$value": "{base.color.periwinkle.1100}",
-          "$description": "Text and icons of an outlined or minimal periwinkle CategoryLabel. 6.00:1 on white, 5.37:1 on periwinkle-muted."
+          "$description": "Text and icons of an outlined or minimal periwinkle CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.category.periwinkle-muted"
+              ]
+            }
+          }
         },
         "periwinkle-muted": {
           "$value": "{base.color.periwinkle-alpha.300}",
@@ -584,15 +938,34 @@
         },
         "rose": {
           "$value": "{base.color.rose.800}",
-          "$description": "Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white."
+          "$description": "Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "rose-strong": {
           "$value": "{base.color.rose.1100}",
-          "$description": "Strong step of the rose category: the fill of a filled CategoryLabel, with white text at 5.99:1."
+          "$description": "Strong step of the rose category: the fill of a filled CategoryLabel, with text.inverse on it."
         },
         "rose-text": {
           "$value": "{base.color.rose.1100}",
-          "$description": "Text and icons of an outlined or minimal rose CategoryLabel. 5.99:1 on white, 5.33:1 on rose-muted."
+          "$description": "Text and icons of an outlined or minimal rose CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.category.rose-muted"
+              ]
+            }
+          }
         },
         "rose-muted": {
           "$value": "{base.color.rose-alpha.300}",
@@ -600,15 +973,34 @@
         },
         "magenta": {
           "$value": "{base.color.magenta.800}",
-          "$description": "Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white."
+          "$description": "Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "magenta-strong": {
           "$value": "{base.color.magenta.1100}",
-          "$description": "Strong step of the magenta category: the fill of a filled CategoryLabel, with white text at 6.02:1."
+          "$description": "Strong step of the magenta category: the fill of a filled CategoryLabel, with text.inverse on it."
         },
         "magenta-text": {
           "$value": "{base.color.magenta.1100}",
-          "$description": "Text and icons of an outlined or minimal magenta CategoryLabel. 6.02:1 on white, 5.38:1 on magenta-muted."
+          "$description": "Text and icons of an outlined or minimal magenta CategoryLabel.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay",
+                "semantic.color.category.magenta-muted"
+              ]
+            }
+          }
         },
         "magenta-muted": {
           "$value": "{base.color.magenta-alpha.300}",
@@ -618,7 +1010,7 @@
       "fill": {
         "emphasis": {
           "$value": "{base.color.gray.1200}",
-          "$description": "Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it (15.91:1). Hover and pressed mix in text.inverse at opacity.state (decision 0048)."
+          "$description": "Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it. Hover and pressed mix in text.inverse at opacity.state (decision 0048)."
         },
         "muted": {
           "$value": "{base.color.gray-alpha.300}",
@@ -630,11 +1022,11 @@
         },
         "accent": {
           "$value": "{base.color.accent.solid}",
-          "$description": "Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it at 6.00:1."
+          "$description": "Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it."
         },
         "accent-muted": {
           "$value": "{base.color.accent-alpha.300}",
-          "$description": "Light blue fill for selected items: a selected chip, tab or row (0016). Accent text on it is 5.37:1."
+          "$description": "Light blue fill for selected items: a selected chip, tab or row (0016), with accent text on it."
         },
         "accent-muted-hover": {
           "$value": "{base.color.accent-alpha.400}",
@@ -654,7 +1046,7 @@
         },
         "danger": {
           "$value": "{base.color.danger.solid}",
-          "$description": "Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it at 6.03:1."
+          "$description": "Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it."
         },
         "danger-hover": {
           "$value": "color-mix(in srgb, {semantic.color.fill.danger}, {semantic.color.text.on-fill} calc({semantic.opacity.state.hover} * 100%))",
@@ -666,23 +1058,23 @@
         },
         "danger-muted": {
           "$value": "{base.color.danger-alpha.300}",
-          "$description": "Light red tint behind error messages, such as an error Alert. Danger text on it is 5.39:1."
+          "$description": "Light red tint behind error messages, such as an error Alert, with danger text on it."
         },
         "success": {
           "$value": "{base.color.success.solid}",
-          "$description": "Strong green fill for success states, such as a success indicator, with text.on-fill on it at 5.99:1."
+          "$description": "Strong green fill for success states, such as a success indicator, with text.on-fill on it."
         },
         "success-muted": {
           "$value": "{base.color.success-alpha.300}",
-          "$description": "Light green tint behind success messages, such as a success Alert. Success text on it is 5.34:1."
+          "$description": "Light green tint behind success messages, such as a success Alert, with success text on it."
         },
         "warning": {
           "$value": "{base.color.warning.solid}",
-          "$description": "Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it at 6.01:1."
+          "$description": "Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it."
         },
         "warning-muted": {
           "$value": "{base.color.warning-alpha.300}",
-          "$description": "Light yellow tint behind warning messages, such as a warning Alert. Warning text on it is 5.37:1."
+          "$description": "Light yellow tint behind warning messages, such as a warning Alert, with warning text on it."
         },
         "disabled": {
           "$value": "{base.color.gray-alpha.300}",
@@ -718,7 +1110,7 @@
         },
         "serious": {
           "$value": "{base.color.serious.solid}",
-          "$description": "Strong orange fill for serious-warning states, with text.on-fill on it at 6.04:1."
+          "$description": "Strong orange fill for serious-warning states, with text.on-fill on it."
         },
         "serious-muted": {
           "$value": "{base.color.serious-alpha.300}",
@@ -733,33 +1125,96 @@
         "$description": "Colours for charts and other data display (decision 0043). Each chart type has its own set; a chart never mixes them, and every value or series also carries a label, sign or legend.",
         "positive": {
           "$value": "{base.color.success.900}",
-          "$description": "Good values and money in: gains, rises, credits. Always with a sign or arrow. 3.75:1 on white, the same step as negative so neither looks heavier."
+          "$description": "Good values and money in: gains, rises, credits. Always with a sign or arrow. The same step as negative, so neither looks heavier.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "negative": {
           "$value": "{base.color.danger.900}",
-          "$description": "Bad values and money out: losses, falls, debits. Always with a sign or arrow. 3.74:1 on white, 0.118 apart from positive under every kind of colour vision."
+          "$description": "Bad values and money out: losses, falls, debits. Always with a sign or arrow. 0.118 apart from positive under every kind of colour vision.",
+          "$extensions": {
+            "studio.commonorigin": {
+              "pairsWith": [
+                "semantic.surface.base",
+                "semantic.surface.raised",
+                "semantic.surface.overlay"
+              ]
+            }
+          }
         },
         "categorical": {
           "$description": "Category series, in order, with no meaning; group more than four coloured series into other, or label them directly.",
           "1": {
             "$value": "{base.color.olive.1100}",
-            "$description": "Category series 1 (olive). 6.02:1 on white."
+            "$description": "Category series 1 (olive).",
+            "$extensions": {
+              "studio.commonorigin": {
+                "pairsWith": [
+                  "semantic.surface.base",
+                  "semantic.surface.raised",
+                  "semantic.surface.overlay"
+                ]
+              }
+            }
           },
           "2": {
             "$value": "{base.color.periwinkle.800}",
-            "$description": "Category series 2 (periwinkle). 3.20:1 on white."
+            "$description": "Category series 2 (periwinkle).",
+            "$extensions": {
+              "studio.commonorigin": {
+                "pairsWith": [
+                  "semantic.surface.base",
+                  "semantic.surface.raised",
+                  "semantic.surface.overlay"
+                ]
+              }
+            }
           },
           "3": {
             "$value": "{base.color.rose.800}",
-            "$description": "Category series 3 (rose). 3.20:1 on white."
+            "$description": "Category series 3 (rose).",
+            "$extensions": {
+              "studio.commonorigin": {
+                "pairsWith": [
+                  "semantic.surface.base",
+                  "semantic.surface.raised",
+                  "semantic.surface.overlay"
+                ]
+              }
+            }
           },
           "4": {
             "$value": "{base.color.magenta.1100}",
-            "$description": "Category series 4 (magenta). 6.02:1 on white."
+            "$description": "Category series 4 (magenta).",
+            "$extensions": {
+              "studio.commonorigin": {
+                "pairsWith": [
+                  "semantic.surface.base",
+                  "semantic.surface.raised",
+                  "semantic.surface.overlay"
+                ]
+              }
+            }
           },
           "other": {
             "$value": "{base.color.gray.800}",
-            "$description": "The other or remaining series, always last and labelled. 3.19:1 on white."
+            "$description": "The other or remaining series, always last and labelled.",
+            "$extensions": {
+              "studio.commonorigin": {
+                "pairsWith": [
+                  "semantic.surface.base",
+                  "semantic.surface.raised",
+                  "semantic.surface.overlay"
+                ]
+              }
+            }
           }
         },
         "diverging": {
@@ -767,11 +1222,29 @@
             "$description": "A comparison with no good or bad, from olive through neutral grey to magenta.",
             "1": {
               "$value": "{base.color.olive.1100}",
-              "$description": "Diverging step 1 of 5. The strongest olive end. 6.02:1 on white."
+              "$description": "Diverging step 1 of 5. The strongest olive end.",
+              "$extensions": {
+                "studio.commonorigin": {
+                  "pairsWith": [
+                    "semantic.surface.base",
+                    "semantic.surface.raised",
+                    "semantic.surface.overlay"
+                  ]
+                }
+              }
             },
             "2": {
               "$value": "{base.color.olive.800}",
-              "$description": "Diverging step 2 of 5. The lighter olive side. 3.18:1 on white."
+              "$description": "Diverging step 2 of 5. The lighter olive side.",
+              "$extensions": {
+                "studio.commonorigin": {
+                  "pairsWith": [
+                    "semantic.surface.base",
+                    "semantic.surface.raised",
+                    "semantic.surface.overlay"
+                  ]
+                }
+              }
             },
             "3": {
               "$value": "{base.color.gray.300}",
@@ -779,11 +1252,29 @@
             },
             "4": {
               "$value": "{base.color.magenta.800}",
-              "$description": "Diverging step 4 of 5. The lighter magenta side. 3.20:1 on white."
+              "$description": "Diverging step 4 of 5. The lighter magenta side.",
+              "$extensions": {
+                "studio.commonorigin": {
+                  "pairsWith": [
+                    "semantic.surface.base",
+                    "semantic.surface.raised",
+                    "semantic.surface.overlay"
+                  ]
+                }
+              }
             },
             "5": {
               "$value": "{base.color.magenta.1100}",
-              "$description": "Diverging step 5 of 5. The strongest magenta end. 6.02:1 on white."
+              "$description": "Diverging step 5 of 5. The strongest magenta end.",
+              "$extensions": {
+                "studio.commonorigin": {
+                  "pairsWith": [
+                    "semantic.surface.base",
+                    "semantic.surface.raised",
+                    "semantic.surface.overlay"
+                  ]
+                }
+              }
             }
           }
         },
@@ -792,23 +1283,23 @@
             "$description": "Magnitude, from the lowest value (1) to the highest (5), in periwinkle.",
             "1": {
               "$value": "{base.color.periwinkle.300}",
-              "$description": "Sequential step 1 of 5. 1.12:1 on white."
+              "$description": "Sequential step 1 of 5."
             },
             "2": {
               "$value": "{base.color.periwinkle.600}",
-              "$description": "Sequential step 2 of 5. 1.37:1 on white."
+              "$description": "Sequential step 2 of 5."
             },
             "3": {
               "$value": "{base.color.periwinkle.800}",
-              "$description": "Sequential step 3 of 5. 3.20:1 on white."
+              "$description": "Sequential step 3 of 5."
             },
             "4": {
               "$value": "{base.color.periwinkle.1000}",
-              "$description": "Sequential step 4 of 5. 4.37:1 on white."
+              "$description": "Sequential step 4 of 5."
             },
             "5": {
               "$value": "{base.color.periwinkle.1200}",
-              "$description": "Sequential step 5 of 5. 15.91:1 on white."
+              "$description": "Sequential step 5 of 5."
             }
           }
         }

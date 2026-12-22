@@ -40,7 +40,7 @@ The rules:
 Two rules apply to every choice:
 
 - **Colour carries meaning.** Each role hue means one thing everywhere, and meaning is never colour alone ([decision 0043](../foundation/decisions/0043-data-colours.md)). Chrome stays near-monochrome ([P1](../foundation/principles.md#p1-content-first-quiet-chrome)).
-- **Contrast is part of the token's job.** Text tokens meet 4.5:1, and control edges and meaningful graphics meet 3:1 ([P2](../foundation/principles.md#p2-accessibility-is-the-floor)). The description states the ratio, and `src/tokens/contrast.test.ts` checks the floors.
+- **Contrast is part of the token's job.** Text tokens meet 4.5:1, and control edges and meaningful graphics meet 3:1 ([P2](../foundation/principles.md#p2-accessibility-is-the-floor)). A semantic colour's `$extensions["studio.commonorigin"].pairsWith` lists the surfaces and fills it's designed to sit on ([0033](../foundation/decisions/0033-token-descriptions.md)). The contrast is computed from that list, never typed into a description: `src/tokens/contrast.test.ts` checks each pairing against its floor in both themes, and the docs site's tokens page shows the ratios.
 
 ## Naming grammar
 

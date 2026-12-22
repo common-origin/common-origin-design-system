@@ -1481,7 +1481,7 @@ export type Tokens = {
       bold: string;
     };
     border: {
-      /** Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. 1.53:1 on white, so never a control edge (decision 0025). */
+      /** Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. Below 3:1, so never a control edge (decision 0025). */
       default: string;
       /** The focus ring every component draws, with border.focusOffset; never blue (decision 0029). */
       focus: string;
@@ -1600,129 +1600,129 @@ export type Tokens = {
     };
     color: {
       text: {
-        /** Primary text: body copy, labels and headings. 15.91:1 on white, 15.51:1 on the page. */
+        /** Primary text: body copy, labels and headings. */
         default: string;
-        /** Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. 15.51:1 on fill.emphasis. Text on a coloured fill uses text.on-fill. */
+        /** Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. Text on a coloured fill uses text.on-fill. */
         inverse: string;
-        /** Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills. 6.00:1 on fill.accent. */
+        /** Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills. */
         'on-fill': string;
-        /** Text of disabled controls, translucent so it stays right on tinted surfaces. 1.53:1 on white: disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders. */
+        /** Text of disabled controls, translucent so it stays right on tinted surfaces. Disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders. */
         disabled: string;
-        /** Success text, such as InlineAlert success messages. 5.99:1 on white. */
+        /** Success text, such as InlineAlert success messages. */
         success: string;
-        /** Warning text, such as InlineAlert warnings (0043: warning is yellow). 6.01:1 on white. */
+        /** Warning text, such as InlineAlert warnings (0043: warning is yellow). */
         warning: string;
-        /** Secondary text: helper text, metadata, timestamps. 6.01:1 on white, and at least 4.5:1 on every background and fill step (decision 0040). */
+        /** Secondary text: helper text, metadata, timestamps. At least 4.5:1 on every background and fill step (decision 0040). */
         muted: string;
-        /** Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003). 6.00:1 on white. */
+        /** Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003). */
         accent: string;
-        /** Error text: field error messages, InlineAlert errors. 6.03:1 on white. */
+        /** Error text: field error messages, InlineAlert errors. */
         danger: string;
-        /** AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043). 5.99:1 on white, 5.68:1 on the page. */
+        /** AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043). */
         ai: string;
-        /** Serious-warning text: between warning and danger (decisions 0043, 0045). 6.04:1 on white. */
+        /** Serious-warning text: between warning and danger (decisions 0043, 0045). */
         serious: string;
       };
       border: {
-        /** Default border colour for dividers and decorative outlines only (decision 0040). 1.53:1 on white, below the 3:1 a control edge needs; use color.border.input for that (decision 0025). */
+        /** Default border colour for dividers and decorative outlines only (decision 0040). Below the 3:1 a control edge needs; use color.border.input for that (decision 0025). */
         default: string;
-        /** Green border for success outlines, such as an outlined success Alert. 3.18:1 on white (decision 0025). */
+        /** Green border for success outlines, such as an outlined success Alert (decision 0025). */
         success: string;
-        /** Yellow border for warning outlines, such as an outlined warning Alert. 3.19:1 on white (decision 0025). */
+        /** Yellow border for warning outlines, such as an outlined warning Alert (decision 0025). */
         warning: string;
         /** An invisible border that keeps its width, so a borderless state takes the same space as a bordered one (for example Alert's borderless appearance, decision 0019). */
         none: string;
-        /** Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox. 3.19:1 on white and the page (decision 0025). */
+        /** Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox (decision 0025). */
         input: string;
-        /** Edge of a hovered control, such as a hovered text input or Dropdown. 6.01:1 on white, a clear step from rest that stays apart from the focus ring. */
+        /** Edge of a hovered control, such as a hovered text input or Dropdown: a clear step from rest that stays apart from the focus ring. */
         'input-hover': string;
-        /** The focus ring, and rings that mark the current item, such as on CardSmall (0029). 15.91:1 on white. */
+        /** The focus ring, and rings that mark the current item, such as on CardSmall (0029). */
         focus: string;
-        /** Blue border for selected items; never decoration (0003). 3.21:1 on white (decision 0025). */
+        /** Blue border for selected items; never decoration (decisions 0003, 0025). */
         accent: string;
-        /** Border of an invalid field and other error outlines. 3.18:1 on white (decision 0025). */
+        /** Border of an invalid field and other error outlines (decision 0025). */
         danger: string;
-        /** Orange border for serious-warning outlines. 3.21:1 on white (decision 0025). */
+        /** Orange border for serious-warning outlines (decision 0025). */
         serious: string;
-        /** Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043). 3.20:1 on white. */
+        /** Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043). */
         ai: string;
       };
       icon: {
-        /** Default icon colour, matching text.default. 15.91:1 on white. */
+        /** Default icon colour, matching text.default. */
         default: string;
-        /** Icons and other foreground marks in disabled controls, matching text.disabled. 1.53:1 on white. */
+        /** Icons and other foreground marks in disabled controls, matching text.disabled. */
         disabled: string;
         /** Icons on the emphasis and inverse fills, matching text.inverse. */
         inverse: string;
         /** Icons on coloured fills, matching text.on-fill. */
         'on-fill': string;
-        /** Success icons, such as in Alert and EmptyState. 5.99:1 on white. (InlineAlert’s icon takes the text colour instead.) */
+        /** Success icons, such as in Alert and EmptyState. (InlineAlert’s icon takes the text colour instead.) */
         success: string;
-        /** Warning icons, such as in Alert. 6.01:1 on white. (InlineAlert’s icon takes the text colour instead.) */
+        /** Warning icons, such as in Alert. (InlineAlert’s icon takes the text colour instead.) */
         warning: string;
-        /** Secondary icons, such as list item and empty-state icons, matching text.muted. 6.01:1 on white. */
+        /** Secondary icons, such as list item and empty-state icons, matching text.muted. */
         muted: string;
-        /** Blue icons in links and selected items, in every state, matching color.text.accent. 6.00:1 on white. */
+        /** Blue icons in links and selected items, in every state, matching color.text.accent. */
         accent: string;
-        /** Error icons, such as in Alert and EmptyState. 6.03:1 on white. */
+        /** Error icons, such as in Alert and EmptyState. */
         danger: string;
-        /** The AI icon on AI-generated content and agent actions (0043, 0046), next to its label. 5.99:1 on white, 5.68:1 on the page. */
+        /** The AI icon on AI-generated content and agent actions (0043, 0046), next to its label. */
         ai: string;
-        /** Serious-warning icons, matching color.text.serious. 6.04:1 on white. */
+        /** Serious-warning icons, matching color.text.serious. */
         serious: string;
       };
       category: {
-        /** Gray category (decision 0043: neutral, for uncategorised or "other"): the outline of an outlined CategoryLabel. 3.19:1 on white. */
+        /** Gray category (decision 0043: neutral, for uncategorised or "other"): the outline of an outlined CategoryLabel. */
         gray: string;
-        /** Strong step of the gray category: the fill of a filled CategoryLabel, with white text at 6.01:1. */
+        /** Strong step of the gray category: the fill of a filled CategoryLabel, with text.inverse on it. */
         'gray-strong': string;
-        /** Text and icons of an outlined or minimal gray CategoryLabel. 6.01:1 on white, 5.37:1 on gray-muted. */
+        /** Text and icons of an outlined or minimal gray CategoryLabel. */
         'gray-text': string;
         /** Light gray fill of a minimal CategoryLabel, behind the gray-text colour. */
         'gray-muted': string;
-        /** Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.18:1 on white. */
+        /** Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
         olive: string;
-        /** Strong step of the olive category: the fill of a filled CategoryLabel, with white text at 6.02:1. */
+        /** Strong step of the olive category: the fill of a filled CategoryLabel, with text.inverse on it. */
         'olive-strong': string;
-        /** Text and icons of an outlined or minimal olive CategoryLabel. 6.02:1 on white, 5.39:1 on olive-muted. */
+        /** Text and icons of an outlined or minimal olive CategoryLabel. */
         'olive-text': string;
         /** Light olive fill of a minimal CategoryLabel, behind the olive-text colour. */
         'olive-muted': string;
-        /** Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
+        /** Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
         periwinkle: string;
-        /** Strong step of the periwinkle category: the fill of a filled CategoryLabel, with white text at 6.00:1. */
+        /** Strong step of the periwinkle category: the fill of a filled CategoryLabel, with text.inverse on it. */
         'periwinkle-strong': string;
-        /** Text and icons of an outlined or minimal periwinkle CategoryLabel. 6.00:1 on white, 5.37:1 on periwinkle-muted. */
+        /** Text and icons of an outlined or minimal periwinkle CategoryLabel. */
         'periwinkle-text': string;
         /** Light periwinkle fill of a minimal CategoryLabel, behind the periwinkle-text colour. */
         'periwinkle-muted': string;
-        /** Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
+        /** Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
         rose: string;
-        /** Strong step of the rose category: the fill of a filled CategoryLabel, with white text at 5.99:1. */
+        /** Strong step of the rose category: the fill of a filled CategoryLabel, with text.inverse on it. */
         'rose-strong': string;
-        /** Text and icons of an outlined or minimal rose CategoryLabel. 5.99:1 on white, 5.33:1 on rose-muted. */
+        /** Text and icons of an outlined or minimal rose CategoryLabel. */
         'rose-text': string;
         /** Light rose fill of a minimal CategoryLabel, behind the rose-text colour. */
         'rose-muted': string;
-        /** Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
+        /** Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
         magenta: string;
-        /** Strong step of the magenta category: the fill of a filled CategoryLabel, with white text at 6.02:1. */
+        /** Strong step of the magenta category: the fill of a filled CategoryLabel, with text.inverse on it. */
         'magenta-strong': string;
-        /** Text and icons of an outlined or minimal magenta CategoryLabel. 6.02:1 on white, 5.38:1 on magenta-muted. */
+        /** Text and icons of an outlined or minimal magenta CategoryLabel. */
         'magenta-text': string;
         /** Light magenta fill of a minimal CategoryLabel, behind the magenta-text colour. */
         'magenta-muted': string;
       };
       fill: {
-        /** Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it (15.91:1). Hover and pressed mix in text.inverse at opacity.state (decision 0048). */
+        /** Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it. Hover and pressed mix in text.inverse at opacity.state (decision 0048). */
         emphasis: string;
         /** Light grey fill for quiet grouped content, such as the default Chip. The resting fill step, so it shows on the page. */
         muted: string;
         /** Dark fill for inverse elements: a checked Checkbox, Modal and Sheet drag handles. */
         inverse: string;
-        /** Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it at 6.00:1. */
+        /** Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it. */
         accent: string;
-        /** Light blue fill for selected items: a selected chip, tab or row (0016). Accent text on it is 5.37:1. */
+        /** Light blue fill for selected items: a selected chip, tab or row (0016), with accent text on it. */
         'accent-muted': string;
         /** Fill of a hovered selected item, such as a selected filter chip. */
         'accent-muted-hover': string;
@@ -1732,21 +1732,21 @@ export type Tokens = {
         'accent-hover': string;
         /** Blue fill of a pressed accent control: fill.accent with text.on-fill mixed in at opacity.state.pressed (decision 0048). */
         'accent-pressed': string;
-        /** Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it at 6.03:1. */
+        /** Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it. */
         danger: string;
         /** Fill of a hovered destructive control: fill.danger with text.on-fill mixed in at opacity.state.hover (decision 0048). */
         'danger-hover': string;
         /** Fill of a pressed destructive control: fill.danger with text.on-fill mixed in at opacity.state.pressed (decision 0048). */
         'danger-pressed': string;
-        /** Light red tint behind error messages, such as an error Alert. Danger text on it is 5.39:1. */
+        /** Light red tint behind error messages, such as an error Alert, with danger text on it. */
         'danger-muted': string;
-        /** Strong green fill for success states, such as a success indicator, with text.on-fill on it at 5.99:1. */
+        /** Strong green fill for success states, such as a success indicator, with text.on-fill on it. */
         success: string;
-        /** Light green tint behind success messages, such as a success Alert. Success text on it is 5.34:1. */
+        /** Light green tint behind success messages, such as a success Alert, with success text on it. */
         'success-muted': string;
-        /** Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it at 6.01:1. */
+        /** Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it. */
         warning: string;
-        /** Light yellow tint behind warning messages, such as a warning Alert. Warning text on it is 5.37:1. */
+        /** Light yellow tint behind warning messages, such as a warning Alert, with warning text on it. */
         'warning-muted': string;
         /** Fill of a disabled control, such as a disabled Button or Switch. */
         disabled: string;
@@ -1764,7 +1764,7 @@ export type Tokens = {
         'none-pressed': string;
         /** Hover tint for a fill-less element on a dark background, such as a count on a dark tab. */
         'inverse-none-hover': string;
-        /** Strong orange fill for serious-warning states, with text.on-fill on it at 6.04:1. */
+        /** Strong orange fill for serious-warning states, with text.on-fill on it. */
         serious: string;
         /** Light orange tint behind serious-warning messages. */
         'serious-muted': string;
@@ -1773,50 +1773,50 @@ export type Tokens = {
       };
       /** Colours for charts and other data display (decision 0043). Each chart type has its own set; a chart never mixes them, and every value or series also carries a label, sign or legend. */
       data: {
-        /** Good values and money in: gains, rises, credits. Always with a sign or arrow. 3.75:1 on white, the same step as negative so neither looks heavier. */
+        /** Good values and money in: gains, rises, credits. Always with a sign or arrow. The same step as negative, so neither looks heavier. */
         positive: string;
-        /** Bad values and money out: losses, falls, debits. Always with a sign or arrow. 3.74:1 on white, 0.118 apart from positive under every kind of colour vision. */
+        /** Bad values and money out: losses, falls, debits. Always with a sign or arrow. 0.118 apart from positive under every kind of colour vision. */
         negative: string;
         /** Category series, in order, with no meaning; group more than four coloured series into other, or label them directly. */
         categorical: {
-          /** Category series 1 (olive). 6.02:1 on white. */
+          /** Category series 1 (olive). */
           '1': string;
-          /** Category series 2 (periwinkle). 3.20:1 on white. */
+          /** Category series 2 (periwinkle). */
           '2': string;
-          /** Category series 3 (rose). 3.20:1 on white. */
+          /** Category series 3 (rose). */
           '3': string;
-          /** Category series 4 (magenta). 6.02:1 on white. */
+          /** Category series 4 (magenta). */
           '4': string;
-          /** The other or remaining series, always last and labelled. 3.19:1 on white. */
+          /** The other or remaining series, always last and labelled. */
           other: string;
         };
         diverging: {
           /** A comparison with no good or bad, from olive through neutral grey to magenta. */
           balance: {
-            /** Diverging step 1 of 5. The strongest olive end. 6.02:1 on white. */
+            /** Diverging step 1 of 5. The strongest olive end. */
             '1': string;
-            /** Diverging step 2 of 5. The lighter olive side. 3.18:1 on white. */
+            /** Diverging step 2 of 5. The lighter olive side. */
             '2': string;
             /** Diverging step 3 of 5. The neutral centre: no difference. */
             '3': string;
-            /** Diverging step 4 of 5. The lighter magenta side. 3.20:1 on white. */
+            /** Diverging step 4 of 5. The lighter magenta side. */
             '4': string;
-            /** Diverging step 5 of 5. The strongest magenta end. 6.02:1 on white. */
+            /** Diverging step 5 of 5. The strongest magenta end. */
             '5': string;
           };
         };
         sequential: {
           /** Magnitude, from the lowest value (1) to the highest (5), in periwinkle. */
           periwinkle: {
-            /** Sequential step 1 of 5. 1.12:1 on white. */
+            /** Sequential step 1 of 5. */
             '1': string;
-            /** Sequential step 2 of 5. 1.37:1 on white. */
+            /** Sequential step 2 of 5. */
             '2': string;
-            /** Sequential step 3 of 5. 3.20:1 on white. */
+            /** Sequential step 3 of 5. */
             '3': string;
-            /** Sequential step 4 of 5. 4.37:1 on white. */
+            /** Sequential step 4 of 5. */
             '4': string;
-            /** Sequential step 5 of 5. 15.91:1 on white. */
+            /** Sequential step 5 of 5. */
             '5': string;
           };
         };

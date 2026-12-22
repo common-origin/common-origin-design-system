@@ -110,7 +110,7 @@ const ALLOWED: { file: string; paths?: RegExp; argumentOf?: string; reason: stri
   },
   { file: 'src/lib/docsTokenPaths.test.ts', argumentOf: 'reduce', reason: 'Resolves the docs pages\' token-path strings (above)' },
   // When a semantic token is next deprecated, add back:
-  // { file: 'pages/tokens.tsx', argumentOf: 'inUse', reason: 'inUse() drops deprecated tokens before the tokens page lists a group' }
+  // { file: 'pages/tokens.tsx', argumentOf: 'ownTokens', reason: 'The tokens page lists every token in a group, a deprecated one with its replacement (#203)' }
   // The tokens page lists only semantic groups, so it can't match while only component tokens are deprecated
 ]
 

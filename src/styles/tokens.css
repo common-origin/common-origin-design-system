@@ -483,7 +483,7 @@
   --co-semantic-font-weight-medium: var(--co-base-font-weight-3); /** 500. Subtitle, buttons, emphasis within UI text. */
   --co-semantic-font-weight-semibold: var(--co-base-font-weight-4); /** 600. Headings (h1 to h6), labels and short titles (label, Alert title). */
   --co-semantic-font-weight-bold: var(--co-base-font-weight-5); /** 700. The display heading, overline, strong indicators such as the required-field asterisk. */
-  --co-semantic-border-default: var(--co-base-border-width-1) var(--co-base-border-style-solid) var(--co-semantic-color-border-default); /** Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. 1.53:1 on white, so never a control edge (decision 0025). */
+  --co-semantic-border-default: var(--co-base-border-width-1) var(--co-base-border-style-solid) var(--co-semantic-color-border-default); /** Hairline in the default border colour: dividers and decorative outlines, such as Breadcrumbs, CodeBlock and Divider. Below 3:1, so never a control edge (decision 0025). */
   --co-semantic-border-focus: var(--co-base-border-width-2) var(--co-base-border-style-solid) var(--co-semantic-color-border-focus); /** The focus ring every component draws, with border.focusOffset; never blue (decision 0029). */
   --co-semantic-border-width-thin: var(--co-base-border-width-1); /** Hairline border: dividers, control edges and rings. */
   --co-semantic-border-width-thick: var(--co-base-border-width-2); /** Thick border: focus rings, emphasised outlines and selected states. */
@@ -531,66 +531,66 @@
   --co-semantic-size-avatar-lg: var(--co-base-dimension-12); /** Large avatar, in headers and cards. */
   --co-semantic-size-avatar-xl: var(--co-base-dimension-16); /** Extra-large avatar, on profile pages. */
   --co-semantic-spacing-layout-auto: var(--co-base-spacing-auto); /** auto: lets the browser compute the space, such as margin: auto to centre or push an element. */
-  --co-semantic-color-text-default: var(--co-base-color-gray-1200); /** Primary text: body copy, labels and headings. 15.91:1 on white, 15.51:1 on the page. */
-  --co-semantic-color-text-inverse: var(--co-base-color-gray-100); /** Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. 15.51:1 on fill.emphasis. Text on a coloured fill uses text.on-fill. */
-  --co-semantic-color-text-disabled: var(--co-base-color-gray-alpha-700); /** Text of disabled controls, translucent so it stays right on tinted surfaces. 1.53:1 on white: disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders. */
-  --co-semantic-color-text-success: var(--co-base-color-success-1100); /** Success text, such as InlineAlert success messages. 5.99:1 on white. */
-  --co-semantic-color-text-warning: var(--co-base-color-warning-1100); /** Warning text, such as InlineAlert warnings (0043: warning is yellow). 6.01:1 on white. */
-  --co-semantic-color-text-muted: var(--co-base-color-gray-1100); /** Secondary text: helper text, metadata, timestamps. 6.01:1 on white, and at least 4.5:1 on every background and fill step (decision 0040). */
-  --co-semantic-color-text-accent: var(--co-base-color-accent-1100); /** Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003). 6.00:1 on white. */
-  --co-semantic-color-text-danger: var(--co-base-color-danger-1100); /** Error text: field error messages, InlineAlert errors. 6.03:1 on white. */
-  --co-semantic-color-text-ai: var(--co-base-color-ai-1100); /** AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043). 5.99:1 on white, 5.68:1 on the page. */
-  --co-semantic-color-text-serious: var(--co-base-color-serious-1100); /** Serious-warning text: between warning and danger (decisions 0043, 0045). 6.04:1 on white. */
-  --co-semantic-color-border-default: var(--co-base-color-gray-700); /** Default border colour for dividers and decorative outlines only (decision 0040). 1.53:1 on white, below the 3:1 a control edge needs; use color.border.input for that (decision 0025). */
-  --co-semantic-color-border-success: var(--co-base-color-success-800); /** Green border for success outlines, such as an outlined success Alert. 3.18:1 on white (decision 0025). */
-  --co-semantic-color-border-warning: var(--co-base-color-warning-800); /** Yellow border for warning outlines, such as an outlined warning Alert. 3.19:1 on white (decision 0025). */
+  --co-semantic-color-text-default: var(--co-base-color-gray-1200); /** Primary text: body copy, labels and headings. */
+  --co-semantic-color-text-inverse: var(--co-base-color-gray-100); /** Text on the emphasis and inverse fills, such as the primary Button, the emphasis Tag and Tooltip. Text on a coloured fill uses text.on-fill. */
+  --co-semantic-color-text-disabled: var(--co-base-color-gray-alpha-700); /** Text of disabled controls, translucent so it stays right on tinted surfaces. Disabled text is exempt from the contrast minimum (WCAG 1.4.3), so never use it for text people need to read, including placeholders. */
+  --co-semantic-color-text-success: var(--co-base-color-success-1100); /** Success text, such as InlineAlert success messages. */
+  --co-semantic-color-text-warning: var(--co-base-color-warning-1100); /** Warning text, such as InlineAlert warnings (0043: warning is yellow). */
+  --co-semantic-color-text-muted: var(--co-base-color-gray-1100); /** Secondary text: helper text, metadata, timestamps. At least 4.5:1 on every background and fill step (decision 0040). */
+  --co-semantic-color-text-accent: var(--co-base-color-accent-1100); /** Blue text for links and selected items, in every state: the fill shows hover and pressed. Never decoration (0003). */
+  --co-semantic-color-text-danger: var(--co-base-color-danger-1100); /** Error text: field error messages, InlineAlert errors. */
+  --co-semantic-color-text-ai: var(--co-base-color-ai-1100); /** AI-generated content and agent actions, such as the label on proposed content (0046); always with the AI icon and a label, never colour alone (0043). */
+  --co-semantic-color-text-serious: var(--co-base-color-serious-1100); /** Serious-warning text: between warning and danger (decisions 0043, 0045). */
+  --co-semantic-color-border-default: var(--co-base-color-gray-700); /** Default border colour for dividers and decorative outlines only (decision 0040). Below the 3:1 a control edge needs; use color.border.input for that (decision 0025). */
+  --co-semantic-color-border-success: var(--co-base-color-success-800); /** Green border for success outlines, such as an outlined success Alert (decision 0025). */
+  --co-semantic-color-border-warning: var(--co-base-color-warning-800); /** Yellow border for warning outlines, such as an outlined warning Alert (decision 0025). */
   --co-semantic-color-border-none: var(--co-base-color-transparent); /** An invisible border that keeps its width, so a borderless state takes the same space as a bordered one (for example Alert's borderless appearance, decision 0019). */
-  --co-semantic-color-border-input: var(--co-base-color-gray-800); /** Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox. 3.19:1 on white and the page (decision 0025). */
-  --co-semantic-color-border-input-hover: var(--co-base-color-gray-1100); /** Edge of a hovered control, such as a hovered text input or Dropdown. 6.01:1 on white, a clear step from rest that stays apart from the focus ring. */
-  --co-semantic-color-border-focus: var(--co-base-color-gray-1200); /** The focus ring, and rings that mark the current item, such as on CardSmall (0029). 15.91:1 on white. */
-  --co-semantic-color-border-accent: var(--co-base-color-accent-800); /** Blue border for selected items; never decoration (0003). 3.21:1 on white (decision 0025). */
-  --co-semantic-color-border-danger: var(--co-base-color-danger-800); /** Border of an invalid field and other error outlines. 3.18:1 on white (decision 0025). */
-  --co-semantic-color-border-serious: var(--co-base-color-serious-800); /** Orange border for serious-warning outlines. 3.21:1 on white (decision 0025). */
-  --co-semantic-color-border-ai: var(--co-base-color-ai-800); /** Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043). 3.20:1 on white. */
-  --co-semantic-color-icon-default: var(--co-base-color-gray-1200); /** Default icon colour, matching text.default. 15.91:1 on white. */
-  --co-semantic-color-icon-disabled: var(--co-base-color-gray-alpha-700); /** Icons and other foreground marks in disabled controls, matching text.disabled. 1.53:1 on white. */
+  --co-semantic-color-border-input: var(--co-base-color-gray-800); /** Resting edge of a control that must show where it is: text inputs, Dropdown, Checkbox (decision 0025). */
+  --co-semantic-color-border-input-hover: var(--co-base-color-gray-1100); /** Edge of a hovered control, such as a hovered text input or Dropdown: a clear step from rest that stays apart from the focus ring. */
+  --co-semantic-color-border-focus: var(--co-base-color-gray-1200); /** The focus ring, and rings that mark the current item, such as on CardSmall (0029). */
+  --co-semantic-color-border-accent: var(--co-base-color-accent-800); /** Blue border for selected items; never decoration (decisions 0003, 0025). */
+  --co-semantic-color-border-danger: var(--co-base-color-danger-800); /** Border of an invalid field and other error outlines (decision 0025). */
+  --co-semantic-color-border-serious: var(--co-base-color-serious-800); /** Orange border for serious-warning outlines (decision 0025). */
+  --co-semantic-color-border-ai: var(--co-base-color-ai-800); /** Purple border for AI-generated content and agent actions, always with the AI icon and a label (0043). */
+  --co-semantic-color-icon-default: var(--co-base-color-gray-1200); /** Default icon colour, matching text.default. */
+  --co-semantic-color-icon-disabled: var(--co-base-color-gray-alpha-700); /** Icons and other foreground marks in disabled controls, matching text.disabled. */
   --co-semantic-color-icon-inverse: var(--co-base-color-gray-100); /** Icons on the emphasis and inverse fills, matching text.inverse. */
-  --co-semantic-color-icon-success: var(--co-base-color-success-1100); /** Success icons, such as in Alert and EmptyState. 5.99:1 on white. (InlineAlert’s icon takes the text colour instead.) */
-  --co-semantic-color-icon-warning: var(--co-base-color-warning-1100); /** Warning icons, such as in Alert. 6.01:1 on white. (InlineAlert’s icon takes the text colour instead.) */
-  --co-semantic-color-icon-muted: var(--co-base-color-gray-1100); /** Secondary icons, such as list item and empty-state icons, matching text.muted. 6.01:1 on white. */
-  --co-semantic-color-icon-accent: var(--co-base-color-accent-1100); /** Blue icons in links and selected items, in every state, matching color.text.accent. 6.00:1 on white. */
-  --co-semantic-color-icon-danger: var(--co-base-color-danger-1100); /** Error icons, such as in Alert and EmptyState. 6.03:1 on white. */
-  --co-semantic-color-icon-ai: var(--co-base-color-ai-1100); /** The AI icon on AI-generated content and agent actions (0043, 0046), next to its label. 5.99:1 on white, 5.68:1 on the page. */
-  --co-semantic-color-icon-serious: var(--co-base-color-serious-1100); /** Serious-warning icons, matching color.text.serious. 6.04:1 on white. */
-  --co-semantic-color-category-gray: var(--co-base-color-gray-800); /** Gray category (decision 0043: neutral, for uncategorised or "other"): the outline of an outlined CategoryLabel. 3.19:1 on white. */
-  --co-semantic-color-category-gray-strong: var(--co-base-color-gray-1100); /** Strong step of the gray category: the fill of a filled CategoryLabel, with white text at 6.01:1. */
-  --co-semantic-color-category-gray-text: var(--co-base-color-gray-1100); /** Text and icons of an outlined or minimal gray CategoryLabel. 6.01:1 on white, 5.37:1 on gray-muted. */
+  --co-semantic-color-icon-success: var(--co-base-color-success-1100); /** Success icons, such as in Alert and EmptyState. (InlineAlert’s icon takes the text colour instead.) */
+  --co-semantic-color-icon-warning: var(--co-base-color-warning-1100); /** Warning icons, such as in Alert. (InlineAlert’s icon takes the text colour instead.) */
+  --co-semantic-color-icon-muted: var(--co-base-color-gray-1100); /** Secondary icons, such as list item and empty-state icons, matching text.muted. */
+  --co-semantic-color-icon-accent: var(--co-base-color-accent-1100); /** Blue icons in links and selected items, in every state, matching color.text.accent. */
+  --co-semantic-color-icon-danger: var(--co-base-color-danger-1100); /** Error icons, such as in Alert and EmptyState. */
+  --co-semantic-color-icon-ai: var(--co-base-color-ai-1100); /** The AI icon on AI-generated content and agent actions (0043, 0046), next to its label. */
+  --co-semantic-color-icon-serious: var(--co-base-color-serious-1100); /** Serious-warning icons, matching color.text.serious. */
+  --co-semantic-color-category-gray: var(--co-base-color-gray-800); /** Gray category (decision 0043: neutral, for uncategorised or "other"): the outline of an outlined CategoryLabel. */
+  --co-semantic-color-category-gray-strong: var(--co-base-color-gray-1100); /** Strong step of the gray category: the fill of a filled CategoryLabel, with text.inverse on it. */
+  --co-semantic-color-category-gray-text: var(--co-base-color-gray-1100); /** Text and icons of an outlined or minimal gray CategoryLabel. */
   --co-semantic-color-category-gray-muted: var(--co-base-color-gray-alpha-300); /** Light gray fill of a minimal CategoryLabel, behind the gray-text colour. */
-  --co-semantic-color-category-olive: var(--co-base-color-olive-800); /** Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.18:1 on white. */
-  --co-semantic-color-category-olive-strong: var(--co-base-color-olive-1100); /** Strong step of the olive category: the fill of a filled CategoryLabel, with white text at 6.02:1. */
-  --co-semantic-color-category-olive-text: var(--co-base-color-olive-1100); /** Text and icons of an outlined or minimal olive CategoryLabel. 6.02:1 on white, 5.39:1 on olive-muted. */
+  --co-semantic-color-category-olive: var(--co-base-color-olive-800); /** Olive category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
+  --co-semantic-color-category-olive-strong: var(--co-base-color-olive-1100); /** Strong step of the olive category: the fill of a filled CategoryLabel, with text.inverse on it. */
+  --co-semantic-color-category-olive-text: var(--co-base-color-olive-1100); /** Text and icons of an outlined or minimal olive CategoryLabel. */
   --co-semantic-color-category-olive-muted: var(--co-base-color-olive-alpha-300); /** Light olive fill of a minimal CategoryLabel, behind the olive-text colour. */
-  --co-semantic-color-category-periwinkle: var(--co-base-color-periwinkle-800); /** Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
-  --co-semantic-color-category-periwinkle-strong: var(--co-base-color-periwinkle-1100); /** Strong step of the periwinkle category: the fill of a filled CategoryLabel, with white text at 6.00:1. */
-  --co-semantic-color-category-periwinkle-text: var(--co-base-color-periwinkle-1100); /** Text and icons of an outlined or minimal periwinkle CategoryLabel. 6.00:1 on white, 5.37:1 on periwinkle-muted. */
+  --co-semantic-color-category-periwinkle: var(--co-base-color-periwinkle-800); /** Periwinkle category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
+  --co-semantic-color-category-periwinkle-strong: var(--co-base-color-periwinkle-1100); /** Strong step of the periwinkle category: the fill of a filled CategoryLabel, with text.inverse on it. */
+  --co-semantic-color-category-periwinkle-text: var(--co-base-color-periwinkle-1100); /** Text and icons of an outlined or minimal periwinkle CategoryLabel. */
   --co-semantic-color-category-periwinkle-muted: var(--co-base-color-periwinkle-alpha-300); /** Light periwinkle fill of a minimal CategoryLabel, behind the periwinkle-text colour. */
-  --co-semantic-color-category-rose: var(--co-base-color-rose-800); /** Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
-  --co-semantic-color-category-rose-strong: var(--co-base-color-rose-1100); /** Strong step of the rose category: the fill of a filled CategoryLabel, with white text at 5.99:1. */
-  --co-semantic-color-category-rose-text: var(--co-base-color-rose-1100); /** Text and icons of an outlined or minimal rose CategoryLabel. 5.99:1 on white, 5.33:1 on rose-muted. */
+  --co-semantic-color-category-rose: var(--co-base-color-rose-800); /** Rose category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
+  --co-semantic-color-category-rose-strong: var(--co-base-color-rose-1100); /** Strong step of the rose category: the fill of a filled CategoryLabel, with text.inverse on it. */
+  --co-semantic-color-category-rose-text: var(--co-base-color-rose-1100); /** Text and icons of an outlined or minimal rose CategoryLabel. */
   --co-semantic-color-category-rose-muted: var(--co-base-color-rose-alpha-300); /** Light rose fill of a minimal CategoryLabel, behind the rose-text colour. */
-  --co-semantic-color-category-magenta: var(--co-base-color-magenta-800); /** Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel. 3.20:1 on white. */
-  --co-semantic-color-category-magenta-strong: var(--co-base-color-magenta-1100); /** Strong step of the magenta category: the fill of a filled CategoryLabel, with white text at 6.02:1. */
-  --co-semantic-color-category-magenta-text: var(--co-base-color-magenta-1100); /** Text and icons of an outlined or minimal magenta CategoryLabel. 6.02:1 on white, 5.38:1 on magenta-muted. */
+  --co-semantic-color-category-magenta: var(--co-base-color-magenta-800); /** Magenta category (decision 0043: no meaning): the outline of an outlined CategoryLabel. */
+  --co-semantic-color-category-magenta-strong: var(--co-base-color-magenta-1100); /** Strong step of the magenta category: the fill of a filled CategoryLabel, with text.inverse on it. */
+  --co-semantic-color-category-magenta-text: var(--co-base-color-magenta-1100); /** Text and icons of an outlined or minimal magenta CategoryLabel. */
   --co-semantic-color-category-magenta-muted: var(--co-base-color-magenta-alpha-300); /** Light magenta fill of a minimal CategoryLabel, behind the magenta-text colour. */
-  --co-semantic-color-fill-emphasis: var(--co-base-color-gray-1200); /** Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it (15.91:1). Hover and pressed mix in text.inverse at opacity.state (decision 0048). */
+  --co-semantic-color-fill-emphasis: var(--co-base-color-gray-1200); /** Strong near-black fill for the primary Button and IconButton and the emphasis Chip, with text.inverse on it. Hover and pressed mix in text.inverse at opacity.state (decision 0048). */
   --co-semantic-color-fill-muted: var(--co-base-color-gray-alpha-300); /** Light grey fill for quiet grouped content, such as the default Chip. The resting fill step, so it shows on the page. */
   --co-semantic-color-fill-inverse: var(--co-base-color-gray-1200); /** Dark fill for inverse elements: a checked Checkbox, Modal and Sheet drag handles. */
-  --co-semantic-color-fill-accent-muted: var(--co-base-color-accent-alpha-300); /** Light blue fill for selected items: a selected chip, tab or row (0016). Accent text on it is 5.37:1. */
+  --co-semantic-color-fill-accent-muted: var(--co-base-color-accent-alpha-300); /** Light blue fill for selected items: a selected chip, tab or row (0016), with accent text on it. */
   --co-semantic-color-fill-accent-muted-hover: var(--co-base-color-accent-alpha-400); /** Fill of a hovered selected item, such as a selected filter chip. */
   --co-semantic-color-fill-accent-muted-pressed: var(--co-base-color-accent-alpha-500); /** Fill of a pressed selected item, such as a selected filter chip. */
-  --co-semantic-color-fill-danger-muted: var(--co-base-color-danger-alpha-300); /** Light red tint behind error messages, such as an error Alert. Danger text on it is 5.39:1. */
-  --co-semantic-color-fill-success-muted: var(--co-base-color-success-alpha-300); /** Light green tint behind success messages, such as a success Alert. Success text on it is 5.34:1. */
-  --co-semantic-color-fill-warning-muted: var(--co-base-color-warning-alpha-300); /** Light yellow tint behind warning messages, such as a warning Alert. Warning text on it is 5.37:1. */
+  --co-semantic-color-fill-danger-muted: var(--co-base-color-danger-alpha-300); /** Light red tint behind error messages, such as an error Alert, with danger text on it. */
+  --co-semantic-color-fill-success-muted: var(--co-base-color-success-alpha-300); /** Light green tint behind success messages, such as a success Alert, with success text on it. */
+  --co-semantic-color-fill-warning-muted: var(--co-base-color-warning-alpha-300); /** Light yellow tint behind warning messages, such as a warning Alert, with warning text on it. */
   --co-semantic-color-fill-disabled: var(--co-base-color-gray-alpha-300); /** Fill of a disabled control, such as a disabled Button or Switch. */
   --co-semantic-color-fill-default: var(--co-base-color-gray-alpha-300); /** Fill of a neutral control at rest, such as the secondary Button (decision 0040). */
   --co-semantic-color-fill-default-hover: var(--co-base-color-gray-alpha-400); /** Fill of a hovered neutral control, such as the secondary Button. */
@@ -601,23 +601,23 @@
   --co-semantic-color-fill-inverse-none-hover: var(--co-base-color-gray-alpha-inverse-700); /** Hover tint for a fill-less element on a dark background, such as a count on a dark tab. */
   --co-semantic-color-fill-serious-muted: var(--co-base-color-serious-alpha-300); /** Light orange tint behind serious-warning messages. */
   --co-semantic-color-fill-ai-muted: var(--co-base-color-ai-alpha-300); /** Light purple tint behind AI-generated content and agent proposals, always with the AI icon and a label (0043). */
-  --co-semantic-color-data-positive: var(--co-base-color-success-900); /** Good values and money in: gains, rises, credits. Always with a sign or arrow. 3.75:1 on white, the same step as negative so neither looks heavier. */
-  --co-semantic-color-data-negative: var(--co-base-color-danger-900); /** Bad values and money out: losses, falls, debits. Always with a sign or arrow. 3.74:1 on white, 0.118 apart from positive under every kind of colour vision. */
-  --co-semantic-color-data-categorical-1: var(--co-base-color-olive-1100); /** Category series 1 (olive). 6.02:1 on white. */
-  --co-semantic-color-data-categorical-2: var(--co-base-color-periwinkle-800); /** Category series 2 (periwinkle). 3.20:1 on white. */
-  --co-semantic-color-data-categorical-3: var(--co-base-color-rose-800); /** Category series 3 (rose). 3.20:1 on white. */
-  --co-semantic-color-data-categorical-4: var(--co-base-color-magenta-1100); /** Category series 4 (magenta). 6.02:1 on white. */
-  --co-semantic-color-data-categorical-other: var(--co-base-color-gray-800); /** The other or remaining series, always last and labelled. 3.19:1 on white. */
-  --co-semantic-color-data-diverging-balance-1: var(--co-base-color-olive-1100); /** Diverging step 1 of 5. The strongest olive end. 6.02:1 on white. */
-  --co-semantic-color-data-diverging-balance-2: var(--co-base-color-olive-800); /** Diverging step 2 of 5. The lighter olive side. 3.18:1 on white. */
+  --co-semantic-color-data-positive: var(--co-base-color-success-900); /** Good values and money in: gains, rises, credits. Always with a sign or arrow. The same step as negative, so neither looks heavier. */
+  --co-semantic-color-data-negative: var(--co-base-color-danger-900); /** Bad values and money out: losses, falls, debits. Always with a sign or arrow. 0.118 apart from positive under every kind of colour vision. */
+  --co-semantic-color-data-categorical-1: var(--co-base-color-olive-1100); /** Category series 1 (olive). */
+  --co-semantic-color-data-categorical-2: var(--co-base-color-periwinkle-800); /** Category series 2 (periwinkle). */
+  --co-semantic-color-data-categorical-3: var(--co-base-color-rose-800); /** Category series 3 (rose). */
+  --co-semantic-color-data-categorical-4: var(--co-base-color-magenta-1100); /** Category series 4 (magenta). */
+  --co-semantic-color-data-categorical-other: var(--co-base-color-gray-800); /** The other or remaining series, always last and labelled. */
+  --co-semantic-color-data-diverging-balance-1: var(--co-base-color-olive-1100); /** Diverging step 1 of 5. The strongest olive end. */
+  --co-semantic-color-data-diverging-balance-2: var(--co-base-color-olive-800); /** Diverging step 2 of 5. The lighter olive side. */
   --co-semantic-color-data-diverging-balance-3: var(--co-base-color-gray-300); /** Diverging step 3 of 5. The neutral centre: no difference. */
-  --co-semantic-color-data-diverging-balance-4: var(--co-base-color-magenta-800); /** Diverging step 4 of 5. The lighter magenta side. 3.20:1 on white. */
-  --co-semantic-color-data-diverging-balance-5: var(--co-base-color-magenta-1100); /** Diverging step 5 of 5. The strongest magenta end. 6.02:1 on white. */
-  --co-semantic-color-data-sequential-periwinkle-1: var(--co-base-color-periwinkle-300); /** Sequential step 1 of 5. 1.12:1 on white. */
-  --co-semantic-color-data-sequential-periwinkle-2: var(--co-base-color-periwinkle-600); /** Sequential step 2 of 5. 1.37:1 on white. */
-  --co-semantic-color-data-sequential-periwinkle-3: var(--co-base-color-periwinkle-800); /** Sequential step 3 of 5. 3.20:1 on white. */
-  --co-semantic-color-data-sequential-periwinkle-4: var(--co-base-color-periwinkle-1000); /** Sequential step 4 of 5. 4.37:1 on white. */
-  --co-semantic-color-data-sequential-periwinkle-5: var(--co-base-color-periwinkle-1200); /** Sequential step 5 of 5. 15.91:1 on white. */
+  --co-semantic-color-data-diverging-balance-4: var(--co-base-color-magenta-800); /** Diverging step 4 of 5. The lighter magenta side. */
+  --co-semantic-color-data-diverging-balance-5: var(--co-base-color-magenta-1100); /** Diverging step 5 of 5. The strongest magenta end. */
+  --co-semantic-color-data-sequential-periwinkle-1: var(--co-base-color-periwinkle-300); /** Sequential step 1 of 5. */
+  --co-semantic-color-data-sequential-periwinkle-2: var(--co-base-color-periwinkle-600); /** Sequential step 2 of 5. */
+  --co-semantic-color-data-sequential-periwinkle-3: var(--co-base-color-periwinkle-800); /** Sequential step 3 of 5. */
+  --co-semantic-color-data-sequential-periwinkle-4: var(--co-base-color-periwinkle-1000); /** Sequential step 4 of 5. */
+  --co-semantic-color-data-sequential-periwinkle-5: var(--co-base-color-periwinkle-1200); /** Sequential step 5 of 5. */
   --co-semantic-motion-duration-fast: var(--co-base-duration-fast); /** Quick responses to input: hover, press, focus and small indicators. */
   --co-semantic-motion-duration-slow: var(--co-base-duration-moderate); /** The longest duration (P6): larger movements, such as a Sheet sliding in. */
   --co-semantic-motion-duration-instant: var(--co-base-duration-instant); /** No duration: changes that should happen at once, such as movement under reduced motion. */
@@ -786,13 +786,13 @@
   --co-component-status-scheduled-background: var(--co-semantic-color-fill-muted); /** Fill of a scheduled StatusLabel (decision 0045). */
   --co-component-track-background: var(--co-semantic-color-fill-default); /** Unfilled track of ProgressBar and Slider: light, so the fill and thumb show the value (decision 0026). The resting fill step, 1.12:1 on white. */
   --co-component-overlay-border-radius: var(--co-semantic-radius-2xl); /** Corner radius of every overlay that holds controls: Modal, ActionSheet's top corners and the drawer Sheet, so they share one shape that nests around the control radius (decision 0055). */
-  --co-semantic-color-text-on-fill: var(--co-base-color-ink-light); /** Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills. 6.00:1 on fill.accent. */
+  --co-semantic-color-text-on-fill: var(--co-base-color-ink-light); /** Text on solid coloured fills: the accent, danger, success, warning and serious fills (issue 355). The light ink, in every theme; text.inverse is for the emphasis and inverse fills. */
   --co-semantic-color-icon-on-fill: var(--co-base-color-ink-light); /** Icons on coloured fills, matching text.on-fill. */
-  --co-semantic-color-fill-accent: var(--co-base-color-accent-solid); /** Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it at 6.00:1. */
-  --co-semantic-color-fill-danger: var(--co-base-color-danger-solid); /** Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it at 6.03:1. */
-  --co-semantic-color-fill-success: var(--co-base-color-success-solid); /** Strong green fill for success states, such as a success indicator, with text.on-fill on it at 5.99:1. */
-  --co-semantic-color-fill-warning: var(--co-base-color-warning-solid); /** Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it at 6.01:1. */
-  --co-semantic-color-fill-serious: var(--co-base-color-serious-solid); /** Strong orange fill for serious-warning states, with text.on-fill on it at 6.04:1. */
+  --co-semantic-color-fill-accent: var(--co-base-color-accent-solid); /** Blue fill for the accent Button and other deliberate highlights (0003), with text.on-fill on it. */
+  --co-semantic-color-fill-danger: var(--co-base-color-danger-solid); /** Strong red fill for destructive actions, such as the danger Button, with text.on-fill on it. */
+  --co-semantic-color-fill-success: var(--co-base-color-success-solid); /** Strong green fill for success states, such as a success indicator, with text.on-fill on it. */
+  --co-semantic-color-fill-warning: var(--co-base-color-warning-solid); /** Strong yellow fill for warning states, such as a warning indicator, with text.on-fill on it. */
+  --co-semantic-color-fill-serious: var(--co-base-color-serious-solid); /** Strong orange fill for serious-warning states, with text.on-fill on it. */
   --co-semantic-typography-display: var(--co-semantic-font-weight-bold) var(--co-base-font-size-10)/var(--co-base-line-height-10) var(--co-base-font-family-heading); /** The largest heading, for hero titles. */
   --co-semantic-typography-h1: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-9)/var(--co-base-line-height-9) var(--co-base-font-family-heading); /** Heading 1: the page title, one per page. */
   --co-semantic-typography-h2: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-8)/var(--co-base-line-height-8) var(--co-base-font-family-heading); /** Heading 2: major sections of a page. */
