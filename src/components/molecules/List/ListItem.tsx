@@ -226,9 +226,9 @@ const StyledChevronIcon = styled.div.withConfig({
   transform: rotate(${({ $expanded }) => ($expanded ? '180deg' : '0deg')});
   pointer-events: none;
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: none;
-  }
+  `}
 `
 
 const StyledExpandedContent = styled.div.withConfig({
@@ -264,10 +264,10 @@ const StyledExpandedContent = styled.div.withConfig({
   opacity: ${({ $expanded }) => ($expanded ? '1' : '0')};
   visibility: ${({ $expanded }) => ($expanded ? 'visible' : 'hidden')};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: opacity ${duration.moderate} ${easing.decelerate},
                 visibility ${duration.moderate} ${easing.decelerate};
-  }
+  `}
 `
 
 /* The grid item: min-height 0 lets the 0fr row close it completely. It doesn't clip: the panel

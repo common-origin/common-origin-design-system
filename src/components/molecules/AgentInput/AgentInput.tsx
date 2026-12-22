@@ -18,7 +18,7 @@ import { Button } from '../../atoms/Button'
 import { SuggestionChip } from '../../atoms/Chip'
 import { IconButton } from '../../atoms/IconButton'
 import { Typography } from '../../atoms/Typography'
-import { reducedMotion, visuallyHidden } from '../../../lib/styleUtils'
+import { reducedMotion, reducedMotionQuery, reducedMotionSelector, visuallyHidden } from '../../../lib/styleUtils'
 import { EXIT_DURATION_MS, useInert, usePresence } from '../../../lib/usePresence'
 import tokens from '@/lib/cssTokens'
 import {
@@ -303,9 +303,9 @@ const MicListeningRing = styled.span.withConfig({
       animation: ${rotateRing} 1300ms linear infinite;
     `}
 
-  @media (prefers-reduced-motion: reduce) {
+  ${reducedMotion`
     animation: none;
-  }
+  `}
 `
 
 // Maximum suggestions shown (decision 0046, #280)
@@ -355,9 +355,9 @@ const RegionItem = styled.div.withConfig({
   grid-template-rows: 1fr;
   animation: ${regionEnter} ${semantic.motion.duration.moderate} ${semantic.motion.easing.decelerate};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation-name: ${regionFadeIn};
-  }
+  `}
 
   ${({ $exiting, $reducedExit }) =>
     $exiting &&
@@ -967,8 +967,9 @@ function AgentInputWithRef({
   }
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const sync = () => setPrefersReducedMotion(mediaQuery.matches)
+    const mediaQuery = window.matchMedia(reducedMotionQuery)
+    // The user's setting, or a data-co-motion="reduced" region around the field (#226)
+    const sync = () => setPrefersReducedMotion(mediaQuery.matches || Boolean(inputRef.current?.closest(reducedMotionSelector)))
     sync()
     mediaQuery.addEventListener('change', sync)
     return () => mediaQuery.removeEventListener('change', sync)

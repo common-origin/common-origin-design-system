@@ -1,0 +1,12 @@
+{
+  "$description": "Motion reduced (decisions 0005 and 0032, #226): elements that enter stay in place, so their entrance is a fade. Durations don't change: they're shared with colour and opacity fades. Only $value is overridden; each token keeps its description and type from the semantic tier.",
+  "semantic": {
+    "motion": {
+      "distance": {
+        "sm": {
+          "$value": "{base.dimension.0}"
+        }
+      }
+    }
+  }
+}

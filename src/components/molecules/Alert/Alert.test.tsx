@@ -213,6 +213,19 @@ describe('Alert', () => {
         expect(onDismiss).toHaveBeenCalledTimes(1)
       })
 
+      it('only fades inside a data-co-motion="reduced" region, with no media query set (#226)', () => {
+        mockReducedMotion(false)
+        render(
+          <div data-co-motion="reduced">
+            <Alert {...defaultProps} dismissible data-testid="dismissable-alert" />
+          </div>
+        )
+        fireEvent.click(screen.getByLabelText('Dismiss alert'))
+        const exit = exitAnimationOf(screen.getByTestId('dismissable-alert'))
+        expect(exit.duration).toBe(tokens.semantic.motion.duration.fast)
+        expect(exit.name).not.toBe(exitAnimationName())
+      })
+
       it('keeps the exit it started with if the reduced-motion preference changes mid-exit', () => {
         mockReducedMotion(false)
         const { rerender } = renderAlert({ dismissible: true, 'data-testid': 'dismissable-alert' })

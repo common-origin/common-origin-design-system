@@ -75,8 +75,8 @@ export const Fold = styled.div.withConfig({
     overflow: ${({ $open }) => ($open ? 'visible' : 'hidden')};
   }
 
-  ${reducedMotion} {
+  ${reducedMotion`
     transition: opacity ${motion.duration.fast} ${motion.easing.decelerate},
       visibility ${motion.duration.fast} ${motion.easing.decelerate};
-  }
+  `}
 `

@@ -43,6 +43,23 @@ describe('Modal', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument()
     })
 
+    // The portal leaves the region, so the region is carried to it (#226)
+    it('takes data-co-motion="reduced" from the region it is used in, onto the portalled overlay and dialog', () => {
+      render(
+        <div data-co-motion="reduced">
+          <Modal {...defaultProps} />
+        </div>
+      )
+      expect(screen.getByRole('dialog')).toHaveAttribute('data-co-motion', 'reduced')
+      expect(screen.getByTestId('modal-overlay')).toHaveAttribute('data-co-motion', 'reduced')
+    })
+
+    it('has no data-co-motion outside a region', () => {
+      renderModal()
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('data-co-motion')
+      expect(screen.getByTestId('modal-overlay')).not.toHaveAttribute('data-co-motion')
+    })
+
     it('does not render when isOpen is false', () => {
       renderModal({ isOpen: false })
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()

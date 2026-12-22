@@ -8,6 +8,7 @@ import { Icon } from '../../atoms/Icon'
 import { IconButton } from '../../atoms/IconButton'
 import type { IconName } from '../../../types/icons'
 import { useInert } from '../../../lib/usePresence'
+import { prefersReducedMotion } from '../../../lib/styleUtils'
 
 const { semantic } = tokens
 const { alert } = tokens.component
@@ -285,10 +286,7 @@ export const Alert = ({
         '--alert-exit-padding-bottom': paddingBottom,
       } as React.CSSProperties)
     }
-    setReducedExit(
-      typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
+    setReducedExit(prefersReducedMotion(node))
     setPhase('exiting')
   }
 

@@ -263,11 +263,11 @@ const StyledBox = styled.div.withConfig({
 
     /* Reduced motion keeps the state change and drops the movement (decision 0015) */
     ${props.$hoverTransform && css`
-      ${reducedMotion} {
+      ${reducedMotion`
         &:hover {
           transform: none;
         }
-      }
+      `}
     `}
   `}
   

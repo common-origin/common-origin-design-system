@@ -74,9 +74,9 @@ const BadgeIndicator = styled.span.withConfig({
   box-shadow: 0 0 0 ${ring.width} ${semantic.surface.base};
   animation: ${scaleIn} ${semantic.motion.duration.moderate} ${semantic.motion.easing.decelerate};
 
-  ${reducedMotion} {
+  ${reducedMotion`
     animation: none;
-  }
+  `}
 
   /* Forced colours drop fills (decision 0038): a dot is only a fill, so it keeps one in the
      text colour; a count gets an edge around its number */

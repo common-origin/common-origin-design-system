@@ -1024,6 +1024,20 @@ describe('AgentInput', () => {
       })
     })
 
+    it('uses a static listening ring inside a data-co-motion="reduced" region (#226)', async () => {
+      render(
+        <div data-co-motion="reduced">
+          <AgentInput {...defaultProps} />
+        </div>
+      )
+
+      fireEvent.click(screen.getByRole('button', { name: /start voice input/i }))
+
+      await waitFor(() => {
+        expect(screen.getByTestId('agent-input-listening-ring')).toHaveAttribute('data-animated', 'false')
+      })
+    })
+
     it('shows no-speech guidance after configured timeout', async () => {
       jest.useFakeTimers()
 

@@ -112,7 +112,7 @@ Motion explains change: it's quick, eased and never decorative ([P6](../foundati
   - `decelerate` for things arriving or responding
   - `accelerate` for things leaving
 - **`motion.transition.{feedback, focus, press}`** are composites that name their properties. Never use `transition: all`.
-- **`motion.distance.sm`** is how far a small element travels as it enters. Reduced motion can set it to zero.
+- **`motion.distance.sm`** is how far a small element travels as it enters. It's 0 under reduced motion, through the motion mode ([0064](../foundation/decisions/0064-reduced-motion-mode.md)).
 
 ## Opacity
 
