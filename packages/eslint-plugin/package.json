@@ -1,0 +1,36 @@
+{
+  "name": "@common-origin/eslint-plugin",
+  "version": "0.1.0",
+  "description": "ESLint rules for products built on @common-origin/design-system: tokens, not hard-coded values",
+  "license": "MIT",
+  "main": "./index.cjs",
+  "exports": {
+    ".": "./index.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.cjs",
+    "lib",
+    "rules",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "design-tokens",
+    "common-origin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/common-origin/common-origin-design-system.git",
+    "directory": "packages/eslint-plugin"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  }
+}

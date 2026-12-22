@@ -59,6 +59,8 @@ Read node_modules/@common-origin/design-system/COMPONENTS.md before choosing a c
 and node_modules/@common-origin/design-system/TOKENS.md before choosing a token.
 ```
 
+To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and each message names the token to use, so an agent can fix what it wrote in one step.
+
 ### CSS custom properties
 
 For CSS that doesn't go through styled-components, import the tokens as custom properties once, at the root of the app:
