@@ -30,7 +30,7 @@ Two findings shaped the order:
 - In Atlassian's test, agents used a static design file far less often than an MCP server: about 30% against 80% of the time.
 - Sanity found that lint with autofix improved agents more than adding prose docs.
 
-Sources, read 2026-12-22:
+Sources, found by web search on 2026-12-22. The figures come from search summaries of these pages; confirm them against the pages before quoting them:
 
 - Atlassian: [teaching AI to speak our design language](https://www.atlassian.com/blog/ai-at-work/teaching-ai-to-speak-our-design-language) and [testing portable design context](https://www.atlassian.com/blog/how-we-build/atlassians-design-md-is-here-what-we-learned-testing-portable-design-context-in-practice) (the 30% and 80% figures)
 - [Sanity: design system evals](https://www.sanity.io/engineering/design-system-evals)
