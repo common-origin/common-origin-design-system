@@ -228,6 +228,35 @@ describe('pairsWith (decision 0033)', () => {
     expect(problems).toEqual([])
   })
 
+  // Removing a pairing would drop its contrast check without a failure, so every foreground
+  // colour must list its pairings unless it's exempt here, with the reason
+  it('lists pairings for every foreground colour, except the exempt ones', () => {
+    const EXEMPT: { path: RegExp; reason: string }[] = [
+      { path: /^semantic\.color\.(text|icon)\.disabled$/, reason: 'Disabled content is exempt from the contrast minimum (WCAG 1.4.3)' },
+      { path: /^semantic\.color\.border\.(default|none)$/, reason: 'Dividers and decorative outlines, below 3:1 by design (decision 0025)' },
+      { path: /^semantic\.color\.category\.[a-z]+-(strong|muted)$/, reason: 'Fills that text and icons sit on; their content lists them' },
+      { path: /^semantic\.color\.data\.diverging\.balance\.3$/, reason: 'The neutral centre of a labelled scale (decision 0043)' },
+      { path: /^semantic\.color\.data\.sequential\./, reason: 'Pale ends stand for values near the bottom, and charts label them (decision 0043)' },
+    ]
+    const paired = new Set(pairings().map((pairing) => pairing.token))
+    const missing: string[] = []
+    const walk = (node: Source, path: string[]) => {
+      for (const [key, child] of Object.entries(node)) {
+        if (key.startsWith('$') || !child || typeof child !== 'object') continue
+        const at = [...path, key]
+        if (!('$value' in child)) walk(child, at)
+        else {
+          const token = at.join('.')
+          if (!paired.has(token) && !EXEMPT.some(({ path: exempt }) => exempt.test(token))) missing.push(token)
+        }
+      }
+    }
+    for (const group of ['text', 'icon', 'border', 'category', 'data']) {
+      walk(sourceAt(`semantic.color.${group}`) as Source, ['semantic', 'color', group])
+    }
+    expect(missing).toEqual([])
+  })
+
   it('leaves measured ratios out of the semantic descriptions', () => {
     const typed: string[] = []
     const walk = (node: Source, path: string[]) => {
