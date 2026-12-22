@@ -802,91 +802,91 @@
         },
         {
           "name": "gap",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Gap between flex/grid children using layout tokens"
         },
         {
           "name": "m",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin on all sides using layout spacing tokens"
         },
         {
           "name": "mt",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin top using layout spacing tokens"
         },
         {
           "name": "mr",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin right using layout spacing tokens"
         },
         {
           "name": "mb",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin bottom using layout spacing tokens"
         },
         {
           "name": "ml",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin left using layout spacing tokens"
         },
         {
           "name": "mx",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin horizontal (left & right) using layout spacing tokens"
         },
         {
           "name": "my",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Margin vertical (top & bottom) using layout spacing tokens"
         },
         {
           "name": "p",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding on all sides using layout spacing tokens"
         },
         {
           "name": "pt",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding top using layout spacing tokens"
         },
         {
           "name": "pr",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding right using layout spacing tokens"
         },
         {
           "name": "pb",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding bottom using layout spacing tokens"
         },
         {
           "name": "pl",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding left using layout spacing tokens"
         },
         {
           "name": "px",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding horizontal (left & right) using layout spacing tokens"
         },
         {
           "name": "py",
-          "type": "\"auto\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"none\" | \"2xl\" | \"3xl\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"8xl\" | \"9xl\" | \"10xl\" | \"11xl\"",
+          "type": "BoxSpace",
           "required": false,
           "description": "Padding vertical (top & bottom) using layout spacing tokens"
         },
@@ -994,7 +994,7 @@
         },
         {
           "name": "bg",
-          "type": "\"surface.base\" | \"surface.raised\" | \"surface.overlay\" | \"surface.scrim\" | \"color.fill.default\" | \"color.fill.accent\" | \"color.fill.none\" | \"color.fill.success\" | \"color.fill.warning\" | \"color.fill.danger\" | \"color.fill.serious\" | \"color.fill.emphasis\" | \"color.fill.muted\" | \"color.fill.inverse\" | \"color.fill.accent-muted\" | \"color.fill.accent-muted-hover\" | \"color.fill.accent-muted-pressed\" | \"color.fill.accent-hover\" | \"color.fill.accent-pressed\" | \"color.fill.danger-hover\" | \"color.fill.danger-pressed\" | \"color.fill.danger-muted\" | \"color.fill.success-muted\" | \"color.fill.warning-muted\" | \"color.fill.disabled\" | \"color.fill.default-hover\" | \"color.fill.default-pressed\" | \"color.fill.none-hover\" | \"color.fill.none-pressed\" | \"color.fill.inverse-none-hover\" | \"color.fill.serious-muted\" | \"color.fill.ai-muted\"",
+          "type": "BoxBackground",
           "required": false,
           "description": "Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The old keys (default, subtle, surface and the rest of semantic.color.background) were removed in 3.0."
         },
@@ -1375,7 +1375,7 @@
         },
         {
           "name": "iconName",
-          "type": "\"ai\" | \"move\" | \"help\" | \"link\" | \"menu\" | \"search\" | \"table\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"download\" | \"add\" | \"addRing\" | \"apple\" | \"arrowDown\" | \"arrowLeft\" | \"arrowRight\" | \"arrowUp\" | \"attach\" | \"back\" | \"basket\" | \"bean\" | \"beef\" | \"bell\" | \"bookmark\" | \"burger\" | \"cake\" | \"calendar\" | \"camera\" | \"cancel\" | \"caret\" | \"caretDown\" | \"caretUp\" | \"carrot\" | \"check\" | \"checkRing\" | \"chefHat\" | \"chicken\" | \"citrus\" | \"clock\" | \"close\" | \"coffee\" | \"cookingPot\" | \"copy\" | \"creditCard\" | \"croissant\" | \"crossCircle\" | \"dairyFree\" | \"dessert\" | \"directionRight\" | \"directionUp\" | \"drag\" | \"edit\" | \"egg\" | \"eggFree\" | \"export\" | \"file\" | \"fileDocSearch\" | \"fish\" | \"folder\" | \"fridge\" | \"globe\" | \"glutenFree\" | \"grid\" | \"heart\" | \"history\" | \"home\" | \"info\" | \"kebab\" | \"lamp\" | \"leaf\" | \"lineOut\" | \"list\" | \"location\" | \"lock\" | \"logIn\" | \"logOut\" | \"meatballs\" | \"message\" | \"mic\" | \"microwave\" | \"milk\" | \"minus\" | \"moon\" | \"nut\" | \"nutFree\" | \"order\" | \"paper\" | \"pause\" | \"phone\" | \"pizza\" | \"play\" | \"playBack\" | \"pork\" | \"redo\" | \"refresh\" | \"remove\" | \"salad\" | \"sandwich\" | \"save\" | \"send\" | \"settings\" | \"share\" | \"shoppingCart\" | \"shrimp\" | \"sidebar\" | \"sort\" | \"soup\" | \"spicy\" | \"star\" | \"starFilled\" | \"statusCancelled\" | \"statusError\" | \"statusInProgress\" | \"statusInfo\" | \"statusNotStarted\" | \"statusPending\" | \"statusScheduled\" | \"statusSerious\" | \"statusSuccess\" | \"statusWarning\" | \"sun\" | \"tag\" | \"thumbsDown\" | \"thumbsUp\" | \"timer\" | \"trash\" | \"undo\" | \"unlock\" | \"user\" | \"userBox\" | \"users\" | \"utensils\" | \"vegan\" | \"viewHide\" | \"wallet\" | \"weight\" | \"wheat\" | \"wine\"",
+          "type": "IconName",
           "required": false,
           "description": "Icon displayed before button text. Automatically inherits text color and scales with size (small→xs, medium→sm, large→md icons)"
         },
@@ -3312,7 +3312,7 @@
       "props": [
         {
           "name": "name",
-          "type": "\"ai\" | \"move\" | \"help\" | \"link\" | \"menu\" | \"search\" | \"table\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"download\" | \"add\" | \"addRing\" | \"apple\" | \"arrowDown\" | \"arrowLeft\" | \"arrowRight\" | \"arrowUp\" | \"attach\" | \"back\" | \"basket\" | \"bean\" | \"beef\" | \"bell\" | \"bookmark\" | \"burger\" | \"cake\" | \"calendar\" | \"camera\" | \"cancel\" | \"caret\" | \"caretDown\" | \"caretUp\" | \"carrot\" | \"check\" | \"checkRing\" | \"chefHat\" | \"chicken\" | \"citrus\" | \"clock\" | \"close\" | \"coffee\" | \"cookingPot\" | \"copy\" | \"creditCard\" | \"croissant\" | \"crossCircle\" | \"dairyFree\" | \"dessert\" | \"directionRight\" | \"directionUp\" | \"drag\" | \"edit\" | \"egg\" | \"eggFree\" | \"export\" | \"file\" | \"fileDocSearch\" | \"fish\" | \"folder\" | \"fridge\" | \"globe\" | \"glutenFree\" | \"grid\" | \"heart\" | \"history\" | \"home\" | \"info\" | \"kebab\" | \"lamp\" | \"leaf\" | \"lineOut\" | \"list\" | \"location\" | \"lock\" | \"logIn\" | \"logOut\" | \"meatballs\" | \"message\" | \"mic\" | \"microwave\" | \"milk\" | \"minus\" | \"moon\" | \"nut\" | \"nutFree\" | \"order\" | \"paper\" | \"pause\" | \"phone\" | \"pizza\" | \"play\" | \"playBack\" | \"pork\" | \"redo\" | \"refresh\" | \"remove\" | \"salad\" | \"sandwich\" | \"save\" | \"send\" | \"settings\" | \"share\" | \"shoppingCart\" | \"shrimp\" | \"sidebar\" | \"sort\" | \"soup\" | \"spicy\" | \"star\" | \"starFilled\" | \"statusCancelled\" | \"statusError\" | \"statusInProgress\" | \"statusInfo\" | \"statusNotStarted\" | \"statusPending\" | \"statusScheduled\" | \"statusSerious\" | \"statusSuccess\" | \"statusWarning\" | \"sun\" | \"tag\" | \"thumbsDown\" | \"thumbsUp\" | \"timer\" | \"trash\" | \"undo\" | \"unlock\" | \"user\" | \"userBox\" | \"users\" | \"utensils\" | \"vegan\" | \"viewHide\" | \"wallet\" | \"weight\" | \"wheat\" | \"wine\"",
+          "type": "IconName",
           "required": true,
           "description": "Icon name: a key of iconSet (add, arrowDown, menu, play and so on)"
         },
@@ -3467,7 +3467,7 @@
         },
         {
           "name": "iconName",
-          "type": "\"ai\" | \"move\" | \"help\" | \"link\" | \"menu\" | \"search\" | \"table\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"download\" | \"add\" | \"addRing\" | \"apple\" | \"arrowDown\" | \"arrowLeft\" | \"arrowRight\" | \"arrowUp\" | \"attach\" | \"back\" | \"basket\" | \"bean\" | \"beef\" | \"bell\" | \"bookmark\" | \"burger\" | \"cake\" | \"calendar\" | \"camera\" | \"cancel\" | \"caret\" | \"caretDown\" | \"caretUp\" | \"carrot\" | \"check\" | \"checkRing\" | \"chefHat\" | \"chicken\" | \"citrus\" | \"clock\" | \"close\" | \"coffee\" | \"cookingPot\" | \"copy\" | \"creditCard\" | \"croissant\" | \"crossCircle\" | \"dairyFree\" | \"dessert\" | \"directionRight\" | \"directionUp\" | \"drag\" | \"edit\" | \"egg\" | \"eggFree\" | \"export\" | \"file\" | \"fileDocSearch\" | \"fish\" | \"folder\" | \"fridge\" | \"globe\" | \"glutenFree\" | \"grid\" | \"heart\" | \"history\" | \"home\" | \"info\" | \"kebab\" | \"lamp\" | \"leaf\" | \"lineOut\" | \"list\" | \"location\" | \"lock\" | \"logIn\" | \"logOut\" | \"meatballs\" | \"message\" | \"mic\" | \"microwave\" | \"milk\" | \"minus\" | \"moon\" | \"nut\" | \"nutFree\" | \"order\" | \"paper\" | \"pause\" | \"phone\" | \"pizza\" | \"play\" | \"playBack\" | \"pork\" | \"redo\" | \"refresh\" | \"remove\" | \"salad\" | \"sandwich\" | \"save\" | \"send\" | \"settings\" | \"share\" | \"shoppingCart\" | \"shrimp\" | \"sidebar\" | \"sort\" | \"soup\" | \"spicy\" | \"star\" | \"starFilled\" | \"statusCancelled\" | \"statusError\" | \"statusInProgress\" | \"statusInfo\" | \"statusNotStarted\" | \"statusPending\" | \"statusScheduled\" | \"statusSerious\" | \"statusSuccess\" | \"statusWarning\" | \"sun\" | \"tag\" | \"thumbsDown\" | \"thumbsUp\" | \"timer\" | \"trash\" | \"undo\" | \"unlock\" | \"user\" | \"userBox\" | \"users\" | \"utensils\" | \"vegan\" | \"viewHide\" | \"wallet\" | \"weight\" | \"wheat\" | \"wine\"",
+          "type": "IconName",
           "required": true,
           "description": "Name of the icon to display from the design system icon library. Must be a valid icon identifier that exists in the icon data registry for proper rendering and accessibility."
         },
@@ -4020,7 +4020,7 @@
         },
         {
           "name": "icon",
-          "type": "\"ai\" | \"move\" | \"help\" | \"link\" | \"menu\" | \"search\" | \"table\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"download\" | \"add\" | \"addRing\" | \"apple\" | \"arrowDown\" | \"arrowLeft\" | \"arrowRight\" | \"arrowUp\" | \"attach\" | \"back\" | \"basket\" | \"bean\" | \"beef\" | \"bell\" | \"bookmark\" | \"burger\" | \"cake\" | \"calendar\" | \"camera\" | \"cancel\" | \"caret\" | \"caretDown\" | \"caretUp\" | \"carrot\" | \"check\" | \"checkRing\" | \"chefHat\" | \"chicken\" | \"citrus\" | \"clock\" | \"close\" | \"coffee\" | \"cookingPot\" | \"copy\" | \"creditCard\" | \"croissant\" | \"crossCircle\" | \"dairyFree\" | \"dessert\" | \"directionRight\" | \"directionUp\" | \"drag\" | \"edit\" | \"egg\" | \"eggFree\" | \"export\" | \"file\" | \"fileDocSearch\" | \"fish\" | \"folder\" | \"fridge\" | \"globe\" | \"glutenFree\" | \"grid\" | \"heart\" | \"history\" | \"home\" | \"info\" | \"kebab\" | \"lamp\" | \"leaf\" | \"lineOut\" | \"list\" | \"location\" | \"lock\" | \"logIn\" | \"logOut\" | \"meatballs\" | \"message\" | \"mic\" | \"microwave\" | \"milk\" | \"minus\" | \"moon\" | \"nut\" | \"nutFree\" | \"order\" | \"paper\" | \"pause\" | \"phone\" | \"pizza\" | \"play\" | \"playBack\" | \"pork\" | \"redo\" | \"refresh\" | \"remove\" | \"salad\" | \"sandwich\" | \"save\" | \"send\" | \"settings\" | \"share\" | \"shoppingCart\" | \"shrimp\" | \"sidebar\" | \"sort\" | \"soup\" | \"spicy\" | \"star\" | \"starFilled\" | \"statusCancelled\" | \"statusError\" | \"statusInProgress\" | \"statusInfo\" | \"statusNotStarted\" | \"statusPending\" | \"statusScheduled\" | \"statusSerious\" | \"statusSuccess\" | \"statusWarning\" | \"sun\" | \"tag\" | \"thumbsDown\" | \"thumbsUp\" | \"timer\" | \"trash\" | \"undo\" | \"unlock\" | \"user\" | \"userBox\" | \"users\" | \"utensils\" | \"vegan\" | \"viewHide\" | \"wallet\" | \"weight\" | \"wheat\" | \"wine\"",
+          "type": "IconName",
           "required": false,
           "description": "A leading icon. Items without one are hidden in the rail."
         },
@@ -5132,7 +5132,7 @@
       "props": [
         {
           "name": "variant",
-          "type": "\"body\" | \"caption\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"label\" | \"small\" | \"display\" | \"subtitle\" | \"overline\" | \"button1\" | \"button2\" | \"button3\"",
+          "type": "TypographyVariant",
           "required": false,
           "default": "body",
           "description": "Typography variant defining the semantic meaning and style. Options: display, h1-h6, subtitle, body, small, overline, caption, button1-button3, label. label renders labelMedium, and button1-button3 render labelLarge, labelMedium and labelSmall (decision 0062)"
@@ -5277,19 +5277,19 @@
         },
         {
           "name": "gap",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns"
         },
         {
           "name": "gapX",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns"
         },
         {
           "name": "gapY",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows"
         },
@@ -5555,91 +5555,91 @@
         },
         {
           "name": "gap",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns"
         },
         {
           "name": "gapSm",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns from the sm breakpoint up"
         },
         {
           "name": "gapMd",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns from the md breakpoint up"
         },
         {
           "name": "gapLg",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns from the lg breakpoint up"
         },
         {
           "name": "gapXl",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows and columns from the xl breakpoint up"
         },
         {
           "name": "gapX",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns"
         },
         {
           "name": "gapXSm",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns from the sm breakpoint up"
         },
         {
           "name": "gapXMd",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns from the md breakpoint up"
         },
         {
           "name": "gapXLg",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns from the lg breakpoint up"
         },
         {
           "name": "gapXXl",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between columns from the xl breakpoint up"
         },
         {
           "name": "gapY",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows"
         },
         {
           "name": "gapYSm",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows from the sm breakpoint up"
         },
         {
           "name": "gapYMd",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows from the md breakpoint up"
         },
         {
           "name": "gapYLg",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows from the lg breakpoint up"
         },
         {
           "name": "gapYXl",
-          "type": "\"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\" | \"10\" | \"11\" | \"12\" | \"14\" | \"15\" | \"16\" | \"18\" | \"20\" | \"24\" | \"28\" | \"30\" | \"32\" | \"40\" | \"45\" | \"48\" | \"50\" | \"56\" | \"64\" | \"75\" | \"90\" | \"100\" | \"140\" | \"180\" | \"192\" | \"auto\"",
+          "type": "GridGap",
           "required": false,
           "description": "Gap between rows from the xl breakpoint up"
         },
@@ -7266,7 +7266,7 @@
         },
         {
           "name": "icon",
-          "type": "\"ai\" | \"move\" | \"help\" | \"link\" | \"menu\" | \"search\" | \"table\" | \"filter\" | \"image\" | \"stop\" | \"view\" | \"download\" | \"add\" | \"addRing\" | \"apple\" | \"arrowDown\" | \"arrowLeft\" | \"arrowRight\" | \"arrowUp\" | \"attach\" | \"back\" | \"basket\" | \"bean\" | \"beef\" | \"bell\" | \"bookmark\" | \"burger\" | \"cake\" | \"calendar\" | \"camera\" | \"cancel\" | \"caret\" | \"caretDown\" | \"caretUp\" | \"carrot\" | \"check\" | \"checkRing\" | \"chefHat\" | \"chicken\" | \"citrus\" | \"clock\" | \"close\" | \"coffee\" | \"cookingPot\" | \"copy\" | \"creditCard\" | \"croissant\" | \"crossCircle\" | \"dairyFree\" | \"dessert\" | \"directionRight\" | \"directionUp\" | \"drag\" | \"edit\" | \"egg\" | \"eggFree\" | \"export\" | \"file\" | \"fileDocSearch\" | \"fish\" | \"folder\" | \"fridge\" | \"globe\" | \"glutenFree\" | \"grid\" | \"heart\" | \"history\" | \"home\" | \"info\" | \"kebab\" | \"lamp\" | \"leaf\" | \"lineOut\" | \"list\" | \"location\" | \"lock\" | \"logIn\" | \"logOut\" | \"meatballs\" | \"message\" | \"mic\" | \"microwave\" | \"milk\" | \"minus\" | \"moon\" | \"nut\" | \"nutFree\" | \"order\" | \"paper\" | \"pause\" | \"phone\" | \"pizza\" | \"play\" | \"playBack\" | \"pork\" | \"redo\" | \"refresh\" | \"remove\" | \"salad\" | \"sandwich\" | \"save\" | \"send\" | \"settings\" | \"share\" | \"shoppingCart\" | \"shrimp\" | \"sidebar\" | \"sort\" | \"soup\" | \"spicy\" | \"star\" | \"starFilled\" | \"statusCancelled\" | \"statusError\" | \"statusInProgress\" | \"statusInfo\" | \"statusNotStarted\" | \"statusPending\" | \"statusScheduled\" | \"statusSerious\" | \"statusSuccess\" | \"statusWarning\" | \"sun\" | \"tag\" | \"thumbsDown\" | \"thumbsUp\" | \"timer\" | \"trash\" | \"undo\" | \"unlock\" | \"user\" | \"userBox\" | \"users\" | \"utensils\" | \"vegan\" | \"viewHide\" | \"wallet\" | \"weight\" | \"wheat\" | \"wine\"",
+          "type": "IconName",
           "required": false,
           "description": "Optional icon name to display before the label. Icons provide visual reinforcement of category meaning. Icon size automatically adjusts based on label size."
         },

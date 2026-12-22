@@ -34,4 +34,4 @@ The full requirements for each section are in [DOCUMENTATION_STANDARDS.md](../..
    ```
 
 2. Register it in `src/lib/componentsData.ts`: import it, and add it to `componentDocs`.
-3. Run `npm run build:components` and commit `components.json` and `COMPONENTS.md`.
+3. Run `npm run build:components` and commit `components.json`, `COMPONENTS.md` and `src/lib/componentProps.json`.

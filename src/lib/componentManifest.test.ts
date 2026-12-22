@@ -9,7 +9,7 @@ import { componentDocs } from './componentsData'
 
 /* eslint-disable @typescript-eslint/no-require-imports -- the manifest scripts are CommonJS run by Node */
 const { extractProps } = require('../../scripts/component-manifest/extractProps.cjs')
-const { buildManifest, problems, renderMarkdown } = require('../../scripts/component-manifest/manifest.cjs')
+const { buildManifest, problems, renderMarkdown, propsById, PROPS_FILE } = require('../../scripts/component-manifest/manifest.cjs')
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = path.join(__dirname, '../..')
@@ -29,6 +29,11 @@ describe('component manifest', () => {
     expect(undocumented).toEqual([])
   })
 
+  it('keeps a long union under its alias name', () => {
+    const icon = sources.Icon.props.find((p: { name: string }) => p.name === 'name')
+    expect(icon.type).toBe('IconName')
+  })
+
   it('takes prop types from the source, not the docs', () => {
     const manifest = buildManifest(componentDocs, sources)
     const badge = manifest.components.find((c: { name: string }) => c.name === 'Badge')
@@ -41,5 +46,7 @@ describe('component manifest', () => {
     const committed = JSON.parse(fs.readFileSync(path.join(root, 'components.json'), 'utf8'))
     expect(committed).toEqual(JSON.parse(JSON.stringify(manifest)))
     expect(fs.readFileSync(path.join(root, 'COMPONENTS.md'), 'utf8')).toBe(renderMarkdown(manifest))
+    const props = JSON.parse(fs.readFileSync(path.join(root, PROPS_FILE), 'utf8'))
+    expect(props).toEqual(JSON.parse(JSON.stringify(propsById(manifest))))
   })
 })

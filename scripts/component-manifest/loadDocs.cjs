@@ -8,12 +8,17 @@ const path = require('path')
 const Module = require('module')
 const babel = require('@babel/core')
 
+const STUB = path.join(__dirname, 'componentProps.stub.json')
+
 function loadDocs(root) {
   const resolve = Module._resolveFilename
   const extensions = { ...Module._extensions }
   Module._resolveFilename = function (request, parent, ...rest) {
     if (request === '@/tokens') request = path.join(root, 'src/styles/tokens.json')
     else if (request.startsWith('@/')) request = path.join(root, 'src', request.slice(2))
+    // The docs read the generator's own output (the prop tables' slice); stub it, so a missing or
+    // conflicted file never stops the generator from rebuilding it
+    if (/componentProps(\.json)?$/.test(request)) return STUB
     return resolve.call(this, request, parent, ...rest)
   }
   const compile = (module, filename) => {

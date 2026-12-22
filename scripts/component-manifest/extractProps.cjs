@@ -4,13 +4,16 @@
  * For each export of src/index.ts that can be called with props (a function component,
  * forwardRef or memo), it lists the props declared in this repository: props inherited from
  * React's or the DOM's own types are left out. A prop's type is the one written in its
- * declaration, with a named union of literals spelt out, so an agent sees the values it can
- * pass. `accepts` lists every prop name the component takes, inherited ones included.
+ * declaration, with a short named union of literals spelt out, so an agent sees the values it
+ * can pass. `accepts` lists every prop name the component takes, inherited ones included.
  */
 const path = require('path')
 const ts = require('typescript')
 
 const LITERAL = ts.TypeFlags.StringLiteral | ts.TypeFlags.NumberLiteral | ts.TypeFlags.BooleanLiteral
+// A longer union (every icon name, every background) keeps its alias name: spelt out, it would
+// bury the prop table
+const MAX_SPELT_OUT = 12
 
 function isOwnDeclaration(declaration, root) {
   const file = declaration.getSourceFile().fileName
@@ -19,6 +22,7 @@ function isOwnDeclaration(declaration, root) {
 
 function literalUnion(type, checker) {
   if (!type.isUnion() || !type.types.every((member) => member.flags & LITERAL)) return null
+  if (type.types.length > MAX_SPELT_OUT) return null
   const values = type.types.map((member) => checker.typeToString(member))
   // TypeScript splits `boolean` into `false | true`
   if (values.length === 2 && values.includes('true') && values.includes('false')) return 'boolean'

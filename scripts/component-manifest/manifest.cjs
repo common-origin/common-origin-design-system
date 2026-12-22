@@ -192,4 +192,11 @@ function renderMarkdown(manifest) {
   return lines.join('\n')
 }
 
-module.exports = { buildManifest, problems, renderMarkdown }
+// The docs site's prop tables read only this slice of the manifest, so its page doesn't bundle
+// the examples and guidance it already has
+const PROPS_FILE = 'src/lib/componentProps.json'
+function propsById(manifest) {
+  return Object.fromEntries(manifest.components.map((c) => [c.id, c.props]))
+}
+
+module.exports = { buildManifest, problems, renderMarkdown, propsById, PROPS_FILE }
