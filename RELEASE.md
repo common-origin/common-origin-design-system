@@ -1,6 +1,6 @@
 # Releasing
 
-This is the one release document for `@common-origin/design-system`. Commit message conventions are in [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-convention).
+This is the one release document for `@common-origin/design-system`, and for `@common-origin/eslint-plugin`, which is released on its own ([below](#the-eslint-plugin)). Commit message conventions are in [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-convention).
 
 ## Quick reference
 
@@ -66,6 +66,20 @@ The publish workflow uses no npm token. npm trusts `.github/workflows/publish.ym
 - Configured on npmjs.com: `@common-origin/design-system` → Settings → Trusted Publisher → GitHub Actions (`common-origin` / `common-origin-design-system` / `publish.yml`).
 - The workflow needs `permissions: id-token: write` and npm 11.5.1 or later (it upgrades npm itself).
 - Renaming `publish.yml` breaks publishing until the trusted publisher is re-created on npmjs.com (connections can't be edited).
+
+## The ESLint plugin
+
+`@common-origin/eslint-plugin` lives in `packages/eslint-plugin/` and has its own version and changelog ([decision 0066](docs/foundation/decisions/0066-agent-ready-system.md)). Its token data (`packages/eslint-plugin/lib/tokens.json`) is generated from this repository's tokens by `npm run build:tokens` (or `npm run build:eslint-plugin` alone), and a test fails when it's stale, so release it after the design system release whose tokens it carries.
+
+1. **Version-bump PR.** On a branch from `main`, set the version in `packages/eslint-plugin/package.json` (semver: a new rule or a stricter one is a minor while it's 0.x, and a major from 1.0) and add its entry to `packages/eslint-plugin/CHANGELOG.md`. Review and merge it like any PR.
+2. **Tag.** On an up-to-date `main`, after confirming the version and SHA:
+   ```bash
+   git tag eslint-plugin-vX.Y.Z && git push origin eslint-plugin-vX.Y.Z
+   ```
+   The tag triggers `.github/workflows/publish-eslint-plugin.yml`, which checks the tag equals `eslint-plugin-v` plus the package version, runs the plugin's tests and publishes it. Publishing can't be undone.
+3. **Verify.** The **📦 Publish ESLint plugin** run is green, and `npm view @common-origin/eslint-plugin version` shows the new version.
+
+**The first release is published by hand.** npm sets up Trusted Publishing in a package's settings, so the package has to exist first. The owner publishes 0.1.0 from a logged-in npm session (`cd packages/eslint-plugin && npm publish --access public`), then adds the trusted publisher on npmjs.com: `@common-origin/eslint-plugin` → Settings → Trusted Publisher → GitHub Actions (`common-origin` / `common-origin-design-system` / `publish-eslint-plugin.yml`). Every later release goes through the tag.
 
 ## Changelog
 
