@@ -5,9 +5,10 @@ import manifest from '../../components.json'
 import pkg from '../../package.json'
 
 // The skill shipped for products (decision 0066, #426) is hand-written, so it
-// must not name anything that doesn't exist. Names go in backticks: every
-// backticked component, token path, CSS variable, data-co attribute and file
-// is checked against the package.
+// must not name anything that doesn't exist. Names go in backticks, and a
+// component named outside them fails: every backticked component, token path
+// (with or without `tokens.`), CSS variable, data-co attribute and value, file
+// and package path is checked against the package.
 
 const ROOT = path.resolve(__dirname, '../..')
 const SKILL_DIR = path.join(ROOT, 'skills/common-origin')
@@ -15,6 +16,8 @@ const skill = fs.readFileSync(path.join(SKILL_DIR, 'SKILL.md'), 'utf8')
 const css = fs.readFileSync(path.join(ROOT, 'src/styles/tokens.css'), 'utf8')
 
 const spans = [...skill.matchAll(/`([^`]+)`/g)].map(m => m[1])
+const prose = skill.replace(/`[^`]+`/g, '').replace(/\]\([^)]*\)/g, ']')
+const PACKAGE = '@common-origin/design-system/'
 const componentNames = new Set(manifest.components.map(c => c.name))
 // Capitalised words in backticks that aren't components.
 const NOT_COMPONENTS = new Set(['Inter'])
@@ -41,31 +44,55 @@ describe('the product skill', () => {
     expect(pkg.files).toContain('skills/')
   })
 
-  it('names only components that exist', () => {
+  it('names only components that exist, in backticks', () => {
     const named = spans.filter(s => /^[A-Z][A-Za-z]*$/.test(s) && !NOT_COMPONENTS.has(s))
     expect(named.length).toBeGreaterThan(0)
     expect(named.filter(name => !componentNames.has(name))).toEqual([])
+    const unquoted = [...componentNames].filter(name => new RegExp(`\\b${name}\\b`).test(prose))
+    expect(unquoted).toEqual([])
   })
 
   it('names only tokens that exist', () => {
-    const named = spans.filter(s => s.startsWith('tokens.')).map(s => s.replace(/^tokens\./, '').replace(/\.\*$/, ''))
+    const categories = Object.keys(tokens.semantic)
+    const named = spans
+      .map(s => s.replace(/\.\*$/, ''))
+      .flatMap(s => {
+        if (s.startsWith('tokens.')) return [s.slice('tokens.'.length)]
+        if (/^[a-zA-Z]+(\.[\w-]+)+$/.test(s) && categories.includes(s.split('.')[0])) return [`semantic.${s}`]
+        return []
+      })
     expect(named.length).toBeGreaterThan(0)
     expect(named.filter(p => resolve(p) === undefined)).toEqual([])
   })
 
   it('names only CSS variables and data-co attributes that exist', () => {
     const variables = spans.filter(s => s.startsWith('--co-'))
-    const attributes = spans.filter(s => s.startsWith('data-co-')).map(s => s.split('=')[0])
+    // `data-co-density` must appear as a selector; `data-co-density="compact"` with that value.
+    const attributes = spans.filter(s => s.startsWith('data-co-'))
     expect(variables.length + attributes.length).toBeGreaterThan(0)
     const missing = [
       ...variables.filter(v => (v.endsWith('*') ? !css.includes(v.slice(0, -1)) : !css.includes(`${v}:`))),
-      ...attributes.filter(a => !css.includes(`[${a}`)),
+      ...attributes.filter(a => !css.includes(a.includes('=') ? `[${a}]` : `[${a}`)),
     ]
     expect(missing).toEqual([])
   })
 
-  it('names only files the package ships', () => {
+  it('names only files and paths the package ships', () => {
+    const shipped = (file: string) =>
+      pkg.files.some(entry => (entry.endsWith('/') ? file.startsWith(entry) : file === entry)) &&
+      fs.existsSync(path.join(ROOT, file))
+    const exported = (subpath: string) => Object.keys(pkg.exports).includes(`./${subpath}`)
+
     const files = spans.filter(s => /^[\w.-]+\.(md|json|css)$/.test(s))
-    expect(files.filter(f => !pkg.files.includes(f) && !/^tokens\.css$/.test(f))).toEqual([])
+    const installed = spans.filter(s => s.startsWith(`node_modules/${PACKAGE}`)).map(s => s.slice(`node_modules/${PACKAGE}`.length))
+    const imports = spans.filter(s => s.startsWith(PACKAGE)).map(s => s.slice(PACKAGE.length))
+    expect(installed.length + imports.length).toBeGreaterThan(0)
+
+    const missing = [
+      ...files.filter(f => !shipped(f) && !exported(f)),
+      ...installed.filter(f => !shipped(f)),
+      ...imports.filter(sub => !exported(sub)),
+    ]
+    expect(missing).toEqual([])
   })
 })
