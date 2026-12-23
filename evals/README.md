@@ -26,7 +26,7 @@ The script does the following:
 2. Installs one template of the [fixture app](fixture/) for each arm, in a temporary folder outside this repository, so no session sees the repository's own instructions:
    - **baseline**: the package alone. Its `COMPONENTS.md`, `TOKENS.md`, `components.json` and `skills/` are removed after install, so an API change between releases doesn't count as a docs effect.
    - **everything**: the package as shipped, set up the way [usage.md](../docs/foundation/usage.md) tells a product to: the `CLAUDE.md` lines that point at the manifests and the skill, the skill linked into `.claude/skills/`, and the plugin in `eslint.config.mjs`.
-3. For each task and arm, copies the template into a fresh git repository and runs `claude -p` with the task's `prompt.md`. The session uses only that folder's settings and no MCP servers. It can read and write files, and run `tsc`, `eslint` and `npm run`.
+3. For each task and arm, copies the template into a fresh git repository and runs `claude -p` with the task's `prompt.md`. The session uses only that folder's settings and no MCP servers. It can read and write files, and run `tsc`, `eslint` and a few read-only commands. That narrows what a session can do, but it isn't a sandbox: run the evals on a machine you'd let Claude Code work on.
 4. Scores what the session left, prints a table, and saves everything to `evals/results/<time>/`, which git ignores.
 
 Options:
@@ -58,10 +58,10 @@ Each task in [tasks/](tasks/) has three parts:
 |---|---|
 | Accept | acceptance tests passed |
 | tsc | whether `tsc --noEmit` passes |
-| Lint | `@common-origin/eslint-plugin` findings, from the same config ([scoring/](scoring/eslint.config.mjs)) in both arms |
+| Lint | `@common-origin/eslint-plugin` findings, from the same config ([scoring/](scoring/eslint.config.mjs)) in both arms. `error` means ESLint couldn't check the files |
 | System % | JSX elements from the design system, as a share of all JSX elements in the files the session changed |
-| Styled, Inline style | `styled`/`css` templates and `style` props: styling done by hand |
-| Axe | axe violations, counted as nodes, on the page in the states the spec records |
+| Styled, Inline style | styling done by hand: `styled`/`css` templates and rule blocks in new stylesheets, and `style` props. `score.json` also counts a stylesheet's raw colours and px values |
+| Axe | axe violations, counted as nodes, on the page in the states the spec records. "(n not run)" means n of those states were never reached, so they weren't scanned |
 | Read | what the session opened: `components` (the manifest), `tokens`, `skill`, and `eslint` if it ran the linter |
 | Turns, Cost, Min | from the session's own result |
 

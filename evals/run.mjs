@@ -12,6 +12,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -23,16 +24,19 @@ const REPO = resolve(EVALS, '..')
 const BIN = join(REPO, 'node_modules', '.bin')
 const ARMS = ['baseline', 'everything']
 const TASKS = readdirSync(join(EVALS, 'tasks'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
-const PORT = 4317
 
 /** What the baseline arm can't see: the package's agent-facing files */
 const AGENT_FILES = ['COMPONENTS.md', 'TOKENS.md', 'components.json', 'skills']
 
-/** The tools a session may use. Anything else, it's refused, so a run can't reach outside its folder by Bash */
+/**
+ * The tools a session may use; anything else is refused. Only fixed commands: no `npm run`, whose
+ * scripts the session could edit, and no `find`, whose -exec runs anything. This narrows what a
+ * session can run but isn't a sandbox, so run the evals on a machine you'd let Claude Code work on.
+ */
 const ALLOWED_TOOLS = [
   'Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'TodoWrite',
-  'Bash(npx tsc:*)', 'Bash(npx eslint:*)', 'Bash(npm run:*)',
-  'Bash(ls:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(grep:*)', 'Bash(find:*)', 'Bash(sed -n:*)',
+  'Bash(npx tsc:*)', 'Bash(npx eslint:*)',
+  'Bash(ls:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(grep:*)', 'Bash(sed -n:*)',
 ]
 
 const { values: opts } = parseArgs({
@@ -234,20 +238,32 @@ async function scoreRun(task, dir, saved) {
   writeFileSync(join(saved, 'changes.patch'), sh('git', ['diff', '--cached'], { cwd: dir }).stdout)
   const changed = sh('git', ['diff', '--cached', '--name-only'], { cwd: dir })
     .stdout.split('\n')
-    .filter(f => /^src\/.*\.(ts|tsx)$/.test(f))
+    .filter(f => /^src\/.*\.(ts|tsx|css)$/.test(f))
   const touchedData = changed.some(f => f.startsWith('src/data/'))
-  const files = changed.filter(f => !f.startsWith('src/data/'))
+  const files = changed.filter(f => !f.startsWith('src/data/') && !f.endsWith('.css'))
+  // Hand styling in a stylesheet: the rule blocks, and the raw colours and px values in them
+  const stylesheets = changed.filter(f => f.endsWith('.css'))
+  const css = { files: stylesheets.length, rules: 0, rawValues: 0 }
+  for (const f of stylesheets) {
+    const text = readFileSync(join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    css.rules += (text.match(/\{/g) ?? []).length
+    css.rawValues += (text.match(/#[0-9a-f]{3,8}\b|\b(rgb|hsl)a?\(|\b\d*\.?\d+px\b/gi) ?? []).length
+  }
   const page = existsSync(join(dir, 'src', 'pages', `${task}.tsx`))
 
   const tsc = sh(join(dir, 'node_modules', '.bin', 'tsc'), ['--noEmit', '-p', '.'], { cwd: dir, check: false })
   writeFileSync(join(saved, 'tsc.txt'), tsc.stdout + tsc.stderr)
   const tscErrors = (tsc.stdout.match(/error TS\d+/g) ?? []).length
 
-  let lint = { findings: 0, rules: {} }
+  let lint = { findings: 0, rules: {}, error: null }
   if (files.length) {
     const eslint = sh(join(BIN, 'eslint'), ['-c', join(EVALS, 'scoring', 'eslint.config.mjs'), '--no-warn-ignored', '-f', 'json', ...files], { cwd: dir, check: false })
     writeFileSync(join(saved, 'eslint.json'), eslint.stdout)
-    for (const f of JSON.parse(eslint.stdout || '[]'))
+    // ESLint exits 0 (clean) or 1 (findings); anything else means it didn't check the files
+    if (eslint.status !== 0 && eslint.status !== 1) {
+      writeFileSync(join(saved, 'eslint-error.txt'), eslint.stdout + eslint.stderr)
+      lint = { findings: null, rules: {}, error: `eslint exited ${eslint.status}` }
+    } else for (const f of JSON.parse(eslint.stdout || '[]'))
       for (const m of f.messages) {
         lint.findings++
         const rule = m.ruleId ?? 'parse-error'
@@ -258,20 +274,30 @@ async function scoreRun(task, dir, saved) {
   const built = census(files.map(f => join(dir, f)))
 
   let accept = { passed: 0, total: countTests(task), failed: [] }
-  let axe = { violations: null, rules: [] }
+  let axe = { violations: null, rules: [], unmeasured: null }
   const build = page ? sh(join(dir, 'node_modules', '.bin', 'vite'), ['build', '--logLevel', 'error'], { cwd: dir, check: false }) : null
+  let browserError = null
   if (build?.status === 0) {
-    const browser = await playwright(task, dir, saved)
-    accept = browser.accept
-    axe = browser.axe
+    // A failure here scores this run only, so the other runs and the summary aren't lost
+    try {
+      const browser = await playwright(task, dir, saved)
+      accept = browser.accept
+      axe = browser.axe
+    } catch (error) {
+      browserError = String(error?.message ?? error)
+      writeFileSync(join(saved, 'browser-error.txt'), browserError)
+      log(`  browser checks failed: ${browserError.split('\n')[0]}`)
+    }
   } else if (build) {
     writeFileSync(join(saved, 'build.txt'), build.stdout + build.stderr)
   }
 
-  return { page, files, touchedData, tsc: { pass: tsc.status === 0, errors: tscErrors }, lint, census: built, built: build?.status === 0, accept, axe }
+  return { page, files, touchedData, tsc: { pass: tsc.status === 0, errors: tscErrors }, lint, census: built, css, built: build?.status === 0, browserError, accept, axe }
 }
 
 async function playwright(task, dir, saved) {
+  // A free port each time, so the specs can never reach some other server on a fixed one
+  const PORT = await freePort()
   const server = spawn(join(dir, 'node_modules', '.bin', 'vite'), ['preview', '--port', String(PORT), '--strictPort'], { cwd: dir, stdio: 'ignore' })
   try {
     await waitFor(`http://localhost:${PORT}/`)
@@ -281,6 +307,7 @@ async function playwright(task, dir, saved) {
       check: false,
       env: { ...process.env, EVAL_BASE_URL: `http://localhost:${PORT}`, PLAYWRIGHT_JSON_OUTPUT_NAME: report },
     })
+    if (!existsSync(report)) throw new Error('Playwright wrote no report')
     return readPlaywright(report)
   } finally {
     server.kill()
@@ -296,12 +323,14 @@ function readPlaywright(report) {
   }
   for (const suite of json.suites ?? []) walk(suite)
   const accept = { passed: 0, total: 0, failed: [] }
-  const axe = { violations: 0, rules: [] }
+  // An axe test that failed before it scanned (the page never reached the state) is unmeasured, not clean
+  const axe = { violations: 0, rules: [], unmeasured: 0 }
   for (const spec of specs) {
     const result = spec.tests[0]?.results[0]
     if (spec.title.startsWith('axe:')) {
-      for (const a of result?.attachments ?? []) {
-        if (!a.name.startsWith('axe-') || !a.body) continue
+      const scans = (result?.attachments ?? []).filter(a => a.name.startsWith('axe-') && a.body)
+      if (result?.status !== 'passed' || !scans.length) axe.unmeasured++
+      for (const a of scans) {
         for (const v of JSON.parse(Buffer.from(a.body, 'base64').toString())) {
           axe.violations += v.nodes
           if (!axe.rules.includes(v.id)) axe.rules.push(v.id)
@@ -328,17 +357,28 @@ function render(rows) {
     r.arm,
     `${r.accept.passed}/${r.accept.total}`,
     r.tsc.pass ? 'pass' : `${r.tsc.errors} errors`,
-    r.lint.findings,
+    r.lint.findings ?? 'error',
     r.census.systemShare ?? '–',
-    r.census.styled,
+    r.census.styled + (r.css?.rules ?? 0),
     r.census.inlineStyle,
-    r.axe.violations ?? '–',
+    r.axe.violations == null ? '–' : r.axe.unmeasured ? `${r.axe.violations} (${r.axe.unmeasured} not run)` : r.axe.violations,
     r.session.read ? Object.entries(r.session.read).filter(([, v]) => v).map(([k]) => k).join(' ') || 'none' : '–',
     r.session.turns ?? '–',
     r.session.costUsd != null ? `$${r.session.costUsd.toFixed(2)}` : '–',
     r.session.minutes ?? '–',
   ])
   return [head, head.map(() => '---'), ...lines].map(cells => `| ${cells.join(' | ')} |`).join('\n')
+}
+
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const probe = createServer()
+    probe.on('error', reject)
+    probe.listen(0, () => {
+      const { port } = probe.address()
+      probe.close(() => resolve(port))
+    })
+  })
 }
 
 async function waitFor(url) {
