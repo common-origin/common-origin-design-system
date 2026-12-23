@@ -12,6 +12,7 @@
     "TOKENS.md",
     "COMPONENTS.md",
     "components.json",
+    "skills/",
     "LICENSE"
   ],
   "engines": {

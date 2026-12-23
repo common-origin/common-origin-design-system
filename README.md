@@ -26,7 +26,7 @@ export function Welcome() {
 }
 ```
 
-Tokens are exported from the main entry and from `@common-origin/design-system/tokens`. For agents, the package includes `TOKENS.md`: every semantic token with its use, value, CSS variable and contrast, and the rule to use only those tokens. Point your agent at `node_modules/@common-origin/design-system/TOKENS.md`. `COMPONENTS.md` (and `components.json`) does the same for components: when to use each one, its props and an example. Fonts, links and routing, server rendering and known issues are covered in the [usage guide](docs/foundation/usage.md).
+Tokens are exported from the main entry and from `@common-origin/design-system/tokens`. For agents, the package includes `TOKENS.md`: every semantic token with its use, value, CSS variable and contrast, and the rule to use only those tokens. Point your agent at `node_modules/@common-origin/design-system/TOKENS.md`. `COMPONENTS.md` (and `components.json`) does the same for components: when to use each one, its props and an example. `skills/common-origin/SKILL.md` is a skill an agent can load for the workflow: what to read, how to compose, and how to check the result. Fonts, links and routing, server rendering and known issues are covered in the [usage guide](docs/foundation/usage.md).
 
 Upgrading from 3.x? See [MIGRATION-V4.md](MIGRATION-V4.md). From 2.x, see [MIGRATION-V3.md](MIGRATION-V3.md), and from v1, [MIGRATION-V2.md](MIGRATION-V2.md).
 
