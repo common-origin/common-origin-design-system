@@ -42,11 +42,13 @@ Sources, found by web search on 2026-12-22. The figures come from search summari
 
 1. **One initiative, five stages, in this order.** Each stage is useful by itself:
     1. **A component manifest** ([#425](https://github.com/common-origin/common-origin-design-system/issues/425)). It is generated from the TypeScript source (props, types, defaults, JSDoc) and merged with each `.docs.tsx`. It ships in the package as `components.json` and a generated `COMPONENTS.md`, with a CI freshness check like `TOKENS.md`'s. The docs site's prop tables read it. <!-- verify-docs-ignore: planned generated files -->
-    2. **An agent skill** ([#426](https://github.com/common-origin/common-origin-design-system/issues/426)), shipped in the package so it matches the installed version.
+    2. **An agent skill** ([#426](https://github.com/common-origin/common-origin-design-system/issues/426)), shipped in the package as `skills/common-origin/SKILL.md` so it matches the installed version.
     3. **An ESLint plugin for products** ([#427](https://github.com/common-origin/common-origin-design-system/issues/427)). It is built from this repository's guards, and every message names the token or component to use instead.
     4. **Evals** ([#428](https://github.com/common-origin/common-origin-design-system/issues/428)). Agents get real screen tasks, with and without the earlier stages, and are scored on builds, lint errors, components reused and accessibility.
     5. **An MCP server only if the evals show the need** ([#429](https://github.com/common-origin/common-origin-design-system/issues/429)).
 2. **One source, no second copy.** What agents read is generated from the source: the TypeScript types, the tokens, and the `.docs.tsx` objects, where people write the guidance (including the fields in point 3). Nothing agents read is kept by hand outside that source. An MCP server or catalogue serves the generated data; it never holds a copy of its own. This is why the manifest comes before any server.
+
+    **Amended 2026-12-23 ([#426](https://github.com/common-origin/common-origin-design-system/issues/426)):** the agent skill is the one hand-written thing agents read. It holds workflow only (what to read, how to compose, the accessibility floor, how to check the result), with no component, prop or token facts, and points to `COMPONENTS.md` and `TOKENS.md` for those. It writes every name in backticks, and a test fails if it names a component, token, CSS variable, `data-co` attribute value or file that doesn't exist, or a component outside backticks.
 3. **Every component says when to use it.** `ComponentDocumentation` gains three required fields:
     - when to use the component;
     - when not to, naming the alternative;

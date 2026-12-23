@@ -61,6 +61,25 @@ and node_modules/@common-origin/design-system/TOKENS.md before choosing a token.
 
 To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and each message names the token to use, so an agent can fix what it wrote in one step.
 
+#### The agent skill
+
+The package also ships a skill, `skills/common-origin/SKILL.md`, in the Agent Skills format ([0066](decisions/0066-agent-ready-system.md)). It's the workflow for building with the system: check the setup, read `COMPONENTS.md` and `TOKENS.md` before choosing, compose components rather than rebuild them, keep the accessibility floor, run the type check and the ESLint plugin, and say so when nothing fits. It holds no component or token facts of its own, so it can't go out of date with them.
+
+For Claude Code, link it into the project's skills from the root of the product, so it always matches the installed version:
+
+```bash
+mkdir -p .claude/skills
+ln -s ../../node_modules/@common-origin/design-system/skills/common-origin .claude/skills/common-origin
+```
+
+Commit the link. Claude Code follows a symlinked skill folder ([skills docs](https://code.claude.com/docs/en/skills)). If a tool you use doesn't follow links, copy the folder instead and copy it again after each upgrade.
+
+For other agents, add a line to the project's `AGENTS.md`: <!-- verify-docs-ignore: consumer's file -->
+
+```md
+When building UI, follow node_modules/@common-origin/design-system/skills/common-origin/SKILL.md.
+```
+
 ### CSS custom properties
 
 For CSS that doesn't go through styled-components, import the tokens as custom properties once, at the root of the app:
