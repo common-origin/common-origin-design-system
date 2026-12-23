@@ -197,6 +197,7 @@ function agent(task, dir, saved) {
       clearTimeout(timer)
       writeFileSync(transcript, stdout)
       if (stderr) writeFileSync(join(saved, 'stderr.txt'), stderr)
+      if (/Not logged in/.test(stdout)) fail('Claude Code isn\'t signed in: run `claude` in a terminal and sign in, then run this again.')
       resolve({ exitCode: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), ...readTranscript(stdout) })
     })
   })
