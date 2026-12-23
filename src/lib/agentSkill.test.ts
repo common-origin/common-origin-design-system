@@ -57,7 +57,7 @@ describe('the product skill', () => {
     const named = spans
       .map(s => s.replace(/\.\*$/, ''))
       .flatMap(s => {
-        if (s.startsWith('tokens.')) return [s.slice('tokens.'.length)]
+        if (/^tokens\.(semantic|base|component)\b/.test(s)) return [s.slice('tokens.'.length)]
         if (/^[a-zA-Z]+(\.[\w-]+)+$/.test(s) && categories.includes(s.split('.')[0])) return [`semantic.${s}`]
         return []
       })
