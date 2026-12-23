@@ -57,6 +57,8 @@
     "node_modules",
     "dist",
     ".next",
-    ".claude/worktrees"
+    ".claude/worktrees",
+    "evals/fixture",
+    "evals/tasks/*/reference"
   ]
 }

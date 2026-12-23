@@ -68,6 +68,9 @@ const problems = []
 for (const file of allFiles.filter(file => file.endsWith('.md'))) {
   const rel = path.relative(root, file)
   if (SKIP_FILES.has(rel)) continue
+  // An eval task's prompt goes to an agent verbatim, and its paths are in the fixture app it builds
+  // in, some of them files the agent creates (evals/README.md)
+  if (/^evals\/tasks\/[^/]+\/prompt\.md$/.test(rel)) continue
   const text = fs.readFileSync(file, 'utf8')
   const lines = text.split('\n')
   let inFence = false
