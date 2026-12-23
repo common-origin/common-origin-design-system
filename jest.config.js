@@ -30,6 +30,8 @@ const customJestConfig = {
     '<rootDir>/dist/',
     // Playwright browser checks run with `npm run test:e2e`, not Jest
     '<rootDir>/e2e/',
+    // The agent evals run with node evals/run.mjs (evals/README.md)
+    '<rootDir>/evals/',
     // Claude Code worktrees are separate checkouts of this repository
     '<rootDir>/.claude/worktrees/',
   ],

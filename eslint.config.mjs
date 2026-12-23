@@ -17,6 +17,10 @@ export default tseslint.config(
       '.claude/worktrees/**',
       'next-env.d.ts',
       'src/styles/tokens.ts',
+      // The eval fixture app and reference pages compile in the fixture, against the packed package (evals/README.md)
+      'evals/fixture/**',
+      'evals/tasks/*/reference/**',
+      'evals/results/**',
     ],
   },
   js.configs.recommended,

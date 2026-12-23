@@ -140,3 +140,6 @@ next-env.d.ts
 
 # Playwright output
 playwright-report/
+
+# Agent eval results (evals/README.md)
+evals/results/
