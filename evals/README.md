@@ -60,12 +60,12 @@ Each task in [tasks/](tasks/) has three parts:
 | tsc | whether `tsc --noEmit` passes |
 | Lint | `@common-origin/eslint-plugin` findings, from the same config ([scoring/](scoring/eslint.config.mjs)) in both arms. `error` means ESLint couldn't check the files |
 | System % | JSX elements from the design system, as a share of all JSX elements in the files the session changed |
-| Styled, Inline style | styling done by hand: `styled`/`css` templates and rule blocks in new stylesheets, and `style` props. `score.json` also counts a stylesheet's raw colours and px values |
+| Styled, Inline style | styling done by hand: `styled`/`css` templates and rule blocks in new stylesheets, and `style` props. `score.json` also counts a stylesheet's raw colours and px values | <!-- verify-docs-ignore: written by run.mjs -->
 | Axe | axe violations, counted as nodes, on the page in the states the spec records. "(n not run)" means n of those states were never reached, so they weren't scanned |
 | Read | what the session opened: `components` (the manifest), `tokens`, `skill`, and `eslint` if it ran the linter |
 | Turns, Cost, Min | from the session's own result |
 
-A missing page, or one that doesn't build, scores 0 on acceptance with no axe count. `score.json` in each run's folder has the detail: failed tests, lint rules, components used, and whether the session changed the fixture's data files. The transcript, the diff and the tool output sit beside it.
+A missing page, or one that doesn't build, scores 0 on acceptance with no axe count. `score.json` in each run's folder has the detail: failed tests, lint rules, components used, and whether the session changed the fixture's data files. The transcript, the diff and the tool output sit beside it. <!-- verify-docs-ignore: written by run.mjs -->
 
 ## Adding a task
 
