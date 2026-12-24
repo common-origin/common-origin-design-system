@@ -14,7 +14,7 @@ Each component's docs page is its `Name.docs.tsx` object, rendered by `pages/com
 - **Tokens are exact paths** from `src/styles/tokens.json`, one per styled reference the component uses. Put explanations in comments or anatomy parts, not in the path string.
 - **Examples** import only from the package's components, never from `src/page-components/` or `src/patterns/`.
 - **Registration:** import the docs object in `src/lib/componentsData.ts` and add it to `componentDocs`. Deprecated components aren't registered.
-- **Manifest:** run `npm run build:components` and commit `components.json`, `COMPONENTS.md` and `src/lib/componentProps.json`. It fails, naming the prop, when the docs and the props type disagree: a prop missing from the docs, a documented prop the component doesn't take, or `required` that doesn't match. A page whose `name` isn't the export it documents sets `component` (GridSystem documents `Grid`).
+- **Manifest:** run `npm run build:components` and commit `components.json`, `COMPONENTS.md`, `components/` and `src/lib/componentProps.json`. It fails, naming the prop, when the docs and the props type disagree: a prop missing from the docs, a documented prop the component doesn't take, or `required` that doesn't match. A page whose `name` isn't the export it documents sets `component` (GridSystem documents `Grid`).
 
 ## Validate
 

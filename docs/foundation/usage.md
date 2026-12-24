@@ -51,12 +51,14 @@ Use semantic tokens (`tokens.semantic.*`) in product code. Base tokens are build
 
 The package includes `TOKENS.md`, generated from the tokens with each release ([0033](decisions/0033-token-descriptions.md)). It lists every semantic token with what it's for, its value, its CSS variable, what a colour is designed to sit on with the contrast in both themes, and any deprecation, plus the naming grammar and the rule to use only listed tokens, never raw values. Point a coding agent at it from your project's agent instructions, for example in `CLAUDE.md`:
 
-It also includes `COMPONENTS.md` and `components.json`, generated from the component source and docs ([0066](decisions/0066-agent-ready-system.md)). For every component they give what it's for, when to use it and when not to, related components, its props with types taken from the TypeScript source, its accessibility notes and an example. `components.json` holds the same data for tools.
+It also includes `COMPONENTS.md` and `components.json`, generated from the component source and docs ([0066](decisions/0066-agent-ready-system.md)). For every component they give what it's for, when to use it and when not to, related components, its props with types taken from the TypeScript source, its accessibility notes and examples. `components.json` holds the same data for tools.
+
+Both Markdown files are indexes, so an agent reads only what it needs ([#439](https://github.com/common-origin/common-origin-design-system/issues/439)). `COMPONENTS.md` has a line per component that links to its entry in the `components/` folder. `TOKENS.md` has the rules and every token's name, with a file per category in the `tokens/` folder.
 
 ```md
 Build UI from @common-origin/design-system components, styled with its tokens only.
-Read node_modules/@common-origin/design-system/COMPONENTS.md before choosing a component,
-and node_modules/@common-origin/design-system/TOKENS.md before choosing a token.
+Before choosing a component, read node_modules/@common-origin/design-system/COMPONENTS.md, then the entries for the components you use.
+Before choosing a token, read node_modules/@common-origin/design-system/TOKENS.md, then the entries for the categories you use.
 ```
 
 To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and each message names the token to use, so an agent can fix what it wrote in one step.

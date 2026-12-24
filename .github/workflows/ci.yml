@@ -75,8 +75,11 @@ jobs:
             git ls-files --error-unmatch "$file" > /dev/null 2>&1 \
               || { echo "::error::$file is not committed. Run npm run build:tokens and commit it."; exit 1; }
           done
-          git diff --exit-code -- src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json TOKENS.md packages/eslint-plugin/lib/tokens.json \
-            || { echo "::error::Generated token files are out of date. Run npm run build:tokens and commit src/styles/, TOKENS.md and packages/eslint-plugin/lib/tokens.json."; exit 1; }
+          git diff --exit-code -- src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json TOKENS.md tokens/ packages/eslint-plugin/lib/tokens.json \
+            || { echo "::error::Generated token files are out of date. Run npm run build:tokens and commit src/styles/, TOKENS.md, tokens/ and packages/eslint-plugin/lib/tokens.json."; exit 1; }
+          # tokens/ holds a file per category (#439): a new category is an untracked file
+          test -z "$(git status --porcelain -- tokens/)" \
+            || { echo "::error::tokens/ has files that aren't committed. Run npm run build:tokens and commit tokens/."; git status --short -- tokens/; exit 1; }
 
       - name: 🧪 Run tests
         run: npm run test:coverage

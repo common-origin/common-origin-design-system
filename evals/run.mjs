@@ -26,7 +26,7 @@ const ARMS = ['baseline', 'everything']
 const TASKS = readdirSync(join(EVALS, 'tasks'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
 
 /** What the baseline arm can't see: the package's agent-facing files */
-const AGENT_FILES = ['COMPONENTS.md', 'TOKENS.md', 'components.json', 'skills']
+const AGENT_FILES = ['COMPONENTS.md', 'components', 'TOKENS.md', 'tokens', 'components.json', 'skills']
 
 /**
  * The tools a session may use; anything else is refused. Only fixed commands: no `npm run`, whose
@@ -141,8 +141,8 @@ function template(arm) {
         '## Building UI',
         '',
         'Build UI from @common-origin/design-system components, styled with its tokens only.',
-        'Read node_modules/@common-origin/design-system/COMPONENTS.md before choosing a component,',
-        'and node_modules/@common-origin/design-system/TOKENS.md before choosing a token.',
+        'Before choosing a component, read node_modules/@common-origin/design-system/COMPONENTS.md, then the entries for the components you use.',
+        'Before choosing a token, read node_modules/@common-origin/design-system/TOKENS.md, then the entries for the categories you use.',
         'When building UI, follow node_modules/@common-origin/design-system/skills/common-origin/SKILL.md.',
         '',
         '- **Check:** `npx eslint src` must pass too.',
@@ -224,8 +224,8 @@ function readTranscript(text) {
     costUsd: result.total_cost_usd ?? null,
     isError: result.is_error ?? null,
     read: {
-      components: touched('COMPONENTS.md') || touched('components.json'),
-      tokens: touched('TOKENS.md'),
+      components: touched('COMPONENTS.md') || touched('design-system/components/') || touched('components.json'),
+      tokens: touched('TOKENS.md') || touched('design-system/tokens/'),
       skill: touched('SKILL.md') || uses.some(u => u.name === 'Skill'),
       eslint: uses.some(u => u.name === 'Bash' && /eslint/.test(u.input?.command ?? '')),
     },

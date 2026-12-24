@@ -5,10 +5,12 @@ description: How to build UI in a product with @common-origin/design-system. Use
 
 # Building with the Common Origin design system
 
-This project builds its UI from `@common-origin/design-system`. This skill is how to work: what to read, the rules to keep and how to check the result. It holds no component, prop or token facts. Those are generated with each release into two files in the installed package, and they are the only source for them:
+This project builds its UI from `@common-origin/design-system`. This skill is how to work: what to read, the rules to keep and how to check the result. It holds no component, prop or token facts. Those are generated with each release into the installed package, and they are the only source for them. Each is an index, with an entry per item in a folder beside it:
 
-- `node_modules/@common-origin/design-system/COMPONENTS.md`: every component, what it's for, when to use it and when not to, its props, accessibility notes and an example.
-- `node_modules/@common-origin/design-system/TOKENS.md`: every semantic token, what it's for, its value, its CSS variable and the contrast of each colour.
+- `node_modules/@common-origin/design-system/COMPONENTS.md`: a line per component saying when to use it. Each links to its entry in `node_modules/@common-origin/design-system/components/`: when to use it and when not to, related components, its props, accessibility notes and examples.
+- `node_modules/@common-origin/design-system/TOKENS.md`: the rules for tokens, the naming grammar, and every token name by category. Each category links to its entry in `node_modules/@common-origin/design-system/tokens/`: each token's use, value, CSS variable and the contrast of each colour.
+
+Read an index whole, then only the entries you need. Don't read every entry, and don't read the package's compiled source for what an entry answers.
 
 Don't rely on what you remember of the system: read these files for the installed version.
 
@@ -23,8 +25,8 @@ Before the first screen in a project, check it against the package's [usage guid
 
 ## 2. Read before you write
 
-- **Before choosing a component**, read its entry in `COMPONENTS.md`: the "Use it", "Don't use it" and "Related" lines say whether it's the right one, and which to use instead.
-- **Before choosing a token**, read its entry in `TOKENS.md`. Choose by the job it describes, not by its value: two tokens with the same value aren't interchangeable.
+- **Before choosing a component**, find it in `COMPONENTS.md` and read its entry: the "Use it", "Don't use it" and "Related" lines say whether it's the right one, and which to use instead.
+- **Before choosing a token**, read the rules in `TOKENS.md`, then the entry for its category. Choose by the job a token's description gives, not by its value: two tokens with the same value aren't interchangeable.
 - Use only the props listed. Where a component takes `className` or `style`, use them for placement in your layout, not to restyle it.
 
 ## 3. Compose, don't rebuild
@@ -41,8 +43,8 @@ WCAG 2.2 AA is the minimum, and the components meet it when used as documented. 
 - Use real elements: buttons for actions, links for navigation, headings in order.
 - Give every control a visible label, or the `aria-label` its entry names.
 - Keep focus styles, and make everything work from the keyboard.
-- Follow each component's accessibility notes in `COMPONENTS.md`.
-- Colour never carries meaning alone. Pair text and icons only with the surfaces and fills its contrast table in `TOKENS.md` lists.
+- Follow the accessibility notes in each component's entry.
+- Colour never carries meaning alone. Pair text and icons only with the surfaces and fills that the contrast table in their colour entry lists.
 
 ## 5. Check your work
 
