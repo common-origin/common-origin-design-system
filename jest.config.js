@@ -35,7 +35,8 @@ const customJestConfig = {
     // Claude Code worktrees are separate checkouts of this repository
     '<rootDir>/.claude/worktrees/',
   ],
-  modulePathIgnorePatterns: ['<rootDir>/.claude/worktrees/'],
+  // and the eval sessions' own Claude Code config, whose plugins have package.json files of their own
+  modulePathIgnorePatterns: ['<rootDir>/.claude/worktrees/', '<rootDir>/evals/.claude-config/'],
   transform: {
     '^.+\\.(js|jsx|mjs|ts|tsx)$': ['babel-jest', { 
       presets: ['next/babel'],

@@ -1840,7 +1840,7 @@
       "name": "badge",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Optional component displayed on the right side, typically a Chip, Badge, or count indicator."
+      "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
     },
     {
       "name": "icon",
@@ -1906,7 +1906,7 @@
       "name": "children",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Content revealed when item is expanded. Rendered with even padding on a subtle background."
+      "description": "Content revealed when the item is expanded, with even padding on a subtle background. Shown only when expandable is set, so a row's actions go in badge, not here."
     },
     {
       "name": "role",
@@ -3572,7 +3572,7 @@
       "name": "isOpen",
       "type": "boolean",
       "required": true,
-      "description": "Controls whether the modal is visible. When false the component renders nothing and body scroll is restored."
+      "description": "Controls whether the modal is open. Keep the Modal mounted and set this to false to close it: focus returns to the element that opened it only then, so don't mount it conditionally ({open && <Modal …>}). When false it renders nothing once its exit animation ends, and body scroll is restored."
     },
     {
       "name": "onClose",
@@ -3603,7 +3603,7 @@
       "name": "actions",
       "type": "ModalAction[]",
       "required": false,
-      "description": "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'."
+      "description": "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'. The header always has its own close button, so don't add an action that only closes the modal, such as Close; a Cancel beside a confirming action is fine."
     },
     {
       "name": "closeOnOverlayClick",

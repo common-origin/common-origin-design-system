@@ -19,7 +19,7 @@ import { Button } from '@common-origin/design-system'
 |---|---|---|---|---|
 | `variant` | `"accent" \| "danger" \| "primary" \| "secondary" \| "naked"` | no | `primary` | Visual style variant: accent (blue, the call to action above primary; at most one per view), primary (dark, the main action), secondary (gray, supporting actions), naked (transparent, minimal), danger (red, destructive actions). |
 | `size` | `'small' \| 'medium' \| 'large'` | no | `large` | Size variant affecting height (32, 40 or 48px minimum), font size and icon size. Small for compact spaces, large for prominence |
-| `iconName` | `IconName` | no |  | Icon displayed before button text. Automatically inherits text color and scales with size (small→xs, medium→sm, large→md icons) |
+| `iconName` | [`IconName`](Icon.md#icon-names) | no |  | Icon displayed before button text. Automatically inherits text color and scales with size (small→xs, medium→sm, large→md icons) |
 | `url` | `string` | no |  | Navigation URL when purpose="link". Uses standard <a> tag by default, or custom linkComponent if provided |
 | `linkComponent` | `React.ComponentType<any>` | no |  | Custom link component for client-side routing (e.g., Next.js Link, React Router Link). Receives href, target, children and any other anchor attributes (id, aria-*, rel, event handlers), which it should pass to the <a> it renders. data-testid stays on the styled content inside it. When not provided, uses standard <a> tag |
 | `purpose` | `'button'` | no | `button` | Semantic purpose: "button" renders <button> element, "link" renders <a> element (or custom linkComponent wrapper) |

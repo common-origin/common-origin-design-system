@@ -13,11 +13,18 @@ import { Icon } from '@common-origin/design-system'
 - **Related:** [IconButton](IconButton.md), [Button](Button.md), [StatusLabel](StatusLabel.md)
 - **Group:** Content. **Tier:** Atom.
 
+## Contents
+
+- [Props](#props)
+- [Accessibility](#accessibility)
+- [Examples](#examples)
+- [Icon names](#icon-names)
+
 ## Props
 
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `name` | `IconName` | yes |  | Icon name: a key of iconSet (add, arrowDown, menu, play and so on) |
+| `name` | [`IconName`](#icon-names) | yes |  | Icon name: a key of iconSet (add, arrowDown, menu, play and so on) |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | no | `lg` | Size variant from 12px (xs) to 48px (2xl). Uses semantic.size.icon tokens for consistent scaling |
 | `iconColor` | `'default' \| 'emphasis' \| 'subdued' \| 'disabled' \| 'inverse' \| 'interactive' \| 'error' \| 'success' \| 'warning' \| 'inherit'` | no | `default` | Semantic color variant. Use "inherit" to inherit color from parent text context |
 | `aria-label` | `string` | no |  | Makes the icon meaningful: it is announced as an image with this name. Without aria-label or title the icon is decorative and hidden from assistive technology. Use a human-readable name, never the internal icon name (the icon's ariaLabelDefault in iconSet is a starting point) |
@@ -58,3 +65,192 @@ An icon that is the only way something is shown needs a human-readable name. Wit
 ```tsx
 <Icon name="paper" size="sm" aria-label="Has note" />
 ```
+
+## Icon names
+
+Every name that `IconName` takes, by category. Choose by what the icon means (Use), and search Also for other words, such as "delete" for `trash`. If none fits, don't draw one: say what's missing.
+
+### Action
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `add` | Plus sign | plus, create, new | Use to indicate adding or creating a new item |
+| `addRing` | Plus sign inside a circle | plus-circle, create, new | Use to add or create a new item; circled variant for more prominence |
+| `attach` | Paperclip | attachment, paperclip, file, upload | Use to attach a file to a message or form |
+| `bookmark` | Bookmark ribbon | save, later, saved, keep | Use to save an item to come back to later |
+| `cancel` | Circle with diagonal line through it | prohibit, block, deny, ban, forbidden | Use to cancel an action or indicate something is prohibited |
+| `close` | X shape | dismiss, remove, clear, x | Use to close a dialog, dismiss a notification, or clear content |
+| `copy` | Two overlapping rectangles | duplicate, clipboard, clone | Use to copy content to clipboard or duplicate an item |
+| `download` | Downward arrow into an open tray | save, get, file, import | Use to download or save a file to the device |
+| `drag` | Two columns of three dots | drag, grip, handle, reorder, sort, move | Use as the handle that drags an item to reorder it, such as a row in a sortable list |
+| `edit` | Pencil | pencil, modify, write, compose, update | Use to edit or modify existing content |
+| `export` | Upward arrow out of an open tray | upload, share, send | Use to export, upload, or share content |
+| `filter` | Three horizontal sliders with handles | sort, adjust, sliders, tune, refine | Use to filter or refine a list of items |
+| `lineOut` | Arrow leaving a box towards the upper right | external-link, open-external, redirect, outbound | Use to open a link in a new window or navigate to an external resource |
+| `link` | Two interlocking chain links | url, hyperlink, anchor, connect | Use to insert or indicate a hyperlink or URL |
+| `logIn` | Arrow entering a doorway | sign in, login, enter | Use to sign in |
+| `logOut` | Arrow leaving a doorway | sign out, logout, exit, leave | Use to sign out |
+| `minus` | Minus sign | subtract, decrease, less, collapse | Use to subtract, decrease a quantity or collapse |
+| `move` | Four arrows pointing outward from centre | drag, reorder, reposition, grab | Use to indicate that an element can be moved, dragged, or repositioned |
+| `redo` | Curved arrow turning forward to the right | forward, repeat, again | Use to redo an action that was undone |
+| `refresh` | Circular arrow looping counterclockwise | reload, retry, sync, update | Use to refresh content, retry an action, or sync data |
+| `remove` | Minus sign inside a circle | minus-circle, subtract, delete | Use to remove an item from a list or reduce quantity |
+| `save` | Floppy disk | floppy, disk, store, keep | Use to save changes |
+| `search` | Magnifying glass | find, lookup, discover, query | Use to search for content or trigger a search interface |
+| `send` | Paper plane | submit, message, paper plane, post | Use to send a message or submit a prompt |
+| `settings` | Gear | gear, cog, preferences, options, configure | Use to open settings or preferences |
+| `share` | Three connected dots | send, social, network, connect | Use to share an item with other people or apps |
+| `sort` | Up and down arrows side by side | order, arrange, reorder, ascending, descending | Use to change the sort order of a list or table |
+| `trash` | Trash can with lid | delete, bin, discard, rubbish | Use to permanently delete or discard an item |
+| `undo` | Curved arrow turning back to the left | back, revert, reverse | Use to undo the last action |
+
+### Communication
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `bell` | Bell shape | notification, alert, alarm, reminder | Use to indicate notifications or alerts |
+| `message` | Envelope | email, mail, inbox, letter, compose | Use to indicate email, messages, or compose actions |
+| `phone` | Telephone handset | call, telephone, contact, mobile | Use for phone numbers and calls |
+
+### Content
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `ai` | Two solid four-point sparkles, one large and one small | sparkle, sparkles, generated, agent, magic | Use to mark AI-generated content and agent actions, always with a text label (decisions 0043 and 0046) |
+| `file` | Document with a folded corner | document, page, attachment | Use for a file or a document |
+| `fileDocSearch` | Document with magnifying glass overlay | search-document, find-file, lookup, document-search | Use to search within documents or find specific files |
+| `grid` | Four squares in a grid | grid view, tiles, gallery, cards | Use for a grid view or a gallery of items |
+| `image` | Framed picture of hills and a sun | photo, picture, gallery | Use for a photo or an image |
+| `list` | Bulleted list | list view, items, bullets, rows | Use for a list view or a list of items |
+| `order` | Document with horizontal lines of text | list, receipt, invoice, document | Use to view an order, receipt, or structured list of items |
+| `paper` | Receipt with a zigzag edge and lines of text | receipt, document, invoice, bill, note | Use to represent a receipt, document, or bill |
+| `table` | Rounded square divided into a grid of cells | grid, spreadsheet, data-table, tabular | Use to represent tabular data or switch to a table view |
+| `tag` | Price tag | label, price, category, badge | Use for labels, tags or prices |
+
+### Feedback
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `heart` | Heart outline | like, love, favourite, save | Use to mark something as a favourite or liked |
+| `help` | Question mark inside a circle | question, support, faq, about | Use to open help or explain something |
+| `star` | Five-pointed star outline | favourite, bookmark, rate, rating | Use to rate an item or mark as a favourite (unselected state) |
+| `starFilled` | Five-pointed filled star | favourite-filled, bookmarked, rated | Use to indicate a selected favourite or active rating |
+| `thumbsDown` | Thumb pointing down | dislike, bad, unhelpful, no | Use for negative feedback, such as rating an answer as unhelpful |
+| `thumbsUp` | Thumb pointing up | like, approve, good, helpful, yes | Use for positive feedback, such as rating an answer as helpful |
+
+### Media
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `camera` | Camera | photo, scan, capture, picture | Use to take a photo or scan with the camera |
+| `mic` | Microphone | microphone, audio, record, voice, speech | Use to indicate audio recording or voice input |
+| `pause` | Two vertical bars with rounded corners | halt, break | Use to pause audio or video playback |
+| `play` | Right-pointing triangle with rounded corners | start, resume, begin | Use to start or resume audio or video playback |
+| `playBack` | Left-pointing triangle against a vertical bar | skip-back, previous-track, rewind | Use to skip to the previous track or rewind playback |
+| `stop` | Square with rounded corners | halt, end, cancel-generation | Use to stop something in progress, such as an agent generating a response or media playback |
+
+### Navigation
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `arrowDown` | Downward-pointing chevron | chevron-down, expand, dropdown | Use to expand a section, open a dropdown, or indicate downward direction |
+| `arrowLeft` | Left-pointing chevron | chevron-left, previous | Use to navigate to a previous item or indicate leftward direction |
+| `arrowRight` | Right-pointing chevron | chevron-right, next, forward | Use to navigate to next item or indicate rightward direction |
+| `arrowUp` | Upward-pointing chevron | chevron-up, collapse | Use to collapse a section or indicate upward direction |
+| `back` | Left-pointing arrow with horizontal line | return, go-back, previous | Use to navigate back to the previous page or step |
+| `caret` | Right-pointing filled triangle | disclosure, expand, chevron-right-filled | Use as a disclosure control to indicate expandable content |
+| `caretDown` | Downward-pointing filled triangle | dropdown, disclosure-down, select | Use to indicate a dropdown or expandable content below |
+| `caretUp` | Upward-pointing filled triangle | collapse, disclosure-up | Use to indicate collapsible content above |
+| `directionRight` | Right-pointing arrow with tail | arrow-right, send, forward, proceed | Use to navigate forward or direct attention to the right |
+| `directionUp` | Upward-pointing arrow with tail | arrow-up, upload, send-up | Use to indicate uploading or directing upward |
+| `history` | Clock with an arrow circling back | recent, past, previous, activity, log | Use for history, recent items or past activity |
+| `home` | House outline with a door | house, dashboard, main, homepage | Use for a link to the product's home or start page |
+| `kebab` | Three vertical dots | vertical-dots, more-vertical, options, overflow | Use to open an overflow or contextual actions menu (vertical layout) |
+| `meatballs` | Three horizontal dots | horizontal-dots, more-horizontal, ellipsis, options | Use to open an overflow or contextual actions menu (horizontal layout) |
+| `menu` | Three equal horizontal lines | hamburger, nav, navigation | Use to open a navigation menu or sidebar |
+| `sidebar` | Rounded square with a narrow column on the left | panel, side-panel, drawer, rail | Use for a button that collapses or expands a sidebar |
+
+### Object
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `apple` | Apple | fruit, produce, snack | Use for fruit and produce |
+| `basket` | Shopping basket | groceries, basket, pantry | Use for a basket of items or groceries |
+| `bean` | Bean | legumes, lentils, plant protein | Use for legumes, beans and plant protein |
+| `beef` | Steak | meat, steak, red meat | Use for beef and red meat |
+| `burger` | Burger | hamburger, bbq, fast food, american | Use for burgers, barbecue and fast food |
+| `cake` | Slice of cake | baking, birthday, sweet | Use for cakes, baking and celebrations |
+| `calendar` | Calendar page | date, schedule, plan, week, month | Use for dates, schedules and planning. For the scheduled status, use statusScheduled |
+| `carrot` | Carrot | vegetable, produce, veg | Use for vegetables and produce |
+| `chefHat` | Chef's hat | cooking, recipe, chef, cook, kitchen | Use for cooking, recipes or a cook |
+| `chicken` | Chicken drumstick | poultry, meat, drumstick | Use for chicken and poultry |
+| `citrus` | Slice of citrus fruit | lemon, lime, orange, fruit | Use for citrus fruit and fresh flavours |
+| `clock` | Clock face | time, hour, duration, watch | Use for times and durations. For the pending status, use statusPending |
+| `coffee` | Cup of coffee | drink, cafe, tea, hot drink, breakfast | Use for coffee, hot drinks or a break |
+| `cookingPot` | Cooking pot with a lid | pot, cook, stew, leftovers, batch | Use for cooking, batch cooking or leftovers |
+| `creditCard` | Credit card with magnetic stripe | card, payment, bank-card, debit | Use to indicate payment methods, card details, or financial transactions |
+| `croissant` | Croissant | pastry, bakery, breakfast, french | Use for pastries, baking and breakfast |
+| `dairyFree` | Milk carton with a line through it | dairy free, lactose free, no milk | Use for dairy-free food |
+| `dessert` | Pudding with icing on top | sweet, pudding, treat | Use for desserts, puddings and sweets |
+| `egg` | Egg | eggs, breakfast, protein | Use for eggs |
+| `eggFree` | Egg with a line through it | egg free, allergy, no eggs | Use for egg-free food |
+| `fish` | Fish | seafood, pescatarian | Use for fish and seafood, or a pescatarian diet |
+| `folder` | Folder | directory, collection, group | Use for a folder or a collection of items |
+| `fridge` | Fridge | refrigerator, pantry, stock, at home | Use for the fridge, pantry or ingredients already at home |
+| `globe` | Globe | world, language, web, international, region | Use for language, region or the web |
+| `glutenFree` | Ear of wheat with a line through it | gluten free, coeliac, no wheat | Use for gluten-free food |
+| `lamp` | Light bulb | lightbulb, idea, tip, insight, hint | Use to indicate ideas, tips, insights, or suggestions |
+| `leaf` | Leaf | vegetarian, plant-based, fresh, herb | Use for vegetarian or plant-based food |
+| `location` | Map pin | map, pin, place, address, store | Use for an address, a place or a location |
+| `lock` | Closed padlock | private, secure, locked, password | Use to show something is locked, private or secure |
+| `microwave` | Microwave | reheat, quick, leftovers | Use for reheating or quick meals |
+| `milk` | Milk carton | dairy, milk, lactose | Use for milk and dairy |
+| `moon` | Crescent moon | dark, night, theme | Use for the dark theme or night time |
+| `nut` | Nut | nuts, peanut, almond | Use for nuts |
+| `nutFree` | Nut with a line through it | nut free, allergy, no nuts | Use for nut-free food |
+| `pizza` | Slice of pizza | italian, slice, takeaway | Use for pizza or Italian dishes |
+| `pork` | Ham | ham, meat, bacon | Use for pork and ham |
+| `salad` | Bowl of salad | greens, healthy, vegetables, side | Use for salads, sides and fresh dishes |
+| `sandwich` | Sandwich | lunch, wrap, bread | Use for sandwiches, wraps and lunch |
+| `shoppingCart` | Shopping trolley | cart, trolley, groceries, shopping list | Use for a shopping list, cart or groceries |
+| `shrimp` | Shrimp | prawn, seafood, shellfish | Use for shellfish and seafood |
+| `soup` | Bowl of soup with steam | bowl, noodles, ramen, broth, stew | Use for soups, noodle bowls and broths |
+| `spicy` | Flame | hot, chilli, heat, flame | Use for spicy food or heat level |
+| `sun` | Sun | light, day, theme, bright | Use for the light theme or daytime |
+| `timer` | Stopwatch | stopwatch, countdown, cooking time, duration | Use for a countdown or an elapsed time, such as cooking or prep time |
+| `unlock` | Open padlock | open, unlocked, public | Use to show something is unlocked or shared |
+| `utensils` | Fork and knife | meal, dining, food, fork, knife, restaurant | Use for meals, dining or a recipe in general |
+| `vegan` | Leaf inside a V | plant-based, no animal products | Use for vegan food |
+| `wallet` | Wallet with card slot | purse, money, funds, balance | Use to indicate a wallet, stored funds, account balance, or financial overview |
+| `weight` | Weight | scale, quantity, portion, grams | Use for weights, portions and quantities |
+| `wheat` | Ear of wheat | grain, gluten, bread, flour | Use for grains, bread and gluten |
+| `wine` | Wine glass | drink, alcohol, glass, pairing | Use for wine, alcohol or a dinner pairing |
+
+### Status
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `check` | Checkmark | tick, confirm, done, success, approved | Use to confirm a selection or indicate completion or success |
+| `checkRing` | Checkmark inside a circle | verified, complete, success-circle, approved | Use to indicate verification, completion, or a successful state |
+| `crossCircle` | X inside a circle | error, failed, rejected, cancel-circle | Use to indicate an error, failure, or rejected state |
+| `info` | Letter i inside a circle | information, help, about, details, tooltip | Use to provide additional information or contextual help |
+| `statusCancelled` | Circle with a diagonal line through it | cancelled, canceled, stopped | Use for the cancelled status: stopped on purpose (decision 0045). Neutral colour, with a label |
+| `statusError` | X inside a hexagon with a flat top edge | error, failed, blocked, danger | Use for the error status: failed or blocked, needs action now (decision 0045). Shows in the danger colour with a label |
+| `statusInfo` | Letter i inside a rounded square | info, information, notice | Use for the info status: neutral information (decision 0045). Shows in the accent colour with a label |
+| `statusInProgress` | Circle with its right half filled | in progress, processing, running | Use for the in-progress status: running now (decision 0045). Shows in the accent colour with a label |
+| `statusNotStarted` | Dashed circle | not started, draft, to do | Use for the not-started status: exists but not begun or submitted, such as a draft (decision 0045). Neutral colour, with a label |
+| `statusPending` | Clock face | pending, waiting, clock | Use for the pending status: waiting on someone or something else (decision 0045). Neutral colour, with a label |
+| `statusScheduled` | Calendar page | scheduled, calendar, planned | Use for the scheduled status: starts at a set time (decision 0045). Neutral colour, with a label |
+| `statusSerious` | Exclamation mark inside a diamond | serious, severe, critical-warning | Use for the serious status: will fail or cause harm without action (decision 0045). Shows in the serious colour with a label |
+| `statusSuccess` | Checkmark inside a circle | success, completed, done | Use for the success status: done as intended (decision 0045). Shows in the success colour with a label |
+| `statusWarning` | Exclamation mark inside a triangle | warning, caution, attention | Use for the warning status: needs attention, not blocking (decision 0045). Shows in the warning colour with a label |
+| `view` | Open eye | visible, show, eye, password-show, reveal | Use to indicate content is visible or to toggle visibility on |
+| `viewHide` | Eye with a diagonal line through it | hidden, hide, eye-slash, password-hide, conceal | Use to indicate content is hidden or to toggle visibility off |
+
+### User
+
+| Name | Shows | Also | Use |
+|---|---|---|---|
+| `user` | Person silhouette | person, profile, account, avatar | Use for a single person: a profile, an account or an assignee |
+| `userBox` | Person silhouette inside a rounded square | profile, account, avatar, person | Use to represent a user profile, account, or personal settings |
+| `users` | Two person silhouettes | people, team, group, members, household | Use for a group of people: a team, members or sharing with others |

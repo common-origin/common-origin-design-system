@@ -4466,7 +4466,7 @@
           "name": "badge",
           "type": "React.ReactNode",
           "required": false,
-          "description": "Optional component displayed on the right side, typically a Chip, Badge, or count indicator."
+          "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
         },
         {
           "name": "icon",
@@ -4532,7 +4532,7 @@
           "name": "children",
           "type": "React.ReactNode",
           "required": false,
-          "description": "Content revealed when item is expanded. Rendered with even padding on a subtle background."
+          "description": "Content revealed when the item is expanded, with even padding on a subtle background. Shown only when expandable is set, so a row's actions go in badge, not here."
         },
         {
           "name": "role",
@@ -4616,6 +4616,7 @@
           "Selected items set aria-current; disabled items set aria-disabled",
           "For combobox or listbox patterns, pass role=\"option\" with aria-selected, id and tabIndex, and handle keys with onKeyDown",
           "The leading icon container and the chevron are decorative (aria-hidden=\"true\")",
+          "Put controls in badge only on an item that isn't interactive or expandable: those items' content has role=\"button\", and a control inside a button is invalid (axe nested-interactive)",
           "Destructive items rely on colour, so make the action clear in the text (for example \"Delete\")"
         ],
         "keyboardNavigation": "Tab moves to interactive and expandable items. Enter or Space activates or toggles them. A custom onKeyDown replaces the default Enter/Space handling.",
@@ -8276,7 +8277,7 @@
           "name": "isOpen",
           "type": "boolean",
           "required": true,
-          "description": "Controls whether the modal is visible. When false the component renders nothing and body scroll is restored."
+          "description": "Controls whether the modal is open. Keep the Modal mounted and set this to false to close it: focus returns to the element that opened it only then, so don't mount it conditionally ({open && <Modal …>}). When false it renders nothing once its exit animation ends, and body scroll is restored."
         },
         {
           "name": "onClose",
@@ -8307,7 +8308,7 @@
           "name": "actions",
           "type": "ModalAction[]",
           "required": false,
-          "description": "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'."
+          "description": "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'. The header always has its own close button, so don't add an action that only closes the modal, such as Close; a Cancel beside a confirming action is fine."
         },
         {
           "name": "closeOnOverlayClick",
@@ -8366,7 +8367,7 @@
         "notes": [
           "Renders with role=\"dialog\" and aria-modal=\"true\".",
           "aria-labelledby points to the title element; aria-label defaults to the title text.",
-          "Close button uses IconButton with aria-label=\"Close modal\".",
+          "The header always has a close button, an IconButton with aria-label=\"Close modal\", so the actions don't need one.",
           "Focus is moved to the dialog on open and restored to the previously focused element on close.",
           "Focus is trapped inside the dialog — Tab and Shift+Tab cycle through focusable elements.",
           "Body scroll is locked while the modal is open.",
@@ -8375,7 +8376,7 @@
         "keyboardNavigation": "Tab / Shift+Tab cycles through focusable elements within the dialog. Escape closes the modal.",
         "screenReader": "Announced as a dialog with the title as its label. Actions are rendered as standard Button components with visible labels.",
         "colorContrast": "Inherits contrast from Typography and Button atoms. Overlay uses a dark backdrop, dark in both themes (semantic.surface.scrim).",
-        "focusManagement": "On open, focus moves to the dialog container. On close, focus returns to the element that triggered the modal."
+        "focusManagement": "On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return."
       },
       "examples": [
         {
@@ -8399,6 +8400,1651 @@
           "code": "const [isOpen, setIsOpen] = useState(false)\n\n<Button onClick={() => setIsOpen(true)}>Open Create Form</Button>\n\n<Modal\n  isOpen={isOpen}\n  onClose={() => setIsOpen(false)}\n  title=\"Create account\"\n  actions={[\n    { label: 'Cancel', onClick: () => setIsOpen(false), variant: 'secondary' },\n    { label: 'Create', onClick: handleCreate, variant: 'primary', disabled: true },\n  ]}\n>\n  <Typography>Fill in the form fields above to enable the Create button.</Typography>\n</Modal>"
         }
       ]
+    }
+  ],
+  "icons": [
+    {
+      "name": "add",
+      "category": "action",
+      "description": "Plus sign",
+      "aliases": [
+        "plus",
+        "create",
+        "new"
+      ],
+      "intent": "Use to indicate adding or creating a new item"
+    },
+    {
+      "name": "addRing",
+      "category": "action",
+      "description": "Plus sign inside a circle",
+      "aliases": [
+        "plus-circle",
+        "create",
+        "new"
+      ],
+      "intent": "Use to add or create a new item; circled variant for more prominence"
+    },
+    {
+      "name": "ai",
+      "category": "content",
+      "description": "Two solid four-point sparkles, one large and one small",
+      "aliases": [
+        "sparkle",
+        "sparkles",
+        "generated",
+        "agent",
+        "magic"
+      ],
+      "intent": "Use to mark AI-generated content and agent actions, always with a text label (decisions 0043 and 0046)"
+    },
+    {
+      "name": "apple",
+      "category": "object",
+      "description": "Apple",
+      "aliases": [
+        "fruit",
+        "produce",
+        "snack"
+      ],
+      "intent": "Use for fruit and produce"
+    },
+    {
+      "name": "arrowDown",
+      "category": "navigation",
+      "description": "Downward-pointing chevron",
+      "aliases": [
+        "chevron-down",
+        "expand",
+        "dropdown"
+      ],
+      "intent": "Use to expand a section, open a dropdown, or indicate downward direction"
+    },
+    {
+      "name": "arrowLeft",
+      "category": "navigation",
+      "description": "Left-pointing chevron",
+      "aliases": [
+        "chevron-left",
+        "previous"
+      ],
+      "intent": "Use to navigate to a previous item or indicate leftward direction"
+    },
+    {
+      "name": "arrowRight",
+      "category": "navigation",
+      "description": "Right-pointing chevron",
+      "aliases": [
+        "chevron-right",
+        "next",
+        "forward"
+      ],
+      "intent": "Use to navigate to next item or indicate rightward direction"
+    },
+    {
+      "name": "arrowUp",
+      "category": "navigation",
+      "description": "Upward-pointing chevron",
+      "aliases": [
+        "chevron-up",
+        "collapse"
+      ],
+      "intent": "Use to collapse a section or indicate upward direction"
+    },
+    {
+      "name": "attach",
+      "category": "action",
+      "description": "Paperclip",
+      "aliases": [
+        "attachment",
+        "paperclip",
+        "file",
+        "upload"
+      ],
+      "intent": "Use to attach a file to a message or form"
+    },
+    {
+      "name": "back",
+      "category": "navigation",
+      "description": "Left-pointing arrow with horizontal line",
+      "aliases": [
+        "return",
+        "go-back",
+        "previous"
+      ],
+      "intent": "Use to navigate back to the previous page or step"
+    },
+    {
+      "name": "basket",
+      "category": "object",
+      "description": "Shopping basket",
+      "aliases": [
+        "groceries",
+        "basket",
+        "pantry"
+      ],
+      "intent": "Use for a basket of items or groceries"
+    },
+    {
+      "name": "bean",
+      "category": "object",
+      "description": "Bean",
+      "aliases": [
+        "legumes",
+        "lentils",
+        "plant protein"
+      ],
+      "intent": "Use for legumes, beans and plant protein"
+    },
+    {
+      "name": "beef",
+      "category": "object",
+      "description": "Steak",
+      "aliases": [
+        "meat",
+        "steak",
+        "red meat"
+      ],
+      "intent": "Use for beef and red meat"
+    },
+    {
+      "name": "bell",
+      "category": "communication",
+      "description": "Bell shape",
+      "aliases": [
+        "notification",
+        "alert",
+        "alarm",
+        "reminder"
+      ],
+      "intent": "Use to indicate notifications or alerts"
+    },
+    {
+      "name": "bookmark",
+      "category": "action",
+      "description": "Bookmark ribbon",
+      "aliases": [
+        "save",
+        "later",
+        "saved",
+        "keep"
+      ],
+      "intent": "Use to save an item to come back to later"
+    },
+    {
+      "name": "burger",
+      "category": "object",
+      "description": "Burger",
+      "aliases": [
+        "hamburger",
+        "bbq",
+        "fast food",
+        "american"
+      ],
+      "intent": "Use for burgers, barbecue and fast food"
+    },
+    {
+      "name": "cake",
+      "category": "object",
+      "description": "Slice of cake",
+      "aliases": [
+        "baking",
+        "birthday",
+        "sweet"
+      ],
+      "intent": "Use for cakes, baking and celebrations"
+    },
+    {
+      "name": "calendar",
+      "category": "object",
+      "description": "Calendar page",
+      "aliases": [
+        "date",
+        "schedule",
+        "plan",
+        "week",
+        "month"
+      ],
+      "intent": "Use for dates, schedules and planning. For the scheduled status, use statusScheduled"
+    },
+    {
+      "name": "camera",
+      "category": "media",
+      "description": "Camera",
+      "aliases": [
+        "photo",
+        "scan",
+        "capture",
+        "picture"
+      ],
+      "intent": "Use to take a photo or scan with the camera"
+    },
+    {
+      "name": "cancel",
+      "category": "action",
+      "description": "Circle with diagonal line through it",
+      "aliases": [
+        "prohibit",
+        "block",
+        "deny",
+        "ban",
+        "forbidden"
+      ],
+      "intent": "Use to cancel an action or indicate something is prohibited"
+    },
+    {
+      "name": "caret",
+      "category": "navigation",
+      "description": "Right-pointing filled triangle",
+      "aliases": [
+        "disclosure",
+        "expand",
+        "chevron-right-filled"
+      ],
+      "intent": "Use as a disclosure control to indicate expandable content"
+    },
+    {
+      "name": "caretDown",
+      "category": "navigation",
+      "description": "Downward-pointing filled triangle",
+      "aliases": [
+        "dropdown",
+        "disclosure-down",
+        "select"
+      ],
+      "intent": "Use to indicate a dropdown or expandable content below"
+    },
+    {
+      "name": "caretUp",
+      "category": "navigation",
+      "description": "Upward-pointing filled triangle",
+      "aliases": [
+        "collapse",
+        "disclosure-up"
+      ],
+      "intent": "Use to indicate collapsible content above"
+    },
+    {
+      "name": "carrot",
+      "category": "object",
+      "description": "Carrot",
+      "aliases": [
+        "vegetable",
+        "produce",
+        "veg"
+      ],
+      "intent": "Use for vegetables and produce"
+    },
+    {
+      "name": "check",
+      "category": "status",
+      "description": "Checkmark",
+      "aliases": [
+        "tick",
+        "confirm",
+        "done",
+        "success",
+        "approved"
+      ],
+      "intent": "Use to confirm a selection or indicate completion or success"
+    },
+    {
+      "name": "checkRing",
+      "category": "status",
+      "description": "Checkmark inside a circle",
+      "aliases": [
+        "verified",
+        "complete",
+        "success-circle",
+        "approved"
+      ],
+      "intent": "Use to indicate verification, completion, or a successful state"
+    },
+    {
+      "name": "chefHat",
+      "category": "object",
+      "description": "Chef's hat",
+      "aliases": [
+        "cooking",
+        "recipe",
+        "chef",
+        "cook",
+        "kitchen"
+      ],
+      "intent": "Use for cooking, recipes or a cook"
+    },
+    {
+      "name": "chicken",
+      "category": "object",
+      "description": "Chicken drumstick",
+      "aliases": [
+        "poultry",
+        "meat",
+        "drumstick"
+      ],
+      "intent": "Use for chicken and poultry"
+    },
+    {
+      "name": "citrus",
+      "category": "object",
+      "description": "Slice of citrus fruit",
+      "aliases": [
+        "lemon",
+        "lime",
+        "orange",
+        "fruit"
+      ],
+      "intent": "Use for citrus fruit and fresh flavours"
+    },
+    {
+      "name": "clock",
+      "category": "object",
+      "description": "Clock face",
+      "aliases": [
+        "time",
+        "hour",
+        "duration",
+        "watch"
+      ],
+      "intent": "Use for times and durations. For the pending status, use statusPending"
+    },
+    {
+      "name": "close",
+      "category": "action",
+      "description": "X shape",
+      "aliases": [
+        "dismiss",
+        "remove",
+        "clear",
+        "x"
+      ],
+      "intent": "Use to close a dialog, dismiss a notification, or clear content"
+    },
+    {
+      "name": "coffee",
+      "category": "object",
+      "description": "Cup of coffee",
+      "aliases": [
+        "drink",
+        "cafe",
+        "tea",
+        "hot drink",
+        "breakfast"
+      ],
+      "intent": "Use for coffee, hot drinks or a break"
+    },
+    {
+      "name": "cookingPot",
+      "category": "object",
+      "description": "Cooking pot with a lid",
+      "aliases": [
+        "pot",
+        "cook",
+        "stew",
+        "leftovers",
+        "batch"
+      ],
+      "intent": "Use for cooking, batch cooking or leftovers"
+    },
+    {
+      "name": "copy",
+      "category": "action",
+      "description": "Two overlapping rectangles",
+      "aliases": [
+        "duplicate",
+        "clipboard",
+        "clone"
+      ],
+      "intent": "Use to copy content to clipboard or duplicate an item"
+    },
+    {
+      "name": "creditCard",
+      "category": "object",
+      "description": "Credit card with magnetic stripe",
+      "aliases": [
+        "card",
+        "payment",
+        "bank-card",
+        "debit"
+      ],
+      "intent": "Use to indicate payment methods, card details, or financial transactions"
+    },
+    {
+      "name": "croissant",
+      "category": "object",
+      "description": "Croissant",
+      "aliases": [
+        "pastry",
+        "bakery",
+        "breakfast",
+        "french"
+      ],
+      "intent": "Use for pastries, baking and breakfast"
+    },
+    {
+      "name": "crossCircle",
+      "category": "status",
+      "description": "X inside a circle",
+      "aliases": [
+        "error",
+        "failed",
+        "rejected",
+        "cancel-circle"
+      ],
+      "intent": "Use to indicate an error, failure, or rejected state"
+    },
+    {
+      "name": "dairyFree",
+      "category": "object",
+      "description": "Milk carton with a line through it",
+      "aliases": [
+        "dairy free",
+        "lactose free",
+        "no milk"
+      ],
+      "intent": "Use for dairy-free food"
+    },
+    {
+      "name": "dessert",
+      "category": "object",
+      "description": "Pudding with icing on top",
+      "aliases": [
+        "sweet",
+        "pudding",
+        "treat"
+      ],
+      "intent": "Use for desserts, puddings and sweets"
+    },
+    {
+      "name": "directionRight",
+      "category": "navigation",
+      "description": "Right-pointing arrow with tail",
+      "aliases": [
+        "arrow-right",
+        "send",
+        "forward",
+        "proceed"
+      ],
+      "intent": "Use to navigate forward or direct attention to the right"
+    },
+    {
+      "name": "directionUp",
+      "category": "navigation",
+      "description": "Upward-pointing arrow with tail",
+      "aliases": [
+        "arrow-up",
+        "upload",
+        "send-up"
+      ],
+      "intent": "Use to indicate uploading or directing upward"
+    },
+    {
+      "name": "download",
+      "category": "action",
+      "description": "Downward arrow into an open tray",
+      "aliases": [
+        "save",
+        "get",
+        "file",
+        "import"
+      ],
+      "intent": "Use to download or save a file to the device"
+    },
+    {
+      "name": "drag",
+      "category": "action",
+      "description": "Two columns of three dots",
+      "aliases": [
+        "drag",
+        "grip",
+        "handle",
+        "reorder",
+        "sort",
+        "move"
+      ],
+      "intent": "Use as the handle that drags an item to reorder it, such as a row in a sortable list"
+    },
+    {
+      "name": "edit",
+      "category": "action",
+      "description": "Pencil",
+      "aliases": [
+        "pencil",
+        "modify",
+        "write",
+        "compose",
+        "update"
+      ],
+      "intent": "Use to edit or modify existing content"
+    },
+    {
+      "name": "egg",
+      "category": "object",
+      "description": "Egg",
+      "aliases": [
+        "eggs",
+        "breakfast",
+        "protein"
+      ],
+      "intent": "Use for eggs"
+    },
+    {
+      "name": "eggFree",
+      "category": "object",
+      "description": "Egg with a line through it",
+      "aliases": [
+        "egg free",
+        "allergy",
+        "no eggs"
+      ],
+      "intent": "Use for egg-free food"
+    },
+    {
+      "name": "export",
+      "category": "action",
+      "description": "Upward arrow out of an open tray",
+      "aliases": [
+        "upload",
+        "share",
+        "send"
+      ],
+      "intent": "Use to export, upload, or share content"
+    },
+    {
+      "name": "file",
+      "category": "content",
+      "description": "Document with a folded corner",
+      "aliases": [
+        "document",
+        "page",
+        "attachment"
+      ],
+      "intent": "Use for a file or a document"
+    },
+    {
+      "name": "fileDocSearch",
+      "category": "content",
+      "description": "Document with magnifying glass overlay",
+      "aliases": [
+        "search-document",
+        "find-file",
+        "lookup",
+        "document-search"
+      ],
+      "intent": "Use to search within documents or find specific files"
+    },
+    {
+      "name": "filter",
+      "category": "action",
+      "description": "Three horizontal sliders with handles",
+      "aliases": [
+        "sort",
+        "adjust",
+        "sliders",
+        "tune",
+        "refine"
+      ],
+      "intent": "Use to filter or refine a list of items"
+    },
+    {
+      "name": "fish",
+      "category": "object",
+      "description": "Fish",
+      "aliases": [
+        "seafood",
+        "pescatarian"
+      ],
+      "intent": "Use for fish and seafood, or a pescatarian diet"
+    },
+    {
+      "name": "folder",
+      "category": "object",
+      "description": "Folder",
+      "aliases": [
+        "directory",
+        "collection",
+        "group"
+      ],
+      "intent": "Use for a folder or a collection of items"
+    },
+    {
+      "name": "fridge",
+      "category": "object",
+      "description": "Fridge",
+      "aliases": [
+        "refrigerator",
+        "pantry",
+        "stock",
+        "at home"
+      ],
+      "intent": "Use for the fridge, pantry or ingredients already at home"
+    },
+    {
+      "name": "globe",
+      "category": "object",
+      "description": "Globe",
+      "aliases": [
+        "world",
+        "language",
+        "web",
+        "international",
+        "region"
+      ],
+      "intent": "Use for language, region or the web"
+    },
+    {
+      "name": "glutenFree",
+      "category": "object",
+      "description": "Ear of wheat with a line through it",
+      "aliases": [
+        "gluten free",
+        "coeliac",
+        "no wheat"
+      ],
+      "intent": "Use for gluten-free food"
+    },
+    {
+      "name": "grid",
+      "category": "content",
+      "description": "Four squares in a grid",
+      "aliases": [
+        "grid view",
+        "tiles",
+        "gallery",
+        "cards"
+      ],
+      "intent": "Use for a grid view or a gallery of items"
+    },
+    {
+      "name": "heart",
+      "category": "feedback",
+      "description": "Heart outline",
+      "aliases": [
+        "like",
+        "love",
+        "favourite",
+        "save"
+      ],
+      "intent": "Use to mark something as a favourite or liked"
+    },
+    {
+      "name": "help",
+      "category": "feedback",
+      "description": "Question mark inside a circle",
+      "aliases": [
+        "question",
+        "support",
+        "faq",
+        "about"
+      ],
+      "intent": "Use to open help or explain something"
+    },
+    {
+      "name": "history",
+      "category": "navigation",
+      "description": "Clock with an arrow circling back",
+      "aliases": [
+        "recent",
+        "past",
+        "previous",
+        "activity",
+        "log"
+      ],
+      "intent": "Use for history, recent items or past activity"
+    },
+    {
+      "name": "home",
+      "category": "navigation",
+      "description": "House outline with a door",
+      "aliases": [
+        "house",
+        "dashboard",
+        "main",
+        "homepage"
+      ],
+      "intent": "Use for a link to the product's home or start page"
+    },
+    {
+      "name": "image",
+      "category": "content",
+      "description": "Framed picture of hills and a sun",
+      "aliases": [
+        "photo",
+        "picture",
+        "gallery"
+      ],
+      "intent": "Use for a photo or an image"
+    },
+    {
+      "name": "info",
+      "category": "status",
+      "description": "Letter i inside a circle",
+      "aliases": [
+        "information",
+        "help",
+        "about",
+        "details",
+        "tooltip"
+      ],
+      "intent": "Use to provide additional information or contextual help"
+    },
+    {
+      "name": "kebab",
+      "category": "navigation",
+      "description": "Three vertical dots",
+      "aliases": [
+        "vertical-dots",
+        "more-vertical",
+        "options",
+        "overflow"
+      ],
+      "intent": "Use to open an overflow or contextual actions menu (vertical layout)"
+    },
+    {
+      "name": "lamp",
+      "category": "object",
+      "description": "Light bulb",
+      "aliases": [
+        "lightbulb",
+        "idea",
+        "tip",
+        "insight",
+        "hint"
+      ],
+      "intent": "Use to indicate ideas, tips, insights, or suggestions"
+    },
+    {
+      "name": "leaf",
+      "category": "object",
+      "description": "Leaf",
+      "aliases": [
+        "vegetarian",
+        "plant-based",
+        "fresh",
+        "herb"
+      ],
+      "intent": "Use for vegetarian or plant-based food"
+    },
+    {
+      "name": "lineOut",
+      "category": "action",
+      "description": "Arrow leaving a box towards the upper right",
+      "aliases": [
+        "external-link",
+        "open-external",
+        "redirect",
+        "outbound"
+      ],
+      "intent": "Use to open a link in a new window or navigate to an external resource"
+    },
+    {
+      "name": "link",
+      "category": "action",
+      "description": "Two interlocking chain links",
+      "aliases": [
+        "url",
+        "hyperlink",
+        "anchor",
+        "connect"
+      ],
+      "intent": "Use to insert or indicate a hyperlink or URL"
+    },
+    {
+      "name": "list",
+      "category": "content",
+      "description": "Bulleted list",
+      "aliases": [
+        "list view",
+        "items",
+        "bullets",
+        "rows"
+      ],
+      "intent": "Use for a list view or a list of items"
+    },
+    {
+      "name": "location",
+      "category": "object",
+      "description": "Map pin",
+      "aliases": [
+        "map",
+        "pin",
+        "place",
+        "address",
+        "store"
+      ],
+      "intent": "Use for an address, a place or a location"
+    },
+    {
+      "name": "lock",
+      "category": "object",
+      "description": "Closed padlock",
+      "aliases": [
+        "private",
+        "secure",
+        "locked",
+        "password"
+      ],
+      "intent": "Use to show something is locked, private or secure"
+    },
+    {
+      "name": "logIn",
+      "category": "action",
+      "description": "Arrow entering a doorway",
+      "aliases": [
+        "sign in",
+        "login",
+        "enter"
+      ],
+      "intent": "Use to sign in"
+    },
+    {
+      "name": "logOut",
+      "category": "action",
+      "description": "Arrow leaving a doorway",
+      "aliases": [
+        "sign out",
+        "logout",
+        "exit",
+        "leave"
+      ],
+      "intent": "Use to sign out"
+    },
+    {
+      "name": "meatballs",
+      "category": "navigation",
+      "description": "Three horizontal dots",
+      "aliases": [
+        "horizontal-dots",
+        "more-horizontal",
+        "ellipsis",
+        "options"
+      ],
+      "intent": "Use to open an overflow or contextual actions menu (horizontal layout)"
+    },
+    {
+      "name": "menu",
+      "category": "navigation",
+      "description": "Three equal horizontal lines",
+      "aliases": [
+        "hamburger",
+        "nav",
+        "navigation"
+      ],
+      "intent": "Use to open a navigation menu or sidebar"
+    },
+    {
+      "name": "message",
+      "category": "communication",
+      "description": "Envelope",
+      "aliases": [
+        "email",
+        "mail",
+        "inbox",
+        "letter",
+        "compose"
+      ],
+      "intent": "Use to indicate email, messages, or compose actions"
+    },
+    {
+      "name": "mic",
+      "category": "media",
+      "description": "Microphone",
+      "aliases": [
+        "microphone",
+        "audio",
+        "record",
+        "voice",
+        "speech"
+      ],
+      "intent": "Use to indicate audio recording or voice input"
+    },
+    {
+      "name": "microwave",
+      "category": "object",
+      "description": "Microwave",
+      "aliases": [
+        "reheat",
+        "quick",
+        "leftovers"
+      ],
+      "intent": "Use for reheating or quick meals"
+    },
+    {
+      "name": "milk",
+      "category": "object",
+      "description": "Milk carton",
+      "aliases": [
+        "dairy",
+        "milk",
+        "lactose"
+      ],
+      "intent": "Use for milk and dairy"
+    },
+    {
+      "name": "minus",
+      "category": "action",
+      "description": "Minus sign",
+      "aliases": [
+        "subtract",
+        "decrease",
+        "less",
+        "collapse"
+      ],
+      "intent": "Use to subtract, decrease a quantity or collapse"
+    },
+    {
+      "name": "moon",
+      "category": "object",
+      "description": "Crescent moon",
+      "aliases": [
+        "dark",
+        "night",
+        "theme"
+      ],
+      "intent": "Use for the dark theme or night time"
+    },
+    {
+      "name": "move",
+      "category": "action",
+      "description": "Four arrows pointing outward from centre",
+      "aliases": [
+        "drag",
+        "reorder",
+        "reposition",
+        "grab"
+      ],
+      "intent": "Use to indicate that an element can be moved, dragged, or repositioned"
+    },
+    {
+      "name": "nut",
+      "category": "object",
+      "description": "Nut",
+      "aliases": [
+        "nuts",
+        "peanut",
+        "almond"
+      ],
+      "intent": "Use for nuts"
+    },
+    {
+      "name": "nutFree",
+      "category": "object",
+      "description": "Nut with a line through it",
+      "aliases": [
+        "nut free",
+        "allergy",
+        "no nuts"
+      ],
+      "intent": "Use for nut-free food"
+    },
+    {
+      "name": "order",
+      "category": "content",
+      "description": "Document with horizontal lines of text",
+      "aliases": [
+        "list",
+        "receipt",
+        "invoice",
+        "document"
+      ],
+      "intent": "Use to view an order, receipt, or structured list of items"
+    },
+    {
+      "name": "paper",
+      "category": "content",
+      "description": "Receipt with a zigzag edge and lines of text",
+      "aliases": [
+        "receipt",
+        "document",
+        "invoice",
+        "bill",
+        "note"
+      ],
+      "intent": "Use to represent a receipt, document, or bill"
+    },
+    {
+      "name": "pause",
+      "category": "media",
+      "description": "Two vertical bars with rounded corners",
+      "aliases": [
+        "halt",
+        "break"
+      ],
+      "intent": "Use to pause audio or video playback"
+    },
+    {
+      "name": "phone",
+      "category": "communication",
+      "description": "Telephone handset",
+      "aliases": [
+        "call",
+        "telephone",
+        "contact",
+        "mobile"
+      ],
+      "intent": "Use for phone numbers and calls"
+    },
+    {
+      "name": "pizza",
+      "category": "object",
+      "description": "Slice of pizza",
+      "aliases": [
+        "italian",
+        "slice",
+        "takeaway"
+      ],
+      "intent": "Use for pizza or Italian dishes"
+    },
+    {
+      "name": "play",
+      "category": "media",
+      "description": "Right-pointing triangle with rounded corners",
+      "aliases": [
+        "start",
+        "resume",
+        "begin"
+      ],
+      "intent": "Use to start or resume audio or video playback"
+    },
+    {
+      "name": "playBack",
+      "category": "media",
+      "description": "Left-pointing triangle against a vertical bar",
+      "aliases": [
+        "skip-back",
+        "previous-track",
+        "rewind"
+      ],
+      "intent": "Use to skip to the previous track or rewind playback"
+    },
+    {
+      "name": "pork",
+      "category": "object",
+      "description": "Ham",
+      "aliases": [
+        "ham",
+        "meat",
+        "bacon"
+      ],
+      "intent": "Use for pork and ham"
+    },
+    {
+      "name": "redo",
+      "category": "action",
+      "description": "Curved arrow turning forward to the right",
+      "aliases": [
+        "forward",
+        "repeat",
+        "again"
+      ],
+      "intent": "Use to redo an action that was undone"
+    },
+    {
+      "name": "refresh",
+      "category": "action",
+      "description": "Circular arrow looping counterclockwise",
+      "aliases": [
+        "reload",
+        "retry",
+        "sync",
+        "update"
+      ],
+      "intent": "Use to refresh content, retry an action, or sync data"
+    },
+    {
+      "name": "remove",
+      "category": "action",
+      "description": "Minus sign inside a circle",
+      "aliases": [
+        "minus-circle",
+        "subtract",
+        "delete"
+      ],
+      "intent": "Use to remove an item from a list or reduce quantity"
+    },
+    {
+      "name": "salad",
+      "category": "object",
+      "description": "Bowl of salad",
+      "aliases": [
+        "greens",
+        "healthy",
+        "vegetables",
+        "side"
+      ],
+      "intent": "Use for salads, sides and fresh dishes"
+    },
+    {
+      "name": "sandwich",
+      "category": "object",
+      "description": "Sandwich",
+      "aliases": [
+        "lunch",
+        "wrap",
+        "bread"
+      ],
+      "intent": "Use for sandwiches, wraps and lunch"
+    },
+    {
+      "name": "save",
+      "category": "action",
+      "description": "Floppy disk",
+      "aliases": [
+        "floppy",
+        "disk",
+        "store",
+        "keep"
+      ],
+      "intent": "Use to save changes"
+    },
+    {
+      "name": "search",
+      "category": "action",
+      "description": "Magnifying glass",
+      "aliases": [
+        "find",
+        "lookup",
+        "discover",
+        "query"
+      ],
+      "intent": "Use to search for content or trigger a search interface"
+    },
+    {
+      "name": "send",
+      "category": "action",
+      "description": "Paper plane",
+      "aliases": [
+        "submit",
+        "message",
+        "paper plane",
+        "post"
+      ],
+      "intent": "Use to send a message or submit a prompt"
+    },
+    {
+      "name": "settings",
+      "category": "action",
+      "description": "Gear",
+      "aliases": [
+        "gear",
+        "cog",
+        "preferences",
+        "options",
+        "configure"
+      ],
+      "intent": "Use to open settings or preferences"
+    },
+    {
+      "name": "share",
+      "category": "action",
+      "description": "Three connected dots",
+      "aliases": [
+        "send",
+        "social",
+        "network",
+        "connect"
+      ],
+      "intent": "Use to share an item with other people or apps"
+    },
+    {
+      "name": "shoppingCart",
+      "category": "object",
+      "description": "Shopping trolley",
+      "aliases": [
+        "cart",
+        "trolley",
+        "groceries",
+        "shopping list"
+      ],
+      "intent": "Use for a shopping list, cart or groceries"
+    },
+    {
+      "name": "shrimp",
+      "category": "object",
+      "description": "Shrimp",
+      "aliases": [
+        "prawn",
+        "seafood",
+        "shellfish"
+      ],
+      "intent": "Use for shellfish and seafood"
+    },
+    {
+      "name": "sidebar",
+      "category": "navigation",
+      "description": "Rounded square with a narrow column on the left",
+      "aliases": [
+        "panel",
+        "side-panel",
+        "drawer",
+        "rail"
+      ],
+      "intent": "Use for a button that collapses or expands a sidebar"
+    },
+    {
+      "name": "sort",
+      "category": "action",
+      "description": "Up and down arrows side by side",
+      "aliases": [
+        "order",
+        "arrange",
+        "reorder",
+        "ascending",
+        "descending"
+      ],
+      "intent": "Use to change the sort order of a list or table"
+    },
+    {
+      "name": "soup",
+      "category": "object",
+      "description": "Bowl of soup with steam",
+      "aliases": [
+        "bowl",
+        "noodles",
+        "ramen",
+        "broth",
+        "stew"
+      ],
+      "intent": "Use for soups, noodle bowls and broths"
+    },
+    {
+      "name": "spicy",
+      "category": "object",
+      "description": "Flame",
+      "aliases": [
+        "hot",
+        "chilli",
+        "heat",
+        "flame"
+      ],
+      "intent": "Use for spicy food or heat level"
+    },
+    {
+      "name": "star",
+      "category": "feedback",
+      "description": "Five-pointed star outline",
+      "aliases": [
+        "favourite",
+        "bookmark",
+        "rate",
+        "rating"
+      ],
+      "intent": "Use to rate an item or mark as a favourite (unselected state)"
+    },
+    {
+      "name": "starFilled",
+      "category": "feedback",
+      "description": "Five-pointed filled star",
+      "aliases": [
+        "favourite-filled",
+        "bookmarked",
+        "rated"
+      ],
+      "intent": "Use to indicate a selected favourite or active rating"
+    },
+    {
+      "name": "statusCancelled",
+      "category": "status",
+      "description": "Circle with a diagonal line through it",
+      "aliases": [
+        "cancelled",
+        "canceled",
+        "stopped"
+      ],
+      "intent": "Use for the cancelled status: stopped on purpose (decision 0045). Neutral colour, with a label"
+    },
+    {
+      "name": "statusError",
+      "category": "status",
+      "description": "X inside a hexagon with a flat top edge",
+      "aliases": [
+        "error",
+        "failed",
+        "blocked",
+        "danger"
+      ],
+      "intent": "Use for the error status: failed or blocked, needs action now (decision 0045). Shows in the danger colour with a label"
+    },
+    {
+      "name": "statusInfo",
+      "category": "status",
+      "description": "Letter i inside a rounded square",
+      "aliases": [
+        "info",
+        "information",
+        "notice"
+      ],
+      "intent": "Use for the info status: neutral information (decision 0045). Shows in the accent colour with a label"
+    },
+    {
+      "name": "statusInProgress",
+      "category": "status",
+      "description": "Circle with its right half filled",
+      "aliases": [
+        "in progress",
+        "processing",
+        "running"
+      ],
+      "intent": "Use for the in-progress status: running now (decision 0045). Shows in the accent colour with a label"
+    },
+    {
+      "name": "statusNotStarted",
+      "category": "status",
+      "description": "Dashed circle",
+      "aliases": [
+        "not started",
+        "draft",
+        "to do"
+      ],
+      "intent": "Use for the not-started status: exists but not begun or submitted, such as a draft (decision 0045). Neutral colour, with a label"
+    },
+    {
+      "name": "statusPending",
+      "category": "status",
+      "description": "Clock face",
+      "aliases": [
+        "pending",
+        "waiting",
+        "clock"
+      ],
+      "intent": "Use for the pending status: waiting on someone or something else (decision 0045). Neutral colour, with a label"
+    },
+    {
+      "name": "statusScheduled",
+      "category": "status",
+      "description": "Calendar page",
+      "aliases": [
+        "scheduled",
+        "calendar",
+        "planned"
+      ],
+      "intent": "Use for the scheduled status: starts at a set time (decision 0045). Neutral colour, with a label"
+    },
+    {
+      "name": "statusSerious",
+      "category": "status",
+      "description": "Exclamation mark inside a diamond",
+      "aliases": [
+        "serious",
+        "severe",
+        "critical-warning"
+      ],
+      "intent": "Use for the serious status: will fail or cause harm without action (decision 0045). Shows in the serious colour with a label"
+    },
+    {
+      "name": "statusSuccess",
+      "category": "status",
+      "description": "Checkmark inside a circle",
+      "aliases": [
+        "success",
+        "completed",
+        "done"
+      ],
+      "intent": "Use for the success status: done as intended (decision 0045). Shows in the success colour with a label"
+    },
+    {
+      "name": "statusWarning",
+      "category": "status",
+      "description": "Exclamation mark inside a triangle",
+      "aliases": [
+        "warning",
+        "caution",
+        "attention"
+      ],
+      "intent": "Use for the warning status: needs attention, not blocking (decision 0045). Shows in the warning colour with a label"
+    },
+    {
+      "name": "stop",
+      "category": "media",
+      "description": "Square with rounded corners",
+      "aliases": [
+        "halt",
+        "end",
+        "cancel-generation"
+      ],
+      "intent": "Use to stop something in progress, such as an agent generating a response or media playback"
+    },
+    {
+      "name": "sun",
+      "category": "object",
+      "description": "Sun",
+      "aliases": [
+        "light",
+        "day",
+        "theme",
+        "bright"
+      ],
+      "intent": "Use for the light theme or daytime"
+    },
+    {
+      "name": "table",
+      "category": "content",
+      "description": "Rounded square divided into a grid of cells",
+      "aliases": [
+        "grid",
+        "spreadsheet",
+        "data-table",
+        "tabular"
+      ],
+      "intent": "Use to represent tabular data or switch to a table view"
+    },
+    {
+      "name": "tag",
+      "category": "content",
+      "description": "Price tag",
+      "aliases": [
+        "label",
+        "price",
+        "category",
+        "badge"
+      ],
+      "intent": "Use for labels, tags or prices"
+    },
+    {
+      "name": "thumbsDown",
+      "category": "feedback",
+      "description": "Thumb pointing down",
+      "aliases": [
+        "dislike",
+        "bad",
+        "unhelpful",
+        "no"
+      ],
+      "intent": "Use for negative feedback, such as rating an answer as unhelpful"
+    },
+    {
+      "name": "thumbsUp",
+      "category": "feedback",
+      "description": "Thumb pointing up",
+      "aliases": [
+        "like",
+        "approve",
+        "good",
+        "helpful",
+        "yes"
+      ],
+      "intent": "Use for positive feedback, such as rating an answer as helpful"
+    },
+    {
+      "name": "timer",
+      "category": "object",
+      "description": "Stopwatch",
+      "aliases": [
+        "stopwatch",
+        "countdown",
+        "cooking time",
+        "duration"
+      ],
+      "intent": "Use for a countdown or an elapsed time, such as cooking or prep time"
+    },
+    {
+      "name": "trash",
+      "category": "action",
+      "description": "Trash can with lid",
+      "aliases": [
+        "delete",
+        "bin",
+        "discard",
+        "rubbish"
+      ],
+      "intent": "Use to permanently delete or discard an item"
+    },
+    {
+      "name": "undo",
+      "category": "action",
+      "description": "Curved arrow turning back to the left",
+      "aliases": [
+        "back",
+        "revert",
+        "reverse"
+      ],
+      "intent": "Use to undo the last action"
+    },
+    {
+      "name": "unlock",
+      "category": "object",
+      "description": "Open padlock",
+      "aliases": [
+        "open",
+        "unlocked",
+        "public"
+      ],
+      "intent": "Use to show something is unlocked or shared"
+    },
+    {
+      "name": "user",
+      "category": "user",
+      "description": "Person silhouette",
+      "aliases": [
+        "person",
+        "profile",
+        "account",
+        "avatar"
+      ],
+      "intent": "Use for a single person: a profile, an account or an assignee"
+    },
+    {
+      "name": "userBox",
+      "category": "user",
+      "description": "Person silhouette inside a rounded square",
+      "aliases": [
+        "profile",
+        "account",
+        "avatar",
+        "person"
+      ],
+      "intent": "Use to represent a user profile, account, or personal settings"
+    },
+    {
+      "name": "users",
+      "category": "user",
+      "description": "Two person silhouettes",
+      "aliases": [
+        "people",
+        "team",
+        "group",
+        "members",
+        "household"
+      ],
+      "intent": "Use for a group of people: a team, members or sharing with others"
+    },
+    {
+      "name": "utensils",
+      "category": "object",
+      "description": "Fork and knife",
+      "aliases": [
+        "meal",
+        "dining",
+        "food",
+        "fork",
+        "knife",
+        "restaurant"
+      ],
+      "intent": "Use for meals, dining or a recipe in general"
+    },
+    {
+      "name": "vegan",
+      "category": "object",
+      "description": "Leaf inside a V",
+      "aliases": [
+        "plant-based",
+        "no animal products"
+      ],
+      "intent": "Use for vegan food"
+    },
+    {
+      "name": "view",
+      "category": "status",
+      "description": "Open eye",
+      "aliases": [
+        "visible",
+        "show",
+        "eye",
+        "password-show",
+        "reveal"
+      ],
+      "intent": "Use to indicate content is visible or to toggle visibility on"
+    },
+    {
+      "name": "viewHide",
+      "category": "status",
+      "description": "Eye with a diagonal line through it",
+      "aliases": [
+        "hidden",
+        "hide",
+        "eye-slash",
+        "password-hide",
+        "conceal"
+      ],
+      "intent": "Use to indicate content is hidden or to toggle visibility off"
+    },
+    {
+      "name": "wallet",
+      "category": "object",
+      "description": "Wallet with card slot",
+      "aliases": [
+        "purse",
+        "money",
+        "funds",
+        "balance"
+      ],
+      "intent": "Use to indicate a wallet, stored funds, account balance, or financial overview"
+    },
+    {
+      "name": "weight",
+      "category": "object",
+      "description": "Weight",
+      "aliases": [
+        "scale",
+        "quantity",
+        "portion",
+        "grams"
+      ],
+      "intent": "Use for weights, portions and quantities"
+    },
+    {
+      "name": "wheat",
+      "category": "object",
+      "description": "Ear of wheat",
+      "aliases": [
+        "grain",
+        "gluten",
+        "bread",
+        "flour"
+      ],
+      "intent": "Use for grains, bread and gluten"
+    },
+    {
+      "name": "wine",
+      "category": "object",
+      "description": "Wine glass",
+      "aliases": [
+        "drink",
+        "alcohol",
+        "glass",
+        "pairing"
+      ],
+      "intent": "Use for wine, alcohol or a dinner pairing"
     }
   ]
 }

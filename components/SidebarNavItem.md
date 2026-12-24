@@ -18,7 +18,7 @@ import { SidebarNavItem } from '@common-origin/design-system'
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `label` | `string` | yes |  | The item's label. In the rail it becomes the accessible name and shows in a Tooltip. |
-| `icon` | `IconName` | no |  | A leading icon. Items without one are hidden in the rail. |
+| `icon` | [`IconName`](Icon.md#icon-names) | no |  | A leading icon. Items without one are hidden in the rail. |
 | `url` | `string` | no |  | Where the item goes. With a url the item is a link (using SidebarNav's linkComponent for internal URLs); without one it's a button. |
 | `onClick` | `(event: React.MouseEvent) => void` | no |  | Called when the item is activated. Without a url, the item is a button. |
 | `current` | `boolean` | no | `false` | The page the user is on: aria-current="page" and the light-blue selected treatment. |

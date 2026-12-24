@@ -48,8 +48,9 @@ const isRepoPath = candidate => {
   return !fs.existsSync(path.join(root, 'node_modules', candidate.split('/')[0]))
 }
 
-// Other checkouts of this repo (session worktrees) aren't this checkout's docs
-const SKIP_PATHS = new Set([path.join(root, '.claude', 'worktrees')])
+// Other checkouts of this repo (session worktrees) aren't this checkout's docs, and the eval
+// sessions' own Claude Code config (git-ignored, evals/README.md) holds other people's files
+const SKIP_PATHS = new Set([path.join(root, '.claude', 'worktrees'), path.join(root, 'evals', '.claude-config')])
 
 const walk = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {

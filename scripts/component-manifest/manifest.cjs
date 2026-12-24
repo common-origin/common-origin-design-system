@@ -12,7 +12,11 @@
  * disagree, including a documented default that isn't the code's (#443), and the manifest test
  * fails on any of them.
  */
+const path = require('path')
+
 const PACKAGE = '@common-origin/design-system'
+// The icon set's metadata, the source of every IconName (decision 0058)
+const ICON_META = path.join(__dirname, '../../src/styles/iconMeta.json')
 
 const exportName = (doc) => doc.component || doc.name
 const absent = (value) => value === undefined || value === null || value === '' || value === 'undefined'
@@ -97,7 +101,17 @@ function buildManifest(docs, sources) {
       })
       return component
     }),
+    // Every name an IconName prop takes, so agents choose from the list, not from the built code (#436)
+    icons: icons(),
   }
+}
+
+function icons() {
+  const meta = require(ICON_META)
+  // The key is the IconName: an entry's own name field can differ (view's says eye)
+  return Object.entries(meta)
+    .map(([name, { category, description, aliases, intent }]) => ({ name, category, description, aliases: aliases || [], intent }))
+    .sort((a, b) => a.name.localeCompare(b.name))
 }
 
 // Components whose "when not to use it" can't name another component, each with the reason. Keep
@@ -217,7 +231,9 @@ function renderComponent(c, manifest) {
     if (c.props.length) {
       content.push('| Prop | Type | Required | Default | Description |', '|---|---|---|---|---|')
       for (const p of c.props) {
-        content.push(`| \`${p.name}\` | \`${cell(p.type)}\` | ${p.required ? 'yes' : 'no'} | ${p.default === undefined ? '' : `\`${cell(p.default)}\``} | ${cell(p.description)} |`)
+        // An IconName links to the list of names in Icon's entry
+        const type = p.type === 'IconName' ? `[\`IconName\`](${c.name === 'Icon' ? '' : 'Icon.md'}#icon-names)` : `\`${cell(p.type)}\``
+        content.push(`| \`${p.name}\` | ${type} | ${p.required ? 'yes' : 'no'} | ${p.default === undefined ? '' : `\`${cell(p.default)}\``} | ${cell(p.description)} |`)
       }
     }
     if (c.rest) content.push(...(content.length ? [''] : []), `Other props are passed to the root element: ${cell(c.rest.type)}.`)
@@ -247,6 +263,18 @@ function renderComponent(c, manifest) {
     })
     section('Examples', content)
   }
+  if (c.name === 'Icon' && manifest.icons) {
+    const content = [
+      'Every name that `IconName` takes, by category. Choose by what the icon means (Use), and search Also for other words, such as "delete" for `trash`. If none fits, don\'t draw one: say what\'s missing.',
+    ]
+    for (const category of [...new Set(manifest.icons.map((i) => i.category))].sort()) {
+      content.push('', `### ${category[0].toUpperCase()}${category.slice(1)}`, '', '| Name | Shows | Also | Use |', '|---|---|---|---|')
+      for (const icon of manifest.icons.filter((i) => i.category === category)) {
+        content.push(`| \`${icon.name}\` | ${cell(icon.description)} | ${cell(icon.aliases.join(', '))} | ${cell(icon.intent)} |`)
+      }
+    }
+    section('Icon names', content)
+  }
 
   const head = [
     GENERATED,
@@ -266,7 +294,7 @@ function renderComponent(c, manifest) {
   ]
   // A long entry starts with its contents, so an agent can jump to the section it needs
   const length = [...head, ...body].join('\n').split('\n').length
-  const contents = length > 100 ? ['', '## Contents', '', ...sections.map((title) => `- [${title}](#${title.toLowerCase()})`)] : []
+  const contents = length > 100 ? ['', '## Contents', '', ...sections.map((title) => `- [${title}](#${title.toLowerCase().replace(/ /g, '-')})`)] : []
   return [...head, ...contents, ...body, ''].join('\n')
 }
 
