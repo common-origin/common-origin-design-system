@@ -7838,7 +7838,7 @@
       "import": "import { SearchField } from '@common-origin/design-system'",
       "group": "Inputs",
       "tier": "Molecule",
-      "description": "A search input with autocomplete, suggestions, and recent searches. Includes debouncing and full keyboard navigation support.",
+      "description": "A search input with autocomplete, suggestions, and recent searches. Includes full keyboard navigation support.",
       "whenToUse": "for search, with suggestions and recent searches as the user types.",
       "whenNotToUse": "for a plain text value (use TextField) or a message to an agent (use AgentInput).",
       "related": [
@@ -7856,7 +7856,7 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "required": true,
-          "description": "Called on every keystroke with the new value. It isn't debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly."
+          "description": "Called on every keystroke with the new value. It isn't debounced, so debounce your own handler if a search is costly."
         },
         {
           "name": "suggestions",
@@ -7893,8 +7893,7 @@
           "name": "debounceMs",
           "type": "number",
           "required": false,
-          "default": "300",
-          "description": "No effect today: it delays an internal value that nothing reads, and doesn't delay onChange (#464)."
+          "description": "Deprecated, and removed in the next major version. It has no effect: onChange fires on every keystroke, so debounce your own handler (see the Debounced Search example)."
         },
         {
           "name": "placeholder",
@@ -8012,8 +8011,8 @@
         },
         {
           "name": "Debounced Search with Loading",
-          "description": "Implementing debounced API calls with loading indicator",
-          "code": "const [search, setSearch] = useState('')\nconst [loading, setLoading] = useState(false)\nconst [suggestions, setSuggestions] = useState([])\n\nuseEffect(() => {\n  if (search.length >= 2) {\n    setLoading(true)\n    // Debounced API call happens internally\n    setTimeout(() => {\n      // Simulate API response\n      setSuggestions([\n        { id: '1', label: `Result for \"${search}\"` }\n      ])\n      setLoading(false)\n    }, 500)\n  }\n}, [search])\n\n<SearchField\n  value={search}\n  onChange={setSearch}\n  suggestions={suggestions}\n  loading={loading}\n  debounceMs={300}\n/>"
+          "description": "onChange fires on every keystroke, so debounce the costly call yourself: here the search waits 300 ms after typing stops, and shows the loading indicator while it runs.",
+          "code": "const [search, setSearch] = useState('')\nconst [loading, setLoading] = useState(false)\nconst [suggestions, setSuggestions] = useState([])\n\nuseEffect(() => {\n  if (search.length < 2) {\n    setSuggestions([])\n    return\n  }\n  // Wait until typing stops, and drop the call if another key comes first\n  const timer = setTimeout(async () => {\n    setLoading(true)\n    setSuggestions(await searchProducts(search))\n    setLoading(false)\n  }, 300)\n  return () => clearTimeout(timer)\n}, [search])\n\n<SearchField\n  value={search}\n  onChange={setSearch}\n  suggestions={suggestions}\n  loading={loading}\n/>"
         },
         {
           "name": "Keyboard Navigation",

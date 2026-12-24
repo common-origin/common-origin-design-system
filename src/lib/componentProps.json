@@ -3252,7 +3252,7 @@
       "name": "onChange",
       "type": "(value: string) => void",
       "required": true,
-      "description": "Called on every keystroke with the new value. It isn't debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly."
+      "description": "Called on every keystroke with the new value. It isn't debounced, so debounce your own handler if a search is costly."
     },
     {
       "name": "suggestions",
@@ -3289,8 +3289,7 @@
       "name": "debounceMs",
       "type": "number",
       "required": false,
-      "default": "300",
-      "description": "No effect today: it delays an internal value that nothing reads, and doesn't delay onChange (#464)."
+      "description": "Deprecated, and removed in the next major version. It has no effect: onChange fires on every keystroke, so debounce your own handler (see the Debounced Search example)."
     },
     {
       "name": "placeholder",
