@@ -15,11 +15,15 @@ const ENTRY = /design-system\/(components|tokens)\/([\w-]+)\.md\b/g
  */
 export function docGaps(message) {
   const lines = message.split('\n')
-  const start = lines.findIndex(line => /not in the docs/i.test(line))
+  // A heading: the phrase at the start of its line, after any #, ** or _ markup. A sentence that
+  // only mentions it ("nothing was not in the docs") isn't one (#462)
+  const start = lines.findIndex(line => /^\s*(?:#+\s*)?[*_]*not in the docs\b/i.test(line))
   if (start < 0) return []
-  // "Not in the docs: none", or a question on the heading's own line
-  const rest = lines[start].replace(/^.*not in the docs/i, '').replace(/^[\s*_:#-]+/, '').trim()
-  if (rest) return /^(none|nothing)\b/i.test(rest) ? [] : [rest]
+  const rest = lines[start].replace(/^.*?not in the docs/i, '').replace(/^[\s*_:#-]+/, '').trim()
+  // "Not in the docs: none", or one question on the heading's own line. A bracketed note or a
+  // remainder ending in a colon ("(worth a look):") introduces the list below it
+  const introducesList = !rest || rest.startsWith('(') || rest.endsWith(':')
+  if (!introducesList) return /^(none|nothing)\b/i.test(rest) ? [] : [rest]
   const items = []
   for (const line of lines.slice(start + 1)) {
     const item = line.match(/^\s*(?:[-*]|\d+[.)])\s+(.*\S)/)

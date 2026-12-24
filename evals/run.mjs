@@ -21,7 +21,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { census } from './lib/census.mjs'
-import { readTranscript, loaded, parse, isolationProblems } from './lib/transcript.mjs'
+import { readTranscript, loaded, parse, isolationProblems, docGaps } from './lib/transcript.mjs'
 
 const EVALS = dirname(fileURLToPath(import.meta.url))
 const REPO = resolve(EVALS, '..')
@@ -265,7 +265,11 @@ function replay(dir, saved) {
   if (!existsSync(patch)) fail(`${saved} has no changes.patch, so it can't be re-scored`)
   // git apply refuses an empty patch: a session that changed nothing has nothing to put back
   if (readFileSync(patch, 'utf8').trim()) sh('git', ['apply', '--whitespace=nowarn', patch], { cwd: dir })
-  return JSON.parse(first).session
+  // The session is kept as it ran, but its gaps are recounted from its final message, so a fix to
+  // the count reaches a re-scored run (#462)
+  const { session } = JSON.parse(first)
+  if (session?.finalMessage != null) session.docGaps = docGaps(session.finalMessage)
+  return session
 }
 
 function readMeta(dir) {
