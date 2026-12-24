@@ -11,6 +11,7 @@ import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
 import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
+import { restoreFocus, saveFocus, type SavedFocus } from '../../../lib/focusReturn'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { semantic } = tokens
@@ -243,7 +244,7 @@ export const Modal: React.FC<ModalProps> = ({
   const overlayRef = useRef<HTMLDivElement>(null)
   const anchorRef = useRef<HTMLSpanElement>(null)
   useRegionMotion(anchorRef, [overlayRef, dialogRef])
-  const previousFocusRef = useRef<HTMLElement | null>(null)
+  const previousFocusRef = useRef<SavedFocus | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(dialogRef, isExiting)
   const { isTopOverlay, overlay } = useOverlayStack(isOpen)
@@ -253,12 +254,13 @@ export const Modal: React.FC<ModalProps> = ({
   // -----------------------------------------------------------------------
   useEffect(() => {
     if (isOpen) {
-      previousFocusRef.current = document.activeElement as HTMLElement
+      previousFocusRef.current = saveFocus()
       // At once, so keys pressed as it opens reach it (#452). The entry motion runs either way
       dialogRef.current?.focus()
       document.body.style.overflow = 'hidden'
     } else {
-      previousFocusRef.current?.focus()
+      // To the element that opened it, or the nearest place still on the page (#459)
+      restoreFocus(previousFocusRef.current)
       document.body.style.overflow = ''
     }
     return () => {

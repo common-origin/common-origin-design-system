@@ -318,7 +318,7 @@ export const modalDocs: ComponentDocumentation = {
     colorContrast:
       'Inherits contrast from Typography and Button atoms. Overlay uses a dark backdrop, dark in both themes (semantic.surface.scrim).',
     focusManagement:
-      'On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return.',
+      'On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return. If that element has gone by then (a Clear button whose list was cleared), focus goes to its nearest ancestor still on the page, then to <main>.',
   },
 
   // ---------------------------------------------------------------------------

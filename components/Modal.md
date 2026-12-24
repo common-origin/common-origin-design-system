@@ -46,7 +46,7 @@ import { Modal } from '@common-origin/design-system'
 - Escape key closes the modal by default (configurable via closeOnEscape).
 - Keyboard: Tab / Shift+Tab cycles through focusable elements within the dialog. Escape closes the modal.
 - Screen readers: Announced as a dialog with the title as its label. Actions are rendered as standard Button components with visible labels.
-- Focus: On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return.
+- Focus: On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return. If that element has gone by then (a Clear button whose list was cleared), focus goes to its nearest ancestor still on the page, then to <main>.
 
 ## Examples
 

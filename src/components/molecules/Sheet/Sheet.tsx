@@ -4,6 +4,7 @@ import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
 import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
+import { restoreFocus, saveFocus, type SavedFocus } from '../../../lib/focusReturn'
 
 const { semantic } = tokens
 
@@ -287,7 +288,7 @@ export const Sheet = ({
   'aria-describedby': ariaDescribedBy,
 }: SheetProps) => {
   const sheetRef = useRef<HTMLDivElement>(null)
-  const previousFocusRef = useRef<HTMLElement | null>(null)
+  const previousFocusRef = useRef<SavedFocus | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
   const { isTopOverlay, overlay } = useOverlayStack(isOpen)
@@ -296,7 +297,7 @@ export const Sheet = ({
   useEffect(() => {
     if (isOpen) {
       // Store previous focus
-      previousFocusRef.current = document.activeElement as HTMLElement
+      previousFocusRef.current = saveFocus()
       
       // Focus the sheet at once, so keys pressed as it opens reach it (#452). The entry motion runs
       // either way
@@ -309,10 +310,8 @@ export const Sheet = ({
         document.body.style.overflow = ''
       }
     } else {
-      // Restore previous focus
-      if (previousFocusRef.current) {
-        previousFocusRef.current.focus()
-      }
+      // To the element that opened it, or the nearest place still on the page (#459)
+      restoreFocus(previousFocusRef.current)
       
       // Restore body scroll
       document.body.style.overflow = ''
