@@ -25,6 +25,10 @@ export const iconDocs: ComponentDocumentation = {
   whenToUse: "to show an icon from the system's set next to text, or alone with an aria-label when it carries meaning.",
   whenNotToUse: "as a control (use IconButton), or to show a status alone (use StatusLabel, which pairs the icon with text).",
   related: ["IconButton", "Button", "StatusLabel"],
+  layout: {
+    margin: 'none',
+    width: 'A fixed square, set by size.',
+  },
   
   // Props extracted with full type safety from IconProps interface
   props: [

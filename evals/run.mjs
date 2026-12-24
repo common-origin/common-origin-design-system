@@ -494,6 +494,7 @@ function cells(r) {
     entries: s.entries ? s.entries.length : null,
     cutReads: s.cutReads ?? null,
     distReads: s.distReads ?? null,
+    docGaps: s.docGaps ? s.docGaps.length : null,
     cacheWrite: s.cacheWrite ?? null,
     turns: s.turns ?? null,
     cost: s.costUsd ?? null,
@@ -535,6 +536,7 @@ function row(task, arm, label, c, read) {
     num(c.entries),
     num(c.cutReads),
     num(c.distReads),
+    num(c.docGaps),
     c.cacheWrite == null ? '–' : `${Math.round(c.cacheWrite / 1000)}k`,
     num(c.turns),
     c.cost == null ? '–' : `$${c.cost.toFixed(2)}`,
@@ -547,7 +549,7 @@ function readOf(r) {
 }
 
 function toTable(lines) {
-  const head = ['Task', 'Arm', 'Runs', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Gap', 'Read', 'Entries', 'Cut reads', 'dist reads', 'Cache write', 'Turns', 'Cost', 'Min']
+  const head = ['Task', 'Arm', 'Runs', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Gap', 'Read', 'Entries', 'Cut reads', 'dist reads', 'Doc gaps', 'Cache write', 'Turns', 'Cost', 'Min']
   return [head, head.map(() => '---'), ...lines].map(c => `| ${c.join(' | ')} |`).join('\n')
 }
 

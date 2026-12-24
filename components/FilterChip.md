@@ -25,6 +25,12 @@ import { FilterChip } from '@common-origin/design-system'
 | `aria-describedby` | `string` | no |  | ID of an element that provides additional description for this chip. Useful when grouped chips share a common instruction element (e.g. "Select all content types that apply"). |
 | `data-testid` | `string` | no |  | Test identifier for locating the chip in automated tests. Makes it easy to assert checked state and simulate toggle interactions in test suites. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - FilterChip uses role="checkbox" so screen readers announce it as a checkbox control, not a generic button. Users understand they are toggling a binary on/off state.

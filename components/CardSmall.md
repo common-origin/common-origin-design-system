@@ -25,6 +25,12 @@ import { CardSmall } from '@common-origin/design-system'
 | `linkComponent` | `React.ComponentType<any>` | no |  | Custom link component for client-side routing (e.g., Next.js Link, React Router Link). Receives href and children props. When not provided, uses standard <a> tag |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic link structure with Next.js Link component

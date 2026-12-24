@@ -16,6 +16,11 @@ export const alertDocs: ComponentDocumentation = {
   whenToUse: "for a message about a whole page, section or task: a system status, an error that blocks the task, or a confirmation, with an optional title and action.",
   whenNotToUse: "for a short message next to one field, paragraph or cell (use InlineAlert), or for a confirmation that needs a decision (use Modal).",
   related: ["InlineAlert", "EmptyState", "Modal"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+    breakpoints: 'From md up, its padding grows.',
+  },
 
   props: [
     {

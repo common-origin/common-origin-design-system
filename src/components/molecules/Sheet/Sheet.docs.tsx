@@ -12,6 +12,10 @@ export const sheetDocs: ComponentDocumentation = {
   whenToUse: "for a panel that slides in from an edge of the screen over the page, such as filters, a form or navigation on small screens.",
   whenNotToUse: "for a centred task that needs a decision (use Modal) or for a list of actions (use ActionSheet).",
   related: ["Modal", "ActionSheet"],
+  layout: {
+    margin: 'none',
+    width: 'It isn\'t in the layout: it slides over the page from the edge position names. width sets a left or right sheet\'s width and height a top or bottom one\'s.',
+  },
   
   props: [
     {

@@ -43,6 +43,22 @@ export interface AnatomyInfo {
 /** The atomic tier: the component's folder in src/components (decision 0052) */
 export type ComponentTier = 'Atom' | 'Molecule' | 'Organism' | 'Layout'
 
+/** How a component sits in a layout (#453) */
+export interface LayoutInfo {
+  /**
+   * Its outer margin. `none`: it has none, so space it with Stack's gap or its parent's padding.
+   * `centred`: it centres itself with auto side margins. Otherwise, a sentence saying what it is.
+   */
+  margin: 'none' | 'centred' | (string & {})
+  /**
+   * Its width. `fills`: as wide as its container. `hugs`: as wide as its content. Otherwise, a
+   * sentence: a fixed or capped width, or an overlay that isn't in the layout.
+   */
+  width: 'fills' | 'hugs' | (string & {})
+  /** How it changes at the breakpoints, naming each one. Leave it out when it doesn't change */
+  breakpoints?: string
+}
+
 export interface ComponentDocumentation {
   id: string
   name: string
@@ -62,6 +78,11 @@ export interface ComponentDocumentation {
   whenNotToUse: string
   /** Names of related components with docs pages: alternatives, parts and common companions */
   related: string[]
+  /**
+   * How it sits in a layout, so an agent needn't read the built code to find out (#453). The
+   * component manifest test checks the keyword values against the rendered component.
+   */
+  layout: LayoutInfo
   
   // Written by hand; nothing is extracted from the source
   props?: PropInfo[]

@@ -41,6 +41,12 @@ import { ResponsiveGrid } from '@common-origin/design-system'
 | `data-testid` | `string` | no |  | Test identifier, applied to the root element |
 | `children` | `React.ReactNode` | yes |  | Grid items |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** Its column count and gaps can change from sm, md, lg and xl up (colsSm, gapMd and so on).
+
 ## Accessibility
 
 - Renders a plain div with no role; items are read in DOM order

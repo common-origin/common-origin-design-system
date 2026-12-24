@@ -27,6 +27,12 @@ import { Alert } from '@common-origin/design-system'
 | `ariaLive` | `'polite' \| 'assertive' \| 'off'` | no | `'polite'` | ARIA live region behavior for screen readers. polite for non-urgent announcements, assertive for important time-sensitive information, off to not announce. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. Dismiss button receives "{data-testid}-dismiss". |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** From md up, its padding grows.
+
 ## Accessibility
 
 - Uses semantic <div> element with appropriate ARIA roles (alert or status)

@@ -55,6 +55,10 @@ export const chipDocs: ComponentDocumentation = {
   whenToUse: "for a static label of a category or piece of metadata, such as a recipe's cuisine.",
   whenNotToUse: "for anything the user clicks: a filter (use FilterChip), a removable value (use InputChip) or a prompt (use SuggestionChip); for status, use StatusLabel.",
   related: ["Tag", "FilterChip", "ChipGroup"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

@@ -16,6 +16,7 @@ import { Box } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 
@@ -80,6 +81,12 @@ import { Box } from '@common-origin/design-system'
 | `tabIndex` | `number` | no |  | Tab order. Use 0 to make an interactive Box focusable |
 | `role` | `string` | no |  | ARIA role, for example "button" when Box is made interactive |
 | `aria-label` | `string` | no |  | Accessible name. Only use it with a role that supports naming |
+
+## Layout
+
+- **Margin:** None by default. Its margin props (m, mx, my, mt, mr, mb, ml) add one.
+- **Width:** As a block it fills its container; its display, width, minWidth and maxWidth props change that.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

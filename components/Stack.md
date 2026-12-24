@@ -25,6 +25,12 @@ import { Stack } from '@common-origin/design-system'
 | `wrap` | `boolean` | no | `false` | Allow children to wrap to new lines when container width is exceeded (flex-wrap: wrap) |
 | `data-testid` | `string` | no |  | Data test id for testing purposes |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Layout Container: Acts as a transparent layout container that preserves semantic structure of child elements

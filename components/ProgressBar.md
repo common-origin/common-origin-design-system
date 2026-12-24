@@ -16,6 +16,7 @@ import { ProgressBar } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 
@@ -31,6 +32,12 @@ import { ProgressBar } from '@common-origin/design-system'
 | `aria-label` | `string` | no | `'Progress' (when aria-labelledby is not set)` | Accessible name that says what is progressing, e.g. "Upload progress". Always provide this or aria-labelledby: the "Progress" fallback keeps the bar named, but does not tell screen reader users what is progressing. |
 | `aria-labelledby` | `string` | no |  | ID of a visible element that names the progress bar, such as the label text above it. Use this instead of aria-label when a visible label exists. |
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and progress value verification. Supports consistent testing patterns across progress bar variants and states. |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

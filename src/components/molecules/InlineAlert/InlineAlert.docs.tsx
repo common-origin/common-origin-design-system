@@ -27,6 +27,10 @@ export const inlineAlertDocs: ComponentDocumentation = {
   whenToUse: "for a short message beside what it's about: below a field, between paragraphs or in a table cell.",
   whenNotToUse: "for a message about a whole page or task, or one that needs a title or action (use Alert); for a field's validation error, use the field's own error prop.",
   related: ["Alert", "TextField", "StatusLabel"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   parentId: 'alert',
 
   props: [

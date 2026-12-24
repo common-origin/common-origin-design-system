@@ -11,6 +11,10 @@ export const passwordFieldDocs: ComponentDocumentation = {
   whenToUse: "for a password, with a button to show or hide it.",
   whenNotToUse: "for any other text (use TextField).",
   related: ["TextField"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
 
   props: [
     {

@@ -11,6 +11,11 @@ export const featureBlockDocs: ComponentDocumentation = {
   whenToUse: "for a large editorial block featuring one piece of content: a cover image, title, excerpt and labels.",
   whenNotToUse: "for a grid of items (use CardLarge or CardSmall in a ResponsiveGrid).",
   related: ["CardLarge", "CardSmall"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+    breakpoints: 'From md up, it lays out on a 12-column grid. From lg up, its two parts sit side by side with a wider gap, and its text gets more padding at xl.',
+  },
   props: [
     {
       name: 'title',

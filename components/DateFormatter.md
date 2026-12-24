@@ -22,6 +22,12 @@ import { DateFormatter } from '@common-origin/design-system'
 | `mode` | `"absolute" \| "smart"` | no | `'absolute'` | "absolute" always uses formatString. "smart" shows "Today", "Yesterday" or the day name for dates this week (weeks start on Monday), and formats older dates with formatString, or "MMMM dd, yyyy" if none is given. "relative", an alias of "smart", was removed in 3.0. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML <time> element for proper screen reader support

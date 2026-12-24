@@ -11,6 +11,10 @@ export const statusLabelDocs: ComponentDocumentation = {
   whenToUse: "to show the status of something, such as a payment or task, with a status colour, icon and text.",
   whenNotToUse: "for a category (use CategoryLabel), for a count of new items (use Badge) or for a message (use InlineAlert).",
   related: ["CategoryLabel", "Badge", "InlineAlert"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
   
   props: [
     {

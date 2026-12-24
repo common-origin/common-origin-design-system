@@ -25,6 +25,12 @@ import { Grid } from '@common-origin/design-system'
 | `data-testid` | `string` | no |  | Test identifier, applied to the root element |
 | `children` | `React.ReactNode` | yes |  | Grid items, usually GridCol |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Grid, GridCol and ResponsiveGrid render plain divs with no roles, so they add nothing to the accessibility tree

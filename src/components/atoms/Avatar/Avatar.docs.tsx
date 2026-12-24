@@ -12,6 +12,10 @@ export const avatarDocs: ComponentDocumentation = {
   whenToUse: "to show a person or workspace by picture, falling back to initials.",
   whenNotToUse: "for a decorative image (use Picture) or an icon (use Icon).",
   related: ["WorkspaceSwitcher", "Picture", "Icon"],
+  layout: {
+    margin: 'none',
+    width: 'A fixed square, set by size.',
+  },
   
   // Props extracted with full type safety from AvatarProps interface
   props: [

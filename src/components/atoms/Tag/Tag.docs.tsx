@@ -14,6 +14,10 @@ export const tagDocs: ComponentDocumentation = {
   whenToUse: "for a static label that classifies content, such as a topic or type.",
   whenNotToUse: "for something the user clicks (use FilterChip or InputChip), for a status (use StatusLabel) or for a colour-coded category (use CategoryLabel).",
   related: ["Chip", "CategoryLabel", "StatusLabel"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
   
   props: [
     {

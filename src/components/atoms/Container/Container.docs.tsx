@@ -12,6 +12,11 @@ export const containerDocs: ComponentDocumentation = {
   whenToUse: "to set a page's or section's maximum width, centred, with the standard side margins.",
   whenNotToUse: "to arrange items inside a page (use Stack or GridSystem).",
   related: ["GridSystem", "Stack", "Box"],
+  layout: {
+    margin: 'centred',
+    width: 'Fills its container, up to a maximum width that steps up at each breakpoint.',
+    breakpoints: 'Its maximum width steps up at sm, md, lg, xl and 2xl, to each breakpoint\'s width.',
+  },
   
   // Props extracted with full type safety from ContainerProps interface
   props: [

@@ -31,6 +31,12 @@ import { GridCol } from '@common-origin/design-system'
 | `data-testid` | `string` | no |  | Test identifier, applied to the root element |
 | `children` | `React.ReactNode` | yes |  | Column content |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** Spans its columns of the grid around it.
+- **Breakpoints:** span and order can change from sm, md, lg and xl up (spanSm, orderMd and so on).
+
 ## Accessibility
 
 - Renders a plain div with no role

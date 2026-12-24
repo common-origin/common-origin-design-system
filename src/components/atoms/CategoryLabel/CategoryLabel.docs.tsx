@@ -11,6 +11,10 @@ export const categoryLabelDocs: ComponentDocumentation = {
   whenToUse: "to colour-code an item's category, such as a transaction's, where the colour helps scanning but carries no meaning.",
   whenNotToUse: "for a status (use StatusLabel) or for a label without a colour scheme (use Tag or Chip).",
   related: ["StatusLabel", "Tag", "Chip"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
   
   props: [
     {

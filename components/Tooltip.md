@@ -25,6 +25,12 @@ import { Tooltip } from '@common-origin/design-system'
 | `children` | `React.ReactElement` | yes |  | One focusable element: the trigger. In label mode it must already have an accessible name. |
 | `data-testid` | `string` | no |  | Test identifier for the tooltip bubble |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Follows WCAG 1.4.13 (content on hover or focus): it closes on Escape without moving focus, stays open while the pointer is over it, and stays until the pointer leaves, focus moves or it is dismissed

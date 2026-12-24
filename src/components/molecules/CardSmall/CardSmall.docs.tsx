@@ -16,6 +16,10 @@ export const cardSmallDocs: ComponentDocumentation = {
   whenToUse: "for a compact tile linking to a piece of content, with a picture, title, subtitle and meta.",
   whenNotToUse: "as the main feature on a page (use CardLarge or FeatureBlock) or for rows of data (use List).",
   related: ["CardLarge", "List", "ResponsiveGrid"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

@@ -13,6 +13,10 @@ export const progressBarDocs: ComponentDocumentation = {
   whenToUse: "to show how far a task with a known length has got, such as an upload or a step count.",
   whenNotToUse: "for a value the user sets (use Slider) or for a status (use StatusLabel).",
   related: ["Slider", "StatusLabel"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from ProgressBarProps interface
   props: [

@@ -13,6 +13,10 @@ export const dividerDocs: ComponentDocumentation = {
   whenToUse: "to separate groups of content with a line, horizontally or vertically.",
   whenNotToUse: "for space alone (use Stack's gap) or around every item in a list (List already separates its rows).",
   related: ["Stack", "List"],
+  layout: {
+    margin: 'Built in, set by size: space above and below a horizontal divider, or either side of a vertical one. Don\'t add more around it.',
+    width: 'A horizontal divider fills its container; a vertical one stretches to its row\'s height.',
+  },
   
   // Props extracted with full type safety from DividerProps interface
   props: [

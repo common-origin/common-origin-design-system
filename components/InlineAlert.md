@@ -24,6 +24,12 @@ import { InlineAlert } from '@common-origin/design-system'
 | `id` | `string` | no |  | Element id. When the message gives feedback about a control, the control references this id with aria-describedby. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Errors use role="alert" and the other severities role="status", the same as Alert. Announcement urgency comes from ariaLive (default polite), which applies to errors too; use ariaLive="assertive" for an error that must interrupt

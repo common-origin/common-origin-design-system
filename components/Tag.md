@@ -23,6 +23,12 @@ import { Tag } from '@common-origin/design-system'
 | `size` | `'small' \| 'medium'` | no | `'medium'` | Height on the decision 0018 label scale: small (20px) for dense layouts such as table rows and toolbars, medium (24px) for standard use. Both sizes use the same type; small drops the vertical padding. The height includes padding and border. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML span element with role="status" for screen reader announcements

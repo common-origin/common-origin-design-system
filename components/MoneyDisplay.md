@@ -26,6 +26,12 @@ import { MoneyDisplay } from '@common-origin/design-system'
 | `align` | `"center" \| "left" \| "right"` | no | `'left'` | Text alignment for the amount display |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML with Typography component for proper text rendering

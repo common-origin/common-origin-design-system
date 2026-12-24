@@ -35,6 +35,12 @@ import { PasswordField } from '@common-origin/design-system'
 | `minLength` | `number` | no |  | Minimum number of characters required for validation |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Input has type="password" by default to mask password characters for security

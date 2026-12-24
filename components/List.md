@@ -22,6 +22,12 @@ import { List } from '@common-origin/design-system'
 | `className` | `string` | no |  | Additional CSS class name for the list element. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Renders a ul with role="list"; each ListItem renders role="listitem"

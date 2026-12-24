@@ -34,6 +34,12 @@ import { Slider } from '@common-origin/design-system'
 | `aria-describedby` | `string` | no |  | ID of element providing additional description for the slider |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML with proper ARIA slider role

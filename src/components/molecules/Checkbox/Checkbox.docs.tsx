@@ -12,6 +12,10 @@ export const checkboxDocs: ComponentDocumentation = {
   whenToUse: "for an on/off choice in a form, or to choose any number of options from a short list, each with a visible label.",
   whenNotToUse: "for one choice of several (use a Menu radio item or Dropdown), for a setting that applies at once outside a form, or to filter content (use FilterChip).",
   related: ["Dropdown", "FilterChip", "TextField"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

@@ -27,6 +27,12 @@ import { EmptyState } from '@common-origin/design-system'
 | `size` | `"small" \| "medium" \| "large"` | no | `'medium'` | Size variant affecting illustration size, heading size, and overall spacing |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. Also prefixes action button test IDs. |
 
+## Layout
+
+- **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
+- **Width:** Fills its container, up to a maximum width (the emptyState.maxWidth token).
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML with role="status" for screen reader announcements

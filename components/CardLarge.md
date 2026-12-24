@@ -26,6 +26,12 @@ import { CardLarge } from '@common-origin/design-system'
 | `imageHref` | `string` | no |  | URL for the cover image when used as a link |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** Fills its container, up to a maximum width (the cardLarge.maxWidth token).
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Examples
 
 ### Basic CardLarge

@@ -9,6 +9,27 @@ const DIST = /design-system\/dist\b|components\/(atoms|molecules|organisms|layou
 /** An entry of the component or token manifest: `components/Button`, `tokens/color` */
 const ENTRY = /design-system\/(components|tokens)\/([\w-]+)\.md\b/g
 
+/**
+ * The questions a final message lists under "Not in the docs", which the skill asks for when its
+ * entries don't answer one (#453): the items of the first list after that heading
+ */
+export function docGaps(message) {
+  const lines = message.split('\n')
+  const start = lines.findIndex(line => /not in the docs/i.test(line))
+  if (start < 0) return []
+  // "Not in the docs: none", or a question on the heading's own line
+  const rest = lines[start].replace(/^.*not in the docs/i, '').replace(/^[\s*_:#-]+/, '').trim()
+  if (rest) return /^(none|nothing)\b/i.test(rest) ? [] : [rest]
+  const items = []
+  for (const line of lines.slice(start + 1)) {
+    const item = line.match(/^\s*(?:[-*]|\d+[.)])\s+(.*\S)/)
+    if (item) items.push(item[1])
+    // The list ends at its first other line; before it, only a heading ends the search
+    else if (line.trim() && (items.length || /^\s*(#|\*\*)/.test(line))) break
+  }
+  return items
+}
+
 export function parse(text) {
   return text.split('\n').filter(Boolean).flatMap(line => {
     try {
@@ -49,6 +70,7 @@ export function readTranscript(text) {
     entries: [...entries].sort(),
     loaded: loaded(lines),
     finalMessage: typeof result.result === 'string' ? result.result : '',
+    docGaps: docGaps(typeof result.result === 'string' ? result.result : ''),
     read: {
       components: touched('COMPONENTS.md') || touched('design-system/components/') || touched('components.json'),
       tokens: touched('TOKENS.md') || touched('design-system/tokens/'),

@@ -67,6 +67,10 @@ export const menuDocs: ComponentDocumentation = {
   whenToUse: "to offer actions or choices from a button, such as a \"More\" button's actions or a sort order.",
   whenNotToUse: "to choose a form value (use Dropdown), for navigation (use SidebarNav or TabBar), or on small touch screens where a sheet suits better (use ActionSheet).",
   related: ["Dropdown", "ActionSheet", "IconButton"],
+  layout: {
+    margin: 'none',
+    width: 'It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.',
+  },
 
   props: [
     { name: 'trigger', type: 'ReactElement', required: true, description: 'The element that opens the menu, such as a Button or IconButton. It gets aria-haspopup, aria-expanded and aria-controls, and names the menu. It can be wrapped in a Tooltip.' },

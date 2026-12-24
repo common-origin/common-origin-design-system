@@ -11,6 +11,10 @@ export const dateFormatterDocs: ComponentDocumentation = {
   whenToUse: "to show a date from an ISO string in a consistent format.",
   whenNotToUse: "for amounts or numbers (use MoneyDisplay or Typography).",
   related: ["MoneyDisplay", "Typography"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
   
   props: [
     {

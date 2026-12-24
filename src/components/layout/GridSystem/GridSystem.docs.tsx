@@ -14,6 +14,10 @@ export const gridSystemDocs: ComponentDocumentation = {
   whenToUse: "for a fixed grid of columns, with GridCol children that span and reorder per breakpoint.",
   whenNotToUse: "for equal tiles whose column count changes with width (use ResponsiveGrid) or a simple row or column (use Stack).",
   related: ["GridCol", "ResponsiveGrid", "Stack"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   props: [
     { name: 'cols', type: 'number', required: false, default: '12', description: 'Number of equal columns' },
     { name: 'gap', type: "keyof Tokens['base']['dimension'] | 'auto'", required: false, default: 'undefined', description: 'Gap between rows and columns' },

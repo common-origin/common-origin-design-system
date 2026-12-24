@@ -2,12 +2,14 @@
 
 # Components
 
-Every component in `@common-origin/design-system`, grouped by what it's for. Each line says when to use the component and links to its entry in `components/`: when to use it and when not to, related components, its props, accessibility notes and examples. Read this index, then only the entries you need. The same data is in `components.json`, for tools; tokens are in `TOKENS.md`.
+Every component in `@common-origin/design-system`, grouped by what it's for. Each line says when to use the component and links to its entry in `components/`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in `components.json`, for tools; tokens are in `TOKENS.md`.
 
 Rules that hold for every component:
 
 - Use a component from this list before building your own. If none fits, compose these, and style only with tokens (`TOKENS.md`), never raw values.
 - Every component meets WCAG 2.2 AA. Keep the accessibility notes: give each control a visible label or the named `aria-label`, and don't remove focus styles.
+- Components have no outer margin unless their entry's Layout section says so: space them with Stack's `gap` or a parent's padding.
+- If an entry doesn't answer your question, don't read the package's built code (`dist/`, `node_modules`) to find out. Do what the entries support, and say what was missing in your final message.
 - Components never take a density prop. Set density on a region with `data-co-density="compact"`.
 - Import components by name from `@common-origin/design-system`.
 

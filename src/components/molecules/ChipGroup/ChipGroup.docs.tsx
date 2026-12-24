@@ -12,6 +12,10 @@ export const chipGroupDocs: ComponentDocumentation = {
   whenToUse: "to lay out several chips of one kind with consistent spacing and wrapping, and to group them for assistive technology.",
   whenNotToUse: "for a single chip (use the Chip, FilterChip or InputChip on its own), or to mix chips of different kinds in one group.",
   related: ["FilterChip", "InputChip", "Chip"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from ChipGroupProps interface
   props: [

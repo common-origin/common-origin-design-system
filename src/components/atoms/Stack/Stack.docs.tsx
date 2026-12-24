@@ -12,6 +12,10 @@ export const stackDocs: ComponentDocumentation = {
   whenToUse: "to lay out items in a row or column with a token gap and alignment: most layout inside a component or section.",
   whenNotToUse: "for a column grid (use GridSystem), a page's width (use Container), or a property Stack doesn't have (use Box).",
   related: ["Box", "GridSystem", "Container"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from StackProps interface
   props: [

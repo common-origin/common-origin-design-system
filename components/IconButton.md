@@ -16,6 +16,7 @@ import { IconButton } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 
@@ -36,6 +37,12 @@ import { IconButton } from '@common-origin/design-system'
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and interaction. Supports consistent test implementation across the component lifecycle and integration testing scenarios. |
 
 Other props are passed to the root element: React.ButtonHTMLAttributes<HTMLButtonElement>.
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** At least the control size for its size, as a square. It's a block-level flex box, so in a column (a plain block, or a column Stack that stretches its children) it stretches to the full width: put it in a row, or a Stack with align set.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

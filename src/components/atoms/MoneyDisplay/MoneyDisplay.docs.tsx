@@ -12,6 +12,10 @@ export const moneyDisplayDocs: ComponentDocumentation = {
   whenToUse: "to show an amount of money, formatted for its currency and locale, signed for credits and debits.",
   whenNotToUse: "for plain numbers or counts (use Typography).",
   related: ["AccountCard", "Typography"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
   
   props: [
     {

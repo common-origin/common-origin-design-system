@@ -12,6 +12,10 @@ export const textFieldDocs: ComponentDocumentation = {
   whenToUse: "for a line or more of free text in a form, with a visible label, helper text and errors.",
   whenNotToUse: "for a password (use PasswordField), a number (use NumberInput), a search with suggestions (use SearchField), a message to an agent (use AgentInput), or a choice from set options (use Dropdown).",
   related: ["PasswordField", "NumberInput", "SearchField"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
 
   props: [
     {

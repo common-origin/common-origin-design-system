@@ -36,6 +36,10 @@ export const suggestionChipDocs: ComponentDocumentation = {
   whenToUse: "to offer a prompt or follow-up that fills an AgentInput, so the user can edit it before sending.",
   whenNotToUse: "for an action that runs at once (use Button) or for a filter (use FilterChip).",
   related: ["AgentInput", "ChipGroup", "AILabel"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

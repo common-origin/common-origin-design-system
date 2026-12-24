@@ -12,6 +12,11 @@ export const gridColDocs: ComponentDocumentation = {
   whenToUse: "for one column inside a Grid, spanning and reordering per breakpoint.",
   whenNotToUse: "outside a Grid, or in a ResponsiveGrid (its children don't need it).",
   related: ["GridSystem", "ResponsiveGrid"],
+  layout: {
+    margin: 'none',
+    width: 'Spans its columns of the grid around it.',
+    breakpoints: 'span and order can change from sm, md, lg and xl up (spanSm, orderMd and so on).',
+  },
   parentId: 'grid-system',
   props: [
     { name: 'span', type: 'number', required: false, default: 'undefined', description: 'Number of columns to span' },

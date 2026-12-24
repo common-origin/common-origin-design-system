@@ -85,6 +85,7 @@ Some tasks have more:
 | Entries | how many entries of `components/` and `tokens/` the session opened. `score.json` lists them | <!-- verify-docs-ignore: written by run.mjs -->
 | Cut reads | reads the Read tool cut short at its size limit, so the session saw only part of the file |
 | dist reads | reads of the package's built code: a sign the docs didn't answer what the session needed |
+| Doc gaps | questions the final message lists under "Not in the docs", as the skill asks when an entry doesn't answer one. `score.json` lists them. Only the arms with the skill are asked to | <!-- verify-docs-ignore: written by run.mjs -->
 | Cache write | tokens written to the prompt cache: roughly what the session added to its context, files it read included |
 | Turns, Cost, Min | from the session's own result |
 

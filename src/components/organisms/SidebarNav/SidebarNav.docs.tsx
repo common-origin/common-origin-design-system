@@ -72,6 +72,10 @@ export const sidebarNavDocs: ComponentDocumentation = {
   whenToUse: "for a product's main navigation down the side of the screen, with an optional header, sections and footer, collapsible to a rail.",
   whenNotToUse: "for switching views within a page (use TabBar), for a hierarchy trail (use Breadcrumbs), or for a short list of actions (use Menu).",
   related: ["SidebarNavItem", "SidebarNavSection", "WorkspaceSwitcher"],
+  layout: {
+    margin: 'none',
+    width: 'A fixed width, set by width (the sidebarNav width tokens), and the narrow rail when collapsed. It doesn\'t shrink with its container.',
+  },
 
   props: [
     { name: 'label', type: 'string', required: true, description: 'Names the navigation landmark, such as "Main"' },

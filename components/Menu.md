@@ -35,6 +35,12 @@ Parts:
 - `MenuGroup`: Groups items. An optional visible label also names the group. Radio and checkbox items always sit in a group.
 - `MenuDivider`: Separates groups
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Follows the WAI-ARIA menu button pattern: the trigger has aria-haspopup="menu", aria-expanded and aria-controls, and the menu is named by its trigger

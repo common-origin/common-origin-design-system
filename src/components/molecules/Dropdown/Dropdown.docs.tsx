@@ -19,6 +19,10 @@ export const dropdownDocs: ComponentDocumentation = {
   whenToUse: "to choose one value from a list of options in a form.",
   whenNotToUse: "for actions (use Menu), for a few options that fit on screen (use Checkbox, FilterChip or TabBar), or to search a long list (use SearchField).",
   related: ["Menu", "SearchField", "TextField"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

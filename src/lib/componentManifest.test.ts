@@ -48,10 +48,12 @@ describe('component manifest', () => {
       whenToUse: 'for a thing.',
       whenNotToUse: 'for another thing (use Other).',
       related: ['Other'],
+      layout: { margin: 'none', width: 'fills' },
       props: [{ name: 'size', type: "'small' | 'large'", required: false, default: "'large'", description: '' }],
       ...overrides,
     })
-    const other = { id: 'other', name: 'Other', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], props: [] }
+    const layout = { margin: 'none', width: 'hugs' }
+    const other = { id: 'other', name: 'Other', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], layout, props: [] }
     const source = {
       Thing: { props: [{ name: 'size', type: "'small' | 'large'", required: false }], accepts: ['size'], defaults: { size: 'large' } },
       Other: { props: [], accepts: [], defaults: {} },
@@ -66,8 +68,16 @@ describe('component manifest', () => {
       expect(problems(docs, source)).toEqual(['Thing (thing): prop `size` defaults to `large` in the code but is documented as `small`'])
     })
 
+    it('fails a page with no layout, or a blank part of one', () => {
+      expect(problems([page({ layout: undefined }), other], source)).toEqual([
+        'Thing (thing): `layout.margin` is missing',
+        'Thing (thing): `layout.width` is missing',
+      ])
+      expect(problems([page({ layout: { margin: ' ', width: 'fills' } }), other], source)).toEqual(['Thing (thing): `layout.margin` is missing'])
+    })
+
     it('fails an exception once its component names an alternative', () => {
-      const ai = { id: 'ai-label', name: 'AILabel', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], props: [] }
+      const ai = { id: 'ai-label', name: 'AILabel', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], layout, props: [] }
       const withAi = { ...source, AILabel: { props: [], accepts: [], defaults: {} } }
       expect(problems([page(), other, ai], withAi)).toEqual([
         'AILabel: its `whenNotToUse` now names an alternative, so remove it from NO_ALTERNATIVE',
