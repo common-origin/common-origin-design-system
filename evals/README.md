@@ -41,6 +41,7 @@ Options:
 
 - `--runs 2` to run each task and arm twice. The first table shows the median.
 - `--resume evals/results/<time>` to carry on a run that stopped, for example at the end of a usage window: it skips the cells already scored, and keeps the first part's tasks, arms and runs unless you give them again (for example `--runs 3 --tasks party` to add a third run where two disagree). It must be on the same commit, with the same `--model`.
+- `--rescore evals/results/<time>` to score a finished run again, after a fix to a spec or to the scoring, without running its sessions again. It puts each cell's saved `changes.patch` back on a fresh template and scores it with this checkout's specs. Each cell's first score is kept as `score-first.json`, and `meta.json` records the commit of the re-score. It must be on a checkout where nothing the sessions built on has changed since the run: only the evals' specs and scoring, not the package, `evals/fixture/` or a task's `start/`. <!-- verify-docs-ignore: written by run.mjs -->
 - `--tasks pantry,settings`
 - `--arms everything,everything-claude-md`
 - `--model <name>`
