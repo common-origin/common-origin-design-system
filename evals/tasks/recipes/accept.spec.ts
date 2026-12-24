@@ -4,8 +4,19 @@ import { RECIPES, RECIPES_KEY } from '../../fixture/src/data/recipes'
 
 const recipe = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const dialog = (page: Page) => page.getByRole('dialog')
-// The prompt names neither control, so the spec finds each by what it does (#441)
-const search = (page: Page) => page.getByRole('searchbox').or(page.getByRole('textbox', { name: /search|find|filter/i })).first()
+// The prompt names neither control, so the spec finds each by what it does (#441). A search field
+// may be a searchbox, a text box, or a combobox when it can suggest (the system's SearchField)
+const SEARCH = /search|find|filter/i
+const search = (page: Page) =>
+  page.getByRole('searchbox').or(page.getByRole('textbox', { name: SEARCH })).or(page.getByRole('combobox', { name: SEARCH })).first()
+
+/**
+ * Waits until focus is inside the dialog, where a person's Escape goes. A modal moves focus in once
+ * it has opened, so a key pressed in the same instant it appears can land outside it.
+ */
+async function focusInside(page: Page) {
+  await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"], dialog'))).toBe(true)
+}
 
 async function open(page: Page) {
   await seed(page, { [RECIPES_KEY]: RECIPES })
@@ -46,6 +57,7 @@ test('opens a recipe in a dialog and returns focus when it closes', async ({ pag
   await expect(dialog(page)).toHaveAccessibleName(/Chickpea curry/)
   await expect(dialog(page)).toContainText('Garam masala')
 
+  await focusInside(page)
   await page.keyboard.press('Escape')
   await expect(dialog(page)).toBeHidden()
   await expect(trigger).toBeFocused()

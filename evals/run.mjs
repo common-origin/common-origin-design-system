@@ -11,6 +11,7 @@
  *   node evals/run.mjs [--tasks pantry,settings] [--arms baseline,everything] [--runs 2]
  *                      [--resume evals/results/<time>] [--model <name>] [--skip-build]
  *                      [--reference] [--keep]
+ *   node evals/run.mjs --rescore evals/results/<time>
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs'
@@ -57,6 +58,7 @@ const { values: opts } = parseArgs({
     'timeout-minutes': { type: 'string', default: '30' },
     runs: { type: 'string' },
     resume: { type: 'string' },
+    rescore: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
     reference: { type: 'boolean', default: false },
     keep: { type: 'boolean', default: false },
@@ -65,24 +67,35 @@ const { values: opts } = parseArgs({
 
 // A resumed run keeps the tasks, arms and runs of its first part, unless they're given again (to
 // add a third run to some cells, for example)
-const resumed = opts.resume ? readMeta(resolve(opts.resume)) : null
+// A re-score scores the saved changes of a finished run again, with this checkout's specs
+if (opts.resume && opts.rescore) fail('Give --resume or --rescore, not both')
+const earlier = opts.resume ?? opts.rescore
+const resumed = earlier ? readMeta(resolve(earlier)) : null
 const tasks = opts.tasks ? opts.tasks.split(',') : resumed?.tasks ?? TASKS
 const arms = opts.arms ? opts.arms.split(',') : resumed?.arms ?? ARMS
 const runs = opts.runs ? Number(opts.runs) : resumed?.runs ?? 1
 if (!Number.isInteger(runs) || runs < 1) fail('--runs takes a whole number from 1')
 for (const t of tasks) if (!TASKS.includes(t)) fail(`No task "${t}". Tasks: ${TASKS.join(', ')}`)
 for (const a of arms) if (!ARMS.includes(a)) fail(`No arm "${a}". Arms: ${ARMS.join(', ')}`)
-if (!opts.reference && sh('claude', ['--version'], { cwd: REPO, check: false }).status !== 0)
+if (!opts.reference && !opts.rescore && sh('claude', ['--version'], { cwd: REPO, check: false }).status !== 0)
   fail('The Claude Code CLI (`claude`) is needed: see evals/README.md.')
 
 const commit = sh('git', ['rev-parse', 'HEAD'], { cwd: REPO }).stdout.trim()
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
 const work = join(tmpdir(), 'co-evals', stamp)
 // A resumed run carries on in its own folder, on the same commit, so its cells stay comparable
-const out = opts.resume ? resolve(opts.resume) : join(EVALS, 'results', stamp + (opts.reference ? '-reference' : ''))
+const out = earlier ? resolve(earlier) : join(EVALS, 'results', stamp + (opts.reference ? '-reference' : ''))
 const metaFile = join(out, 'meta.json')
 let meta = { stamp, commit, model: opts.model ?? 'default', reference: opts.reference, tasks, arms, runs }
-if (resumed) {
+if (opts.rescore) {
+  meta = { ...resumed, rescored: { commit, at: stamp } }
+  // Only the evals may have changed since the run: the package, plugin and skill the sessions
+  // used must be the ones the templates are built from now
+  const changed = sh('git', ['diff', '--name-only', resumed.commit, '--', '.', ':(exclude)evals'], { cwd: REPO }).stdout.trim()
+  // The re-score names the commit it scored with, so that commit must hold the specs it used
+  if (sh('git', ['status', '--porcelain', '--', 'evals'], { cwd: REPO }).stdout.trim()) fail('Commit your changes to evals/ before a re-score: meta.json names the commit it scored with.')
+  if (changed) fail(`${out} ran on ${resumed.commit.slice(0, 7)}, and this checkout has changed more than the evals since:\n${changed}\nRe-score on a checkout whose only changes since that commit are in evals/.`)
+} else if (resumed) {
   // meta.json stays the first part's plan: a resume that adds cells doesn't widen what a later bare
   // resume runs
   meta = resumed
@@ -94,7 +107,7 @@ log(`Working in ${work}`)
 
 // 0. The sessions' own config: signed in, and with nothing installed in it. Checked before the
 // results folder is made, so a config problem leaves nothing behind
-const builtIn = opts.reference ? null : await step('Checking the eval sessions\' config', () => probe())
+const builtIn = opts.reference || opts.rescore ? null : await step('Checking the eval sessions\' config', () => probe())
 mkdirSync(out, { recursive: true })
 writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n')
 if (builtIn) writeFileSync(join(out, 'built-in-skills.json'), JSON.stringify(builtIn, null, 2) + '\n')
@@ -117,13 +130,20 @@ for (const task of tasks) {
   for (let run = 1; run <= runs; run++) for (const arm of arms) {
     const name = `${task}-${arm}-${run}`
     const saved = join(out, name)
-    if (existsSync(join(saved, 'score.json'))) {
+    const scored = existsSync(join(saved, 'score.json'))
+    if (opts.rescore && !scored) {
+      log(`${name}: never scored, so not re-scored`)
+      continue
+    }
+    if (!opts.rescore && scored) {
       log(`${name}: done already`)
       continue
     }
     const dir = join(work, 'runs', name)
-    rmSync(saved, { recursive: true, force: true })
-    mkdirSync(saved, { recursive: true })
+    if (!opts.rescore) {
+      rmSync(saved, { recursive: true, force: true })
+      mkdirSync(saved, { recursive: true })
+    }
     cpSync(templateFor(arm), dir, { recursive: true, verbatimSymlinks: true })
     // An edit task starts from a screen that's already there
     const start = join(EVALS, 'tasks', task, 'start')
@@ -132,7 +152,9 @@ for (const task of tasks) {
     sh('git', ['add', '-A'], { cwd: dir })
     sh('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@localhost', 'commit', '-qm', 'fixture'], { cwd: dir })
 
-    const session = await step(`${name}: session`, () => (opts.reference ? reference(task, dir) : agent(task, arm, dir, saved)))
+    const session = opts.rescore
+      ? step(`${name}: applying its saved changes`, () => replay(dir, saved))
+      : await step(`${name}: session`, () => (opts.reference ? reference(task, dir) : agent(task, arm, dir, saved)))
     const score = await step(`${name}: scoring`, () => scoreRun(task, dir, saved, session))
     writeFileSync(join(saved, 'score.json'), JSON.stringify({ task, arm, run, ...score, session }, null, 2))
   }
@@ -226,6 +248,23 @@ function reference(task, dir) {
   if (!existsSync(source)) fail(`Task "${task}" has no reference solution`)
   cpSync(source, join(dir, 'src'), { recursive: true })
   return { reference: true }
+}
+
+/**
+ * Puts a scored run's saved changes back on a fresh copy of its template, and returns its session.
+ * The first score is kept as score-first.json, once, so a second re-score doesn't lose it.
+ */
+function replay(dir, saved) {
+  const first = readFileSync(join(saved, 'score.json'), 'utf8')
+  if (!existsSync(join(saved, 'score-first.json'))) writeFileSync(join(saved, 'score-first.json'), first)
+  // Files that scoring writes only sometimes, so one left from the last score can't be mistaken for this one's
+  for (const file of ['playwright.json', 'browser-error.txt', 'build.txt', 'eslint.json', 'eslint-error.txt'])
+    rmSync(join(saved, file), { force: true })
+  const patch = join(saved, 'changes.patch')
+  if (!existsSync(patch)) fail(`${saved} has no changes.patch, so it can't be re-scored`)
+  // git apply refuses an empty patch: a session that changed nothing has nothing to put back
+  if (readFileSync(patch, 'utf8').trim()) sh('git', ['apply', '--whitespace=nowarn', patch], { cwd: dir })
+  return JSON.parse(first).session
 }
 
 function readMeta(dir) {
