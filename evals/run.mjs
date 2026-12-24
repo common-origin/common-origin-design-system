@@ -30,7 +30,8 @@ const ARMS = ['baseline', 'everything', 'everything-claude-md']
 const ARM_SKILLS = { baseline: [], everything: ['common-origin'], 'everything-claude-md': ['common-origin'] }
 /** Where eval sessions keep their own sign-in and settings, apart from the owner's (git-ignored) */
 const CONFIG_DIR = join(EVALS, '.claude-config')
-const SIGN_IN = `Sign in once for the evals: run \`CLAUDE_CONFIG_DIR=${CONFIG_DIR} claude\` in a terminal, sign in, then quit it.`
+// Claude Code keys a sign-in to the config path as written, so the owner signs in with this exact path
+const SIGN_IN = `Sign in once for the evals: run \`CLAUDE_CONFIG_DIR="${CONFIG_DIR}" claude\` in a terminal, with the path written in full as here, sign in, then quit it.`
 const TASKS = readdirSync(join(EVALS, 'tasks'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
 
 /** What the baseline arm can't see: the package's agent-facing files */
