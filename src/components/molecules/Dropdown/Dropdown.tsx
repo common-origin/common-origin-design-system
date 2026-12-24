@@ -219,22 +219,32 @@ export const Dropdown: React.FC<DropdownProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [])
   
-  // Close dropdown on escape key and handle arrow navigation
+  // Escape closes the open list, and only the list: it's caught on the way down (capture), before
+  // a Modal, Sheet or ActionSheet around it hears the key and closes as well (#455). Capture, not
+  // the trigger's own onKeyDown, because focus needn't be on the trigger (Safari doesn't focus a
+  // clicked button)
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.preventDefault()
+      event.stopPropagation()
+      setIsOpen(false)
+      setFocusedIndex(-1)
+      // Return focus to trigger button
+      const trigger = dropdownRef.current?.querySelector('button')
+      trigger?.focus()
+    }
+    document.addEventListener('keydown', handleEscape, true)
+    return () => document.removeEventListener('keydown', handleEscape, true)
+  }, [isOpen])
+
+  // Arrow navigation and selection
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (!isOpen) return
 
       switch (event.key) {
-        case 'Escape':
-          setIsOpen(false)
-          setFocusedIndex(-1)
-          // Return focus to trigger button
-          if (dropdownRef.current) {
-            const trigger = dropdownRef.current.querySelector('button') as HTMLButtonElement
-            trigger?.focus()
-          }
-          break
-        
         case 'ArrowDown':
           event.preventDefault()
           setFocusedIndex(prev => {

@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import '@testing-library/jest-dom'
 import { Dropdown } from './Dropdown'
+import { Modal } from '../Modal'
+import { Sheet } from '../Sheet'
 import tokens from '@/styles/tokens.json'
 
 // Extend Jest matchers for accessibility testing
@@ -622,5 +624,47 @@ describe('Dropdown option states', () => {
       color: text.accent,
     })
     expect(getComputedStyle(optionNamed('Option 1')).backgroundColor).toMatch(/^(transparent|rgba\(0, 0, 0, 0\))$/)
+  })
+})
+
+// #455: Escape with the list open closes only the list, not an overlay around it
+describe('Dropdown inside an overlay', () => {
+  const options = [
+    { id: 'a', label: 'Apple' },
+    { id: 'b', label: 'Banana' },
+  ]
+
+  afterEach(() => {
+    document.body.style.overflow = ''
+  })
+
+  it.each([
+    ['Modal', (onClose: () => void, children: React.ReactNode) => <Modal isOpen onClose={onClose} title="Pick">{children}</Modal>],
+    ['Sheet', (onClose: () => void, children: React.ReactNode) => <Sheet isOpen onClose={onClose} title="Pick">{children}</Sheet>],
+  ])('in a %s, the first Escape closes the list and the second the overlay', async (_name, overlay) => {
+    const user = userEvent.setup()
+    const onClose = jest.fn()
+    render(overlay(onClose, <Dropdown options={options} value="" onChange={() => {}} label="Fruit" />))
+    const trigger = screen.getByRole('button', { name: /fruit|select an option/i })
+    await user.click(trigger)
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+
+    await user.keyboard('{Escape}')
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(trigger).toHaveFocus()
+    expect(onClose).not.toHaveBeenCalled()
+
+    await user.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('closes the list on Escape when focus is not on the trigger', async () => {
+    const user = userEvent.setup()
+    render(<Dropdown options={options} value="" onChange={() => {}} label="Fruit" />)
+    const trigger = screen.getByRole('button', { name: /fruit|select an option/i })
+    await user.click(trigger)
+    trigger.blur()
+    await user.keyboard('{Escape}')
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
   })
 })
