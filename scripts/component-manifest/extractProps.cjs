@@ -6,6 +6,8 @@
  * React's or the DOM's own types are left out. A prop's type is the one written in its
  * declaration, with a short named union of literals spelt out, so an agent sees the values it
  * can pass. `accepts` lists every prop name the component takes, inherited ones included.
+ * `defaults` holds the default each prop gets in the component's own code, where it's a literal
+ * (#443): `({ size = 'medium' })`, or the same destructuring from a `props` parameter.
  */
 const path = require('path')
 const ts = require('typescript')
@@ -46,6 +48,64 @@ function jsDocDefault(symbol) {
   return tag ? ts.displayPartsToString(tag.text).trim() : undefined
 }
 
+// The function a component's export runs: a function, or the function passed to forwardRef or memo,
+// following a name to where it's declared (`forwardRef(AgentInputWithRef)`)
+function implementation(declaration, checker) {
+  let node = ts.isVariableDeclaration(declaration) ? declaration.initializer : declaration
+  for (let step = 0; node && step < 10; step++) {
+    if (ts.isFunctionDeclaration(node) || ts.isFunctionExpression(node) || ts.isArrowFunction(node)) return node
+    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)) node = node.expression
+    else if (ts.isCallExpression(node)) node = node.arguments[0]
+    else if (ts.isIdentifier(node)) {
+      let symbol = checker.getSymbolAtLocation(node)
+      if (symbol && symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol)
+      const target = symbol && symbol.valueDeclaration
+      node = target && ts.isVariableDeclaration(target) ? target.initializer : target
+    } else return null
+  }
+  return null
+}
+
+// A literal's value as the docs write it: a string's text, a number, true or false
+function literalValue(node) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+  if (ts.isNumericLiteral(node)) return node.text
+  if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken && ts.isNumericLiteral(node.operand)) return `-${node.operand.text}`
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return 'true'
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return 'false'
+  return undefined
+}
+
+function bindingDefaults(pattern, defaults) {
+  for (const element of pattern.elements) {
+    if (element.dotDotDotToken || !element.initializer) continue
+    const key = element.propertyName || element.name
+    if (!ts.isIdentifier(key) && !ts.isStringLiteral(key)) continue
+    const value = literalValue(element.initializer)
+    if (value !== undefined) defaults[key.text] = value
+  }
+}
+
+function sourceDefaults(declaration, checker) {
+  const fn = declaration && implementation(declaration, checker)
+  const param = fn && fn.parameters[0]
+  if (!param) return {}
+  const defaults = {}
+  if (ts.isObjectBindingPattern(param.name)) bindingDefaults(param.name, defaults)
+  // `(props) => { const { size = 'medium' } = props }`
+  if (ts.isIdentifier(param.name) && fn.body && ts.isBlock(fn.body)) {
+    for (const statement of fn.body.statements) {
+      if (!ts.isVariableStatement(statement)) continue
+      for (const variable of statement.declarationList.declarations) {
+        if (ts.isObjectBindingPattern(variable.name) && variable.initializer && ts.isIdentifier(variable.initializer) && variable.initializer.text === param.name.text) {
+          bindingDefaults(variable.name, defaults)
+        }
+      }
+    }
+  }
+  return defaults
+}
+
 function extractProps(root) {
   const config = ts.getParsedCommandLineOfConfigFile(path.join(root, 'tsconfig.json'), {}, {
     ...ts.sys,
@@ -70,7 +130,7 @@ function extractProps(root) {
     )
     if (!signature) continue
     if (!signature.parameters[0]) {
-      components[exported.name] = { props: [], accepts: [] }
+      components[exported.name] = { props: [], accepts: [], defaults: {} }
       continue
     }
     const propsType = checker.getTypeOfSymbolAtLocation(signature.parameters[0], declaration)
@@ -100,7 +160,7 @@ function extractProps(root) {
         default: jsDocDefault(prop),
       })
     }
-    components[exported.name] = { props, accepts: [...byName.keys()] }
+    components[exported.name] = { props, accepts: [...byName.keys()], defaults: sourceDefaults(declaration, checker) }
   }
   return components
 }

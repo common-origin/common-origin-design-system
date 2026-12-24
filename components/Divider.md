@@ -17,8 +17,8 @@ import { Divider } from '@common-origin/design-system'
 
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `variant` | `'default' \| 'strong' \| 'minimal'` | no |  | Visual style variant affecting line weight and visibility |
-| `size` | `'small' \| 'medium' \| 'large' \| 'xlarge'` | no |  | Size variation affecting spacing around divider |
+| `variant` | `'default' \| 'strong' \| 'minimal'` | no | `'default'` | Visual style variant affecting line weight and visibility |
+| `size` | `'small' \| 'medium' \| 'large' \| 'xlarge'` | no | `'large'` | Size variation affecting spacing around divider |
 | `orientation` | `'horizontal' \| 'vertical'` | no | `horizontal` | Orientation of the divider - horizontal for top/bottom spacing, vertical for left/right spacing |
 | `data-testid` | `string` | no |  | Data test id for testing |
 

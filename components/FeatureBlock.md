@@ -24,7 +24,7 @@ import { FeatureBlock } from '@common-origin/design-system'
 | `date` | `string` | yes |  | Publication date of the feature |
 | `onReadMore` | `() => void` | no |  | Callback function when Read More button is clicked |
 | `readMoreHref` | `string` | no |  | URL for Read More button when used as a link |
-| `readMoreText` | `string` | no |  | Custom text for the Read More button (defaults to "Read more") |
+| `readMoreText` | `string` | no | `'Read more'` | Custom text for the Read More button (defaults to "Read more") |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
 ## Examples

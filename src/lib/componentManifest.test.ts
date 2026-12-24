@@ -9,7 +9,7 @@ import { componentDocs } from './componentsData'
 
 /* eslint-disable @typescript-eslint/no-require-imports -- the manifest scripts are CommonJS run by Node */
 const { extractProps } = require('../../scripts/component-manifest/extractProps.cjs')
-const { buildManifest, problems, agentFiles, propsById, PROPS_FILE, COMPONENT_DIR } = require('../../scripts/component-manifest/manifest.cjs')
+const { buildManifest, problems, agentFiles, propsById, PROPS_FILE, COMPONENT_DIR, NO_ALTERNATIVE } = require('../../scripts/component-manifest/manifest.cjs')
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = path.join(__dirname, '../..')
@@ -27,6 +27,57 @@ describe('component manifest', () => {
     const elsewhere = ['MenuItem', 'MenuItemRadio', 'MenuItemCheckbox', 'MenuGroup', 'MenuDivider', 'StyledInputBase', 'StyledTextAreaBase']
     const undocumented = Object.keys(sources).filter((name) => !documented.has(name) && !elsewhere.includes(name))
     expect(undocumented).toEqual([])
+  })
+
+  it('lists exceptions only for components that have a docs page', () => {
+    const pages = new Set(componentDocs.map((doc) => doc.name))
+    expect(Object.keys(NO_ALTERNATIVE).filter((name) => !pages.has(name))).toEqual([])
+  })
+
+  it('reads literal defaults from the code, through forwardRef and a named function', () => {
+    expect(sources.Button.defaults.size).toBe('large')
+    expect(sources.AgentInput.defaults.placeholder).toBe('Ask a question')
+  })
+
+  describe('problems()', () => {
+    // A small docs page and source, so each check can be broken on purpose
+    const page = (overrides = {}) => ({
+      id: 'thing',
+      name: 'Thing',
+      whenToUse: 'for a thing.',
+      whenNotToUse: 'for another thing (use Other).',
+      related: ['Other'],
+      props: [{ name: 'size', type: "'small' | 'large'", required: false, default: "'large'", description: '' }],
+      ...overrides,
+    })
+    const other = { id: 'other', name: 'Other', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], props: [] }
+    const source = {
+      Thing: { props: [{ name: 'size', type: "'small' | 'large'", required: false }], accepts: ['size'], defaults: { size: 'large' } },
+      Other: { props: [], accepts: [], defaults: {} },
+    }
+
+    it('passes a page that agrees with its source', () => {
+      expect(problems([page(), other], source)).toEqual([])
+    })
+
+    it('fails a documented default that the code contradicts', () => {
+      const docs = [page({ props: [{ name: 'size', type: "'small' | 'large'", required: false, default: 'small', description: '' }] }), other]
+      expect(problems(docs, source)).toEqual(['Thing (thing): prop `size` defaults to `large` in the code but is documented as `small`'])
+    })
+
+    it('fails an exception once its component names an alternative', () => {
+      const ai = { id: 'ai-label', name: 'AILabel', whenToUse: 'for x.', whenNotToUse: 'for y (use Thing).', related: ['Thing'], props: [] }
+      const withAi = { ...source, AILabel: { props: [], accepts: [], defaults: {} } }
+      expect(problems([page(), other, ai], withAi)).toEqual([
+        'AILabel: its `whenNotToUse` now names an alternative, so remove it from NO_ALTERNATIVE',
+      ])
+    })
+
+    it('fails a whenNotToUse that names no other component', () => {
+      expect(problems([page({ whenNotToUse: 'for another thing.' }), other], source)).toEqual([
+        'Thing (thing): `whenNotToUse` names no other component as the alternative',
+      ])
+    })
   })
 
   it('keeps a long union under its alias name', () => {
