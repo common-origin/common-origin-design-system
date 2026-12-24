@@ -9,8 +9,8 @@ import { Checkbox } from '@common-origin/design-system'
 ```
 
 - **Use it** for an on/off choice in a form, or to choose any number of options from a short list, each with a visible label.
-- **Don't use it** for one choice of several (use a Menu radio item or Dropdown), for a setting that applies at once outside a form, or to filter content (use FilterChip).
-- **Related:** [Dropdown](Dropdown.md), [FilterChip](FilterChip.md), [TextField](TextField.md)
+- **Don't use it** for one choice of several (use a Menu radio item or Dropdown), for an on/off setting that takes effect at once, with no submit (use Switch), or to filter content (use FilterChip).
+- **Related:** [Switch](Switch.md), [Dropdown](Dropdown.md), [FilterChip](FilterChip.md), [TextField](TextField.md)
 - **Group:** Inputs. **Tier:** Molecule.
 
 ## Props
@@ -53,6 +53,7 @@ Other props: any other attribute of `<input>`, such as `aria-label`, is passed t
 - Indeterminate state properly set on input element for screen reader support
 - Each row is at least the small control height: 32px at default and 24px in compact, the WCAG 2.2 AA target size (decision 0061)
 - Focus outline visible and meets 2px minimum thickness requirement
+- Several checkboxes that answer one question go in a fieldset with a legend, the group's visible label (see "A group with a label")
 - Keyboard: Tab to focus checkbox, Space to toggle checked state, Shift+Tab to focus previous element
 - Screen readers: Announces label, state (checked/unchecked/indeterminate), required status, and associated helper text or error messages. Changes announced via aria-live when error state updates.
 

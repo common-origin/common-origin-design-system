@@ -39,7 +39,7 @@ export const listItemDocs: ComponentDocumentation = {
       type: 'React.ReactNode',
       required: false,
       default: 'undefined',
-      description: "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
+      description: "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Switch for a flag that applies at once, a Checkbox for a choice that's submitted, or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
     },
     {
       name: 'icon',

@@ -1,6 +1,25 @@
 import type { ComponentDocumentation } from '@/lib/docgen/types'
 import { Checkbox } from './Checkbox'
+import { Box } from '../../atoms/Box'
+import { Stack } from '../../atoms/Stack'
+import { Typography } from '../../atoms/Typography'
 import React from 'react'
+
+function DietCheckboxes() {
+  const [diet, setDiet] = React.useState({ Vegetarian: false, 'Gluten free': true, 'Nut free': false })
+  return (
+    <>
+      {(Object.keys(diet) as (keyof typeof diet)[]).map((need) => (
+        <Checkbox
+          key={need}
+          label={need}
+          checked={diet[need]}
+          onChange={(e) => setDiet((d) => ({ ...d, [need]: e.target.checked }))}
+        />
+      ))}
+    </>
+  )
+}
 
 export const checkboxDocs: ComponentDocumentation = {
   id: 'checkbox',
@@ -10,8 +29,8 @@ export const checkboxDocs: ComponentDocumentation = {
   category: 'Inputs',
   tier: 'Molecule',
   whenToUse: "for an on/off choice in a form, or to choose any number of options from a short list, each with a visible label.",
-  whenNotToUse: "for one choice of several (use a Menu radio item or Dropdown), for a setting that applies at once outside a form, or to filter content (use FilterChip).",
-  related: ["Dropdown", "FilterChip", "TextField"],
+  whenNotToUse: "for one choice of several (use a Menu radio item or Dropdown), for an on/off setting that takes effect at once, with no submit (use Switch), or to filter content (use FilterChip).",
+  related: ["Switch", "Dropdown", "FilterChip", "TextField"],
   layout: {
     margin: 'none',
     width: 'hugs',
@@ -190,6 +209,31 @@ export const checkboxDocs: ComponentDocumentation = {
       ),
     },
     {
+      name: 'A group with a label',
+      description:
+        'Several checkboxes that answer one question: wrap them in a fieldset, and give it a legend as the visible group label. Screen readers read the legend before each checkbox. Reset the fieldset\'s browser border, padding and margin, and render the legend with Typography\'s label variant.',
+      code: `<fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+  <Typography as="legend" variant="label">Dietary needs</Typography>
+  <Box mt="sm">
+    <Stack direction="column" gap="sm">
+      <Checkbox label="Vegetarian" checked={diet.vegetarian} onChange={…} />
+      <Checkbox label="Gluten free" checked={diet.glutenFree} onChange={…} />
+      <Checkbox label="Nut free" checked={diet.nutFree} onChange={…} />
+    </Stack>
+  </Box>
+</fieldset>`,
+      renderComponent: () => (
+        <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+          <Typography as="legend" variant="label">Dietary needs</Typography>
+          <Box mt="sm">
+            <Stack direction="column" gap="sm">
+              <DietCheckboxes />
+            </Stack>
+          </Box>
+        </fieldset>
+      ),
+    },
+    {
       name: 'Label Positioning',
       description: 'Checkbox with label on the left side instead of default right',
       code: `<Checkbox
@@ -258,6 +302,7 @@ export const checkboxDocs: ComponentDocumentation = {
       'Indeterminate state properly set on input element for screen reader support',
       'Each row is at least the small control height: 32px at default and 24px in compact, the WCAG 2.2 AA target size (decision 0061)',
       'Focus outline visible and meets 2px minimum thickness requirement',
+      'Several checkboxes that answer one question go in a fieldset with a legend, the group\'s visible label (see "A group with a label")',
     ],
     keyboardNavigation:
       'Tab to focus checkbox, Space to toggle checked state, Shift+Tab to focus previous element',
