@@ -92,7 +92,7 @@ Rules that hold for every component:
 ## Data display
 
 - [DateFormatter](components/DateFormatter.md): use it to show a date from an ISO string in a consistent format.
-- [List](components/List.md): use it to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.
+- [List](components/List.md): use it to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable. It's also the system's answer for tabular data, such as records with a few fields each: there's no Table component, so put the name in primary, the other fields in secondary and a status in the trailing slot.
 - [ListItem](components/ListItem.md): use it for one row inside a List.
 - [MoneyDisplay](components/MoneyDisplay.md): use it to show an amount of money, formatted for its currency and locale, signed for credits and debits.
 - [AccountCard](components/AccountCard.md): use it to summarise a financial account: its name, type, balance and trend, with actions.

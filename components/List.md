@@ -8,7 +8,7 @@ A flexible list component for displaying structured content with interactive sta
 import { List } from '@common-origin/design-system'
 ```
 
-- **Use it** to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.
+- **Use it** to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable. It's also the system's answer for tabular data, such as records with a few fields each: there's no Table component, so put the name in primary, the other fields in secondary and a status in the trailing slot.
 - **Don't use it** for navigation in a sidebar (use SidebarNav), for actions from a button (use Menu), or for a grid of cards (use ResponsiveGrid).
 - **Related:** [ListItem](ListItem.md), [SidebarNav](SidebarNav.md), [Menu](Menu.md)
 - **Group:** Data display. **Tier:** Molecule.
