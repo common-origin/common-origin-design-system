@@ -1370,7 +1370,7 @@
           "name": "size",
           "type": "'small' | 'medium' | 'large'",
           "required": false,
-          "default": "medium",
+          "default": "large",
           "description": "Size variant affecting height (32, 40 or 48px minimum), font size and icon size. Small for compact spaces, large for prominence"
         },
         {
@@ -2450,7 +2450,7 @@
       "tier": "Molecule",
       "description": "Collection of related chips with consistent spacing and wrapping behavior. Perfect for displaying tags, categories, or filter options.",
       "whenToUse": "to lay out several chips of one kind with consistent spacing and wrapping, and to group them for assistive technology.",
-      "whenNotToUse": "for a single chip, or to mix chips of different kinds in one group.",
+      "whenNotToUse": "for a single chip (use the Chip, FilterChip or InputChip on its own), or to mix chips of different kinds in one group.",
       "related": [
         "FilterChip",
         "InputChip",
@@ -3038,6 +3038,7 @@
           "name": "readMoreText",
           "type": "string",
           "required": false,
+          "default": "'Read more'",
           "description": "Custom text for the Read More button (defaults to \"Read more\")"
         },
         {
@@ -4798,12 +4799,14 @@
           "name": "variant",
           "type": "'default' | 'strong' | 'minimal'",
           "required": false,
+          "default": "'default'",
           "description": "Visual style variant affecting line weight and visibility"
         },
         {
           "name": "size",
           "type": "'small' | 'medium' | 'large' | 'xlarge'",
           "required": false,
+          "default": "'large'",
           "description": "Size variation affecting spacing around divider"
         },
         {

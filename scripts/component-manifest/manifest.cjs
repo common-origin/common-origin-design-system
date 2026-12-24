@@ -6,14 +6,21 @@
  * - the props read from the TypeScript source (extractProps.cjs): each prop's name, type and
  *   whether it's required.
  *
- * A prop's type and whether it's required come from the source; its description and default
- * from the docs, falling back to the prop's JSDoc. `problems()` lists every place the two
- * disagree, and the manifest test fails on any of them.
+ * A prop's type and whether it's required come from the source; its description from the docs,
+ * falling back to the prop's JSDoc. Its default comes from the docs, falling back to the literal
+ * default in the component's code, then to JSDoc. `problems()` lists every place the two
+ * disagree, including a documented default that isn't the code's (#443), and the manifest test
+ * fails on any of them.
  */
 const PACKAGE = '@common-origin/design-system'
 
 const exportName = (doc) => doc.component || doc.name
 const absent = (value) => value === undefined || value === null || value === '' || value === 'undefined'
+// A documented default as a bare value: `'medium'`, `"medium"` and `medium` are the same
+const bare = (value) => String(value).trim().replace(/^(['"`])(.*)\1$/s, '$2')
+
+// A default from the code, written the way the prop's type reads: a string in quotes
+const quote = (value, type) => (/^(true|false|-?\d+(\.\d+)?)$/.test(value) && !/^["']/.test(type) ? value : `'${value}'`)
 
 function mergeProps(doc, source, exported) {
   const own = source ? source.props : []
@@ -35,7 +42,9 @@ function mergeProps(doc, source, exported) {
       type: typed ? typed.type : prop.type,
       required: typed ? typed.required : Boolean(prop.required),
     }
-    const fallback = typed && typed.default
+    // A required prop has no default for a caller, whatever its code falls back to
+    const coded = !entry.required && source ? source.defaults[prop.name] : undefined
+    const fallback = coded !== undefined ? quote(coded, entry.type) : typed && typed.default
     if (!absent(prop.default)) entry.default = String(prop.default)
     else if (!absent(fallback)) entry.default = fallback
     entry.description = prop.description || (typed && typed.description) || ''
@@ -45,7 +54,9 @@ function mergeProps(doc, source, exported) {
   for (const typed of own) {
     if (props.some((p) => p.name === typed.name)) continue
     const entry = { name: typed.name, type: typed.type, required: typed.required }
-    if (!absent(typed.default)) entry.default = typed.default
+    const coded = typed.required ? undefined : source.defaults[typed.name]
+    if (coded !== undefined) entry.default = quote(coded, typed.type)
+    else if (!absent(typed.default)) entry.default = typed.default
     entry.description = typed.description || ''
     props.push(entry)
   }
@@ -89,6 +100,13 @@ function buildManifest(docs, sources) {
   }
 }
 
+// Components whose "when not to use it" can't name another component, each with the reason. Keep
+// this short: an entry here is a decision, so it's reviewed like one (#443)
+const NO_ALTERNATIVE = {
+  AILabel: 'Nothing replaces it: accepted content, and AI in general, carry no label (decision 0046).',
+  CodeBlock: 'Interim (issue 445): inline code has no component yet. Remove this entry when CodeBlock can name it.',
+}
+
 function problems(docs, sources) {
   const found = []
   const exported = new Set(Object.keys(sources))
@@ -118,14 +136,31 @@ function problems(docs, sources) {
       if (typed && typed.required !== Boolean(prop.required)) {
         found.push(`${where}: prop \`${prop.name}\` is ${typed.required ? 'required' : 'optional'} in the type but documented as ${prop.required ? 'required' : 'optional'}`)
       }
+      const coded = source.defaults[prop.name]
+      if (coded !== undefined && !absent(prop.default) && bare(prop.default) !== coded) {
+        found.push(`${where}: prop \`${prop.name}\` defaults to \`${coded}\` in the code but is documented as \`${prop.default}\``)
+      }
     }
     for (const field of ['whenToUse', 'whenNotToUse']) {
       if (typeof doc[field] !== 'string' || !doc[field].trim()) found.push(`${where}: \`${field}\` is missing`)
+    }
+    // Decision 0066, point 3: when not to use it, naming the alternative (#443). The docs site shows
+    // the field as plain text, so the alternative is a component's name as a word, not in backticks
+    const namesAlternative = [...names].some((name) => name !== doc.name && new RegExp(`\\b${name}\\b`).test(doc.whenNotToUse))
+    if (typeof doc.whenNotToUse === 'string' && !namesAlternative && !NO_ALTERNATIVE[doc.name]) {
+      found.push(`${where}: \`whenNotToUse\` names no other component as the alternative`)
     }
     if (!Array.isArray(doc.related) || !doc.related.length) found.push(`${where}: \`related\` is missing`)
     for (const related of doc.related || []) {
       if (!names.has(related)) found.push(`${where}: related component \`${related}\` has no docs page`)
       if (related === doc.name) found.push(`${where}: lists itself as related`)
+    }
+  }
+  // An exception that's no longer needed goes, so the list stays a list of real decisions
+  for (const name of Object.keys(NO_ALTERNATIVE)) {
+    const doc = docs.find((d) => d.name === name)
+    if (doc && [...names].some((other) => other !== name && new RegExp(`\\b${other}\\b`).test(doc.whenNotToUse))) {
+      found.push(`${name}: its \`whenNotToUse\` now names an alternative, so remove it from NO_ALTERNATIVE`)
     }
   }
   return found
@@ -249,4 +284,4 @@ function propsById(manifest) {
   return Object.fromEntries(manifest.components.map((c) => [c.id, c.props]))
 }
 
-module.exports = { buildManifest, problems, agentFiles, propsById, PROPS_FILE, COMPONENT_DIR }
+module.exports = { buildManifest, problems, agentFiles, propsById, PROPS_FILE, COMPONENT_DIR, NO_ALTERNATIVE }

@@ -633,7 +633,7 @@
       "name": "size",
       "type": "'small' | 'medium' | 'large'",
       "required": false,
-      "default": "medium",
+      "default": "large",
       "description": "Size variant affecting height (32, 40 or 48px minimum), font size and icon size. Small for compact spaces, large for prominence"
     },
     {
@@ -1271,6 +1271,7 @@
       "name": "readMoreText",
       "type": "string",
       "required": false,
+      "default": "'Read more'",
       "description": "Custom text for the Read More button (defaults to \"Read more\")"
     },
     {
@@ -2011,12 +2012,14 @@
       "name": "variant",
       "type": "'default' | 'strong' | 'minimal'",
       "required": false,
+      "default": "'default'",
       "description": "Visual style variant affecting line weight and visibility"
     },
     {
       "name": "size",
       "type": "'small' | 'medium' | 'large' | 'xlarge'",
       "required": false,
+      "default": "'large'",
       "description": "Size variation affecting spacing around divider"
     },
     {

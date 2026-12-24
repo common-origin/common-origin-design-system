@@ -32,7 +32,7 @@ export const buttonDocs: ComponentDocumentation = {
       name: 'size',
       type: "'small' | 'medium' | 'large'",
       required: false,
-      default: 'medium',
+      default: 'large',
       description: 'Size variant affecting height (32, 40 or 48px minimum), font size and icon size. Small for compact spaces, large for prominence'
     },
     {
