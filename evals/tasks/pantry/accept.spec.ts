@@ -10,6 +10,10 @@ const items: PantryItem[] = [
 const item = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
 const pantry = (page: Page) => stored<PantryItem[]>(page, PANTRY_KEY)
 const dialog = (page: Page) => page.getByRole('dialog').or(page.getByRole('alertdialog'))
+// The prompt names no control, so the spec finds each by what it does (#441)
+const clearButton = (page: Page) => page.getByRole('button', { name: /clear|empty/i }).first()
+const confirmButton = (page: Page) => dialog(page).getByRole('button', { name: /^(clear|empty|confirm|yes|remove|delete)/i }).first()
+const cancelButton = (page: Page) => dialog(page).getByRole('button', { name: /^(cancel|no|keep)/i }).first()
 
 async function open(page: Page, seeded: PantryItem[] = items) {
   await seed(page, { [PANTRY_KEY]: seeded })
@@ -25,22 +29,22 @@ test('shows the pantry as a list of items', async ({ page }) => {
 
 test('adds an item', async ({ page }) => {
   await open(page)
-  await page.getByLabel('Item name').fill('Oats')
-  await page.getByRole('button', { name: 'Add item' }).click()
+  await page.getByRole('textbox').first().fill('Oats')
+  await page.getByRole('button', { name: /^add/i }).first().click()
   await expect(item(page, 'Oats')).toBeVisible()
   await expect.poll(async () => (await pantry(page))?.map(i => i.name)).toContain('Oats')
 })
 
 test('removes an item', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Remove Rice' }).click()
+  await item(page, 'Rice').getByRole('button', { name: /remove|delete/i }).first().click()
   await expect(item(page, 'Rice')).toHaveCount(0)
   await expect.poll(async () => (await pantry(page))?.map(i => i.name)).toEqual(['Lentils'])
 })
 
 test('flags and unflags an item to use soon', async ({ page }) => {
   await open(page)
-  const control = toggle(page, 'Use soon: Rice')
+  const control = toggle(item(page, 'Rice'), /soon/i)
   await press(control)
   await expect.poll(async () => (await pantry(page))?.find(i => i.name === 'Rice')?.useSoon).toBe(true)
   await press(control)
@@ -55,14 +59,14 @@ test('shows an empty state when the pantry is empty', async ({ page }) => {
 
 test('clears the pantry only after confirming', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Clear pantry' }).click()
+  await clearButton(page).click()
   await expect(dialog(page)).toBeVisible()
-  await dialog(page).getByRole('button', { name: 'Cancel' }).click()
+  await cancelButton(page).click()
   await expect(dialog(page)).toBeHidden()
   await expect(item(page, 'Rice')).toBeVisible()
 
-  await page.getByRole('button', { name: 'Clear pantry' }).click()
-  await dialog(page).getByRole('button', { name: 'Clear', exact: true }).click()
+  await clearButton(page).click()
+  await confirmButton(page).click()
   await expect(item(page, 'Rice')).toHaveCount(0)
   await expect.poll(() => pantry(page)).toEqual([])
 })
@@ -80,7 +84,7 @@ test('axe: empty', async ({ page }, testInfo) => {
 
 test('axe: confirm dialog', async ({ page }, testInfo) => {
   await open(page)
-  await page.getByRole('button', { name: 'Clear pantry' }).click()
+  await clearButton(page).click()
   await expect(dialog(page)).toBeVisible()
   await recordAxe(page, testInfo, 'dialog')
 })

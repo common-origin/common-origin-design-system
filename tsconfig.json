@@ -59,6 +59,7 @@
     ".next",
     ".claude/worktrees",
     "evals/fixture",
-    "evals/tasks/*/reference"
+    "evals/tasks/*/reference",
+    "evals/tasks/*/start"
   ]
 }

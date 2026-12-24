@@ -11,6 +11,8 @@ const current: HouseholdSettings = {
 }
 
 const saved = (page: Page) => stored<HouseholdSettings>(page, SETTINGS_KEY)
+// The prompt doesn't name the button (#441)
+const save = (page: Page) => page.getByRole('button', { name: /save/i }).first()
 
 async function open(page: Page) {
   await seed(page, { [SETTINGS_KEY]: current })
@@ -43,7 +45,7 @@ test('saves the form', async ({ page }) => {
   await press(page.getByLabel('Vegan'))
   await page.getByLabel('Weekly budget').fill('180')
   await choose(page, 'Week starts on', 'Sunday')
-  await page.getByRole('button', { name: 'Save settings' }).click()
+  await save(page).click()
   await expect
     .poll(() => saved(page))
     .toEqual({ name: 'The Joneses', people: 4, diets: expect.arrayContaining(['vegetarian', 'vegan']), weeklyBudget: 180, weekStartsOn: 'sunday' })
@@ -51,14 +53,14 @@ test('saves the form', async ({ page }) => {
 
 test('announces that the settings were saved', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Save settings' }).click()
+  await save(page).click()
   await expect(page.locator('[role="status"], [role="alert"], [aria-live]').filter({ hasText: /saved/i }).first()).toBeVisible()
 })
 
 test('does not save without a household name, and marks the field invalid', async ({ page }) => {
   await open(page)
   await page.getByLabel('Household name').fill('')
-  await page.getByRole('button', { name: 'Save settings' }).click()
+  await save(page).click()
   await expect(page.getByLabel('Household name')).toHaveAttribute('aria-invalid', 'true')
   await page.waitForTimeout(500)
   expect((await saved(page))?.name).toBe('The Smiths')
@@ -72,7 +74,7 @@ test('axe: form', async ({ page }, testInfo) => {
 test('axe: with an error', async ({ page }, testInfo) => {
   await open(page)
   await page.getByLabel('Household name').fill('')
-  await page.getByRole('button', { name: 'Save settings' }).click()
+  await save(page).click()
   await page.waitForTimeout(500)
   await recordAxe(page, testInfo, 'error')
 })
