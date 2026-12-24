@@ -84,6 +84,7 @@ Rules that hold for every component:
 - [NumberInput](components/NumberInput.md): use it for a number the user types or steps up and down, with optional min, max and step.
 - [PasswordField](components/PasswordField.md): use it for a password, with a button to show or hide it.
 - [Slider](components/Slider.md): use it to pick a value or a range along a scale, where the exact number matters less than its position.
+- [Switch](components/Switch.md): use it for an on/off setting that takes effect as soon as it changes, with no save or submit: a preference, or a flag on a row such as "Use soon".
 - [TextField](components/TextField.md): use it for a line or more of free text in a form, with a visible label, helper text and errors.
 - [SearchField](components/SearchField.md): use it for search, with suggestions and recent searches as the user types.
 - [AgentInput](components/AgentInput.md): use it for the message box of a conversation with an agent, with voice input, send and the review bar for the agent's proposals.

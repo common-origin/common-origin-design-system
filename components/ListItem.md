@@ -19,7 +19,7 @@ import { ListItem } from '@common-origin/design-system'
 |---|---|---|---|---|
 | `primary` | `React.ReactNode` | yes |  | Main text, rendered inside a <p>, so it takes text and inline elements only: no Stack, Box or grid. It fills the width the icon and badge leave, and long text wraps onto more lines; the badge keeps its width. |
 | `secondary` | `React.ReactNode` | no |  | Optional secondary text below the primary, in a smaller, subdued style, rendered inside a <span>. Like primary, it takes inline content only and wraps. |
-| `badge` | `React.ReactNode` | no |  | The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button. |
+| `badge` | `React.ReactNode` | no |  | The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Switch for a flag that applies at once, a Checkbox for a choice that's submitted, or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button. |
 | `icon` | `React.ReactNode` | no |  | Optional icon component displayed on the left side in a 24x24px container. |
 | `expandable` | `boolean` | no | `false` | Whether the item can expand to reveal additional content. Shows a rotating chevron indicator. |
 | `expanded` | `boolean` | no | `false` | Controlled expansion state. Only applies when expandable is true. |

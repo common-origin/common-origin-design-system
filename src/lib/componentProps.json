@@ -1840,7 +1840,7 @@
       "name": "badge",
       "type": "React.ReactNode",
       "required": false,
-      "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
+      "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Switch for a flag that applies at once, a Checkbox for a choice that's submitted, or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
     },
     {
       "name": "icon",
@@ -2823,6 +2823,81 @@
       "type": "string",
       "required": false,
       "description": "Test identifier for automated testing"
+    }
+  ],
+  "switch": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The visible label: the setting the switch turns on and off. It also names the switch for screen readers"
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the switch is on (controlled)"
+    },
+    {
+      "name": "onChange",
+      "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": "Called when the switch is turned on or off. Read event.target.checked for the new state, and apply it at once"
+    },
+    {
+      "name": "labelPosition",
+      "type": "'left' | 'right'",
+      "required": false,
+      "default": "'right'",
+      "description": "Position of the label relative to the switch"
+    },
+    {
+      "name": "helperText",
+      "type": "string",
+      "required": false,
+      "description": "Text below the switch that says what turning it on does"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": "false",
+      "description": "Whether the switch is disabled and cannot be changed"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "ID of the input. Generated if not given",
+      "inherited": true
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Name of the input",
+      "inherited": true
+    },
+    {
+      "name": "aria-describedby",
+      "type": "string",
+      "required": false,
+      "description": "IDs of more elements that describe the switch. The helper text is added to them"
+    },
+    {
+      "name": "ref",
+      "type": "React.Ref<HTMLInputElement>",
+      "required": false,
+      "description": "Ref forwarded to the input",
+      "inherited": true
+    },
+    {
+      "name": "data-testid",
+      "type": "string",
+      "required": false,
+      "description": "Test identifier, applied to the input (passed through with the other input attributes)",
+      "inherited": true
     }
   ],
   "text-field": [

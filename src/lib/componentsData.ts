@@ -50,6 +50,7 @@ import { numberInputDocs } from '@/components/molecules/NumberInput/NumberInput.
 import { passwordFieldDocs } from '@/components/molecules/PasswordField/PasswordField.docs'
 import { sheetDocs } from '@/components/molecules/Sheet/Sheet.docs'
 import { sliderDocs } from '@/components/molecules/Slider/Slider.docs'
+import { switchDocs } from '@/components/molecules/Switch/Switch.docs'
 import { textFieldDocs } from '@/components/molecules/TextField/TextField.docs'
 import { moneyDisplayDocs } from '@/components/atoms/MoneyDisplay/MoneyDisplay.docs'
 import { emptyStateDocs } from '@/components/molecules/EmptyState/EmptyState.docs'
@@ -212,6 +213,7 @@ export const componentDocs: ComponentDocumentation[] = [
   passwordFieldDocs,
   sheetDocs,
   sliderDocs,
+  switchDocs,
   textFieldDocs,
   moneyDisplayDocs,
   emptyStateDocs,

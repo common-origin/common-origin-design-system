@@ -1830,8 +1830,9 @@
       "tier": "Molecule",
       "description": "A binary selection input component with integrated label, helper text, and error messaging. Supports indeterminate state for \"select all\" scenarios.",
       "whenToUse": "for an on/off choice in a form, or to choose any number of options from a short list, each with a visible label.",
-      "whenNotToUse": "for one choice of several (use a Menu radio item or Dropdown), for a setting that applies at once outside a form, or to filter content (use FilterChip).",
+      "whenNotToUse": "for one choice of several (use a Menu radio item or Dropdown), for an on/off setting that takes effect at once, with no submit (use Switch), or to filter content (use FilterChip).",
       "related": [
+        "Switch",
         "Dropdown",
         "FilterChip",
         "TextField"
@@ -1991,7 +1992,8 @@
           "Supports required attribute for form validation",
           "Indeterminate state properly set on input element for screen reader support",
           "Each row is at least the small control height: 32px at default and 24px in compact, the WCAG 2.2 AA target size (decision 0061)",
-          "Focus outline visible and meets 2px minimum thickness requirement"
+          "Focus outline visible and meets 2px minimum thickness requirement",
+          "Several checkboxes that answer one question go in a fieldset with a legend, the group's visible label (see \"A group with a label\")"
         ],
         "keyboardNavigation": "Tab to focus checkbox, Space to toggle checked state, Shift+Tab to focus previous element",
         "screenReader": "Announces label, state (checked/unchecked/indeterminate), required status, and associated helper text or error messages. Changes announced via aria-live when error state updates."
@@ -2021,6 +2023,11 @@
           "name": "Indeterminate State",
           "description": "Checkbox in indeterminate state, typically used for \"select all\" when some items are selected",
           "code": "<Checkbox\n  label=\"Select all items\"\n  indeterminate\n/>"
+        },
+        {
+          "name": "A group with a label",
+          "description": "Several checkboxes that answer one question: wrap them in a fieldset, and give it a legend as the visible group label. Screen readers read the legend before each checkbox. Reset the fieldset's browser border, padding and margin, and render the legend with Typography's label variant.",
+          "code": "<fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>\n  <Typography as=\"legend\" variant=\"label\">Dietary needs</Typography>\n  <Box mt=\"sm\">\n    <Stack direction=\"column\" gap=\"sm\">\n      <Checkbox label=\"Vegetarian\" checked={diet.vegetarian} onChange={…} />\n      <Checkbox label=\"Gluten free\" checked={diet.glutenFree} onChange={…} />\n      <Checkbox label=\"Nut free\" checked={diet.nutFree} onChange={…} />\n    </Stack>\n  </Box>\n</fieldset>"
         },
         {
           "name": "Label Positioning",
@@ -4605,7 +4612,7 @@
           "name": "badge",
           "type": "React.ReactNode",
           "required": false,
-          "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
+          "description": "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Switch for a flag that applies at once, a Checkbox for a choice that's submitted, or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
         },
         {
           "name": "icon",
@@ -6745,6 +6752,174 @@
           "name": "Temperature Range",
           "description": "Selecting a comfortable temperature range with unit display",
           "code": "<Slider \n  label=\"Comfortable Temperature Range\" \n  min={60} \n  max={80} \n  step={1} \n  defaultRangeValue={[68, 72]} \n  formatValue={(val) => `${val}°F`} \n/>"
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "import": "import { Switch } from '@common-origin/design-system'",
+      "group": "Inputs",
+      "tier": "Molecule",
+      "description": "Turns a setting on or off, taking effect at once: a native checkbox with role=\"switch\", a visible label and optional helper text.",
+      "whenToUse": "for an on/off setting that takes effect as soon as it changes, with no save or submit: a preference, or a flag on a row such as \"Use soon\".",
+      "whenNotToUse": "for a choice that is submitted with a form, or to choose several options from a list (use Checkbox), for one choice of several (use a Menu radio item or Dropdown), or to filter content (use FilterChip).",
+      "related": [
+        "Checkbox",
+        "FilterChip",
+        "ListItem"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The visible label: the setting the switch turns on and off. It also names the switch for screen readers"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Whether the switch is on (controlled)"
+        },
+        {
+          "name": "onChange",
+          "type": "(event: React.ChangeEvent<HTMLInputElement>) => void",
+          "required": false,
+          "description": "Called when the switch is turned on or off. Read event.target.checked for the new state, and apply it at once"
+        },
+        {
+          "name": "labelPosition",
+          "type": "'left' | 'right'",
+          "required": false,
+          "default": "'right'",
+          "description": "Position of the label relative to the switch"
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "required": false,
+          "description": "Text below the switch that says what turning it on does"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Whether the switch is disabled and cannot be changed"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID of the input. Generated if not given",
+          "inherited": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name of the input",
+          "inherited": true
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "required": false,
+          "description": "IDs of more elements that describe the switch. The helper text is added to them"
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<HTMLInputElement>",
+          "required": false,
+          "description": "Ref forwarded to the input",
+          "inherited": true
+        },
+        {
+          "name": "data-testid",
+          "type": "string",
+          "required": false,
+          "description": "Test identifier, applied to the input (passed through with the other input attributes)",
+          "inherited": true
+        }
+      ],
+      "rest": {
+        "element": "input"
+      },
+      "tokens": [
+        "semantic.size.800",
+        "semantic.size.500",
+        "semantic.size.400",
+        "semantic.size.control.sm",
+        "semantic.radius.full",
+        "semantic.color.fill.default",
+        "semantic.color.fill.default-hover",
+        "semantic.color.fill.inverse",
+        "semantic.color.fill.emphasis",
+        "semantic.color.border.none",
+        "semantic.surface.raised",
+        "semantic.opacity.disabled",
+        "component.input.default.borderWidth",
+        "component.input.default.borderColor",
+        "component.input.hover.borderColor",
+        "component.input.default.font",
+        "component.input.default.textColor",
+        "component.input.disabled.textColor",
+        "component.input.focus.outline",
+        "semantic.border.focusOffset",
+        "component.field.helperText.typography",
+        "component.field.helperText.color",
+        "semantic.space.100",
+        "semantic.space.300",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.decelerate"
+      ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
+      "accessibility": {
+        "notes": [
+          "A native checkbox input with role=\"switch\", so it works with forms, autofill and every screen reader, and is announced as a switch, on or off",
+          "The visible label is the input's label, so clicking the label toggles it and the label names it",
+          "The track and thumb are aria-hidden; all interaction goes through the input",
+          "Each row is at least the small control height: 32px at default and 24px in compact, the WCAG 2.2 AA target size (decision 0061)",
+          "Helper text is linked with aria-describedby",
+          "Off, the track's edge is the input border, at least 3:1 (decision 0025), and the thumb is in the emphasis fill; on, the track takes the fill a checked Checkbox takes and the thumb the raised surface. In both, the thumb is well above 3:1 against the track",
+          "Disabled dims the whole switch to the disabled opacity, as Slider does, so on and off still read",
+          "In forced colours the track keeps its border, and an on switch takes the system Highlight colour (decision 0038)",
+          "The thumb slides in 150ms and stops moving with reduced motion (P6, decision 0015)"
+        ],
+        "keyboardNavigation": "Tab to focus the switch, Space to turn it on or off.",
+        "screenReader": "Announces the label, \"switch\", and \"on\" or \"off\", then the helper text.",
+        "focusManagement": "Focus stays on the switch when it changes. The focus ring is drawn around the track."
+      },
+      "examples": [
+        {
+          "name": "Basic usage",
+          "description": "A setting that applies as soon as it changes.",
+          "code": "const [on, setOn] = useState(false)\n\n<Switch label=\"Use soon\" checked={on} onChange={(e) => setOn(e.target.checked)} />"
+        },
+        {
+          "name": "With helper text",
+          "description": "Helper text says what turning it on does.",
+          "code": "<Switch\n  label=\"Email me a weekly summary\"\n  helperText=\"Sent every Monday morning\"\n  checked={weekly}\n  onChange={(e) => setWeekly(e.target.checked)}\n/>"
+        },
+        {
+          "name": "In a list row",
+          "description": "A flag on each row, in ListItem's trailing slot. The row isn't interactive, so its content isn't a button. When every row's switch has the same label, give each an aria-label that starts with the label and adds the row's name, so a screen reader can tell them apart.",
+          "code": "<List>\n  {items.map((item) => (\n    <ListItem\n      key={item.id}\n      primary={item.name}\n      badge={\n        <Switch\n          label=\"Use soon\"\n          aria-label={`Use soon: ${item.name}`}\n          checked={item.useSoon}\n          onChange={(e) => setUseSoon(item.id, e.target.checked)}\n        />\n      }\n    />\n  ))}\n</List>"
+        },
+        {
+          "name": "Disabled",
+          "description": "A switch that cannot be changed, on and off.",
+          "code": "<Switch label=\"Sync with calendar\" disabled />\n<Switch label=\"Offline mode\" checked disabled />"
+        },
+        {
+          "name": "Label on the left",
+          "description": "The label before the switch, for a settings list where the switches line up on the right.",
+          "code": "<Switch label=\"Dark mode\" labelPosition=\"left\" checked={dark} onChange={(e) => setDark(e.target.checked)} />"
         }
       ]
     },
