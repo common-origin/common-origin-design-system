@@ -2,13 +2,13 @@ import type { ComponentDocumentation } from '@/lib/docgen/types'
 import { SearchField } from './SearchField'
 import { Stack } from '../../atoms/Stack/Stack'
 import { Typography } from '../../atoms/Typography/Typography'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Suggestion } from './SearchField'
 
 export const searchFieldDocs: ComponentDocumentation = {
   id: 'search-field',
   name: 'SearchField',
-  description: 'A search input with autocomplete, suggestions, and recent searches. Includes debouncing and full keyboard navigation support.',
+  description: 'A search input with autocomplete, suggestions, and recent searches. Includes full keyboard navigation support.',
   category: 'Inputs',
   tier: 'Molecule',
   whenToUse: "for search, with suggestions and recent searches as the user types.",
@@ -30,7 +30,7 @@ export const searchFieldDocs: ComponentDocumentation = {
       name: 'onChange',
       type: '(value: string) => void',
       required: true,
-      description: 'Called on every keystroke with the new value. It isn\'t debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly.'
+      description: 'Called on every keystroke with the new value. It isn\'t debounced, so debounce your own handler if a search is costly.'
     },
     {
       name: 'suggestions',
@@ -67,8 +67,7 @@ export const searchFieldDocs: ComponentDocumentation = {
       name: 'debounceMs',
       type: 'number',
       required: false,
-      default: '300',
-      description: 'No effect today: it delays an internal value that nothing reads, and doesn\'t delay onChange (#464).'
+      description: 'Deprecated, and removed in the next major version. It has no effect: onChange fires on every keystroke, so debounce your own handler (see the Debounced Search example).'
     },
     {
       name: 'placeholder',
@@ -244,22 +243,30 @@ const recentSearches = ['coffee', 'tea', 'chocolate']
     },
     {
       name: 'Debounced Search with Loading',
-      description: 'Implementing debounced API calls with loading indicator',
+      description: 'onChange fires on every keystroke, so debounce the costly call yourself: here the search waits 300 ms after typing stops, and shows the loading indicator while it runs.',
       code: `const [search, setSearch] = useState('')
 const [loading, setLoading] = useState(false)
 const [suggestions, setSuggestions] = useState([])
 
 useEffect(() => {
-  if (search.length >= 2) {
+  setLoading(false)
+  if (search.length < 2) {
+    setSuggestions([])
+    return
+  }
+  // Wait until typing stops. A later key cancels the wait, and an answer
+  // that comes back after one is ignored, so old text never wins
+  let cancelled = false
+  const timer = setTimeout(async () => {
     setLoading(true)
-    // Debounced API call happens internally
-    setTimeout(() => {
-      // Simulate API response
-      setSuggestions([
-        { id: '1', label: \`Result for "\${search}"\` }
-      ])
-      setLoading(false)
-    }, 500)
+    const results = await searchProducts(search)
+    if (cancelled) return
+    setSuggestions(results)
+    setLoading(false)
+  }, 300)
+  return () => {
+    cancelled = true
+    clearTimeout(timer)
   }
 }, [search])
 
@@ -268,30 +275,34 @@ useEffect(() => {
   onChange={setSearch}
   suggestions={suggestions}
   loading={loading}
-  debounceMs={300}
 />`,
       renderComponent: () => {
         const DebouncedSearchExample = () => {
           const [search, setSearch] = useState('')
           const [loading, setLoading] = useState(false)
           const [suggestions, setSuggestions] = useState<Suggestion[]>([])
-          
-          // Simulate API call
-          const handleSearch = (value: string) => {
-            setSearch(value)
-            if (value.length >= 2) {
+
+          useEffect(() => {
+            setLoading(false)
+            if (search.length < 2) {
+              setSuggestions([])
+              return undefined
+            }
+            let answer: ReturnType<typeof setTimeout> | undefined
+            const timer = setTimeout(() => {
               setLoading(true)
-              setTimeout(() => {
-                setSuggestions([
-                  { id: '1', label: `Result for "${value}"`, description: 'Search result' }
-                ])
+              // Stands in for the search request
+              answer = setTimeout(() => {
+                setSuggestions([{ id: '1', label: `Result for "${search}"`, description: 'Search result' }])
                 setLoading(false)
               }, 500)
-            } else {
-              setSuggestions([])
+            }, 300)
+            return () => {
+              clearTimeout(timer)
+              if (answer) clearTimeout(answer)
             }
-          }
-          
+          }, [search])
+
           return (
             <div>
               <div style={{ marginBottom: '8px' }}>
@@ -301,10 +312,9 @@ useEffect(() => {
               </div>
               <SearchField
                 value={search}
-                onChange={handleSearch}
+                onChange={setSearch}
                 suggestions={suggestions}
                 loading={loading}
-                debounceMs={300}
                 placeholder="Search products..."
               />
             </div>

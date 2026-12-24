@@ -411,42 +411,23 @@ describe('SearchField', () => {
     })
   })
   
-  describe('Debouncing', () => {
-    it('debounces value changes with default 300ms delay', async () => {
+  describe('debounceMs (deprecated, #464)', () => {
+    it('calls onChange on every keystroke, with or without debounceMs', () => {
       const onChange = jest.fn()
-      renderSearchField({ onChange, debounceMs: 300 })
-      
+      renderSearchField({ onChange, debounceMs: 500 })
       const input = screen.getByRole('combobox')
-      
+
       fireEvent.change(input, { target: { value: 'a' } })
-      expect(onChange).toHaveBeenCalledTimes(1)
-      
       fireEvent.change(input, { target: { value: 'ap' } })
       expect(onChange).toHaveBeenCalledTimes(2)
-      
-      fireEvent.change(input, { target: { value: 'app' } })
-      expect(onChange).toHaveBeenCalledTimes(3)
-      
-      // Advance timers by debounce delay
-      jest.advanceTimersByTime(300)
-      
-      await waitFor(() => {
-        // onChange called for each keystroke, but debounced internal state updated
-        expect(onChange).toHaveBeenCalledTimes(3)
-      })
+      expect(onChange).toHaveBeenLastCalledWith('ap')
     })
-    
-    it('uses custom debounce delay', () => {
+
+    it("doesn't pass debounceMs to the input as an attribute", () => {
       renderSearchField({ debounceMs: 500 })
-      
       const input = screen.getByRole('combobox')
-      fireEvent.change(input, { target: { value: 'test' } })
-      
-      jest.advanceTimersByTime(400)
-      // Should not have triggered yet
-      
-      jest.advanceTimersByTime(100)
-      // Now should have triggered (500ms total)
+      expect(input).not.toHaveAttribute('debounceMs')
+      expect(input).not.toHaveAttribute('debouncems')
     })
   })
   

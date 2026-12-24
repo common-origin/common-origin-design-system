@@ -2,7 +2,7 @@
 
 # SearchField
 
-A search input with autocomplete, suggestions, and recent searches. Includes debouncing and full keyboard navigation support.
+A search input with autocomplete, suggestions, and recent searches. Includes full keyboard navigation support.
 
 ```tsx
 import { SearchField } from '@common-origin/design-system'
@@ -18,13 +18,13 @@ import { SearchField } from '@common-origin/design-system'
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `value` | `string` | yes |  | Current search value (controlled component) |
-| `onChange` | `(value: string) => void` | yes |  | Called on every keystroke with the new value. It isn't debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly. |
+| `onChange` | `(value: string) => void` | yes |  | Called on every keystroke with the new value. It isn't debounced, so debounce your own handler if a search is costly. |
 | `suggestions` | `Suggestion[]` | no |  | Array of suggestion objects to display when user types. Each suggestion has id, label, optional description and category. |
 | `showRecentSearches` | `boolean` | no | `true` | Whether to show recent searches when input is empty |
 | `recentSearches` | `string[]` | no |  | Array of recent search terms to display when input is empty |
 | `onSuggestionSelect` | `(suggestion: Suggestion \| string) => void` | no |  | Callback when a suggestion or recent search is selected. Receives either a Suggestion object or string. |
 | `onClearRecentSearches` | `() => void` | no |  | Callback to clear recent searches. When provided, shows "Clear recent searches" button. |
-| `debounceMs` | `number` | no | `300` | No effect today: it delays an internal value that nothing reads, and doesn't delay onChange (#464). |
+| `debounceMs` | `number` | no |  | Deprecated, and removed in the next major version. It has no effect: onChange fires on every keystroke, so debounce your own handler (see the Debounced Search example). |
 | `placeholder` | `string` | no | `"Search..."` | Placeholder text shown when input is empty |
 | `disabled` | `boolean` | no | `false` | Whether the search field is disabled |
 | `loading` | `boolean` | no | `false` | Whether to show loading indicator (refresh icon) |

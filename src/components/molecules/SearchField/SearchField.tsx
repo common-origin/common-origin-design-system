@@ -86,8 +86,9 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
   onClearRecentSearches?: () => void
   
   /**
-   * Debounce delay in milliseconds
-   * @default 300
+   * Has no effect: onChange fires on every keystroke. Debounce your own handler if a search is
+   * costly (#464)
+   * @deprecated Removed in the next major version
    */
   debounceMs?: number
   
@@ -222,22 +223,10 @@ const StyledSectionHeader = styled.div`
   color: ${semantic.color.text.muted};
 `
 
-const debounce = <T extends (...args: any[]) => any>(
-  func: T,
-  wait: number
-): ((...args: Parameters<T>) => void) => {
-  let timeout: NodeJS.Timeout | null = null
-  
-  return (...args: Parameters<T>) => {
-    if (timeout) clearTimeout(timeout)
-    timeout = setTimeout(() => func(...args), wait)
-  }
-}
-
 /**
  * SearchField component with autocomplete and recent searches
  * 
- * Provides intelligent search with debouncing, keyboard navigation,
+ * Provides search with keyboard navigation,
  * suggestions, and recent search history. Fully accessible with ARIA.
  * 
  * @example
@@ -267,7 +256,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       recentSearches = [],
       onSuggestionSelect,
       onClearRecentSearches,
-      debounceMs = 300,
+      // Deprecated and ignored (#464); taken out so it doesn't reach the input as an attribute
+      debounceMs: _debounceMs,
       placeholder = 'Search...',
       disabled = false,
       loading = false,
@@ -280,7 +270,6 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
     const [isFocused, setIsFocused] = useState(false)
     const [showSuggestions, setShowSuggestions] = useState(false)
     const [highlightedIndex, setHighlightedIndex] = useState(-1)
-    const [debouncedValue, setDebouncedValue] = useState(value)
     const inputRef = useRef<HTMLInputElement>(null)
     const listRef = useRef<HTMLUListElement>(null)
     
@@ -295,18 +284,6 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(
       }
     }, [ref])
     
-    // Debounced search
-    const debouncedOnChange = useMemo(
-      () =>
-        debounce((newValue: string) => {
-          setDebouncedValue(newValue)
-        }, debounceMs),
-      [debounceMs]
-    )
-    
-    useEffect(() => {
-      debouncedOnChange(value)
-    }, [value, debouncedOnChange])
     
     // Combined list of suggestions and recent searches
     const displayItems = useMemo(() => {
