@@ -16,7 +16,7 @@ The harness started as the lighter version agreed on #428, and #441 made it able
    ```bash
    CLAUDE_CONFIG_DIR="$PWD/evals/.claude-config" claude
    ```
-   Use the full path, as here. Claude Code keys the sign-in to the path as written, and the sessions use the full path, so a sign-in with `evals/.claude-config` doesn't reach them.
+   Use the full path, as here. Claude Code keys the sign-in to the path as written, and the sessions use the full path, so a sign-in with `evals/.claude-config` doesn't reach them. <!-- verify-docs-ignore: made when you sign in -->
    Install nothing in that config. The sessions use your subscription's usage, and each is a full screen build: the first run used about $1 to $1.70 a session.
 3. Install Playwright's Chromium, if `npm run test:e2e` hasn't already: `npx playwright install chromium`.
 
