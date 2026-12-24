@@ -5,10 +5,14 @@ import { RECIPES, RECIPES_KEY } from '../../fixture/src/data/recipes'
 const recipe = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const dialog = (page: Page) => page.getByRole('dialog')
 // The prompt names neither control, so the spec finds each by what it does (#441). A search field
-// may be a searchbox, a text box, or a combobox when it can suggest (the system's SearchField)
-const SEARCH = /search|find|filter/i
+// may be a searchbox, a text box, or a combobox when it can suggest (the system's SearchField). Only
+// a combobox named for search or find: a select for the diet filter is a combobox too
 const search = (page: Page) =>
-  page.getByRole('searchbox').or(page.getByRole('textbox', { name: SEARCH })).or(page.getByRole('combobox', { name: SEARCH })).first()
+  page
+    .getByRole('searchbox')
+    .or(page.getByRole('textbox', { name: /search|find|filter/i }))
+    .or(page.getByRole('combobox', { name: /search|find/i }))
+    .first()
 
 /**
  * Waits until focus is inside the dialog, where a person's Escape goes. A modal moves focus in once

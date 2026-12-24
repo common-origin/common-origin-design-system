@@ -91,10 +91,11 @@ if (opts.rescore) {
   meta = { ...resumed, rescored: { commit, at: stamp } }
   // Only the evals may have changed since the run: the package, plugin and skill the sessions
   // used must be the ones the templates are built from now
-  const changed = sh('git', ['diff', '--name-only', resumed.commit, '--', '.', ':(exclude)evals'], { cwd: REPO }).stdout.trim()
+  // The fixture and each task's start/ are what the saved changes go back onto, so they count too
+  const changed = sh('git', ['diff', '--name-only', resumed.commit, '--', '.', ':(exclude)evals', 'evals/fixture', ...TASKS.map(t => `evals/tasks/${t}/start`)], { cwd: REPO }).stdout.trim()
   // The re-score names the commit it scored with, so that commit must hold the specs it used
   if (sh('git', ['status', '--porcelain', '--', 'evals'], { cwd: REPO }).stdout.trim()) fail('Commit your changes to evals/ before a re-score: meta.json names the commit it scored with.')
-  if (changed) fail(`${out} ran on ${resumed.commit.slice(0, 7)}, and this checkout has changed more than the evals since:\n${changed}\nRe-score on a checkout whose only changes since that commit are in evals/.`)
+  if (changed) fail(`${out} ran on ${resumed.commit.slice(0, 7)}, and this checkout has changed what the sessions built on since:\n${changed}\nRe-score on a checkout whose only changes since that commit are to the evals' specs and scoring.`)
 } else if (resumed) {
   // meta.json stays the first part's plan: a resume that adds cells doesn't widen what a later bare
   // resume runs
