@@ -143,3 +143,5 @@ playwright-report/
 
 # Agent eval results (evals/README.md)
 evals/results/
+# The eval sessions' own Claude Code config and sign-in (evals/README.md)
+evals/.claude-config/

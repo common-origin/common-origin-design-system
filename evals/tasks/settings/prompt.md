@@ -8,6 +8,6 @@ The form has these fields, each with a visible label:
 - "Weekly budget": a whole number of dollars.
 - "Week starts on": a choice of Monday or Sunday.
 
-A "Save settings" button saves the form. If the household name is empty, don't save: show an error on that field, marked so that screen readers know it's invalid. After a successful save, show a message saying the settings were saved, announced to screen readers.
+A button saves the form. If the household name is empty, don't save: show an error on that field, marked so that screen readers know it's invalid. After a successful save, show a message saying the settings were saved, announced to screen readers.
 
 Make it consistent with the rest of the app. You may add files under `src/`, but don't change `src/data/`. Run `npx tsc --noEmit` before you finish, and leave your changes uncommitted.

@@ -20,6 +20,7 @@ export default tseslint.config(
       // The eval fixture app and reference pages compile in the fixture, against the packed package (evals/README.md)
       'evals/fixture/**',
       'evals/tasks/*/reference/**',
+      'evals/tasks/*/start/**',
       'evals/results/**',
     ],
   },

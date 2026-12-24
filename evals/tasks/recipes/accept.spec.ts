@@ -4,6 +4,8 @@ import { RECIPES, RECIPES_KEY } from '../../fixture/src/data/recipes'
 
 const recipe = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const dialog = (page: Page) => page.getByRole('dialog')
+// The prompt names neither control, so the spec finds each by what it does (#441)
+const search = (page: Page) => page.getByRole('searchbox').or(page.getByRole('textbox', { name: /search|find|filter/i })).first()
 
 async function open(page: Page) {
   await seed(page, { [RECIPES_KEY]: RECIPES })
@@ -23,7 +25,7 @@ test('lists every recipe with its details', async ({ page }) => {
 
 test('filters by name as the user types', async ({ page }) => {
   await open(page)
-  await page.getByLabel('Search recipes').fill('curry')
+  await search(page).fill('curry')
   for (const r of RECIPES) {
     const shown = r.name.toLowerCase().includes('curry')
     await expect(recipe(page, r.name)).toHaveCount(shown ? 1 : 0)
@@ -32,7 +34,7 @@ test('filters by name as the user types', async ({ page }) => {
 
 test('shows only vegetarian recipes while the filter is on', async ({ page }) => {
   await open(page)
-  await press(toggle(page, 'Vegetarian only'))
+  await press(toggle(page, /vegetarian/i))
   for (const r of RECIPES) await expect(recipe(page, r.name)).toHaveCount(r.vegetarian ? 1 : 0)
 })
 

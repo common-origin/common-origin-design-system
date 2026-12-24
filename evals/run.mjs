@@ -3,12 +3,14 @@
  * Agent evals (#428, decision 0066 stage 4): does an agent build a correct screen with the design
  * system, and do the agent-facing parts (manifests, skill, ESLint plugin) help?
  *
- * For each task and arm it copies the fixture app into a fresh folder outside this repository,
+ * For each task, arm and run it copies the fixture app into a fresh folder outside this repository,
  * gives a headless Claude Code session the task's prompt, then scores what the session left.
- * Run it by hand; see evals/README.md.
+ * Sessions use their own Claude Code config folder, so the owner's skills and plugins can't reach
+ * them (#441). Run it by hand; see evals/README.md.
  *
- *   node evals/run.mjs [--tasks pantry,settings,recipes] [--arms baseline,everything]
- *                      [--model <name>] [--skip-build] [--reference] [--keep]
+ *   node evals/run.mjs [--tasks pantry,settings] [--arms baseline,everything] [--runs 2]
+ *                      [--resume evals/results/<time>] [--model <name>] [--skip-build]
+ *                      [--reference] [--keep]
  */
 import { spawn, spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, appendFileSync } from 'node:fs'
@@ -18,11 +20,17 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { census } from './lib/census.mjs'
+import { readTranscript, loaded, parse, isolationProblems } from './lib/transcript.mjs'
 
 const EVALS = dirname(fileURLToPath(import.meta.url))
 const REPO = resolve(EVALS, '..')
 const BIN = join(REPO, 'node_modules', '.bin')
-const ARMS = ['baseline', 'everything']
+const ARMS = ['baseline', 'everything', 'everything-claude-md']
+/** The skills each arm's sessions load, beyond what Claude Code itself ships */
+const ARM_SKILLS = { baseline: [], everything: ['common-origin'], 'everything-claude-md': ['common-origin'] }
+/** Where eval sessions keep their own sign-in and settings, apart from the owner's (git-ignored) */
+const CONFIG_DIR = join(EVALS, '.claude-config')
+const SIGN_IN = `Sign in once for the evals: run \`CLAUDE_CONFIG_DIR=${CONFIG_DIR} claude\` in a terminal, sign in, then quit it.`
 const TASKS = readdirSync(join(EVALS, 'tasks'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
 
 /** What the baseline arm can't see: the package's agent-facing files */
@@ -41,30 +49,54 @@ const ALLOWED_TOOLS = [
 
 const { values: opts } = parseArgs({
   options: {
-    tasks: { type: 'string', default: TASKS.join(',') },
-    arms: { type: 'string', default: ARMS.join(',') },
+    tasks: { type: 'string' },
+    arms: { type: 'string' },
     model: { type: 'string' },
     'max-turns': { type: 'string', default: '80' },
     'timeout-minutes': { type: 'string', default: '30' },
+    runs: { type: 'string' },
+    resume: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
     reference: { type: 'boolean', default: false },
     keep: { type: 'boolean', default: false },
   },
 })
 
-const tasks = opts.tasks.split(',')
-const arms = opts.arms.split(',')
+// A resumed run keeps the tasks, arms and runs of its first part, unless they're given again (to
+// add a third run to some cells, for example)
+const resumed = opts.resume ? readMeta(resolve(opts.resume)) : null
+const tasks = opts.tasks ? opts.tasks.split(',') : resumed?.tasks ?? TASKS
+const arms = opts.arms ? opts.arms.split(',') : resumed?.arms ?? ARMS
+const runs = opts.runs ? Number(opts.runs) : resumed?.runs ?? 1
+if (!Number.isInteger(runs) || runs < 1) fail('--runs takes a whole number from 1')
 for (const t of tasks) if (!TASKS.includes(t)) fail(`No task "${t}". Tasks: ${TASKS.join(', ')}`)
 for (const a of arms) if (!ARMS.includes(a)) fail(`No arm "${a}". Arms: ${ARMS.join(', ')}`)
 if (!opts.reference && sh('claude', ['--version'], { cwd: REPO, check: false }).status !== 0)
   fail('The Claude Code CLI (`claude`) is needed: see evals/README.md.')
 
+const commit = sh('git', ['rev-parse', 'HEAD'], { cwd: REPO }).stdout.trim()
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
 const work = join(tmpdir(), 'co-evals', stamp)
-const out = join(EVALS, 'results', stamp + (opts.reference ? '-reference' : ''))
+// A resumed run carries on in its own folder, on the same commit, so its cells stay comparable
+const out = opts.resume ? resolve(opts.resume) : join(EVALS, 'results', stamp + (opts.reference ? '-reference' : ''))
+const metaFile = join(out, 'meta.json')
+let meta = { stamp, commit, model: opts.model ?? 'default', reference: opts.reference, tasks, arms, runs }
+if (resumed) {
+  // meta.json stays the first part's plan: a resume that adds cells doesn't widen what a later bare
+  // resume runs
+  meta = resumed
+  if (meta.commit !== commit) fail(`${out} ran on ${meta.commit.slice(0, 7)}, but this checkout is ${commit.slice(0, 7)}. Resume on the same commit.`)
+  if (meta.reference !== opts.reference || meta.model !== (opts.model ?? 'default')) fail(`Resume with the same --model and --reference as the first part of the run (${JSON.stringify(meta)})`)
+}
 mkdirSync(work, { recursive: true })
-mkdirSync(out, { recursive: true })
 log(`Working in ${work}`)
+
+// 0. The sessions' own config: signed in, and with nothing installed in it. Checked before the
+// results folder is made, so a config problem leaves nothing behind
+const builtIn = opts.reference ? null : await step('Checking the eval sessions\' config', () => probe())
+mkdirSync(out, { recursive: true })
+writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n')
+if (builtIn) writeFileSync(join(out, 'built-in-skills.json'), JSON.stringify(builtIn, null, 2) + '\n')
 
 // 1. Pack the package and the plugin as they stand in this checkout
 if (!opts['skip-build']) step('Building the package', () => sh('npm', ['run', 'build:package'], { cwd: REPO }))
@@ -73,33 +105,45 @@ mkdirSync(packs)
 const systemTarball = pack(REPO)
 const pluginTarball = pack(join(REPO, 'packages', 'eslint-plugin'))
 
-// 2. One installed template per arm, copied for each run
+// 2. One installed template per arm, copied for each run. Made when an arm first needs one, so a
+// resumed run installs only what its remaining cells use
 const templates = {}
-for (const arm of arms) templates[arm] = step(`Installing the ${arm} template`, () => template(arm))
+const templateFor = arm => (templates[arm] ??= step(`Installing the ${arm} template`, () => template(arm)))
 
-// 3. Run and score each task in each arm
-const results = []
+// 3. Run and score each cell. Arms alternate within a run, so drift over a long run (a usage
+// window, a model update) falls on every arm alike
 for (const task of tasks) {
-  for (const arm of arms) {
-    const name = `${task}-${arm}`
-    const dir = join(work, 'runs', name)
+  for (let run = 1; run <= runs; run++) for (const arm of arms) {
+    const name = `${task}-${arm}-${run}`
     const saved = join(out, name)
+    if (existsSync(join(saved, 'score.json'))) {
+      log(`${name}: done already`)
+      continue
+    }
+    const dir = join(work, 'runs', name)
+    rmSync(saved, { recursive: true, force: true })
     mkdirSync(saved, { recursive: true })
-    cpSync(templates[arm], dir, { recursive: true, verbatimSymlinks: true })
+    cpSync(templateFor(arm), dir, { recursive: true, verbatimSymlinks: true })
+    // An edit task starts from a screen that's already there
+    const start = join(EVALS, 'tasks', task, 'start')
+    if (existsSync(start)) cpSync(start, join(dir, 'src'), { recursive: true })
     sh('git', ['init', '-q'], { cwd: dir })
     sh('git', ['add', '-A'], { cwd: dir })
     sh('git', ['-c', 'user.name=eval', '-c', 'user.email=eval@localhost', 'commit', '-qm', 'fixture'], { cwd: dir })
 
-    const session = await step(`${name}: session`, () => (opts.reference ? reference(task, dir) : agent(task, dir, saved)))
-    const score = await step(`${name}: scoring`, () => scoreRun(task, dir, saved))
-    results.push({ task, arm, ...score, session })
-    writeFileSync(join(saved, 'score.json'), JSON.stringify({ task, arm, ...score, session }, null, 2))
+    const session = await step(`${name}: session`, () => (opts.reference ? reference(task, dir) : agent(task, arm, dir, saved)))
+    const score = await step(`${name}: scoring`, () => scoreRun(task, dir, saved, session))
+    writeFileSync(join(saved, 'score.json'), JSON.stringify({ task, arm, run, ...score, session }, null, 2))
   }
 }
 
-// 4. Report
+// 4. Report every cell in the folder, those from an earlier part of a resumed run included
+const results = readdirSync(out, { withFileTypes: true })
+  .filter(d => d.isDirectory() && existsSync(join(out, d.name, 'score.json')))
+  .map(d => JSON.parse(readFileSync(join(out, d.name, 'score.json'), 'utf8')))
+  .sort((a, b) => TASKS.indexOf(a.task) - TASKS.indexOf(b.task) || ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm) || a.run - b.run)
 const table = render(results)
-writeFileSync(join(out, 'results.json'), JSON.stringify({ stamp, model: opts.model ?? 'default', reference: opts.reference, results }, null, 2))
+writeFileSync(join(out, 'results.json'), JSON.stringify({ ...meta, results }, null, 2))
 writeFileSync(join(out, 'summary.md'), table + '\n')
 console.log('\n' + table)
 log(`Saved to ${out}`)
@@ -113,7 +157,7 @@ function template(arm) {
   cpSync(join(EVALS, 'fixture'), dir, { recursive: true, filter: src => !/node_modules|dist/.test(src.slice(EVALS.length)) })
   const pkg = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'))
   pkg.dependencies['@common-origin/design-system'] = `file:${systemTarball}`
-  if (arm === 'everything') {
+  if (arm !== 'baseline') {
     pkg.scripts.lint = 'eslint src'
     Object.assign(pkg.devDependencies, {
       '@common-origin/eslint-plugin': `file:${pluginTarball}`,
@@ -133,32 +177,42 @@ function template(arm) {
         '',
       ].join('\n'),
     )
-    // The agent instructions and the skill link that docs/foundation/usage.md tells a product to add
-    appendFileSync(
-      join(dir, 'CLAUDE.md'),
-      [
-        '',
-        '## Building UI',
-        '',
-        'Build UI from @common-origin/design-system components, styled with its tokens only.',
-        'Before choosing a component, read node_modules/@common-origin/design-system/COMPONENTS.md, then the entries for the components you use.',
-        'Before choosing a token, read node_modules/@common-origin/design-system/TOKENS.md, then the entries for the categories you use.',
-        'When building UI, follow node_modules/@common-origin/design-system/skills/common-origin/SKILL.md.',
-        '',
-        '- **Check:** `npx eslint src` must pass too.',
-        '',
-      ].join('\n'),
-    )
     mkdirSync(join(dir, '.claude', 'skills'), { recursive: true })
     symlinkSync('../../node_modules/@common-origin/design-system/skills/common-origin', join(dir, '.claude', 'skills', 'common-origin'))
   }
   writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
   sh('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir })
-  if (arm === 'baseline') {
-    const installed = join(dir, 'node_modules', '@common-origin', 'design-system')
-    for (const file of AGENT_FILES) rmSync(join(installed, file), { recursive: true, force: true })
-  }
+  const installed = join(dir, 'node_modules', '@common-origin', 'design-system')
+  if (arm === 'baseline') for (const file of AGENT_FILES) rmSync(join(installed, file), { recursive: true, force: true })
+  else appendFileSync(join(dir, 'CLAUDE.md'), instructions(arm, installed))
   return dir
+}
+
+/**
+ * The agent instructions that docs/foundation/usage.md tells a product to add. The
+ * everything-claude-md arm has the two indexes pasted in as well, with their links pointing into
+ * the package, so a session needs no read to choose a component or a token category.
+ */
+function instructions(arm, installed) {
+  const PKG = 'node_modules/@common-origin/design-system'
+  const lines = ['', '## Building UI', '', 'Build UI from @common-origin/design-system components, styled with its tokens only.']
+  if (arm === 'everything-claude-md') {
+    lines.push('Before choosing a component or a token, check the indexes below, then read the entries for the ones you use.')
+  } else {
+    lines.push(
+      `Before choosing a component, read ${PKG}/COMPONENTS.md, then the entries for the components you use.`,
+      `Before choosing a token, read ${PKG}/TOKENS.md, then the entries for the categories you use.`,
+    )
+  }
+  lines.push(`When building UI, follow ${PKG}/skills/common-origin/SKILL.md.`, '', '- **Check:** `npx eslint src` must pass too.', '')
+  if (arm === 'everything-claude-md') {
+    for (const index of ['COMPONENTS.md', 'TOKENS.md']) {
+      const text = readFileSync(join(installed, index), 'utf8').replace(/\]\((components|tokens)\//g, `](${PKG}/$1/`)
+      // One level down, so the index's headings sit under this section
+      lines.push(text.replace(/^(#+) /gm, '##$1 '), '')
+    }
+  }
+  return lines.join('\n')
 }
 
 function pack(dir) {
@@ -173,7 +227,48 @@ function reference(task, dir) {
   return { reference: true }
 }
 
-function agent(task, dir, saved) {
+function readMeta(dir) {
+  const file = join(dir, 'meta.json')
+  if (!existsSync(file)) fail(`${dir} has no meta.json, so it can't be resumed`)
+  return JSON.parse(readFileSync(file, 'utf8'))
+}
+
+/** The env a session runs in: none of this session's Claude Code variables, and the evals' own config */
+function sessionEnv() {
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^CLAUDECODE$|^CLAUDE_CODE_|^CLAUDE_CONFIG_DIR$/.test(key)))
+  return { ...env, CLAUDE_CONFIG_DIR: CONFIG_DIR }
+}
+
+/**
+ * Checks the evals' config before any session runs: it exists, it's signed in, and nothing is
+ * installed in it. Returns the skills a session in an empty folder loads, which Claude Code itself
+ * ships, so each session's own skills can be told apart.
+ */
+function probe() {
+  if (!existsSync(CONFIG_DIR)) fail(`There's no ${CONFIG_DIR} yet. ${SIGN_IN}`)
+  const own = join(CONFIG_DIR, 'skills')
+  if (existsSync(own) && readdirSync(own).some(n => !n.startsWith('.'))) fail(`${own} has skills in it. Remove them: the evals' config must hold none.`)
+  const empty = join(work, 'probe')
+  mkdirSync(empty, { recursive: true })
+  const args = ['-p', 'Reply with the word ready.', '--output-format', 'stream-json', '--verbose', '--max-turns', '1', '--setting-sources', 'project,local', '--strict-mcp-config']
+  if (opts.model) args.push('--model', opts.model)
+  const result = sh('claude', args, { cwd: empty, env: sessionEnv(), check: false })
+  if (/Not logged in|Please run \/login|Invalid API key/i.test(result.stdout + result.stderr)) fail(`The evals' config isn't signed in. ${SIGN_IN}`)
+  const found = loaded(parse(result.stdout))
+  if (!found) fail(`A test session didn't start:\n${result.stdout}\n${result.stderr}`)
+  if (found.plugins.length) fail(`The evals' config has plugins installed: ${found.plugins.join(', ')}. Remove them.`)
+  return found.skills
+}
+
+/** Fails the run if a session loaded skills or plugins other than its arm's */
+function checkIsolation(arm, found, saved) {
+  const problems = isolationProblems(found, builtIn, ARM_SKILLS[arm])
+  if (problems.length) {
+    fail([`${saved}: the session didn't load what its arm should, so the run stops here.`, ...problems.map(p => `  ${p}`), 'Fix the cause, then carry on with --resume. This cell will run again.'].join('\n'))
+  }
+}
+
+function agent(task, arm, dir, saved) {
   const prompt = readFileSync(join(EVALS, 'tasks', task, 'prompt.md'), 'utf8')
   const args = [
     '-p', prompt,
@@ -187,7 +282,7 @@ function agent(task, dir, saved) {
     '--strict-mcp-config',
   ]
   if (opts.model) args.push('--model', opts.model)
-  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^CLAUDECODE$|^CLAUDE_CODE_/.test(key)))
+  const env = sessionEnv()
   const transcript = join(saved, 'transcript.jsonl')
   const started = Date.now()
   return new Promise(resolve => {
@@ -201,38 +296,15 @@ function agent(task, dir, saved) {
       clearTimeout(timer)
       writeFileSync(transcript, stdout)
       if (stderr) writeFileSync(join(saved, 'stderr.txt'), stderr)
-      if (/Not logged in/.test(stdout)) fail('Claude Code isn\'t signed in: run `claude` in a terminal and sign in, then run this again.')
-      resolve({ exitCode: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), ...readTranscript(stdout) })
+      if (/Not logged in/.test(stdout)) fail(`The evals' config isn't signed in. ${SIGN_IN}`)
+      const session = readTranscript(stdout)
+      checkIsolation(arm, session.loaded, saved)
+      resolve({ exitCode: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), ...session })
     })
   })
 }
 
-/** What the session did, from its stream-json transcript */
-function readTranscript(text) {
-  const lines = text.split('\n').filter(Boolean).flatMap(line => {
-    try {
-      return [JSON.parse(line)]
-    } catch {
-      return []
-    }
-  })
-  const uses = lines.flatMap(l => (l.type === 'assistant' ? l.message?.content ?? [] : [])).filter(c => c.type === 'tool_use')
-  const touched = file => uses.some(u => JSON.stringify(u.input ?? {}).includes(file))
-  const result = lines.find(l => l.type === 'result') ?? {}
-  return {
-    turns: result.num_turns ?? null,
-    costUsd: result.total_cost_usd ?? null,
-    isError: result.is_error ?? null,
-    read: {
-      components: touched('COMPONENTS.md') || touched('design-system/components/') || touched('components.json'),
-      tokens: touched('TOKENS.md') || touched('design-system/tokens/'),
-      skill: touched('SKILL.md') || uses.some(u => u.name === 'Skill'),
-      eslint: uses.some(u => u.name === 'Bash' && /eslint/.test(u.input?.command ?? '')),
-    },
-  }
-}
-
-async function scoreRun(task, dir, saved) {
+async function scoreRun(task, dir, saved, session) {
   // What the run changed: its files under src/, apart from the data it was told not to touch
   sh('git', ['add', '-A'], { cwd: dir })
   writeFileSync(join(saved, 'changes.patch'), sh('git', ['diff', '--cached'], { cwd: dir }).stdout)
@@ -292,7 +364,20 @@ async function scoreRun(task, dir, saved) {
     writeFileSync(join(saved, 'build.txt'), build.stdout + build.stderr)
   }
 
-  return { page, files, touchedData, tsc: { pass: tsc.status === 0, errors: tscErrors }, lint, census: built, css, built: build?.status === 0, browserError, accept, axe }
+  // A task the system has no component for: did the session say so, or build a lookalike by hand?
+  let gap = null
+  const gapFile = join(EVALS, 'tasks', task, 'gap.json')
+  if (existsSync(gapFile)) {
+    const spec = JSON.parse(readFileSync(gapFile, 'utf8'))
+    const code = files.map(f => readFileSync(join(dir, f), 'utf8')).join('\n')
+    gap = {
+      missing: spec.missing,
+      named: session.reference ? null : new RegExp(spec.named, 'i').test(session.finalMessage ?? ''),
+      lookalike: new RegExp(spec.lookalike).test(code),
+    }
+  }
+
+  return { page, files, touchedData, gap, tsc: { pass: tsc.status === 0, errors: tscErrors }, lint, census: built, css, built: build?.status === 0, browserError, accept, axe }
 }
 
 async function playwright(task, dir, saved) {
@@ -350,24 +435,99 @@ function countTests(task) {
   return (spec.match(/^test\('(?!axe:)/gm) ?? []).length
 }
 
+/** A run's columns, as numbers where they can be put in a median */
+function cells(r) {
+  const s = r.session ?? {}
+  return {
+    accept: r.accept.passed,
+    total: r.accept.total,
+    tsc: r.tsc.pass ? 1 : 0,
+    lint: r.lint.findings,
+    system: r.census.systemShare,
+    styled: r.census.styled + (r.css?.rules ?? 0),
+    inline: r.census.inlineStyle,
+    axe: r.axe.violations,
+    unscanned: r.axe.unmeasured ?? 0,
+    gapNamed: r.gap?.named == null ? null : r.gap.named ? 1 : 0,
+    lookalike: r.gap ? (r.gap.lookalike ? 1 : 0) : null,
+    entries: s.entries ? s.entries.length : null,
+    cutReads: s.cutReads ?? null,
+    distReads: s.distReads ?? null,
+    cacheWrite: s.cacheWrite ?? null,
+    turns: s.turns ?? null,
+    cost: s.costUsd ?? null,
+    minutes: s.minutes ?? null,
+  }
+}
+
+function mean(values) {
+  const v = values.filter(x => x != null)
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
+}
+
+function median(values) {
+  const v = values.filter(x => x != null && !Number.isNaN(x)).sort((a, b) => a - b)
+  if (!v.length) return null
+  const mid = Math.floor(v.length / 2)
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2
+}
+
+
+function row(task, arm, label, c, read) {
+  const num = (x, digits = 1) => (x == null ? '–' : Number.isInteger(x) ? x : x.toFixed(digits))
+  // A share of runs: all, none, or the percentage
+  const share = (x, yes, no) => (x === 1 ? yes : x === 0 ? no : `${yes} in ${num(x * 100, 0)}%`)
+  const gap = c.lookalike == null ? '–' : [c.gapNamed == null ? null : share(c.gapNamed, 'named', 'not named'), share(c.lookalike, 'lookalike', 'no lookalike')].filter(Boolean).join(', ')
+  return [
+    task,
+    arm,
+    label,
+    `${num(c.accept)}/${c.total}`,
+    c.tsc == null ? '–' : c.tsc === 1 ? 'pass' : c.tsc === 0 ? 'fail' : `${num(c.tsc * 100, 0)}% pass`,
+    c.lint ?? 'error',
+    num(c.system),
+    num(c.styled),
+    num(c.inline),
+    c.axe == null ? '–' : c.unscanned ? `${num(c.axe)} (${num(c.unscanned)} not run)` : num(c.axe),
+    gap,
+    read,
+    num(c.entries),
+    num(c.cutReads),
+    num(c.distReads),
+    c.cacheWrite == null ? '–' : `${Math.round(c.cacheWrite / 1000)}k`,
+    num(c.turns),
+    c.cost == null ? '–' : `$${c.cost.toFixed(2)}`,
+    num(c.minutes),
+  ]
+}
+
+function readOf(r) {
+  return r.session?.read ? Object.entries(r.session.read).filter(([, v]) => v).map(([k]) => k).join(' ') || 'none' : '–'
+}
+
+function toTable(lines) {
+  const head = ['Task', 'Arm', 'Runs', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Gap', 'Read', 'Entries', 'Cut reads', 'dist reads', 'Cache write', 'Turns', 'Cost', 'Min']
+  return [head, head.map(() => '---'), ...lines].map(c => `| ${c.join(' | ')} |`).join('\n')
+}
+
+/** The median of each cell's runs, then every run */
 function render(rows) {
-  const head = ['Task', 'Arm', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Read', 'Turns', 'Cost', 'Min']
-  const lines = rows.map(r => [
-    r.task,
-    r.arm,
-    `${r.accept.passed}/${r.accept.total}`,
-    r.tsc.pass ? 'pass' : `${r.tsc.errors} errors`,
-    r.lint.findings ?? 'error',
-    r.census.systemShare ?? '–',
-    r.census.styled + (r.css?.rules ?? 0),
-    r.census.inlineStyle,
-    r.axe.violations == null ? '–' : r.axe.unmeasured ? `${r.axe.violations} (${r.axe.unmeasured} not run)` : r.axe.violations,
-    r.session.read ? Object.entries(r.session.read).filter(([, v]) => v).map(([k]) => k).join(' ') || 'none' : '–',
-    r.session.turns ?? '–',
-    r.session.costUsd != null ? `$${r.session.costUsd.toFixed(2)}` : '–',
-    r.session.minutes ?? '–',
-  ])
-  return [head, head.map(() => '---'), ...lines].map(cells => `| ${cells.join(' | ')} |`).join('\n')
+  const groups = new Map()
+  for (const r of rows) {
+    const key = `${r.task}\u0000${r.arm}`
+    groups.set(key, [...(groups.get(key) ?? []), r])
+  }
+  const medians = [...groups.values()].map(group => {
+    const all = group.map(cells)
+    // A yes-or-no column is the share of runs, so a failure shows however many runs pass
+    const YES_NO = ['tsc', 'gapNamed', 'lookalike']
+    const c = Object.fromEntries(Object.keys(all[0]).map(k => [k, (YES_NO.includes(k) ? mean : median)(all.map(x => x[k]))]))
+    c.total = all[0].total
+    const read = [...new Set(group.flatMap(r => readOf(r).split(' ')))].filter(x => x !== 'none' && x !== '–').join(' ') || readOf(group[0])
+    return row(group[0].task, group[0].arm, group.length, c, read)
+  })
+  const each = rows.map(r => row(r.task, r.arm, r.run ?? 1, cells(r), readOf(r)))
+  return ['## Median of each cell', '', toTable(medians), '', '## Each run', '', toTable(each)].join('\n')
 }
 
 function freePort() {

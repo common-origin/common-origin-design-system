@@ -30,12 +30,15 @@ export async function recordAxe(page: Page, testInfo: TestInfo, state: string) {
   await testInfo.attach(`axe-${state}`, { body: JSON.stringify(violations), contentType: 'application/json' })
 }
 
-/** Turns a toggle on, whatever control the page uses for it: a checkbox, a switch or a toggle button */
-export function toggle(page: Page, name: string | RegExp) {
-  return page
+/**
+ * A toggle, whatever control the page uses for it: a checkbox, a switch or a toggle button. Pass a
+ * row's locator as the scope to find the toggle in that row.
+ */
+export function toggle(scope: Page | Locator, name: string | RegExp) {
+  return scope
     .getByRole('checkbox', { name })
-    .or(page.getByRole('switch', { name }))
-    .or(page.getByRole('button', { name }))
+    .or(scope.getByRole('switch', { name }))
+    .or(scope.getByRole('button', { name }))
     .first()
 }
 
