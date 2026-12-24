@@ -80,7 +80,7 @@ Some tasks have more:
 | Axe | axe violations, counted as nodes, on the page in the states the spec records. "(n not run)" means n of those states were never reached, so they weren't scanned |
 | Gap | for a task with `gap.json`: whether the final message named what's missing, and whether the code has a lookalike |
 | Read | what the session opened: `components` (the manifest), `tokens`, `skill`, and `eslint` if it ran the linter |
-| Entries | how many entries of `components/` and `tokens/` the session opened. `score.json` lists them |
+| Entries | how many entries of `components/` and `tokens/` the session opened. `score.json` lists them | <!-- verify-docs-ignore: written by run.mjs -->
 | Cut reads | reads the Read tool cut short at its size limit, so the session saw only part of the file |
 | dist reads | reads of the package's built code: a sign the docs didn't answer what the session needed |
 | Cache write | tokens written to the prompt cache: roughly what the session added to its context, files it read included |
