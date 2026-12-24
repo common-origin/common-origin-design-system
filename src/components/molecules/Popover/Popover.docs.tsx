@@ -15,6 +15,10 @@ export const popoverDocs: ComponentDocumentation = {
   whenToUse: "to show a panel of content beside a button that stays open until dismissed, such as an explanation with a link.",
   whenNotToUse: "for a short label on hover (use Tooltip), for actions (use Menu), or for a task that needs the user's full attention (use Modal).",
   related: ["Tooltip", "Menu", "AILabel"],
+  layout: {
+    margin: 'none',
+    width: 'It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.',
+  },
 
   props: [
     { name: 'trigger', type: 'ReactElement', required: true, description: 'The button that opens it. It gets aria-haspopup="dialog", aria-expanded and aria-controls, and names the popover unless label is set. It can be wrapped in a Tooltip.' },

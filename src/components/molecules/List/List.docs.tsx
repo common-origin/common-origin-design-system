@@ -85,6 +85,10 @@ export const listDocs: ComponentDocumentation = {
   whenToUse: "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.",
   whenNotToUse: "for navigation in a sidebar (use SidebarNav), for actions from a button (use Menu), or for a grid of cards (use ResponsiveGrid).",
   related: ["ListItem", "SidebarNav", "Menu"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     // List props

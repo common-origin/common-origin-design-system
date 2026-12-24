@@ -10,6 +10,10 @@ export const numberInputDocs: ComponentDocumentation = {
   whenToUse: "for a number the user types or steps up and down, with optional min, max and step.",
   whenNotToUse: "for a value picked along a range (use Slider) or for free text (use TextField).",
   related: ["TextField", "Slider"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

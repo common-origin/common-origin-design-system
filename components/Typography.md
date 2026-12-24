@@ -23,6 +23,12 @@ import { Typography } from '@common-origin/design-system'
 | `as` | `React.ElementType` | no |  | HTML element to render as (overrides default semantic element). Defaults vary by variant: h1-h6 for headings, p for body/subtitle, span for others |
 | `data-testid` | `string` | no |  | Data test id for testing purposes |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Semantic HTML Elements: Uses proper heading hierarchy (h1-h6), paragraph tags for body text, and spans for inline content

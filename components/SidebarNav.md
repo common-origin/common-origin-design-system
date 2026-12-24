@@ -29,6 +29,12 @@ import { SidebarNav } from '@common-origin/design-system'
 | `linkComponent` | `SidebarNavContextValue['linkComponent']` | no |  | A router's link component, such as Next's Link, used by every item for internal URLs |
 | `data-testid` | `string` | no |  | Test identifier for the nav |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** A fixed width, set by width (the sidebarNav width tokens), and the narrow rail when collapsed. It doesn't shrink with its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - A nav landmark named by label; items are lists of links and buttons, sections are lists named by their labels

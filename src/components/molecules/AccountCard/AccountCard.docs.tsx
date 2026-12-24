@@ -12,6 +12,10 @@ export const accountCardDocs: ComponentDocumentation = {
   whenToUse: "to summarise a financial account: its name, type, balance and trend, with actions.",
   whenNotToUse: "for other content (use CardSmall or CardLarge).",
   related: ["MoneyDisplay", "CardSmall"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

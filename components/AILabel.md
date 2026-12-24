@@ -22,6 +22,12 @@ import { AILabel } from '@common-origin/design-system'
 | `explanation` | `React.ReactNode` | no |  | What the agent did and why, written by the product. When it is set, the label is a button that opens it in a Popover; without it, the label is plain text. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - The label is visible text, read in place with the item it marks. It is not a live region: AgentInput's review bar announces the proposal (decision 0046).

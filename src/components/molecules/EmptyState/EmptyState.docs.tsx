@@ -12,6 +12,10 @@ export const emptyStateDocs: ComponentDocumentation = {
   whenToUse: "in place of content that isn't there yet or a search with no results, saying why and offering a next step.",
   whenNotToUse: "for an error or warning about the page (use Alert) or while content is loading.",
   related: ["Alert", "Button"],
+  layout: {
+    margin: 'centred',
+    width: 'Fills its container, up to a maximum width (the emptyState.maxWidth token).',
+  },
   
   props: [
     {

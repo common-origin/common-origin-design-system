@@ -29,6 +29,12 @@ import { AccountCard } from '@common-origin/design-system'
 | `onClick` | `() => void` | no |  | Click handler making entire card interactive with hover, active, and focus states |
 | `data-testid` | `string` | no |  | Test identifier. Propagates to balance and action buttons with suffixes. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses role="article" for non-interactive cards and role="button" for clickable cards

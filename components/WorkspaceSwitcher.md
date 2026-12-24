@@ -24,6 +24,12 @@ import { WorkspaceSwitcher } from '@common-origin/design-system'
 | `children` | `React.ReactNode` | no |  | Actions after the workspaces, such as a MenuItem for "Create workspace" |
 | `data-testid` | `string` | no |  | Test identifier for the trigger |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - A menu button: the trigger's name is the current workspace's name, and its Avatar is hidden from assistive technology

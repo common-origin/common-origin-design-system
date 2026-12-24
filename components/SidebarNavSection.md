@@ -26,6 +26,12 @@ import { SidebarNavSection } from '@common-origin/design-system'
 | `action` | `React.ReactElement` | no |  | One action for the section, such as a small naked IconButton. Hidden in the rail. |
 | `data-testid` | `string` | no |  | Test identifier for the section |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - The items are a list named by the section's label, which stays as a visually hidden name in the rail

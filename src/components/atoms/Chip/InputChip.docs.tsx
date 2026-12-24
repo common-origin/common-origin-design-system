@@ -51,6 +51,10 @@ export const inputChipDocs: ComponentDocumentation = {
   whenToUse: "for a value the user has added and can remove, such as an applied filter or a chosen recipient.",
   whenNotToUse: "to toggle a filter on and off (use FilterChip) or for a static label (use Chip).",
   related: ["FilterChip", "Chip", "ChipGroup"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

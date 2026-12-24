@@ -13,6 +13,13 @@ import { CategoryLabel } from '@common-origin/design-system'
 - **Related:** [StatusLabel](StatusLabel.md), [Tag](Tag.md), [Chip](Chip.md)
 - **Group:** Labels. **Tier:** Atom.
 
+## Contents
+
+- [Props](#props)
+- [Layout](#layout)
+- [Accessibility](#accessibility)
+- [Examples](#examples)
+
 ## Props
 
 | Prop | Type | Required | Default | Description |
@@ -24,6 +31,12 @@ import { CategoryLabel } from '@common-origin/design-system'
 | `icon` | [`IconName`](Icon.md#icon-names) | no |  | Optional icon name to display before the label. Icons provide visual reinforcement of category meaning. Icon size automatically adjusts based on label size. |
 | `aria-label` | `string` | no |  | Accessible label, announced instead of the visible text and icon, for example "Category: Food & Dining". It is rendered as visually hidden text and the visible content is hidden from assistive technology, because the label has no role that can carry a name (#78). Without it, screen readers read the visible text. |
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and interaction verification. Supports consistent testing patterns across different label states and variants. |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

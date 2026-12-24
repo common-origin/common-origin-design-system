@@ -31,6 +31,12 @@ import { Button } from '@common-origin/design-system'
 | `id` | `string` | no |  | HTML id attribute, applied to the rendered button or link (with linkComponent, passed to the link component) |
 | `data-testid` | `string` | no |  | Data test id for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Semantic HTML: Uses proper <button> or <a> elements based on purpose prop ensuring correct assistive technology behavior

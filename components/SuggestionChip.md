@@ -22,6 +22,12 @@ import { SuggestionChip } from '@common-origin/design-system'
 | `disabled` | `boolean` | no | `false` | Disables the chip. A native disabled button: not focusable and not clickable. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - A native button with type="button": Enter and Space pick it, and it is in the Tab order.

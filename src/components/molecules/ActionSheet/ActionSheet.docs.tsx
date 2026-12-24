@@ -250,6 +250,10 @@ export const actionSheetDocs: ComponentDocumentation = {
   whenToUse: "for a list of actions in a sheet from the bottom of the screen, mostly on touch screens.",
   whenNotToUse: "on large screens where actions open beside their button (use Menu), or for content and forms (use Sheet or Modal).",
   related: ["Menu", "Sheet", "Modal"],
+  layout: {
+    margin: 'none',
+    width: 'It isn\'t in the layout: it rises over the page from the bottom edge.',
+  },
   
   props: [
     {

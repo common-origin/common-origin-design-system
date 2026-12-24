@@ -14,6 +14,10 @@ export const searchFieldDocs: ComponentDocumentation = {
   whenToUse: "for search, with suggestions and recent searches as the user types.",
   whenNotToUse: "for a plain text value (use TextField) or a message to an agent (use AgentInput).",
   related: ["TextField", "Dropdown"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

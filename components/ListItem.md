@@ -38,6 +38,12 @@ import { ListItem } from '@common-origin/design-system'
 | `className` | `string` | no |  | Additional CSS class name for the list item element. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Renders an li with role="listitem" by default; the parent List provides role="list"

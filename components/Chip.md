@@ -26,6 +26,12 @@ import { Chip } from '@common-origin/design-system'
 | `role` | `string` | no |  | ARIA role override. A static chip has no role by default. |
 | `title` | `string` | no |  | Legacy alternative to children, used when children is not provided. Prefer children. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - A static chip is plain text content with no role, so it doesn't interrupt screen reader reading flow.

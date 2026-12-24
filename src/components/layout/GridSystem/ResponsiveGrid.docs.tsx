@@ -13,6 +13,11 @@ export const responsiveGridDocs: ComponentDocumentation = {
   whenToUse: "for a grid of equal tiles, such as cards, whose column count and gaps change with screen width.",
   whenNotToUse: "when items need different widths (use Grid with GridCol) or for one row or column (use Stack).",
   related: ["GridSystem", "CardSmall", "CardLarge"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+    breakpoints: 'Its column count and gaps can change from sm, md, lg and xl up (colsSm, gapMd and so on).',
+  },
   parentId: 'grid-system',
   props: [
     { name: 'cols', type: 'number', required: true, description: 'Number of columns below the sm breakpoint (the base column count)' },

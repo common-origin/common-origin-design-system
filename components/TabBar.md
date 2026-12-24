@@ -23,6 +23,12 @@ import { TabBar } from '@common-origin/design-system'
 | `data-testid` | `string` | no |  | Testing identifier for the tablist container. Individual tabs get auto-generated IDs: {data-testid}-tab-{tabId}. |
 | `aria-label` | `string` | no | `"Tab navigation"` | Accessible label for the tablist. Helps screen reader users understand the purpose of the tab group. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** Fills its container; tabs that don't fit scroll sideways.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Implements WAI-ARIA tablist pattern with role="tablist" on container and role="tab" on each tab

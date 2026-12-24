@@ -16,6 +16,7 @@ import { CodeBlock } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 
@@ -29,6 +30,12 @@ import { CodeBlock } from '@common-origin/design-system'
 | `maxHeight` | `number` | no |  | Maximum height in pixels before content is collapsed. When set and content exceeds this height, enables expand/collapse functionality with a "Show more/Show less" button. Ideal for displaying long code examples without overwhelming the page layout. |
 | `defaultExpanded` | `boolean` | no | `false` | Initial expanded state when maxHeight is set. When true, the code block starts fully expanded. When false (default), starts collapsed to the maxHeight with a gradient overlay indicating more content is available. |
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and interaction verification. Also used as the aria-controls value for the expand button, linking the button to the code block for assistive technologies. |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

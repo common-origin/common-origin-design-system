@@ -18,6 +18,10 @@ export const breadcrumbsDocs: ComponentDocumentation = {
   whenToUse: "to show where a page sits in a hierarchy of pages, with links back to its parents.",
   whenNotToUse: "for steps in a process, for switching views on one page (use TabBar) or for a product's main navigation (use SidebarNav).",
   related: ["SidebarNav", "TabBar"],
+  layout: {
+    margin: 'centred',
+    width: 'fills',
+  },
   
   props: [
     {

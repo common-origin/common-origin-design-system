@@ -12,6 +12,10 @@ export const codeBlockDocs: ComponentDocumentation = {
   whenToUse: "to show code or terminal output the reader may copy, with a copy button and optional collapsing.",
   whenNotToUse: "for a short piece of code inside a sentence (use a `code` element).",
   related: ["Typography"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from CodeBlockProps interface
   props: [

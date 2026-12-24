@@ -25,6 +25,12 @@ import { Picture } from '@common-origin/design-system'
 | `height` | `number` | no | `630` | Image height in pixels for optimization |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** Centred with auto side margins below sm; none from sm up.
+- **Width:** fills its container.
+- **Breakpoints:** From sm up, it stops centring itself.
+
 ## Accessibility
 
 - Automatically generates descriptive alt text using the title prop

@@ -27,6 +27,12 @@ import { FeatureBlock } from '@common-origin/design-system'
 | `readMoreText` | `string` | no | `'Read more'` | Custom text for the Read More button (defaults to "Read more") |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** From md up, it lays out on a 12-column grid. From lg up, its two parts sit side by side with a wider gap, and its text gets more padding at xl.
+
 ## Examples
 
 ### Basic Feature Block

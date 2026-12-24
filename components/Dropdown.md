@@ -28,6 +28,12 @@ import { Dropdown } from '@common-origin/design-system'
 | `error` | `string` | no |  | Error message displayed below the dropdown. When present, applies error styling to the dropdown border and takes precedence over helperText |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - WCAG 2.2 AA Compliant: Full keyboard accessibility and proper ARIA implementation for form controls

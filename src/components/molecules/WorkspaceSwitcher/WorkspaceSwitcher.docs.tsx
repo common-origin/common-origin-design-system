@@ -30,6 +30,10 @@ export const workspaceSwitcherDocs: ComponentDocumentation = {
   whenToUse: "in a SidebarNav header to show the current workspace and switch to another.",
   whenNotToUse: "for any other choice (use Menu or Dropdown).",
   related: ["SidebarNav", "Menu", "Avatar"],
+  layout: {
+    margin: 'none',
+    width: 'It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.',
+  },
   props: [
     { name: 'workspaces', type: '{ id, name, picture?, description? }[]', required: true, description: 'The workspaces to choose from' },
     { name: 'value', type: 'string', required: true, description: "The current workspace's id" },

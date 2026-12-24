@@ -16,6 +16,7 @@ import { Sheet } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 
@@ -36,6 +37,12 @@ import { Sheet } from '@common-origin/design-system'
 | `aria-label` | `string` | no |  | Accessible label for screen readers. Overrides the title prop if both are provided. |
 | `aria-describedby` | `string` | no |  | ID of an element that describes the sheet for screen readers. |
 | `data-testid` | `string` | no |  | Test identifier for the sheet element. Also creates a {value}-overlay testid for the backdrop. |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It isn't in the layout: it slides over the page from the edge position names. width sets a left or right sheet's width and height a top or bottom one's.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

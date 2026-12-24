@@ -13,6 +13,10 @@ export const iconButtonDocs: ComponentDocumentation = {
   whenToUse: "for an action shown as an icon alone, where the icon is well known, such as close, more or send; it always needs an aria-label.",
   whenNotToUse: "where a text label fits and the action isn't obvious from an icon (use Button).",
   related: ["Button", "Tooltip", "Menu"],
+  layout: {
+    margin: 'none',
+    width: 'At least the control size for its size, as a square. It\'s a block-level flex box, so in a column (a plain block, or a column Stack that stretches its children) it stretches to the full width: put it in a row, or a Stack with align set.',
+  },
   
   // Props extracted with full type safety from IconButtonProps interface
   props: [

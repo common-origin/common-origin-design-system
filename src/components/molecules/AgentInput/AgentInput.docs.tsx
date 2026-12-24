@@ -69,6 +69,10 @@ export const agentInputDocs: ComponentDocumentation = {
   whenToUse: "for the message box of a conversation with an agent, with voice input, send and the review bar for the agent's proposals.",
   whenNotToUse: "for ordinary form text (use TextField) or search (use SearchField).",
   related: ["SuggestionChip", "AILabel", "TextField"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
 
   props: [
     {

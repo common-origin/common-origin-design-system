@@ -10,6 +10,10 @@ export const cardLargeDocs: ComponentDocumentation = {
   whenToUse: "for a prominent tile linking to a piece of content, with a large cover image, title, subtitle and labels.",
   whenNotToUse: "in dense lists or for small thumbnails (use CardSmall or List), or for an account's balance (use AccountCard).",
   related: ["CardSmall", "FeatureBlock", "ResponsiveGrid"],
+  layout: {
+    margin: 'none',
+    width: 'Fills its container, up to a maximum width (the cardLarge.maxWidth token).',
+  },
   props: [
     {
       name: 'title',

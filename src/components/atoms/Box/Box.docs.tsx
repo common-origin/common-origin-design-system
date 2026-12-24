@@ -13,6 +13,10 @@ export const boxDocs: ComponentDocumentation = {
   whenToUse: "as a low-level container when a layout needs a token-based property that Stack, Grid or Container don't offer, such as a border, background, position or individual margin.",
   whenNotToUse: "for a row or column of items with a gap (use Stack), a page width (use Container) or columns (use GridSystem); reach for those first.",
   related: ["Stack", "Container", "GridSystem"],
+  layout: {
+    margin: 'None by default. Its margin props (m, mx, my, mt, mr, mb, ml) add one.',
+    width: 'As a block it fills its container; its display, width, minWidth and maxWidth props change that.',
+  },
   
   // Props extracted with full type safety from BoxProps interface
   props: [

@@ -13,6 +13,13 @@ import { ActionSheet } from '@common-origin/design-system'
 - **Related:** [Menu](Menu.md), [Sheet](Sheet.md), [Modal](Modal.md)
 - **Group:** Actions. **Tier:** Molecule.
 
+## Contents
+
+- [Props](#props)
+- [Layout](#layout)
+- [Accessibility](#accessibility)
+- [Examples](#examples)
+
 ## Props
 
 | Prop | Type | Required | Default | Description |
@@ -26,6 +33,12 @@ import { ActionSheet } from '@common-origin/design-system'
 | `closeOnEscape` | `boolean` | no | `true` | Whether pressing Escape key closes the sheet |
 | `showCloseButton` | `boolean` | no | `true` | Whether to show the close button in the header |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It isn't in the layout: it rises over the page from the bottom edge.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

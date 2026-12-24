@@ -13,6 +13,11 @@ export const pictureDocs: ComponentDocumentation = {
   whenToUse: "to show an image that adapts to its container, optionally clickable.",
   whenNotToUse: "for a person's or workspace's image (use Avatar) or an icon (use Icon).",
   related: ["Avatar", "CardLarge", "Icon"],
+  layout: {
+    margin: 'Centred with auto side margins below sm; none from sm up.',
+    width: 'fills',
+    breakpoints: 'From sm up, it stops centring itself.',
+  },
   
   props: [
     {

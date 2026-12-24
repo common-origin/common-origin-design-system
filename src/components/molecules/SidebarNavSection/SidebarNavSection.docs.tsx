@@ -15,6 +15,10 @@ export const sidebarNavSectionDocs: ComponentDocumentation = {
   whenToUse: "to group SidebarNavItems under a label in a SidebarNav, such as a list of chats, optionally collapsible and with one action.",
   whenNotToUse: "outside a SidebarNav, or for a single item.",
   related: ["SidebarNav", "SidebarNavItem"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
 
   props: [
     { name: 'label', type: 'string', required: true, description: 'The section\'s visible label, which also names its list' },

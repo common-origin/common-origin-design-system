@@ -91,6 +91,7 @@ function buildManifest(docs, sources) {
       if (parts.length) component.parts = parts
       if (rest) component.rest = rest
       component.tokens = doc.tokens || []
+      if (doc.layout) component.layout = doc.layout
       if (doc.accessibility) component.accessibility = doc.accessibility
       if (doc.notes && doc.notes.length) component.notes = doc.notes
       component.examples = (doc.examples || []).map((example) => {
@@ -165,6 +166,11 @@ function problems(docs, sources) {
       found.push(`${where}: \`whenNotToUse\` names no other component as the alternative`)
     }
     if (!Array.isArray(doc.related) || !doc.related.length) found.push(`${where}: \`related\` is missing`)
+    // How it sits in a layout (#453), so agents needn't read the built code for it
+    for (const field of ['margin', 'width']) {
+      const value = doc.layout && doc.layout[field]
+      if (typeof value !== 'string' || !value.trim()) found.push(`${where}: \`layout.${field}\` is missing`)
+    }
     for (const related of doc.related || []) {
       if (!names.has(related)) found.push(`${where}: related component \`${related}\` has no docs page`)
       if (related === doc.name) found.push(`${where}: lists itself as related`)
@@ -197,12 +203,14 @@ function renderIndex(manifest) {
     '',
     '# Components',
     '',
-    `Every component in \`${manifest.package}\`, grouped by what it's for. Each line says when to use the component and links to its entry in \`components/\`: when to use it and when not to, related components, its props, accessibility notes and examples. Read this index, then only the entries you need. The same data is in \`components.json\`, for tools; tokens are in \`TOKENS.md\`.`,
+    `Every component in \`${manifest.package}\`, grouped by what it's for. Each line says when to use the component and links to its entry in \`components/\`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in \`components.json\`, for tools; tokens are in \`TOKENS.md\`.`,
     '',
     'Rules that hold for every component:',
     '',
     '- Use a component from this list before building your own. If none fits, compose these, and style only with tokens (`TOKENS.md`), never raw values.',
     '- Every component meets WCAG 2.2 AA. Keep the accessibility notes: give each control a visible label or the named `aria-label`, and don\'t remove focus styles.',
+    '- Components have no outer margin unless their entry\'s Layout section says so: space them with Stack\'s `gap` or a parent\'s padding.',
+    '- If an entry doesn\'t answer your question, don\'t read the package\'s built code (`dist/`, `node_modules`) to find out. Do what the entries support, and say what was missing in your final message.',
     '- Components never take a density prop. Set density on a region with `data-co-density="compact"`.',
     `- Import components by name from \`${manifest.package}\`.`,
   ]
@@ -242,6 +250,14 @@ function renderComponent(c, manifest) {
       for (const part of c.parts) content.push(`- \`${part.name}\`: ${cell(part.description)}`)
     }
     section('Props', content)
+  }
+  if (c.layout) {
+    const { margin, width, breakpoints } = c.layout
+    section('Layout', [
+      `- **Margin:** ${margin === 'none' ? 'none. Space it with Stack\'s `gap` or its parent\'s padding.' : margin === 'centred' ? 'auto side margins, which centre it in its container. It has no top or bottom margin.' : cell(margin)}`,
+      `- **Width:** ${width === 'fills' ? 'fills its container.' : width === 'hugs' ? 'as wide as its content.' : cell(width)}`,
+      `- **Breakpoints:** ${breakpoints ? cell(breakpoints) : 'none. It looks the same at every width.'}`,
+    ])
   }
   const a = c.accessibility
   if (a) {
@@ -293,7 +309,8 @@ function renderComponent(c, manifest) {
     `- **Group:** ${c.group}. **Tier:** ${c.tier}.`,
   ]
   // A long entry starts with its contents, so an agent can jump to the section it needs
-  const length = [...head, ...body].join('\n').split('\n').length
+  // Counted as the file is written, with its final newline, as agentFiles.test.ts counts it
+  const length = [...head, ...body, ''].join('\n').split('\n').length
   const contents = length > 100 ? ['', '## Contents', '', ...sections.map((title) => `- [${title}](#${title.toLowerCase().replace(/ /g, '-')})`)] : []
   return [...head, ...contents, ...body, ''].join('\n')
 }

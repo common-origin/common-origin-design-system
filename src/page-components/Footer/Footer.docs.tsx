@@ -10,6 +10,10 @@ export const footerDocs: ComponentDocumentation = {
   whenToUse: 'at the foot of every page of the docs site.',
   whenNotToUse: 'in a product: it belongs to the docs site, not the package.',
   related: [],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from FooterProps interface
   props: [

@@ -26,6 +26,12 @@ import { Badge } from '@common-origin/design-system'
 | `className` | `string` | no |  | Additional CSS class for custom styling |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the root element |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses role="status" to announce the badge as a live region to screen readers

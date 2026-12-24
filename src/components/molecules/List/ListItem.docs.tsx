@@ -13,6 +13,10 @@ export const listItemDocs: ComponentDocumentation = {
   whenToUse: "for one row inside a List.",
   whenNotToUse: "outside a List, or as a row of a SidebarNav (use SidebarNavItem).",
   related: ["List", "SidebarNavItem"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   parentId: 'list',
 
   props: [

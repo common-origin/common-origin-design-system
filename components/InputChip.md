@@ -26,6 +26,12 @@ import { InputChip } from '@common-origin/design-system'
 | `aria-describedby` | `string` | no |  | ID of an element that provides additional context for this filter chip, such as a description of what the filter affects. |
 | `data-testid` | `string` | no |  | Test identifier placed on the chip container. The close button receives this value suffixed with "-close" (e.g. "status-filter-close") for independent targeting in automated tests. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - InputChip uses role="status" by default. This causes screen readers to announce the chip as live status information when it appears or changes, without requiring the user to navigate to it. This is appropriate for filter chips that appear above search results as filters are applied.

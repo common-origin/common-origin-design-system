@@ -89,6 +89,11 @@ export const modalDocs: ComponentDocumentation = {
   whenToUse: "for a task or confirmation that needs the user's attention before they go on, in a centred dialog.",
   whenNotToUse: "for content that can sit beside the page (use Sheet or Popover) or for a message that doesn't need a decision (use Alert).",
   related: ["Sheet", "ActionSheet", "Popover"],
+  layout: {
+    margin: 'none',
+    width: 'It isn\'t in the layout: it opens over the page, centred, at a width set by size.',
+    breakpoints: 'Below md it fills the screen.',
+  },
 
   // ---------------------------------------------------------------------------
   // Props

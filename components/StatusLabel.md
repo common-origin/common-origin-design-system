@@ -24,6 +24,12 @@ import { StatusLabel } from '@common-origin/design-system'
 | `aria-label` | `string` | no | `"Status: {label}"` | Accessible label. It names the status and, because a live region announces its content rather than its name, it also replaces the announced content: the visible text and icon are hidden from assistive technology (#78). Defaults to "Status: {label}", with the visible text announced. |
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and interaction verification. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses role="status" for semantic ARIA landmark

@@ -22,6 +22,12 @@ import { Avatar } from '@common-origin/design-system'
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | no | `md` | Size variant: xs (24px), sm (32px), md (48px), lg (64px), xl (96px). Affects both dimensions and initial text size |
 | `data-testid` | `string` | no |  | Data test id for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** A fixed square, set by size.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Image Alt Text: Uses person's full name for meaningful image description when profile picture loads

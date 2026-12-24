@@ -33,6 +33,12 @@ import { Checkbox } from '@common-origin/design-system'
 | `ref` | `React.Ref<HTMLInputElement>` | no |  | Ref forwarded to the underlying input element |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the input element (passed through with the other input attributes) |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** as wide as its content.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses native HTML checkbox input for full screen reader support

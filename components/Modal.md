@@ -29,6 +29,12 @@ import { Modal } from '@common-origin/design-system'
 | `aria-label` | `string` | no |  | Custom accessible label for the dialog. Falls back to the title prop. |
 | `aria-describedby` | `string` | no |  | ID of an element that describes the modal content for assistive technologies. |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It isn't in the layout: it opens over the page, centred, at a width set by size.
+- **Breakpoints:** Below md it fills the screen.
+
 ## Accessibility
 
 - Renders with role="dialog" and aria-modal="true".

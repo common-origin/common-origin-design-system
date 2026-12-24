@@ -20,6 +20,10 @@ export const aiLabelDocs: ComponentDocumentation = {
   whenToUse: "on each item an agent has proposed but the user hasn't accepted, while the review bar shows the proposal (decision 0046).",
   whenNotToUse: "for content that is already accepted, or to say a product uses AI in general; once accepted, content carries no label.",
   related: ["AgentInput", "SuggestionChip", "Popover"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

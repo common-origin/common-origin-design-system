@@ -14,6 +14,10 @@ export const sidebarNavItemDocs: ComponentDocumentation = {
   whenToUse: "for one link or action row inside a SidebarNav.",
   whenNotToUse: "outside a SidebarNav; for rows of content use ListItem.",
   related: ["SidebarNav", "SidebarNavSection", "ListItem"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
 
   props: [
     { name: 'label', type: 'string', required: true, description: 'The item\'s label. In the rail it becomes the accessible name and shows in a Tooltip.' },

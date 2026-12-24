@@ -22,6 +22,12 @@ import { Divider } from '@common-origin/design-system'
 | `orientation` | `'horizontal' \| 'vertical'` | no | `horizontal` | Orientation of the divider - horizontal for top/bottom spacing, vertical for left/right spacing |
 | `data-testid` | `string` | no |  | Data test id for testing |
 
+## Layout
+
+- **Margin:** Built in, set by size: space above and below a horizontal divider, or either side of a vertical one. Don't add more around it.
+- **Width:** A horizontal divider fills its container; a vertical one stretches to its row's height.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses HR element for semantic meaning

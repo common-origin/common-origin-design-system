@@ -27,6 +27,12 @@ import { Popover } from '@common-origin/design-system'
 | `align` | `"center" \| "start" \| "end"` | no | `'start'` | Where it lines up along the trigger's edge |
 | `data-testid` | `string` | no |  | Test identifier for the popover |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - The trigger has aria-haspopup="dialog", aria-expanded and aria-controls

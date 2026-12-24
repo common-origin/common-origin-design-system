@@ -20,6 +20,12 @@ import { ChipGroup } from '@common-origin/design-system'
 | `labels` | `string[]` | yes |  | Array of text labels to display as individual chips. Each string becomes a separate chip with automatic spacing and wrapping |
 | `data-testid` | `string` | no |  | Data test id for testing the entire chip group container |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Container Role: Uses flexbox container with proper spacing that maintains readability and visual hierarchy

@@ -10,6 +10,10 @@ export const heroBannerDocs: ComponentDocumentation = {
   whenToUse: 'at the top of the home page of the docs site.',
   whenNotToUse: 'in a product: it belongs to the docs site, not the package.',
   related: [],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   // Props extracted with full type safety from HeroBannerProps interface
   props: [

@@ -11,6 +11,10 @@ export const tabBarDocs: ComponentDocumentation = {
   whenToUse: "to switch between a few views of the same content on one page.",
   whenNotToUse: "for a product's main navigation (use SidebarNav) or for steps in a process.",
   related: ["SidebarNav", "FilterChip"],
+  layout: {
+    margin: 'none',
+    width: 'Fills its container; tabs that don\'t fit scroll sideways.',
+  },
 
   props: [
     {

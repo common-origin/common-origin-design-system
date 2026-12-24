@@ -58,6 +58,10 @@
         "semantic.border.focus",
         "semantic.border.focusOffset"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "The label is visible text, read in place with the item it marks. It is not a live region: AgentInput's review bar announces the proposal (decision 0046).",
@@ -212,6 +216,11 @@
         "semantic.motion.duration.fast",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills",
+        "breakpoints": "From md up, its padding grows."
+      },
       "accessibility": {
         "notes": [
           "Uses semantic <div> element with appropriate ARIA roles (alert or status)",
@@ -355,6 +364,10 @@
         "semantic.space.100",
         "semantic.space.200"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Errors use role=\"alert\" and the other severities role=\"status\", the same as Alert. Announcement urgency comes from ariaLive (default polite), which applies to errors too; use ariaLive=\"assertive\" for an error that must interrupt",
@@ -451,6 +464,10 @@
         "semantic.typography.h6",
         "semantic.typography.h5"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "A fixed square, set by size."
+      },
       "accessibility": {
         "notes": [
           "Image Alt Text: Uses person's full name for meaningful image description when profile picture loads",
@@ -590,6 +607,10 @@
         "semantic.motion.duration.moderate",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses role=\"status\" to announce the badge as a live region to screen readers",
@@ -724,6 +745,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.easing.accelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout."
+      },
       "accessibility": {
         "notes": [
           "Follows WCAG 1.4.13 (content on hover or focus): it closes on Escape without moving focus, stays open while the pointer is over it, and stays until the pointer leaves, focus moves or it is dismissed",
@@ -1204,6 +1229,10 @@
         "semantic.elevation.sticky",
         "semantic.elevation.inset"
       ],
+      "layout": {
+        "margin": "None by default. Its margin props (m, mx, my, mt, mr, mb, ml) add one.",
+        "width": "As a block it fills its container; its display, width, minWidth and maxWidth props change that."
+      },
       "accessibility": {
         "notes": [
           "Semantic HTML element based on \"as\" prop (default div)",
@@ -1288,6 +1317,10 @@
         "semantic.typography.caption",
         "semantic.size.icon.xs"
       ],
+      "layout": {
+        "margin": "centred",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Semantic Navigation: Uses HTML5 <nav> element with proper role and aria-label for screen reader identification",
@@ -1491,6 +1524,10 @@
         "semantic.space.100",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Semantic HTML: Uses proper <button> or <a> elements based on purpose prop ensuring correct assistive technology behavior",
@@ -1646,6 +1683,10 @@
         "semantic.opacity.pressed",
         "semantic.border.focus"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "Fills its container, up to a maximum width (the cardLarge.maxWidth token)."
+      },
       "examples": [
         {
           "name": "Basic CardLarge",
@@ -1735,6 +1776,10 @@
         "semantic.opacity.hover",
         "semantic.opacity.pressed"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic link structure with Next.js Link component",
@@ -1924,6 +1969,10 @@
         "semantic.motion.duration.fast",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses native HTML checkbox input for full screen reader support",
@@ -2050,6 +2099,10 @@
         "semantic.space.inset.sm",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "A static chip is plain text content with no role, so it doesn't interrupt screen reader reading flow.",
@@ -2176,6 +2229,10 @@
         "semantic.border.focusOffset",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "InputChip uses role=\"status\" by default. This causes screen readers to announce the chip as live status information when it appears or changes, without requiring the user to navigate to it. This is appropriate for filter chips that appear above search results as filters are applied.",
@@ -2301,6 +2358,10 @@
         "semantic.border.focusOffset",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "FilterChip uses role=\"checkbox\" so screen readers announce it as a checkbox control, not a generic button. Users understand they are toggling a binary on/off state.",
@@ -2405,6 +2466,10 @@
         "semantic.color.text.disabled",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "A native button with type=\"button\": Enter and Space pick it, and it is in the Tab order.",
@@ -2476,6 +2541,10 @@
         "component.chip.default.backgroundColor",
         "component.chip.default.textColor"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Container Role: Uses flexbox container with proper spacing that maintains readability and visual hierarchy",
@@ -2599,6 +2668,10 @@
         "semantic.motion.duration.slow",
         "semantic.motion.easing.standard"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML <pre> element which preserves whitespace formatting and announces code content appropriately to screen readers with proper context",
@@ -2707,6 +2780,11 @@
         "semantic.breakpoint.xl",
         "semantic.breakpoint.2xl"
       ],
+      "layout": {
+        "margin": "centred",
+        "width": "Fills its container, up to a maximum width that steps up at each breakpoint.",
+        "breakpoints": "Its maximum width steps up at sm, md, lg, xl and 2xl, to each breakpoint's width."
+      },
       "accessibility": {
         "notes": [
           "Renders semantic HTML div element that preserves accessibility properties of contained elements",
@@ -2827,6 +2905,11 @@
         "semantic.border.focus",
         "semantic.border.focusOffset"
       ],
+      "layout": {
+        "margin": "Centred with auto side margins below sm; none from sm up.",
+        "width": "fills",
+        "breakpoints": "From sm up, it stops centring itself."
+      },
       "accessibility": {
         "notes": [
           "Automatically generates descriptive alt text using the title prop",
@@ -2923,6 +3006,10 @@
         "semantic.typography.labelMedium",
         "semantic.color.text.muted"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML <time> element for proper screen reader support",
@@ -3063,6 +3150,11 @@
         "semantic.typography.h3",
         "semantic.typography.small"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills",
+        "breakpoints": "From md up, it lays out on a 12-column grid. From lg up, its two parts sit side by side with a wider gap, and its text gets more padding at xl."
+      },
       "examples": [
         {
           "name": "Basic Feature Block",
@@ -3204,6 +3296,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.easing.standard"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "WCAG 2.2 AA Compliant: Full keyboard accessibility and proper ARIA implementation for form controls",
@@ -3366,6 +3462,10 @@
         "semantic.color.icon.success",
         "semantic.color.icon.warning"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "A fixed square, set by size."
+      },
       "accessibility": {
         "notes": [
           "Decorative by default: without aria-label or title, the SVG has aria-hidden=\"true\" and no role, so screen readers skip it. Most icons sit next to text or inside a labelled control, where announcing them would only repeat or add noise",
@@ -3558,6 +3658,10 @@
         "semantic.border.focusOffset",
         "semantic.motion.transition.feedback"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "At least the control size for its size, as a square. It's a block-level flex box, so in a column (a plain block, or a column Stack that stretches its children) it stretches to the full width: put it in a row, or a Stack with align set."
+      },
       "accessibility": {
         "notes": [
           "Mandatory aria-label attribute provides essential context for screen reader users since icon-only buttons lack visible text",
@@ -3659,6 +3763,10 @@
         "semantic.border.width.thin",
         "semantic.color.border.default"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Renders a ul with role=\"list\"; each ListItem renders role=\"listitem\"",
@@ -3851,6 +3959,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.distance.sm"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout."
+      },
       "accessibility": {
         "notes": [
           "Follows the WAI-ARIA menu button pattern: the trigger has aria-haspopup=\"menu\", aria-expanded and aria-controls, and the menu is named by its trigger",
@@ -3970,6 +4082,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.distance.sm"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout."
+      },
       "accessibility": {
         "notes": [
           "The trigger has aria-haspopup=\"dialog\", aria-expanded and aria-controls",
@@ -4085,6 +4201,10 @@
         "semantic.motion.duration.fast",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "A link with a url, a button without one; renders inside an li so it sits in a list",
@@ -4199,6 +4319,10 @@
         "semantic.motion.easing.standard",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "The items are a list named by the section's label, which stays as a visually hidden name in the rail",
@@ -4291,6 +4415,10 @@
         "semantic.border.focus",
         "semantic.border.focusOffset"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout."
+      },
       "accessibility": {
         "notes": [
           "A menu button: the trigger's name is the current workspace's name, and its Avatar is hidden from assistive technology",
@@ -4406,6 +4534,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.easing.accelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "A fixed width, set by width (the sidebarNav width tokens), and the narrow rail when collapsed. It doesn't shrink with its container."
+      },
       "accessibility": {
         "notes": [
           "A nav landmark named by label; items are lists of links and buttons, sections are lists named by their labels",
@@ -4606,6 +4738,10 @@
         "semantic.motion.duration.moderate",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Renders an li with role=\"listitem\" by default; the parent List provides role=\"list\"",
@@ -4721,6 +4857,10 @@
         "component.progressBar.sizes.lg.height",
         "component.progressBar.sizes.xl.height"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "ProgressBar is a non-interactive visual indicator component that communicates completion status through role=\"progressbar\" and ARIA value attributes",
@@ -4834,6 +4974,10 @@
         "semantic.space.800",
         "semantic.space.1200"
       ],
+      "layout": {
+        "margin": "Built in, set by size: space above and below a horizontal divider, or either side of a vertical one. Don't add more around it.",
+        "width": "A horizontal divider fills its container; a vertical one stretches to its row's height."
+      },
       "accessibility": {
         "notes": [
           "Uses HR element for semantic meaning",
@@ -4949,6 +5093,10 @@
         "semantic.space.900",
         "semantic.space.1000"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Layout Container: Acts as a transparent layout container that preserves semantic structure of child elements",
@@ -5070,6 +5218,10 @@
         "semantic.size.label.small",
         "semantic.size.label.medium"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML span element with role=\"status\" for screen reader announcements",
@@ -5199,6 +5351,10 @@
         "semantic.letterSpacing.tight",
         "semantic.letterSpacing.normal"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text."
+      },
       "accessibility": {
         "notes": [
           "Semantic HTML Elements: Uses proper heading hierarchy (h1-h6), paragraph tags for body text, and spans for inline content",
@@ -5357,6 +5513,10 @@
         "semantic.breakpoint.lg",
         "semantic.breakpoint.xl"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Grid, GridCol and ResponsiveGrid render plain divs with no roles, so they add nothing to the accessibility tree",
@@ -5488,6 +5648,11 @@
         "semantic.breakpoint.lg",
         "semantic.breakpoint.xl"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "Spans its columns of the grid around it.",
+        "breakpoints": "span and order can change from sm, md, lg and xl up (spanSm, orderMd and so on)."
+      },
       "accessibility": {
         "notes": [
           "Renders a plain div with no role",
@@ -5708,6 +5873,11 @@
         "semantic.breakpoint.lg",
         "semantic.breakpoint.xl"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills",
+        "breakpoints": "Its column count and gaps can change from sm, md, lg and xl up (colsSm, gapMd and so on)."
+      },
       "accessibility": {
         "notes": [
           "Renders a plain div with no role; items are read in DOM order",
@@ -5886,6 +6056,10 @@
         "semantic.motion.duration.moderate",
         "semantic.motion.easing.standard"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML with role=\"spinbutton\" for proper screen reader identification",
@@ -6106,6 +6280,10 @@
         "semantic.space.inset.lg",
         "semantic.border.focusOffset"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Input has type=\"password\" by default to mask password characters for security",
@@ -6278,6 +6456,10 @@
         "semantic.motion.duration.fast",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It isn't in the layout: it slides over the page from the edge position names. width sets a left or right sheet's width and height a top or bottom one's."
+      },
       "accessibility": {
         "notes": [
           "Uses semantic dialog role with aria-modal=\"true\" to indicate modal behavior",
@@ -6488,6 +6670,10 @@
         "semantic.opacity.disabled",
         "semantic.opacity.full"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML with proper ARIA slider role",
@@ -6707,6 +6893,10 @@
         "semantic.space.inset.lg",
         "semantic.border.focusOffset"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML <input> element with proper type attributes",
@@ -6838,6 +7028,10 @@
         "semantic.fontWeight.medium",
         "semantic.fontWeight.bold"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML with Typography component for proper text rendering",
@@ -6995,6 +7189,10 @@
         "semantic.typography.h4",
         "semantic.typography.body"
       ],
+      "layout": {
+        "margin": "centred",
+        "width": "Fills its container, up to a maximum width (the emptyState.maxWidth token)."
+      },
       "accessibility": {
         "notes": [
           "Uses semantic HTML with role=\"status\" for screen reader announcements",
@@ -7162,6 +7360,10 @@
         "semantic.motion.duration.moderate",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Uses role=\"article\" for non-interactive cards and role=\"button\" for clickable cards",
@@ -7321,6 +7523,10 @@
         "semantic.size.icon.xs",
         "semantic.size.icon.sm"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Display-only: renders a non-interactive span with no role and is not focusable",
@@ -7442,6 +7648,10 @@
         "semantic.motion.duration.moderate",
         "semantic.motion.easing.decelerate"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "hugs"
+      },
       "accessibility": {
         "notes": [
           "Uses role=\"status\" for semantic ARIA landmark",
@@ -7557,6 +7767,10 @@
         "semantic.radius.full",
         "semantic.color.text.on-fill"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "Fills its container; tabs that don't fit scroll sideways."
+      },
       "accessibility": {
         "notes": [
           "Implements WAI-ARIA tablist pattern with role=\"tablist\" on container and role=\"tab\" on each tab",
@@ -7745,6 +7959,10 @@
         "component.input.disabled.borderColor",
         "semantic.space.100"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Implements WAI-ARIA combobox pattern with role=\"combobox\"",
@@ -7892,6 +8110,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.duration.fast"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It isn't in the layout: it rises over the page from the bottom edge."
+      },
       "accessibility": {
         "notes": [
           "Implements WAI-ARIA dialog pattern with role=\"dialog\" and aria-modal=\"true\"",
@@ -8166,6 +8388,10 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.easing.standard"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "fills"
+      },
       "accessibility": {
         "notes": [
           "Input has an explicit accessible label via the label prop and aria-label.",
@@ -8363,6 +8589,11 @@
         "semantic.motion.easing.decelerate",
         "semantic.motion.duration.fast"
       ],
+      "layout": {
+        "margin": "none",
+        "width": "It isn't in the layout: it opens over the page, centred, at a width set by size.",
+        "breakpoints": "Below md it fills the screen."
+      },
       "accessibility": {
         "notes": [
           "Renders with role=\"dialog\" and aria-modal=\"true\".",

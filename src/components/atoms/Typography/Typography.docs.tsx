@@ -15,6 +15,10 @@ export const typographyDocs: ComponentDocumentation = {
   whenToUse: "for every piece of text, with a text style and colour from the system, so headings and body text stay consistent.",
   whenNotToUse: "for code samples (use CodeBlock) or amounts (use MoneyDisplay); never set text sizes or colours by hand.",
   related: ["CodeBlock", "MoneyDisplay", "DateFormatter"],
+  layout: {
+    margin: 'none',
+    width: 'Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.',
+  },
   
   // Props extracted with full type safety from TypographyProps interface
   props: [

@@ -27,6 +27,12 @@ import { SidebarNavItem } from '@common-origin/design-system'
 | `badgeLabel` | `string` | no | `"{count} new", or "new" for a dot` | How the badge reads in the item's name, such as "3 unread" |
 | `data-testid` | `string` | no |  | Test identifier for the item's link or button |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - A link with a url, a button without one; renders inside an li so it sits in a list

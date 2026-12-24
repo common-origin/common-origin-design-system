@@ -34,6 +34,12 @@ import { TextField } from '@common-origin/design-system'
 | `maxLength` | `number` | no |  | Maximum number of characters allowed |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Uses semantic HTML <input> element with proper type attributes

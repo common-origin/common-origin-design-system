@@ -86,6 +86,10 @@ export const filterChipDocs: ComponentDocumentation = {
   whenToUse: "for a filter the user toggles on and off, usually several side by side in a ChipGroup.",
   whenNotToUse: "for a form choice that is submitted later (use Checkbox), a filter already applied that can be removed (use InputChip), or a single navigation choice (use TabBar).",
   related: ["ChipGroup", "InputChip", "Checkbox"],
+  layout: {
+    margin: 'none',
+    width: 'hugs',
+  },
 
   props: [
     {

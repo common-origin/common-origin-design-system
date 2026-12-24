@@ -13,6 +13,10 @@ export const tooltipDocs: ComponentDocumentation = {
   whenToUse: "to name an icon-only control, such as an IconButton or a collapsed SidebarNavItem, or to add a short hint that the user can do without.",
   whenNotToUse: "for anything the user needs to read or act on, such as an error, a link or rich content (use Popover, InlineAlert or visible text); it never shows on touch.",
   related: ["IconButton", "Popover", "SidebarNavItem"],
+  layout: {
+    margin: 'none',
+    width: 'It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.',
+  },
 
   props: [
     {

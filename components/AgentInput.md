@@ -13,6 +13,13 @@ import { AgentInput } from '@common-origin/design-system'
 - **Related:** [SuggestionChip](SuggestionChip.md), [AILabel](AILabel.md), [TextField](TextField.md)
 - **Group:** Inputs. **Tier:** Molecule.
 
+## Contents
+
+- [Props](#props)
+- [Layout](#layout)
+- [Accessibility](#accessibility)
+- [Examples](#examples)
+
 ## Props
 
 | Prop | Type | Required | Default | Description |
@@ -45,6 +52,12 @@ import { AgentInput } from '@common-origin/design-system'
 | `docked` | `boolean` | no | `false` | Sticks the input to the bottom of its scroll container on the sticky layer (decision 0013), over a full-width band of page background (decision 0006) so content scrolling behind it doesn't show beside the field or under the status line. Render it as the last child of the scrolling content, so the content's end stays visible above it. Its bottom padding clears the phone's home indicator when the page's viewport meta sets viewport-fit=cover. |
 | `label` | `string` | no | `'Agent input'` | Accessible label announced for the input control. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

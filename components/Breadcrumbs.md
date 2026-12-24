@@ -21,6 +21,12 @@ import { Breadcrumbs } from '@common-origin/design-system'
 | `linkComponent` | `React.ComponentType<any>` | no |  | Custom link component for client-side routing (e.g., Next.js Link, React Router Link). When provided, internal URLs will use this component. External URLs always use standard <a> tags. When not provided, all URLs use standard <a> tags |
 | `data-testid` | `string` | no |  | Data test id for testing purposes |
 
+## Layout
+
+- **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
+- **Width:** fills its container.
+- **Breakpoints:** none. It looks the same at every width.
+
 ## Accessibility
 
 - Semantic Navigation: Uses HTML5 <nav> element with proper role and aria-label for screen reader identification

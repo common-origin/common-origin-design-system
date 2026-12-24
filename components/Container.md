@@ -22,6 +22,12 @@ import { Container } from '@common-origin/design-system'
 
 Other props are passed to the root element: React.HTMLAttributes<HTMLDivElement>.
 
+## Layout
+
+- **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
+- **Width:** Fills its container, up to a maximum width that steps up at each breakpoint.
+- **Breakpoints:** Its maximum width steps up at sm, md, lg, xl and 2xl, to each breakpoint's width.
+
 ## Accessibility
 
 - Renders semantic HTML div element that preserves accessibility properties of contained elements

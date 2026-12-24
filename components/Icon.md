@@ -16,6 +16,7 @@ import { Icon } from '@common-origin/design-system'
 ## Contents
 
 - [Props](#props)
+- [Layout](#layout)
 - [Accessibility](#accessibility)
 - [Examples](#examples)
 - [Icon names](#icon-names)
@@ -30,6 +31,12 @@ import { Icon } from '@common-origin/design-system'
 | `aria-label` | `string` | no |  | Makes the icon meaningful: it is announced as an image with this name. Without aria-label or title the icon is decorative and hidden from assistive technology. Use a human-readable name, never the internal icon name (the icon's ariaLabelDefault in iconSet is a starting point) |
 | `title` | `string` | no |  | Like aria-label, and also shown as a tooltip. aria-label wins if both are given |
 | `data-testid` | `string` | no |  | Data test id for testing purposes |
+
+## Layout
+
+- **Margin:** none. Space it with Stack's `gap` or its parent's padding.
+- **Width:** A fixed square, set by size.
+- **Breakpoints:** none. It looks the same at every width.
 
 ## Accessibility
 

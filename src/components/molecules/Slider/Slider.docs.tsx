@@ -10,6 +10,10 @@ export const sliderDocs: ComponentDocumentation = {
   whenToUse: "to pick a value or a range along a scale, where the exact number matters less than its position.",
   whenNotToUse: "where the user needs an exact number (use NumberInput) or to show progress (use ProgressBar).",
   related: ["NumberInput", "ProgressBar"],
+  layout: {
+    margin: 'none',
+    width: 'fills',
+  },
   
   props: [
     {

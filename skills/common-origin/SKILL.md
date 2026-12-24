@@ -7,10 +7,12 @@ description: How to build UI in a product with @common-origin/design-system. Use
 
 This project builds its UI from `@common-origin/design-system`. This skill is how to work: what to read, the rules to keep and how to check the result. It holds no component, prop or token facts. Those are generated with each release into the installed package, and they are the only source for them. Each is an index, with an entry per item in a folder beside it:
 
-- `node_modules/@common-origin/design-system/COMPONENTS.md`: a line per component saying when to use it. Each links to its entry in `node_modules/@common-origin/design-system/components/`: when to use it and when not to, related components, its props, accessibility notes and examples.
+- `node_modules/@common-origin/design-system/COMPONENTS.md`: a line per component saying when to use it. Each links to its entry in `node_modules/@common-origin/design-system/components/`: when to use it and when not to, related components, its props, how it sits in a layout (its margin, its width and what changes at each breakpoint), accessibility notes and examples.
 - `node_modules/@common-origin/design-system/TOKENS.md`: the rules for tokens, the naming grammar, and every token name by category. Each category links to its entry in `node_modules/@common-origin/design-system/tokens/`: each token's use, value, CSS variable and the contrast of each colour.
 
-Read an index whole, then only the entries you need. Don't read every entry, and don't read the package's compiled source for what an entry answers.
+Read an index whole, then only the entries you need. Don't read every entry.
+
+**Don't read the package's built code** (`dist/` or anything else in the package besides these files). It isn't the contract, it changes between releases, and reading it costs more than the entries. If an entry doesn't answer your question, build with what the entries do say, and name the question in your final message (step 6), so the gap is fixed in the next release.
 
 Don't rely on what you remember of the system: read these files for the installed version.
 
@@ -56,3 +58,5 @@ Run both and fix everything they report before you say the work is done:
 ## 6. When the system has no fit
 
 If no component or token does what the screen needs, don't hand-roll a lookalike or invent a value. Say so: name what's missing, what you'd need, and the closest thing the system has. Build with the closest fit if the user agrees, and leave the gap visible to them rather than hidden in custom styles.
+
+The same goes for a question the entries didn't answer, such as how a component behaves or sits in a layout. In your final message, list each one under **Not in the docs**: the component, and what you needed to know. Don't look for the answer in the built code.
