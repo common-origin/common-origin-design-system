@@ -15,6 +15,7 @@ import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
 import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
+import { restoreFocus, saveFocus, type SavedFocus } from '../../../lib/focusReturn'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { 
@@ -253,7 +254,7 @@ export const ActionSheet = ({
   const overlayRef = useRef<HTMLDivElement>(null)
   const anchorRef = useRef<HTMLSpanElement>(null)
   useRegionMotion(anchorRef, [overlayRef, sheetRef])
-  const previousActiveElement = useRef<HTMLElement | null>(null)
+  const previousActiveElement = useRef<SavedFocus | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
   const { isTopOverlay, overlay } = useOverlayStack(isOpen)
@@ -261,7 +262,7 @@ export const ActionSheet = ({
   // Store the element that had focus when sheet opened
   useEffect(() => {
     if (isOpen) {
-      previousActiveElement.current = document.activeElement as HTMLElement
+      previousActiveElement.current = saveFocus()
     }
   }, [isOpen])
   
@@ -316,10 +317,8 @@ export const ActionSheet = ({
       document.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = originalOverflow
       
-      // Return focus to previous element
-      if (previousActiveElement.current) {
-        previousActiveElement.current.focus()
-      }
+      // To the element that opened it, or the nearest place still on the page (#459)
+      restoreFocus(previousActiveElement.current)
     }
   }, [isOpen, onClose, closeOnEscape, isTopOverlay])
   

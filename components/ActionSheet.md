@@ -48,7 +48,7 @@ import { ActionSheet } from '@common-origin/design-system'
 - Implements focus trap - focus stays within dialog when open
 - Tab cycles through focusable elements, Shift+Tab cycles backwards
 - First focusable element (usually first action) receives focus on open
-- Focus returns to trigger element when closed
+- Focus returns to the element that opened it when it closes. If that element has gone by then (a Clear button whose list was cleared), focus goes to its nearest ancestor still on the page, then to <main>.
 - Escape key closes dialog (when closeOnEscape=true)
 - Prevents body scroll when open
 - All action buttons have aria-label attributes

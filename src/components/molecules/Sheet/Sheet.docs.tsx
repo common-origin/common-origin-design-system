@@ -731,7 +731,7 @@ export const sheetDocs: ComponentDocumentation = {
       'Uses semantic dialog role with aria-modal="true" to indicate modal behavior',
       'Focus is automatically moved to the sheet when opened',
       'Focus is trapped within the sheet - Tab cycles through focusable elements',
-      'Focus is restored to the triggering element when the sheet closes',
+      'Focus returns to the element that opened the sheet when it closes. If that element has gone by then (a Clear button whose list was cleared), focus goes to its nearest ancestor still on the page, then to <main>.',
       'ESC key closes the sheet by default (configurable with closeOnEscape)',
       'Background content is inert while sheet is open (via aria-modal)',
       'Keyboard navigation: Tab/Shift+Tab to cycle focus, ESC to close',
