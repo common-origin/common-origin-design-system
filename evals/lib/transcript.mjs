@@ -9,6 +9,26 @@ const DIST = /design-system\/dist\b|components\/(atoms|molecules|organisms|layou
 /** An entry of the component or token manifest: `components/Button`, `tokens/color` */
 const ENTRY = /design-system\/(components|tokens)\/([\w-]+)\.md\b/g
 
+/** The design system's MCP server (decision 0067): its tools, and Claude Code's resource tools */
+const MCP_TOOL = /^mcp__common-origin__(\w+)$/
+const MCP_RESOURCE = /^common-origin:\/\/(components|tokens|workflow)(?:\/([\w-]+))?$/
+
+/**
+ * What a session asked the design system's MCP server for: each call, as the tool's name or the
+ * resource's path, such as `get_component` or `components/Button`
+ */
+function mcpCalls(uses) {
+  return uses.flatMap(u => {
+    const tool = u.name.match(MCP_TOOL)
+    if (tool) return [{ tool: tool[1], input: u.input ?? {} }]
+    if (u.name === 'ReadMcpResourceTool' && u.input?.server === 'common-origin') {
+      const resource = String(u.input.uri ?? '').match(MCP_RESOURCE)
+      return resource ? [{ tool: 'resource', path: resource[2] ? `${resource[1]}/${resource[2]}` : resource[1] }] : []
+    }
+    return []
+  })
+}
+
 /**
  * The questions a final message lists under "Not in the docs", which the skill asks for when its
  * entries don't answer one (#453): the items of the first list after that heading
@@ -51,6 +71,8 @@ export function loaded(lines) {
   return {
     skills: [...(init.skills ?? [])].sort(),
     plugins: (init.plugins ?? []).filter(p => p.path !== 'builtin').map(p => p.name).sort(),
+    // MCP servers and whether each connected: none, except in the mcp arm
+    mcpServers: (init.mcp_servers ?? []).map(s => `${s.name}:${s.status}`).sort(),
   }
 }
 
@@ -62,6 +84,15 @@ export function readTranscript(text) {
   const result = lines.find(l => l.type === 'result') ?? {}
   const entries = new Set()
   for (const input of inputs) for (const [, kind, name] of input.matchAll(ENTRY)) entries.add(`${kind}/${name}`)
+  // Entries read through the MCP server count as entries too
+  const mcp = mcpCalls(uses)
+  for (const call of mcp) {
+    if (call.tool === 'get_component' && call.input.name) entries.add(`components/${call.input.name}`)
+    if (call.tool === 'get_tokens' && call.input.category) entries.add(`tokens/${call.input.category}`)
+    if (call.tool === 'resource' && call.path.includes('/')) entries.add(call.path)
+  }
+  const asked = (...tools) => mcp.some(c => tools.includes(c.tool))
+  const askedFor = prefix => mcp.some(c => c.tool === 'resource' && c.path.startsWith(prefix))
   return {
     turns: result.num_turns ?? null,
     costUsd: result.total_cost_usd ?? null,
@@ -72,13 +103,14 @@ export function readTranscript(text) {
     cutReads: lines.filter(l => l.tool_use_result?.file?.truncatedByTokenCap).length,
     distReads: inputs.filter(input => DIST.test(input)).length,
     entries: [...entries].sort(),
+    mcpCalls: mcp.length,
     loaded: loaded(lines),
     finalMessage: typeof result.result === 'string' ? result.result : '',
     docGaps: docGaps(typeof result.result === 'string' ? result.result : ''),
     read: {
-      components: touched('COMPONENTS.md') || touched('design-system/components/') || touched('components.json'),
-      tokens: touched('TOKENS.md') || touched('design-system/tokens/'),
-      skill: touched('SKILL.md') || uses.some(u => u.name === 'Skill'),
+      components: touched('COMPONENTS.md') || touched('design-system/components/') || touched('components.json') || asked('list_components', 'get_component', 'search_guidance') || askedFor('components'),
+      tokens: touched('TOKENS.md') || touched('design-system/tokens/') || asked('get_tokens') || askedFor('tokens'),
+      skill: touched('SKILL.md') || uses.some(u => u.name === 'Skill') || askedFor('workflow'),
       eslint: uses.some(u => u.name === 'Bash' && /eslint/.test(u.input?.command ?? '')),
     },
   }
@@ -88,13 +120,20 @@ export function readTranscript(text) {
  * What's wrong with what a session loaded, for its arm: a skill beyond Claude Code's own
  * (`builtIn`) and the arm's, an arm's skill it didn't load, or any plugin. Empty when it's right.
  */
-export function isolationProblems(found, builtIn, armSkills) {
+export function isolationProblems(found, builtIn, armSkills, armMcp = []) {
   if (!found) return ["The transcript has no init message, so what the session loaded can't be checked"]
   const extra = found.skills.filter(s => !builtIn.includes(s) && !armSkills.includes(s))
   const missing = armSkills.filter(s => !found.skills.includes(s))
+  // The arm's MCP servers, each connected, and no others
+  const servers = found.mcpServers ?? []
+  const wanted = armMcp.map(name => `${name}:connected`)
+  const otherServers = servers.filter(s => !wanted.includes(s))
+  const missingServers = wanted.filter(s => !servers.includes(s))
   return [
     extra.length ? `Skills it shouldn't have: ${extra.join(', ')}` : null,
     missing.length ? `Skills it should have: ${missing.join(', ')}` : null,
     found.plugins.length ? `Plugins: ${found.plugins.join(', ')}` : null,
+    otherServers.length ? `MCP servers it shouldn't have, or that didn't connect: ${otherServers.join(', ')}` : null,
+    missingServers.length ? `MCP servers it should have: ${missingServers.join(', ')}` : null,
   ].filter(Boolean)
 }
