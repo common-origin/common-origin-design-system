@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react'
+import type { ReactNode } from 'react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { Modal, type ModalProps, type ModalAction } from './Modal'
 import tokens from '@/styles/tokens.json'
@@ -306,6 +307,64 @@ describe('Modal exit', () => {
     // The backdrop stays hit-testable so clicks can't reach the page behind it
     expect(getComputedStyle(backdrop).pointerEvents).not.toBe('none')
     fireEvent.click(backdrop)
+    expect(onClose).not.toHaveBeenCalled()
+  })
+})
+
+// #452: keys reach the modal from the moment it opens, wherever focus is
+describe('Modal keys as it opens', () => {
+  const Harness = ({ isOpen, onClose, inner }: { isOpen: boolean; onClose: () => void; inner?: ReactNode }) => (
+    <>
+      <button>Trigger</button>
+      <Modal isOpen={isOpen} onClose={onClose} title="Keys">
+        <button>Inside</button>
+        {inner}
+      </Modal>
+    </>
+  )
+
+  afterEach(() => {
+    document.body.style.overflow = ''
+  })
+
+  it('moves focus in as it opens, with no wait', () => {
+    const { rerender } = render(<Harness isOpen={false} onClose={() => {}} />)
+    screen.getByText('Trigger').focus()
+    rerender(<Harness isOpen={true} onClose={() => {}} />)
+    expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement)
+  })
+
+  it('closes on Escape pressed the moment it opens, while focus is still on the trigger', () => {
+    const onClose = jest.fn()
+    const { rerender } = render(<Harness isOpen={false} onClose={onClose} />)
+    const trigger = screen.getByText('Trigger')
+    trigger.focus()
+    rerender(<Harness isOpen={true} onClose={onClose} />)
+    fireEvent.keyDown(trigger, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('brings focus back in when Tab is pressed from the page behind it', () => {
+    render(<Harness isOpen={true} onClose={() => {}} />)
+    const trigger = screen.getByText('Trigger')
+    trigger.focus()
+    fireEvent.keyDown(trigger, { key: 'Tab' })
+    expect(screen.getByRole('dialog')).toContainElement(document.activeElement as HTMLElement)
+  })
+
+  it('stays open when a control inside handles Escape itself', () => {
+    const onClose = jest.fn()
+    const inner = <input aria-label="Handles Escape" onKeyDown={e => e.key === 'Escape' && e.preventDefault()} />
+    render(<Harness isOpen={true} onClose={onClose} inner={inner} />)
+    fireEvent.keyDown(screen.getByLabelText('Handles Escape'), { key: 'Escape' })
+    expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('stops listening once it closes', () => {
+    const onClose = jest.fn()
+    const { rerender } = render(<Harness isOpen={true} onClose={onClose} />)
+    rerender(<Harness isOpen={false} onClose={onClose} />)
+    fireEvent.keyDown(document.body, { key: 'Escape' })
     expect(onClose).not.toHaveBeenCalled()
   })
 })

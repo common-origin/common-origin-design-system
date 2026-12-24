@@ -1,4 +1,4 @@
-import { useEffect, useRef, ReactNode, KeyboardEvent } from 'react'
+import { useEffect, useRef, ReactNode } from 'react'
 import styled, { keyframes, css } from 'styled-components'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
@@ -296,17 +296,14 @@ export const Sheet = ({
       // Store previous focus
       previousFocusRef.current = document.activeElement as HTMLElement
       
-      // Focus sheet
-      const timer = setTimeout(() => {
-        sheetRef.current?.focus()
-      }, 100) // Small delay to allow animation to start
+      // Focus the sheet at once, so keys pressed as it opens reach it (#452). The entry motion runs
+      // either way
+      sheetRef.current?.focus()
       
       // Prevent body scroll
       document.body.style.overflow = 'hidden'
 
-      // A quick close cancels the pending focus, so it can't pull focus back into the exiting sheet
       return () => {
-        clearTimeout(timer)
         document.body.style.overflow = ''
       }
     } else {
@@ -324,33 +321,47 @@ export const Sheet = ({
     }
   }, [isOpen])
   
-  // Keyboard handling
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (closeOnEscape && event.key === 'Escape') {
-      event.preventDefault()
-      onClose()
-    }
-    
-    // Focus trap
-    if (event.key === 'Tab') {
-      const focusableElements = sheetRef.current?.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+  // Escape and the focus trap listen on the document while it's open, so they work from the moment
+  // it opens and wherever focus is (#452). A control inside that handles Escape itself (a menu, a
+  // popover) marks it handled, and the sheet stays open
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (!closeOnEscape || event.defaultPrevented) return
+        event.preventDefault()
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const container = sheetRef.current
+      if (!container) return
+      const focusableElements = container.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
       )
-      
-      if (!focusableElements || focusableElements.length === 0) return
-      
-      const firstElement = focusableElements[0] as HTMLElement
-      const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement
-      
-      if (event.shiftKey && document.activeElement === firstElement) {
+      const first = focusableElements[0]
+      const last = focusableElements[focusableElements.length - 1]
+      // Focus outside the sheet (on the page behind it) comes back in
+      if (!container.contains(document.activeElement)) {
         event.preventDefault()
-        lastElement.focus()
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        ;(first ?? container).focus()
+        return
+      }
+      if (!first) {
         event.preventDefault()
-        firstElement.focus()
+        return
+      }
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === container)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
-  }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, closeOnEscape, onClose])
   
   // Overlay click handling
   const handleOverlayClick = (event: React.MouseEvent<HTMLDivElement>) => {
@@ -384,7 +395,6 @@ export const Sheet = ({
         $width={width}
         $height={height}
         $isExiting={isExiting}
-        onKeyDown={handleKeyDown}
         data-testid={dataTestId}
       >
         <StyledSheetContent>
