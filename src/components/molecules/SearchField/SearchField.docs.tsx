@@ -249,17 +249,25 @@ const [loading, setLoading] = useState(false)
 const [suggestions, setSuggestions] = useState([])
 
 useEffect(() => {
+  setLoading(false)
   if (search.length < 2) {
     setSuggestions([])
     return
   }
-  // Wait until typing stops, and drop the call if another key comes first
+  // Wait until typing stops. A later key cancels the wait, and an answer
+  // that comes back after one is ignored, so old text never wins
+  let cancelled = false
   const timer = setTimeout(async () => {
     setLoading(true)
-    setSuggestions(await searchProducts(search))
+    const results = await searchProducts(search)
+    if (cancelled) return
+    setSuggestions(results)
     setLoading(false)
   }, 300)
-  return () => clearTimeout(timer)
+  return () => {
+    cancelled = true
+    clearTimeout(timer)
+  }
 }, [search])
 
 <SearchField
@@ -275,6 +283,7 @@ useEffect(() => {
           const [suggestions, setSuggestions] = useState<Suggestion[]>([])
 
           useEffect(() => {
+            setLoading(false)
             if (search.length < 2) {
               setSuggestions([])
               return undefined
