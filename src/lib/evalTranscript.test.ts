@@ -48,13 +48,18 @@ describe('a session that used the MCP server (#429)', () => {
     use('mcp__common-origin__get_component', { name: 'ListItem' }),
     use('mcp__common-origin__get_tokens', { category: 'space' }),
     use('ReadMcpResourceTool', { server: 'common-origin', uri: 'common-origin://components/Modal' }),
+    use('mcp__common-origin__get_component', { name: 'listitem' }),
+    use('mcp__common-origin__get_component', { name: 'Table' }),
     use('ReadMcpResourceTool', { server: 'another', uri: 'common-origin://components/Nope' }),
     line({ type: 'result', num_turns: 6, result: 'Done.' }),
   ].join('\n')
 
-  it('counts its calls, and the entries it read through them', () => {
-    const session = readTranscript(transcript)
-    expect(session.mcpCalls).toBe(5)
+  const names = { components: [{ name: 'ListItem', id: 'list-item' }, { name: 'Modal', id: 'modal' }], categories: ['space'] }
+
+  it('counts its calls, and each entry it read through them once, by its own name', () => {
+    const session = readTranscript(transcript, names)
+    expect(session.mcpCalls).toBe(7)
+    // listitem is ListItem again, and there's no Table
     expect(session.entries).toEqual(['components/ListItem', 'components/Modal', 'tokens/space'])
     expect(session.read).toMatchObject({ components: true, tokens: true, skill: true })
   })

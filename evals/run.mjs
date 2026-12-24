@@ -404,6 +404,13 @@ function sessionArgs(arm, dir, prompt) {
   return args
 }
 
+/** The package's components and token categories, which name the entries a session reads through the MCP server */
+function entryNames() {
+  const { components } = JSON.parse(readFileSync(join(REPO, 'components.json'), 'utf8'))
+  const categories = readdirSync(join(REPO, 'tokens')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3))
+  return { components: components.map(c => ({ name: c.name, id: c.id })), categories }
+}
+
 function agent(task, arm, dir, saved) {
   const prompt = readFileSync(join(EVALS, 'tasks', task, 'prompt.md'), 'utf8')
   const args = sessionArgs(arm, dir, prompt)
@@ -422,7 +429,7 @@ function agent(task, arm, dir, saved) {
       writeFileSync(transcript, stdout)
       if (stderr) writeFileSync(join(saved, 'stderr.txt'), stderr)
       if (/Not logged in/.test(stdout)) fail(`The evals' config isn't signed in. ${SIGN_IN}`)
-      const session = readTranscript(stdout)
+      const session = readTranscript(stdout, entryNames())
       checkIsolation(arm, session.loaded, saved)
       resolve({ exitCode: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), ...session })
     })

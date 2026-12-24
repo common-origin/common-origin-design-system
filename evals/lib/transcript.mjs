@@ -76,7 +76,27 @@ export function loaded(lines) {
   }
 }
 
-export function readTranscript(text) {
+/**
+ * A function that names an entry the way a file read does (`components/ListItem`, `tokens/color`),
+ * from what a session asked the MCP server for, or null when no entry has that name. `names` is the
+ * package's components ({ name, id }) and token categories.
+ */
+export function entryResolver(names) {
+  const components = new Map()
+  for (const c of names?.components ?? []) {
+    components.set(c.name.toLowerCase(), c.name)
+    components.set(c.id, c.name)
+  }
+  const categories = new Set(names?.categories ?? [])
+  return (kind, name) => {
+    const key = String(name ?? '').trim()
+    if (kind === 'components') return components.has(key.toLowerCase()) ? `components/${components.get(key.toLowerCase())}` : null
+    return categories.has(key) ? `tokens/${key}` : null
+  }
+}
+
+/** `names`: the package's components and token categories, to count entries read through the MCP server */
+export function readTranscript(text, names) {
   const lines = parse(text)
   const uses = lines.flatMap(l => (l.type === 'assistant' ? l.message?.content ?? [] : [])).filter(c => c.type === 'tool_use')
   const inputs = uses.map(u => JSON.stringify(u.input ?? {}))
@@ -84,12 +104,17 @@ export function readTranscript(text) {
   const result = lines.find(l => l.type === 'result') ?? {}
   const entries = new Set()
   for (const input of inputs) for (const [, kind, name] of input.matchAll(ENTRY)) entries.add(`${kind}/${name}`)
-  // Entries read through the MCP server count as entries too
+  // Entries read through the MCP server count as entries too, under the entry's own name, and only
+  // when one has the name asked for
   const mcp = mcpCalls(uses)
+  const resolve = entryResolver(names)
   for (const call of mcp) {
-    if (call.tool === 'get_component' && call.input.name) entries.add(`components/${call.input.name}`)
-    if (call.tool === 'get_tokens' && call.input.category) entries.add(`tokens/${call.input.category}`)
-    if (call.tool === 'resource' && call.path.includes('/')) entries.add(call.path)
+    const entry =
+      call.tool === 'get_component' ? resolve('components', call.input.name)
+      : call.tool === 'get_tokens' ? resolve('tokens', call.input.category)
+      : call.tool === 'resource' && call.path.includes('/') ? resolve(...call.path.split('/'))
+      : null
+    if (entry) entries.add(entry)
   }
   const asked = (...tools) => mcp.some(c => tools.includes(c.tool))
   const askedFor = prefix => mcp.some(c => c.tool === 'resource' && c.path.startsWith(prefix))
