@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import styled, { keyframes, css } from 'styled-components'
 import { IconButton } from '../../atoms/IconButton'
@@ -10,6 +10,7 @@ import { type IconName } from '../../../types/icons'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
+import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { semantic } = tokens
@@ -245,6 +246,7 @@ export const Modal: React.FC<ModalProps> = ({
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(dialogRef, isExiting)
+  const { isTopOverlay, overlay } = useOverlayStack(isOpen)
 
   // -----------------------------------------------------------------------
   // Focus & scroll-lock management
@@ -252,12 +254,9 @@ export const Modal: React.FC<ModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current = document.activeElement as HTMLElement
-      // Short delay so the animation can start before we shift focus
-      const timer = setTimeout(() => dialogRef.current?.focus(), 100)
+      // At once, so keys pressed as it opens reach it (#452). The entry motion runs either way
+      dialogRef.current?.focus()
       document.body.style.overflow = 'hidden'
-      return () => {
-        clearTimeout(timer)
-      }
     } else {
       previousFocusRef.current?.focus()
       document.body.style.overflow = ''
@@ -268,24 +267,39 @@ export const Modal: React.FC<ModalProps> = ({
   }, [isOpen])
 
   // -----------------------------------------------------------------------
-  // Keyboard handling (Escape + focus trap)
-  // -----------------------------------------------------------------------
-  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (closeOnEscape && event.key === 'Escape') {
-      event.preventDefault()
-      onClose()
-    }
-
-    if (event.key === 'Tab') {
-      const focusableElements = dialogRef.current?.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+  // Escape and the focus trap listen on the document while it's open, so they work from the moment
+  // it opens and wherever focus is (#452). A control inside that handles Escape itself (a menu, a
+  // popover) marks it handled, and the dialog stays open
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      // Only the top overlay acts on a key: one opened over this one has the keyboard
+      if (!isTopOverlay()) return
+      if (event.key === 'Escape') {
+        if (!closeOnEscape || event.defaultPrevented) return
+        event.preventDefault()
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const container = dialogRef.current
+      if (!container) return
+      const focusableElements = container.querySelectorAll<HTMLElement>(
+        'button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
       )
-      if (!focusableElements || focusableElements.length === 0) return
-
       const first = focusableElements[0]
       const last = focusableElements[focusableElements.length - 1]
-
-      if (event.shiftKey && document.activeElement === first) {
+      // Focus outside the dialog (on the page behind it) comes back in
+      if (!container.contains(document.activeElement)) {
+        event.preventDefault()
+        ;(first ?? container).focus()
+        return
+      }
+      if (!first) {
+        event.preventDefault()
+        return
+      }
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === container)) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -293,7 +307,9 @@ export const Modal: React.FC<ModalProps> = ({
         first.focus()
       }
     }
-  }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, closeOnEscape, onClose, isTopOverlay])
 
   // -----------------------------------------------------------------------
   // Overlay click
@@ -334,7 +350,6 @@ export const Modal: React.FC<ModalProps> = ({
         tabIndex={-1}
         $width={width}
         $isExiting={isExiting}
-        onKeyDown={handleKeyDown}
         data-testid={dataTestId}
       >
         {/* ---- Header ---- */}
@@ -390,10 +405,10 @@ export const Modal: React.FC<ModalProps> = ({
 
   // The anchor stays where the Modal is used, so a data-co-motion region reaches the portal
   return (
-    <>
+    <OverlayScope overlay={overlay}>
       <span ref={anchorRef} hidden />
       {createPortal(modal, document.body)}
-    </>
+    </OverlayScope>
   )
 }
 

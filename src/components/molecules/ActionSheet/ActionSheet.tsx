@@ -14,6 +14,7 @@ import { ListItem } from '../List/ListItem'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
+import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { 
@@ -255,6 +256,7 @@ export const ActionSheet = ({
   const previousActiveElement = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
+  const { isTopOverlay, overlay } = useOverlayStack(isOpen)
   
   // Store the element that had focus when sheet opened
   useEffect(() => {
@@ -268,6 +270,8 @@ export const ActionSheet = ({
     if (!isOpen) return
     
     const handleKeyDown = (e: globalThis.KeyboardEvent) => {
+      // Only the top overlay acts on a key (#452)
+      if (!isTopOverlay()) return
       if (e.key === 'Escape' && closeOnEscape) {
         e.preventDefault()
         onClose()
@@ -317,7 +321,7 @@ export const ActionSheet = ({
         previousActiveElement.current.focus()
       }
     }
-  }, [isOpen, onClose, closeOnEscape])
+  }, [isOpen, onClose, closeOnEscape, isTopOverlay])
   
   const handleOverlayClick = (e: MouseEvent<HTMLDivElement>) => {
     // While exiting, the backdrop still catches clicks but doesn't close again
@@ -342,7 +346,7 @@ export const ActionSheet = ({
   
   // The anchor stays where the ActionSheet is used, so a data-co-motion region reaches the portal
   return (
-    <>
+    <OverlayScope overlay={overlay}>
       <span ref={anchorRef} hidden />
       {createPortal(
         <>
@@ -422,6 +426,6 @@ export const ActionSheet = ({
         </>,
         document.body
       )}
-    </>
+    </OverlayScope>
   )
 }
