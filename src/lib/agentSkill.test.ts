@@ -78,7 +78,9 @@ describe('the product skill', () => {
   })
 
   it('names only files and paths the package ships', () => {
+    // npm ships package.json whatever `files` lists
     const shipped = (file: string) =>
+      file === 'package.json' ||
       pkg.files.some(entry => (entry.endsWith('/') ? file.startsWith(entry) : file === entry)) &&
       fs.existsSync(path.join(ROOT, file))
     const exported = (subpath: string) => Object.keys(pkg.exports).includes(`./${subpath}`)

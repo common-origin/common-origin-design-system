@@ -12,7 +12,7 @@ This project builds its UI from `@common-origin/design-system`. This skill is ho
 
 Read an index whole, then only the entries you need. Don't read every entry.
 
-**Don't read the package's built code** (`dist/` or anything else in the package besides these files). It isn't the contract, it changes between releases, and reading it costs more than the entries. If an entry doesn't answer your question, build with what the entries do say, and name the question in your final message (step 6), so the gap is fixed in the next release.
+**Don't read the package's built code** (`dist/`). Besides these files, read only its `package.json`, for the peer dependencies in step 1. The built code isn't the contract, it changes between releases, and reading it costs more than the entries. If an entry doesn't answer your question, build with what the entries do say, and name the question in your final message (step 6), so the gap is fixed in the next release.
 
 Don't rely on what you remember of the system: read these files for the installed version.
 
