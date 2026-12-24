@@ -16,6 +16,11 @@ describe('docGaps', () => {
     expect(docGaps('**Not in the docs:**\n- a')).toEqual(['a'])
   })
 
+  it('finds a heading written as a list item or a numbered heading', () => {
+    expect(docGaps('Summary:\n- Built the page.\n- **Not in the docs:**\n  - a\n  - b')).toEqual(['a', 'b'])
+    expect(docGaps('### 3. Not in the docs\n- a')).toEqual(['a'])
+  })
+
   it('takes one question on the heading line, and none for "none"', () => {
     expect(docGaps('Not in the docs: Tooltip delay')).toEqual(['Tooltip delay'])
     expect(docGaps('**Not in the docs:** none')).toEqual([])

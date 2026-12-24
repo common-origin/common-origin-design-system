@@ -15,9 +15,9 @@ const ENTRY = /design-system\/(components|tokens)\/([\w-]+)\.md\b/g
  */
 export function docGaps(message) {
   const lines = message.split('\n')
-  // A heading: the phrase at the start of its line, after any #, ** or _ markup. A sentence that
-  // only mentions it ("nothing was not in the docs") isn't one (#462)
-  const start = lines.findIndex(line => /^\s*(?:#+\s*)?[*_]*not in the docs\b/i.test(line))
+  // A heading: the phrase at the start of its line, after any #, list marker, number, ** or _
+  // markup. A sentence that only mentions it ("nothing was not in the docs") isn't one (#462)
+  const start = lines.findIndex(line => /^\s*(?:#+\s*)?(?:(?:[-*]|\d+[.)])\s+)?[*_]*not in the docs\b/i.test(line))
   if (start < 0) return []
   const rest = lines[start].replace(/^.*?not in the docs/i, '').replace(/^[\s*_:#-]+/, '').trim()
   // "Not in the docs: none", or one question on the heading's own line. A bracketed note or a
