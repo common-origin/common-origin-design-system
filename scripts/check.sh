@@ -113,9 +113,9 @@ excerpt() {
 # the generated files (the build is deterministic, so up-to-date files are left untouched).
 tokens_up_to_date() {
   local before after
-  before="$( { ls tokens; cat src/styles/tokens.* TOKENS.md tokens/*.md packages/eslint-plugin/lib/tokens.json; } 2>/dev/null | shasum)"
+  before="$( { ls tokens/*.md; cat src/styles/tokens.* TOKENS.md tokens/*.md packages/eslint-plugin/lib/tokens.json; } 2>/dev/null | shasum)"
   npm run build:tokens || return 1
-  after="$( { ls tokens; cat src/styles/tokens.* TOKENS.md tokens/*.md packages/eslint-plugin/lib/tokens.json; } 2>/dev/null | shasum)"
+  after="$( { ls tokens/*.md; cat src/styles/tokens.* TOKENS.md tokens/*.md packages/eslint-plugin/lib/tokens.json; } 2>/dev/null | shasum)"
   if [ "$before" != "$after" ]; then
     echo "build:tokens changed src/styles/, TOKENS.md, tokens/ or the ESLint plugin's token data: the generated token files didn't match the sources. They are now rebuilt; review and commit them."
     git status --short src/styles TOKENS.md tokens packages/eslint-plugin/lib/tokens.json

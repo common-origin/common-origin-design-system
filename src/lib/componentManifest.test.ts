@@ -50,7 +50,7 @@ describe('component manifest', () => {
       expect(fs.readFileSync(path.join(root, file), 'utf8')).toBe(content)
     }
     // No file is left from a component that was renamed or removed
-    const written = fs.readdirSync(path.join(root, COMPONENT_DIR)).map((name) => `${COMPONENT_DIR}/${name}`)
+    const written = fs.readdirSync(path.join(root, COMPONENT_DIR)).filter((name) => name.endsWith('.md')).map((name) => `${COMPONENT_DIR}/${name}`)
     expect(written.sort()).toEqual(Object.keys(files).filter((file) => file.startsWith(`${COMPONENT_DIR}/`)).sort())
     const props = JSON.parse(fs.readFileSync(path.join(root, PROPS_FILE), 'utf8'))
     expect(props).toEqual(JSON.parse(JSON.stringify(propsById(manifest))))

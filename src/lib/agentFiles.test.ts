@@ -17,8 +17,9 @@ const LINE_LIMIT = 500
 const CONTENTS_FROM = 100
 
 const indexes = { 'COMPONENTS.md': 'components', 'TOKENS.md': 'tokens' }
+// Only the Markdown files: a Mac's Finder leaves a .DS_Store, which isn't an entry
 const entries = Object.values(indexes).flatMap((dir) =>
-  fs.readdirSync(path.join(root, dir)).map((name) => `${dir}/${name}`)
+  fs.readdirSync(path.join(root, dir)).filter((name) => name.endsWith('.md')).map((name) => `${dir}/${name}`)
 )
 const agentFiles = [...Object.keys(indexes), ...entries, 'skills/common-origin/SKILL.md']
 const read = (file: string) => fs.readFileSync(path.join(root, file), 'utf8')
