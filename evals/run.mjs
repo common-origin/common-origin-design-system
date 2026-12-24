@@ -82,7 +82,9 @@ const out = opts.resume ? resolve(opts.resume) : join(EVALS, 'results', stamp + 
 const metaFile = join(out, 'meta.json')
 let meta = { stamp, commit, model: opts.model ?? 'default', reference: opts.reference, tasks, arms, runs }
 if (resumed) {
-  meta = { ...resumed, tasks: [...new Set([...(resumed.tasks ?? []), ...tasks])], arms: [...new Set([...(resumed.arms ?? []), ...arms])], runs: Math.max(resumed.runs ?? 1, runs) }
+  // meta.json stays the first part's plan: a resume that adds cells doesn't widen what a later bare
+  // resume runs
+  meta = resumed
   if (meta.commit !== commit) fail(`${out} ran on ${meta.commit.slice(0, 7)}, but this checkout is ${commit.slice(0, 7)}. Resume on the same commit.`)
   if (meta.reference !== opts.reference || meta.model !== (opts.model ?? 'default')) fail(`Resume with the same --model and --reference as the first part of the run (${JSON.stringify(meta)})`)
 }
