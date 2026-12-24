@@ -3,7 +3,7 @@ import { ComponentDocumentation } from '../../../lib/docgen/types'
 import { List } from './List'
 import { ListItem } from './ListItem'
 import { Chip } from '../../atoms/Chip'
-import { Tag } from '../../atoms/Tag'
+import { StatusLabel } from '../../atoms/StatusLabel'
 import { Icon } from '../../atoms/Icon'
 import { Typography } from '../../atoms/Typography'
 
@@ -212,7 +212,7 @@ export const listDocs: ComponentDocumentation = {
         key={recipe.id}
         primary={recipe.name}
         secondary={\`\${recipe.cuisine} · \${recipe.minutes} min\`}
-        badge={<Tag>{recipe.status}</Tag>}
+        badge={<StatusLabel status={recipe.status} label={recipe.statusLabel} />}
       />
     ))}
   </List>
@@ -220,9 +220,9 @@ export const listDocs: ComponentDocumentation = {
       renderComponent: () => (
         <div data-co-density="compact">
           <List>
-            <ListItem primary="Mushroom risotto" secondary="Italian · 40 min" badge={<Tag>Cooked</Tag>} />
-            <ListItem primary="Green curry" secondary="Thai · 30 min" badge={<Tag>Planned</Tag>} />
-            <ListItem primary="Shakshuka" secondary="North African · 25 min" badge={<Tag>To try</Tag>} />
+            <ListItem primary="Mushroom risotto" secondary="Italian · 40 min" badge={<StatusLabel status="completed" label="Cooked" />} />
+            <ListItem primary="Green curry" secondary="Thai · 30 min" badge={<StatusLabel status="scheduled" label="Planned" />} />
+            <ListItem primary="Shakshuka" secondary="North African · 25 min" badge={<StatusLabel status="pending" label="To try" />} />
           </List>
         </div>
       )
