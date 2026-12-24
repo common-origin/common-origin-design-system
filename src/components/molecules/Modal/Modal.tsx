@@ -10,6 +10,7 @@ import { type IconName } from '../../../types/icons'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
+import { useOverlayStack } from '../../../lib/useOverlayStack'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { semantic } = tokens
@@ -245,6 +246,7 @@ export const Modal: React.FC<ModalProps> = ({
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(dialogRef, isExiting)
+  const isTopOverlay = useOverlayStack(isOpen)
 
   // -----------------------------------------------------------------------
   // Focus & scroll-lock management
@@ -271,6 +273,8 @@ export const Modal: React.FC<ModalProps> = ({
   useEffect(() => {
     if (!isOpen) return undefined
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      // Only the top overlay acts on a key: one opened over this one has the keyboard
+      if (!isTopOverlay()) return
       if (event.key === 'Escape') {
         if (!closeOnEscape || event.defaultPrevented) return
         event.preventDefault()
@@ -305,7 +309,7 @@ export const Modal: React.FC<ModalProps> = ({
     }
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, closeOnEscape, onClose])
+  }, [isOpen, closeOnEscape, onClose, isTopOverlay])
 
   // -----------------------------------------------------------------------
   // Overlay click

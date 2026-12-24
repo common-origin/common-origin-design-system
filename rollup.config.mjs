@@ -136,6 +136,7 @@ export default [
         'src/lib/tokenAliases.ts',
         'src/lib/usePresence.ts',
         'src/lib/useFloatingLayer.ts',
+        'src/lib/useOverlayStack.ts',
         'src/lib/useRegionMotion.ts',
         'src/components/index.ts',
         'src/components/atoms/**/*',

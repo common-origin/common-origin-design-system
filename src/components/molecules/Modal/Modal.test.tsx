@@ -2,6 +2,7 @@ import { render, screen, fireEvent, cleanup, act } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { Modal, type ModalProps, type ModalAction } from './Modal'
+import { Sheet } from '../Sheet'
 import tokens from '@/styles/tokens.json'
 import { EXIT_DURATION_MS } from '../../../lib/usePresence'
 
@@ -366,5 +367,52 @@ describe('Modal keys as it opens', () => {
     rerender(<Harness isOpen={false} onClose={onClose} />)
     fireEvent.keyDown(document.body, { key: 'Escape' })
     expect(onClose).not.toHaveBeenCalled()
+  })
+})
+
+// #452: with one overlay opened over another, only the top one answers keys
+describe('Modal over a Sheet', () => {
+  const Stacked = ({ modalOpen, onSheetClose, onModalClose }: { modalOpen: boolean; onSheetClose: () => void; onModalClose: () => void }) => (
+    <>
+      <Sheet isOpen onClose={onSheetClose} title="Sheet">
+        <button>In sheet</button>
+      </Sheet>
+      <Modal isOpen={modalOpen} onClose={onModalClose} title="Confirm">
+        <button>First in modal</button>
+        <button>Second in modal</button>
+      </Modal>
+    </>
+  )
+
+  afterEach(() => {
+    document.body.style.overflow = ''
+  })
+
+  it('closes only the modal on Escape', () => {
+    const onSheetClose = jest.fn()
+    const onModalClose = jest.fn()
+    const { rerender } = render(<Stacked modalOpen={false} onSheetClose={onSheetClose} onModalClose={onModalClose} />)
+    rerender(<Stacked modalOpen onSheetClose={onSheetClose} onModalClose={onModalClose} />)
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Escape' })
+    expect(onModalClose).toHaveBeenCalledTimes(1)
+    expect(onSheetClose).not.toHaveBeenCalled()
+  })
+
+  it('keeps Tab inside the modal, not the sheet below it', () => {
+    const { rerender } = render(<Stacked modalOpen={false} onSheetClose={() => {}} onModalClose={() => {}} />)
+    rerender(<Stacked modalOpen onSheetClose={() => {}} onModalClose={() => {}} />)
+    const first = screen.getByText('First in modal')
+    first.focus()
+    // Tab from the first control is the browser's to move, so nothing may cancel it or move focus
+    expect(fireEvent.keyDown(first, { key: 'Tab' })).toBe(true)
+    expect(document.activeElement).toBe(first)
+  })
+
+  it('gives the keys back to the sheet once the modal closes', () => {
+    const onSheetClose = jest.fn()
+    const { rerender } = render(<Stacked modalOpen onSheetClose={onSheetClose} onModalClose={() => {}} />)
+    rerender(<Stacked modalOpen={false} onSheetClose={onSheetClose} onModalClose={() => {}} />)
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(onSheetClose).toHaveBeenCalledTimes(1)
   })
 })
