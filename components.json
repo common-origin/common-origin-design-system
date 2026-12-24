@@ -3739,7 +3739,7 @@
       "group": "Data display",
       "tier": "Molecule",
       "description": "A flexible list component for displaying structured content with interactive states, expandable sections, badges, and secondary information. Designed for versatile data presentation including shopping lists, recipe ingredients, settings menus, and search results. Features comprehensive accessibility support with proper ARIA attributes, keyboard navigation, and minimum 44px touch targets.",
-      "whenToUse": "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.",
+      "whenToUse": "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable. It's also the system's answer for tabular data, such as records with a few fields each: there's no Table component, so put the name in primary, the other fields in secondary and a status in the trailing slot.",
       "whenNotToUse": "for navigation in a sidebar (use SidebarNav), for actions from a button (use Menu), or for a grid of cards (use ResponsiveGrid).",
       "related": [
         "ListItem",
@@ -3804,6 +3804,11 @@
           "name": "Dense lists",
           "description": "Set density on a region, not the List: rows and their padding follow it (decision 0051)",
           "code": "<div data-co-density=\"compact\">\n  <List>\n    <ListItem primary=\"Compact Item 1\" secondary=\"Shorter rows and tighter padding\" />\n    <ListItem primary=\"Compact Item 2\" secondary=\"More items visible at once\" />\n    <ListItem primary=\"Compact Item 3\" secondary=\"Never below a 24px target\" />\n  </List>\n</div>"
+        },
+        {
+          "name": "Records with several fields",
+          "description": "Tabular data without a Table: one row per record, the name in primary, the other fields joined in secondary, and a status in the trailing slot. In a compact region, a long library stays scannable.",
+          "code": "<div data-co-density=\"compact\">\n  <List>\n    {recipes.map((recipe) => (\n      <ListItem\n        key={recipe.id}\n        primary={recipe.name}\n        secondary={`${recipe.cuisine} · ${recipe.minutes} min`}\n        badge={<StatusLabel status={recipe.status} label={recipe.statusLabel} />}\n      />\n    ))}\n  </List>\n</div>"
         },
         {
           "name": "Without Dividers",

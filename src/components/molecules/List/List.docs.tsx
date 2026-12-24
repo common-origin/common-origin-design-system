@@ -3,6 +3,7 @@ import { ComponentDocumentation } from '../../../lib/docgen/types'
 import { List } from './List'
 import { ListItem } from './ListItem'
 import { Chip } from '../../atoms/Chip'
+import { StatusLabel } from '../../atoms/StatusLabel'
 import { Icon } from '../../atoms/Icon'
 import { Typography } from '../../atoms/Typography'
 
@@ -82,7 +83,7 @@ export const listDocs: ComponentDocumentation = {
   description: 'A flexible list component for displaying structured content with interactive states, expandable sections, badges, and secondary information. Designed for versatile data presentation including shopping lists, recipe ingredients, settings menus, and search results. Features comprehensive accessibility support with proper ARIA attributes, keyboard navigation, and minimum 44px touch targets.',
   category: 'Data display',
   tier: 'Molecule',
-  whenToUse: "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable.",
+  whenToUse: "to show rows of related items, such as settings, search results or ingredients, that may be interactive, selectable or expandable. It's also the system's answer for tabular data, such as records with a few fields each: there's no Table component, so put the name in primary, the other fields in secondary and a status in the trailing slot.",
   whenNotToUse: "for navigation in a sidebar (use SidebarNav), for actions from a button (use Menu), or for a grid of cards (use ResponsiveGrid).",
   related: ["ListItem", "SidebarNav", "Menu"],
   layout: {
@@ -196,6 +197,32 @@ export const listDocs: ComponentDocumentation = {
             <ListItem primary="Compact Item 1" secondary="Shorter rows and tighter padding" />
             <ListItem primary="Compact Item 2" secondary="More items visible at once" />
             <ListItem primary="Compact Item 3" secondary="Never below a 24px target" />
+          </List>
+        </div>
+      )
+    },
+    {
+      name: 'Records with several fields',
+      description:
+        "Tabular data without a Table: one row per record, the name in primary, the other fields joined in secondary, and a status in the trailing slot. In a compact region, a long library stays scannable.",
+      code: `<div data-co-density="compact">
+  <List>
+    {recipes.map((recipe) => (
+      <ListItem
+        key={recipe.id}
+        primary={recipe.name}
+        secondary={\`\${recipe.cuisine} · \${recipe.minutes} min\`}
+        badge={<StatusLabel status={recipe.status} label={recipe.statusLabel} />}
+      />
+    ))}
+  </List>
+</div>`,
+      renderComponent: () => (
+        <div data-co-density="compact">
+          <List>
+            <ListItem primary="Mushroom risotto" secondary="Italian · 40 min" badge={<StatusLabel status="completed" label="Cooked" />} />
+            <ListItem primary="Green curry" secondary="Thai · 30 min" badge={<StatusLabel status="scheduled" label="Planned" />} />
+            <ListItem primary="Shakshuka" secondary="North African · 25 min" badge={<StatusLabel status="pending" label="To try" />} />
           </List>
         </div>
       )
