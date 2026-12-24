@@ -33,6 +33,8 @@ import { Checkbox } from '@common-origin/design-system'
 | `ref` | `React.Ref<HTMLInputElement>` | no |  | Ref forwarded to the underlying input element |
 | `data-testid` | `string` | no |  | Test identifier for automated testing, applied to the input element (passed through with the other input attributes) |
 
+Other props: any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders.
+
 ## Layout
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.

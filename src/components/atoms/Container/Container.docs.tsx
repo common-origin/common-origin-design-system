@@ -14,7 +14,7 @@ export const containerDocs: ComponentDocumentation = {
   related: ["GridSystem", "Stack", "Box"],
   layout: {
     margin: 'centred',
-    width: 'Fills its container, up to a maximum width that steps up at each breakpoint.',
+    width: 'Fills its container, up to a maximum width that steps up at each breakpoint. It keeps side padding of space.600 inside it at every width, so its content never touches the screen edge on a phone.',
     breakpoints: 'Its maximum width steps up at sm, md, lg, xl and 2xl, to each breakpoint\'s width.',
   },
   

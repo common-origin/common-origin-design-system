@@ -18,18 +18,20 @@ import { SearchField } from '@common-origin/design-system'
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `value` | `string` | yes |  | Current search value (controlled component) |
-| `onChange` | `(value: string) => void` | yes |  | Callback when the search value changes |
+| `onChange` | `(value: string) => void` | yes |  | Called on every keystroke with the new value. It isn't debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly. |
 | `suggestions` | `Suggestion[]` | no |  | Array of suggestion objects to display when user types. Each suggestion has id, label, optional description and category. |
 | `showRecentSearches` | `boolean` | no | `true` | Whether to show recent searches when input is empty |
 | `recentSearches` | `string[]` | no |  | Array of recent search terms to display when input is empty |
 | `onSuggestionSelect` | `(suggestion: Suggestion \| string) => void` | no |  | Callback when a suggestion or recent search is selected. Receives either a Suggestion object or string. |
 | `onClearRecentSearches` | `() => void` | no |  | Callback to clear recent searches. When provided, shows "Clear recent searches" button. |
-| `debounceMs` | `number` | no | `300` | Debounce delay in milliseconds for internal value updates |
+| `debounceMs` | `number` | no | `300` | No effect today: it delays an internal value that nothing reads, and doesn't delay onChange (#464). |
 | `placeholder` | `string` | no | `"Search..."` | Placeholder text shown when input is empty |
 | `disabled` | `boolean` | no | `false` | Whether the search field is disabled |
 | `loading` | `boolean` | no | `false` | Whether to show loading indicator (refresh icon) |
-| `aria-label` | `string` | no | `"Search"` | Accessible label for screen readers |
+| `aria-label` | `string` | no | `"Search"` | Names the field for screen readers. SearchField has no visible label: for one, give visible text an id and pass aria-labelledby, which goes to the input with the other input attributes. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
+
+Other props: any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders.
 
 ## Layout
 

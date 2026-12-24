@@ -24,7 +24,7 @@ import { EmptyState } from '@common-origin/design-system'
 | `action` | `EmptyStateAction` | no |  | Primary call-to-action button with label, click handler, optional variant and icon |
 | `secondaryAction` | `EmptyStateAction` | no |  | Secondary action button (rendered as naked variant) with label and click handler |
 | `variant` | `"default" \| "success" \| "error"` | no | `'default'` | Visual variant affecting illustration color: default (neutral), error (red), success (green) |
-| `size` | `"small" \| "medium" \| "large"` | no | `'medium'` | Size variant affecting illustration size, heading size, and overall spacing |
+| `size` | `"small" \| "medium" \| "large"` | no | `'medium'` | Size of the illustration, heading and spacing. It also sets the title's heading level: small is an h4, medium an h3, large an h2. Choose the size whose level fits the page's headings. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing. Also prefixes action button test IDs. |
 
 ## Layout

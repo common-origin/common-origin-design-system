@@ -64,6 +64,8 @@ function mergeProps(doc, source, exported) {
     entry.description = typed.description || ''
     props.push(entry)
   }
+  // Props that extend an element's attributes pass the rest on to it, which the docs needn't list (#458)
+  if (!rest && source && source.element) rest = { element: source.element }
   return { props, parts, rest }
 }
 
@@ -244,7 +246,16 @@ function renderComponent(c, manifest) {
         content.push(`| \`${p.name}\` | ${type} | ${p.required ? 'yes' : 'no'} | ${p.default === undefined ? '' : `\`${cell(p.default)}\``} | ${cell(p.description)} |`)
       }
     }
-    if (c.rest) content.push(...(content.length ? [''] : []), `Other props are passed to the root element: ${cell(c.rest.type)}.`)
+    if (c.rest) {
+      const other = c.rest.element
+        ? c.rest.element === 'element'
+          ? 'Other props: any other HTML attribute, such as `aria-label`, is passed to the element it renders.'
+          : `Other props: any other attribute of \`<${c.rest.element}>\`, such as \`aria-label\`, is passed to the \`<${c.rest.element}>\` it renders.`
+        : c.rest.description
+          ? `Other props (\`${cell(c.rest.type)}\`): ${cell(c.rest.description)}`
+          : `Other props are passed to the root element: ${cell(c.rest.type)}.`
+      content.push(...(content.length ? [''] : []), other)
+    }
     if (c.parts) {
       content.push(...(content.length ? [''] : []), 'Parts:', '')
       for (const part of c.parts) content.push(`- \`${part.name}\`: ${cell(part.description)}`)

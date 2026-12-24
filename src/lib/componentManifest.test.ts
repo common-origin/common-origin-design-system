@@ -100,6 +100,15 @@ describe('component manifest', () => {
     expect(agentFiles(manifest)[`${COMPONENT_DIR}/Button.md`]).toContain('[`IconName`](Icon.md#icon-names)')
   })
 
+  it('says which element a component passes its other attributes to (#458)', () => {
+    expect(sources.Checkbox.element).toBe('input')
+    expect(sources.Container.element).toBe('div')
+    const files = agentFiles(buildManifest(componentDocs, sources))
+    expect(files[`${COMPONENT_DIR}/Checkbox.md`]).toContain('any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders')
+    // A row the docs write wins over the element the types give
+    expect(files[`${COMPONENT_DIR}/Container.md`]).toContain('Other props (`React.HTMLAttributes<HTMLDivElement>`)')
+  })
+
   it('keeps a long union under its alias name', () => {
     const icon = sources.Icon.props.find((p: { name: string }) => p.name === 'name')
     expect(icon.type).toBe('IconName')

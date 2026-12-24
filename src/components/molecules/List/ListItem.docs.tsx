@@ -25,14 +25,14 @@ export const listItemDocs: ComponentDocumentation = {
       type: 'React.ReactNode',
       required: true,
       default: 'undefined',
-      description: 'Main text content displayed prominently. Can be a string or React elements for custom formatting.'
+      description: 'Main text, rendered inside a <p>, so it takes text and inline elements only: no Stack, Box or grid. It fills the width the icon and badge leave, and long text wraps onto more lines; the badge keeps its width.'
     },
     {
       name: 'secondary',
       type: 'React.ReactNode',
       required: false,
       default: 'undefined',
-      description: 'Optional secondary text displayed below primary content in a smaller, subdued style. Perfect for descriptions or metadata.'
+      description: 'Optional secondary text below the primary, in a smaller, subdued style, rendered inside a <span>. Like primary, it takes inline content only and wraps.'
     },
     {
       name: 'badge',

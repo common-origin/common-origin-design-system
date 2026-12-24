@@ -36,7 +36,7 @@ import { IconButton } from '@common-origin/design-system'
 | `disabled` | `boolean` | no | `false` | Disables button interaction and applies appropriate visual styling. Uses native button disabled semantics so pointer and keyboard activation are automatically blocked. |
 | `data-testid` | `string` | no |  | Testing identifier for automated test location and interaction. Supports consistent test implementation across the component lifecycle and integration testing scenarios. |
 
-Other props are passed to the root element: React.ButtonHTMLAttributes<HTMLButtonElement>.
+Other props (`React.ButtonHTMLAttributes<HTMLButtonElement>`): All standard HTML button attributes including className, id, style, type, and event handlers. Provides full extensibility while maintaining semantic button behavior and accessibility properties.
 
 ## Layout
 
