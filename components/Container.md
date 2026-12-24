@@ -20,12 +20,12 @@ import { Container } from '@common-origin/design-system'
 | `children` | `React.ReactNode` | no |  | The content to be wrapped and constrained by the container. Accepts any valid React elements including text, components, and complex layouts. Container provides responsive width constraints while preserving semantic meaning of child elements. |
 | `data-testid` | `string` | no |  | Unique identifier for testing purposes. Used to locate the component in automated tests and accessibility audits. Follows standard testing conventions for consistent test implementation. |
 
-Other props are passed to the root element: React.HTMLAttributes<HTMLDivElement>.
+Other props (`React.HTMLAttributes<HTMLDivElement>`): All standard HTML div attributes including className, id, style, role, and event handlers. Provides full extensibility for custom styling and behavior while maintaining semantic HTML structure and accessibility properties.
 
 ## Layout
 
 - **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
-- **Width:** Fills its container, up to a maximum width that steps up at each breakpoint.
+- **Width:** Fills its container, up to a maximum width that steps up at each breakpoint. It keeps side padding of space.600 inside it at every width, so its content never touches the screen edge on a phone.
 - **Breakpoints:** Its maximum width steps up at sm, md, lg, xl and 2xl, to each breakpoint's width.
 
 ## Accessibility

@@ -1828,13 +1828,13 @@
       "name": "primary",
       "type": "React.ReactNode",
       "required": true,
-      "description": "Main text content displayed prominently. Can be a string or React elements for custom formatting."
+      "description": "Main text, rendered inside a <p>, so it takes text and inline elements only: no Stack, Box or grid. It fills the width the icon and badge leave, and long text wraps onto more lines; the badge keeps its width."
     },
     {
       "name": "secondary",
       "type": "React.ReactNode",
       "required": false,
-      "description": "Optional secondary text displayed below primary content in a smaller, subdued style. Perfect for descriptions or metadata."
+      "description": "Optional secondary text below the primary, in a smaller, subdued style, rendered inside a <span>. Like primary, it takes inline content only and wraps."
     },
     {
       "name": "badge",
@@ -2442,26 +2442,26 @@
       "name": "onChange",
       "type": "(value: number | '', event: ChangeEvent<HTMLInputElement>) => void",
       "required": false,
-      "description": "Callback function fired when the value changes. Receives the new numeric value or empty string."
+      "description": "Called on every change with the number, or '' for an empty field or a lone minus sign. Typing accepts digits, one decimal point and a leading minus, and refuses other characters. A typed value isn't clamped to min and max or rounded to step, so check the range yourself."
     },
     {
       "name": "min",
       "type": "number",
       "required": false,
-      "description": "Minimum allowed value. Prevents decrementing below this value."
+      "description": "Lowest value. The decrement button stops here, but a typed value below it still reaches onChange."
     },
     {
       "name": "max",
       "type": "number",
       "required": false,
-      "description": "Maximum allowed value. Prevents incrementing above this value."
+      "description": "Highest value. The increment button stops here, but a typed value above it still reaches onChange."
     },
     {
       "name": "step",
       "type": "number",
       "required": false,
       "default": "1",
-      "description": "Increment/decrement step value. Supports decimals (e.g., 0.1, 0.5, 5)."
+      "description": "How much the buttons add or take away. Decimals work (0.1, 0.5). Typed values aren't rounded to it."
     },
     {
       "name": "helperText",
@@ -3041,7 +3041,7 @@
       "type": "\"small\" | \"medium\" | \"large\"",
       "required": false,
       "default": "'medium'",
-      "description": "Size variant affecting illustration size, heading size, and overall spacing"
+      "description": "Size of the illustration, heading and spacing. It also sets the title's heading level: small is an h4, medium an h3, large an h2. Choose the size whose level fits the page's headings."
     },
     {
       "name": "data-testid",
@@ -3252,7 +3252,7 @@
       "name": "onChange",
       "type": "(value: string) => void",
       "required": true,
-      "description": "Callback when the search value changes"
+      "description": "Called on every keystroke with the new value. It isn't debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly."
     },
     {
       "name": "suggestions",
@@ -3290,7 +3290,7 @@
       "type": "number",
       "required": false,
       "default": "300",
-      "description": "Debounce delay in milliseconds for internal value updates"
+      "description": "No effect today: it delays an internal value that nothing reads, and doesn't delay onChange (#464)."
     },
     {
       "name": "placeholder",
@@ -3318,7 +3318,7 @@
       "type": "string",
       "required": false,
       "default": "\"Search\"",
-      "description": "Accessible label for screen readers"
+      "description": "Names the field for screen readers. SearchField has no visible label: for one, give visible text an id and pass aria-labelledby, which goes to the input with the other input attributes."
     },
     {
       "name": "data-testid",
@@ -3584,7 +3584,7 @@
       "name": "title",
       "type": "string",
       "required": true,
-      "description": "Title displayed in the modal header. Also used as the default aria-label for the dialog."
+      "description": "Title displayed in the modal header, as an h3. Also used as the default aria-label for the dialog."
     },
     {
       "name": "children",

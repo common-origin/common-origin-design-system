@@ -30,7 +30,7 @@ export const searchFieldDocs: ComponentDocumentation = {
       name: 'onChange',
       type: '(value: string) => void',
       required: true,
-      description: 'Callback when the search value changes'
+      description: 'Called on every keystroke with the new value. It isn\'t debounced: debounceMs has no effect on it (#464), so debounce your own handler if a search is costly.'
     },
     {
       name: 'suggestions',
@@ -68,7 +68,7 @@ export const searchFieldDocs: ComponentDocumentation = {
       type: 'number',
       required: false,
       default: '300',
-      description: 'Debounce delay in milliseconds for internal value updates'
+      description: 'No effect today: it delays an internal value that nothing reads, and doesn\'t delay onChange (#464).'
     },
     {
       name: 'placeholder',
@@ -96,7 +96,7 @@ export const searchFieldDocs: ComponentDocumentation = {
       type: 'string',
       required: false,
       default: '"Search"',
-      description: 'Accessible label for screen readers'
+      description: 'Names the field for screen readers. SearchField has no visible label: for one, give visible text an id and pass aria-labelledby, which goes to the input with the other input attributes.'
     },
     {
       name: 'data-testid',

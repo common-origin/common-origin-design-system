@@ -31,6 +31,8 @@ import { Button } from '@common-origin/design-system'
 | `id` | `string` | no |  | HTML id attribute, applied to the rendered button or link (with linkComponent, passed to the link component) |
 | `data-testid` | `string` | no |  | Data test id for automated testing |
 
+Other props (`React.ButtonHTMLAttributes<HTMLButtonElement> \| React.AnchorHTMLAttributes<HTMLAnchorElement>`): Any other attribute, such as aria-label, aria-pressed or rel, goes to the <button>, or to the <a> (or linkComponent) when purpose is link.
+
 ## Layout
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.

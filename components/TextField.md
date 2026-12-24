@@ -34,6 +34,8 @@ import { TextField } from '@common-origin/design-system'
 | `maxLength` | `number` | no |  | Maximum number of characters allowed |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+Other props: any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders.
+
 ## Layout
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.

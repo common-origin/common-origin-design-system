@@ -19,7 +19,7 @@ import { Modal } from '@common-origin/design-system'
 |---|---|---|---|---|
 | `isOpen` | `boolean` | yes |  | Controls whether the modal is open. Keep the Modal mounted and set this to false to close it: focus returns to the element that opened it only then, so don't mount it conditionally ({open && <Modal …>}). When false it renders nothing once its exit animation ends, and body scroll is restored. |
 | `onClose` | `() => void` | yes |  | Callback invoked when the modal should close — triggered by the close button, overlay click, or Escape key. |
-| `title` | `string` | yes |  | Title displayed in the modal header. Also used as the default aria-label for the dialog. |
+| `title` | `string` | yes |  | Title displayed in the modal header, as an h3. Also used as the default aria-label for the dialog. |
 | `children` | `ReactNode` | yes |  | Body content rendered inside the scrollable content area. |
 | `size` | `"small" \| "medium" \| "large"` | no | `'medium'` | Width preset: small (400 px), medium (560 px), large (720 px). All sizes auto-switch to fullscreen below the md breakpoint (768 px). |
 | `actions` | `ModalAction[]` | no |  | Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' \| 'secondary' \| 'naked' \| 'accent' \| 'danger'. The header always has its own close button, so don't add an action that only closes the modal, such as Close; a Cancel beside a confirming action is fine. |

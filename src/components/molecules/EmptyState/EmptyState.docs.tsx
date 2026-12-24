@@ -67,7 +67,7 @@ export const emptyStateDocs: ComponentDocumentation = {
       type: "'small' | 'medium' | 'large'",
       required: false,
       default: "'medium'",
-      description: 'Size variant affecting illustration size, heading size, and overall spacing'
+      description: 'Size of the illustration, heading and spacing. It also sets the title\'s heading level: small is an h4, medium an h3, large an h2. Choose the size whose level fits the page\'s headings.'
     },
     {
       name: 'data-testid',

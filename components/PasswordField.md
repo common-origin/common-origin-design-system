@@ -35,6 +35,8 @@ import { PasswordField } from '@common-origin/design-system'
 | `minLength` | `number` | no |  | Minimum number of characters required for validation |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
 
+Other props: any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders.
+
 ## Layout
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.

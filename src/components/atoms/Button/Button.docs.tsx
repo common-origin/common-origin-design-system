@@ -107,6 +107,12 @@ export const buttonDocs: ComponentDocumentation = {
       type: 'string',
       required: false,
       description: 'Data test id for automated testing'
+    },
+    {
+      name: '...rest',
+      type: 'React.ButtonHTMLAttributes<HTMLButtonElement> | React.AnchorHTMLAttributes<HTMLAnchorElement>',
+      required: false,
+      description: 'Any other attribute, such as aria-label, aria-pressed or rel, goes to the <button>, or to the <a> (or linkComponent) when purpose is link.'
     }
   ],
   

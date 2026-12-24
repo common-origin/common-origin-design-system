@@ -106,6 +106,10 @@ function sourceDefaults(declaration, checker) {
   return defaults
 }
 
+// The tag of an element interface: HTMLInputElement's Input is input, HTMLAnchorElement's is a
+const TAGS = { Anchor: 'a', Paragraph: 'p', Image: 'img', UList: 'ul', OList: 'ol', LI: 'li', TextArea: 'textarea', '': 'element' }
+const tagOf = (name) => TAGS[name] ?? name.toLowerCase()
+
 function extractProps(root) {
   const config = ts.getParsedCommandLineOfConfigFile(path.join(root, 'tsconfig.json'), {}, {
     ...ts.sys,
@@ -149,9 +153,17 @@ function extractProps(root) {
     }
 
     const props = []
+    let element
     for (const [name, { symbol: prop, required, count }] of byName) {
       const own = (prop.declarations || []).filter((d) => isOwnDeclaration(d, root))
-      if (!own.length) continue
+      if (!own.length) {
+        // An inherited event handler names the element whose attributes the props take (#458)
+        if (!element && /^on[A-Z]/.test(name)) {
+          const match = checker.typeToString(checker.getTypeOfSymbolAtLocation(prop, declaration)).match(/<HTML(\w*)Element>/)
+          if (match) element = tagOf(match[1])
+        }
+        continue
+      }
       props.push({
         name,
         type: typeText(prop, own[0], checker),
@@ -161,6 +173,7 @@ function extractProps(root) {
       })
     }
     components[exported.name] = { props, accepts: [...byName.keys()], defaults: sourceDefaults(declaration, checker) }
+    if (element) components[exported.name].element = element
   }
   return components
 }

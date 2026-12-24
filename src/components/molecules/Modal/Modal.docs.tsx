@@ -118,7 +118,7 @@ export const modalDocs: ComponentDocumentation = {
       type: 'string',
       required: true,
       default: undefined,
-      description: 'Title displayed in the modal header. Also used as the default aria-label for the dialog.',
+      description: 'Title displayed in the modal header, as an h3. Also used as the default aria-label for the dialog.',
     },
     {
       name: 'children',

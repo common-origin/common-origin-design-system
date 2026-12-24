@@ -20,10 +20,10 @@ import { NumberInput } from '@common-origin/design-system'
 | `label` | `string` | no |  | Label text displayed above the input field |
 | `value` | `number \| ''` | no |  | Current value for controlled component. Can be a number or empty string. |
 | `defaultValue` | `number \| ''` | no |  | Default value for uncontrolled component |
-| `onChange` | `(value: number \| '', event: ChangeEvent<HTMLInputElement>) => void` | no |  | Callback function fired when the value changes. Receives the new numeric value or empty string. |
-| `min` | `number` | no |  | Minimum allowed value. Prevents decrementing below this value. |
-| `max` | `number` | no |  | Maximum allowed value. Prevents incrementing above this value. |
-| `step` | `number` | no | `1` | Increment/decrement step value. Supports decimals (e.g., 0.1, 0.5, 5). |
+| `onChange` | `(value: number \| '', event: ChangeEvent<HTMLInputElement>) => void` | no |  | Called on every change with the number, or '' for an empty field or a lone minus sign. Typing accepts digits, one decimal point and a leading minus, and refuses other characters. A typed value isn't clamped to min and max or rounded to step, so check the range yourself. |
+| `min` | `number` | no |  | Lowest value. The decrement button stops here, but a typed value below it still reaches onChange. |
+| `max` | `number` | no |  | Highest value. The increment button stops here, but a typed value above it still reaches onChange. |
+| `step` | `number` | no | `1` | How much the buttons add or take away. Decimals work (0.1, 0.5). Typed values aren't rounded to it. |
 | `helperText` | `string` | no |  | Helper text displayed below the input to provide additional guidance |
 | `error` | `string` | no |  | Error message to display. Overrides helper text when present. |
 | `required` | `boolean` | no | `false` | Whether the field is required. Adds visual indicator and ARIA attributes. |
@@ -32,6 +32,8 @@ import { NumberInput } from '@common-origin/design-system'
 | `id` | `string` | no | `auto-generated` | Unique identifier for the input. Auto-generated if not provided. |
 | `aria-label` | `string` | no |  | Accessible label for screen readers. Falls back to label prop. |
 | `data-testid` | `string` | no |  | Test identifier for automated testing |
+
+Other props: any other attribute of `<input>`, such as `aria-label`, is passed to the `<input>` it renders.
 
 ## Layout
 
