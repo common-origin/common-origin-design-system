@@ -404,7 +404,7 @@ export default function Components() {
                         <Typography variant="h3" color="default">
                           When to use it
                         </Typography>
-                        {/* The same guidance agents read in COMPONENTS.md (decision 0066) */}
+                        {/* The same guidance agents read in COMPONENTS.md and components/ (decision 0066) */}
                         <Stack gap="sm" direction="column">
                           <Typography variant="body">
                             <strong>Use it</strong> {activeComponentData.whenToUse}

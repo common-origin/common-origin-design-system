@@ -24,7 +24,7 @@ The script does the following:
 
 1. Builds the package from this checkout and packs it with the ESLint plugin.
 2. Installs one template of the [fixture app](fixture/) for each arm, in a temporary folder outside this repository, so no session sees the repository's own instructions:
-   - **baseline**: the package alone. Its `COMPONENTS.md`, `TOKENS.md`, `components.json` and `skills/` are removed after install, so an API change between releases doesn't count as a docs effect.
+   - **baseline**: the package alone. Its `COMPONENTS.md`, `components/`, `TOKENS.md`, `tokens/`, `components.json` and `skills/` are removed after install, so an API change between releases doesn't count as a docs effect.
    - **everything**: the package as shipped, set up the way [usage.md](../docs/foundation/usage.md) tells a product to: the `CLAUDE.md` lines that point at the manifests and the skill, the skill linked into `.claude/skills/`, and the plugin in `eslint.config.mjs`.
 3. For each task and arm, copies the template into a fresh git repository and runs `claude -p` with the task's `prompt.md`. The session uses only that folder's settings and no MCP servers. It can read and write files, and run `tsc`, `eslint` and a few read-only commands. That narrows what a session can do, but it isn't a sandbox: run the evals on a machine you'd let Claude Code work on.
 4. Scores what the session left, prints a table, and saves everything to `evals/results/<time>/`, which git ignores.

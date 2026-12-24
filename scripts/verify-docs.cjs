@@ -20,9 +20,10 @@ const root = path.resolve(__dirname, '..')
 const scripts = require(path.join(root, 'package.json')).scripts
 
 const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage', 'out'])
-// Generated files: CHANGELOG.md is history, not guidance, and TOKENS.md (#202) is built from the
-// tokens, whose names (such as `radius.md`) aren't paths
+// Generated files: CHANGELOG.md is history, not guidance, and TOKENS.md (#202) and its category
+// files in tokens/ (#439) are built from the tokens, whose names (such as `radius.md`) aren't paths
 const SKIP_FILES = new Set(['CHANGELOG.md', 'TOKENS.md'])
+const SKIP_GENERATED = ['tokens/']
 // Top-level folders of this repo: a path starting with one must exist
 const TOP_LEVEL_DIRS = fs
   .readdirSync(root, { withFileTypes: true })
@@ -67,7 +68,7 @@ const isPlaceholder = p => /[*{}<>…]|\bName\b|ComponentName|X\.Y\.Z|yourtype|\
 const problems = []
 for (const file of allFiles.filter(file => file.endsWith('.md'))) {
   const rel = path.relative(root, file)
-  if (SKIP_FILES.has(rel)) continue
+  if (SKIP_FILES.has(rel) || SKIP_GENERATED.some(dir => rel.startsWith(dir))) continue
   // An eval task's prompt goes to an agent verbatim, and its paths are in the fixture app it builds
   // in, some of them files the agent creates (evals/README.md)
   if (/^evals\/tasks\/[^/]+\/prompt\.md$/.test(rel)) continue

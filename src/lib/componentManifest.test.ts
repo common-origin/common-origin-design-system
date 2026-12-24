@@ -9,7 +9,7 @@ import { componentDocs } from './componentsData'
 
 /* eslint-disable @typescript-eslint/no-require-imports -- the manifest scripts are CommonJS run by Node */
 const { extractProps } = require('../../scripts/component-manifest/extractProps.cjs')
-const { buildManifest, problems, renderMarkdown, propsById, PROPS_FILE } = require('../../scripts/component-manifest/manifest.cjs')
+const { buildManifest, problems, agentFiles, propsById, PROPS_FILE, COMPONENT_DIR } = require('../../scripts/component-manifest/manifest.cjs')
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = path.join(__dirname, '../..')
@@ -45,7 +45,13 @@ describe('component manifest', () => {
     const manifest = buildManifest(componentDocs, sources)
     const committed = JSON.parse(fs.readFileSync(path.join(root, 'components.json'), 'utf8'))
     expect(committed).toEqual(JSON.parse(JSON.stringify(manifest)))
-    expect(fs.readFileSync(path.join(root, 'COMPONENTS.md'), 'utf8')).toBe(renderMarkdown(manifest))
+    const files = agentFiles(manifest)
+    for (const [file, content] of Object.entries(files)) {
+      expect(fs.readFileSync(path.join(root, file), 'utf8')).toBe(content)
+    }
+    // No file is left from a component that was renamed or removed
+    const written = fs.readdirSync(path.join(root, COMPONENT_DIR)).filter((name) => name.endsWith('.md')).map((name) => `${COMPONENT_DIR}/${name}`)
+    expect(written.sort()).toEqual(Object.keys(files).filter((file) => file.startsWith(`${COMPONENT_DIR}/`)).sort())
     const props = JSON.parse(fs.readFileSync(path.join(root, PROPS_FILE), 'utf8'))
     expect(props).toEqual(JSON.parse(JSON.stringify(propsById(manifest))))
   })

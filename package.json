@@ -11,6 +11,8 @@
     "README.md",
     "TOKENS.md",
     "COMPONENTS.md",
+    "components/",
+    "tokens/",
     "components.json",
     "skills/",
     "LICENSE"
