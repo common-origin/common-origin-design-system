@@ -408,6 +408,22 @@ describe('Modal over a Sheet', () => {
     expect(document.activeElement).toBe(first)
   })
 
+  it('counts a modal rendered inside the sheet as above it, when both open in the same render', () => {
+    const onSheetClose = jest.fn()
+    const onModalClose = jest.fn()
+    render(
+      <Sheet isOpen onClose={onSheetClose} title="Sheet">
+        <button>In sheet</button>
+        <Modal isOpen onClose={onModalClose} title="Nested">
+          <button>In modal</button>
+        </Modal>
+      </Sheet>,
+    )
+    fireEvent.keyDown(document.body, { key: 'Escape' })
+    expect(onModalClose).toHaveBeenCalledTimes(1)
+    expect(onSheetClose).not.toHaveBeenCalled()
+  })
+
   it('gives the keys back to the sheet once the modal closes', () => {
     const onSheetClose = jest.fn()
     const { rerender } = render(<Stacked modalOpen onSheetClose={onSheetClose} onModalClose={() => {}} />)

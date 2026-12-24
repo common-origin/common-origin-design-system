@@ -14,7 +14,7 @@ import { ListItem } from '../List/ListItem'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
-import { useOverlayStack } from '../../../lib/useOverlayStack'
+import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { 
@@ -256,7 +256,7 @@ export const ActionSheet = ({
   const previousActiveElement = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
-  const isTopOverlay = useOverlayStack(isOpen)
+  const { isTopOverlay, overlay } = useOverlayStack(isOpen)
   
   // Store the element that had focus when sheet opened
   useEffect(() => {
@@ -346,7 +346,7 @@ export const ActionSheet = ({
   
   // The anchor stays where the ActionSheet is used, so a data-co-motion region reaches the portal
   return (
-    <>
+    <OverlayScope overlay={overlay}>
       <span ref={anchorRef} hidden />
       {createPortal(
         <>
@@ -426,6 +426,6 @@ export const ActionSheet = ({
         </>,
         document.body
       )}
-    </>
+    </OverlayScope>
   )
 }

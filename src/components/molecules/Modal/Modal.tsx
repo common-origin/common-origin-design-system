@@ -10,7 +10,7 @@ import { type IconName } from '../../../types/icons'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
-import { useOverlayStack } from '../../../lib/useOverlayStack'
+import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
 import { useRegionMotion } from '../../../lib/useRegionMotion'
 
 const { semantic } = tokens
@@ -246,7 +246,7 @@ export const Modal: React.FC<ModalProps> = ({
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(dialogRef, isExiting)
-  const isTopOverlay = useOverlayStack(isOpen)
+  const { isTopOverlay, overlay } = useOverlayStack(isOpen)
 
   // -----------------------------------------------------------------------
   // Focus & scroll-lock management
@@ -405,10 +405,10 @@ export const Modal: React.FC<ModalProps> = ({
 
   // The anchor stays where the Modal is used, so a data-co-motion region reaches the portal
   return (
-    <>
+    <OverlayScope overlay={overlay}>
       <span ref={anchorRef} hidden />
       {createPortal(modal, document.body)}
-    </>
+    </OverlayScope>
   )
 }
 

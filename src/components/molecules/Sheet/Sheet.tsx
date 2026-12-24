@@ -3,7 +3,7 @@ import styled, { keyframes, css } from 'styled-components'
 import tokens from '@/lib/cssTokens'
 import { exitAnimation, reducedMotion } from '../../../lib/styleUtils'
 import { useInert, usePresence } from '../../../lib/usePresence'
-import { useOverlayStack } from '../../../lib/useOverlayStack'
+import { OverlayScope, useOverlayStack } from '../../../lib/useOverlayStack'
 
 const { semantic } = tokens
 
@@ -290,7 +290,7 @@ export const Sheet = ({
   const previousFocusRef = useRef<HTMLElement | null>(null)
   const { isPresent, isExiting } = usePresence(isOpen)
   useInert(sheetRef, isExiting)
-  const isTopOverlay = useOverlayStack(isOpen)
+  const { isTopOverlay, overlay } = useOverlayStack(isOpen)
   
   // Focus management
   useEffect(() => {
@@ -379,7 +379,7 @@ export const Sheet = ({
   if (!isPresent) return null
   
   return (
-    <>
+    <OverlayScope overlay={overlay}>
       <StyledOverlay
         $isExiting={isExiting}
         onClick={handleOverlayClick}
@@ -405,7 +405,7 @@ export const Sheet = ({
           {children}
         </StyledSheetContent>
       </StyledSheet>
-    </>
+    </OverlayScope>
   )
 }
 
