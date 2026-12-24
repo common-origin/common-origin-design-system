@@ -19,7 +19,7 @@ import { ListItem } from '@common-origin/design-system'
 |---|---|---|---|---|
 | `primary` | `React.ReactNode` | yes |  | Main text content displayed prominently. Can be a string or React elements for custom formatting. |
 | `secondary` | `React.ReactNode` | no |  | Optional secondary text displayed below primary content in a smaller, subdued style. Perfect for descriptions or metadata. |
-| `badge` | `React.ReactNode` | no |  | Optional component displayed on the right side, typically a Chip, Badge, or count indicator. |
+| `badge` | `React.ReactNode` | no |  | The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button. |
 | `icon` | `React.ReactNode` | no |  | Optional icon component displayed on the left side in a 24x24px container. |
 | `expandable` | `boolean` | no | `false` | Whether the item can expand to reveal additional content. Shows a rotating chevron indicator. |
 | `expanded` | `boolean` | no | `false` | Controlled expansion state. Only applies when expandable is true. |
@@ -29,7 +29,7 @@ import { ListItem } from '@common-origin/design-system'
 | `disabled` | `boolean` | no | `false` | Disables interaction while maintaining visual context. Applies 50% opacity and aria-disabled. |
 | `selected` | `boolean` | no | `false` | Marks the item as currently selected with a subtle background highlight. Sets aria-current on the item's content element. |
 | `destructive` | `boolean` | no | `false` | Applies destructive/danger styling with error color text. Used for delete or remove actions in action sheets and menus. |
-| `children` | `React.ReactNode` | no |  | Content revealed when item is expanded. Rendered with even padding on a subtle background. |
+| `children` | `React.ReactNode` | no |  | Content revealed when the item is expanded, with even padding on a subtle background. Shown only when expandable is set, so a row's actions go in badge, not here. |
 | `role` | `string` | no | `"listitem"` | Custom ARIA role. Useful for combobox patterns where role="option" is required. |
 | `aria-selected` | `boolean` | no |  | ARIA selected state, used with role="option" for combobox/listbox patterns. |
 | `id` | `string` | no |  | Custom element ID for ARIA references like aria-activedescendant. |
@@ -48,6 +48,7 @@ import { ListItem } from '@common-origin/design-system'
 - Selected items set aria-current; disabled items set aria-disabled
 - For combobox or listbox patterns, pass role="option" with aria-selected, id and tabIndex, and handle keys with onKeyDown
 - The leading icon container and the chevron are decorative (aria-hidden="true")
+- Put controls in badge only on an item that isn't interactive or expandable: those items' content has role="button", and a control inside a button is invalid (axe nested-interactive)
 - Destructive items rely on colour, so make the action clear in the text (for example "Delete")
 - Keyboard: Tab moves to interactive and expandable items. Enter or Space activates or toggles them. A custom onKeyDown replaces the default Enter/Space handling.
 - Screen readers: Interactive items are announced as a button with the primary and secondary text, plus expanded/collapsed when expandable. With role="option", items are announced as options with their selected state. Selected state is exposed via aria-current for buttons or aria-selected for options; disabled via aria-disabled.

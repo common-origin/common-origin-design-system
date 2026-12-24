@@ -17,12 +17,12 @@ import { Modal } from '@common-origin/design-system'
 
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `isOpen` | `boolean` | yes |  | Controls whether the modal is visible. When false the component renders nothing and body scroll is restored. |
+| `isOpen` | `boolean` | yes |  | Controls whether the modal is open. Keep the Modal mounted and set this to false to close it: focus returns to the element that opened it only then, so don't mount it conditionally ({open && <Modal …>}). When false it renders nothing once its exit animation ends, and body scroll is restored. |
 | `onClose` | `() => void` | yes |  | Callback invoked when the modal should close — triggered by the close button, overlay click, or Escape key. |
 | `title` | `string` | yes |  | Title displayed in the modal header. Also used as the default aria-label for the dialog. |
 | `children` | `ReactNode` | yes |  | Body content rendered inside the scrollable content area. |
 | `size` | `"small" \| "medium" \| "large"` | no | `'medium'` | Width preset: small (400 px), medium (560 px), large (720 px). All sizes auto-switch to fullscreen below the md breakpoint (768 px). |
-| `actions` | `ModalAction[]` | no |  | Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' \| 'secondary' \| 'naked' \| 'accent' \| 'danger'. |
+| `actions` | `ModalAction[]` | no |  | Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' \| 'secondary' \| 'naked' \| 'accent' \| 'danger'. The header always has its own close button, so don't add an action that only closes the modal, such as Close; a Cancel beside a confirming action is fine. |
 | `closeOnOverlayClick` | `boolean` | no | `true` | When true, clicking the backdrop overlay calls onClose. |
 | `closeOnEscape` | `boolean` | no | `true` | When true, pressing the Escape key calls onClose. |
 | `data-testid` | `string` | no |  | Test identifier propagated to sub-elements: overlay (-overlay), close button (-close), body (-body), footer (-footer), and actions (-action-N). |
@@ -33,14 +33,14 @@ import { Modal } from '@common-origin/design-system'
 
 - Renders with role="dialog" and aria-modal="true".
 - aria-labelledby points to the title element; aria-label defaults to the title text.
-- Close button uses IconButton with aria-label="Close modal".
+- The header always has a close button, an IconButton with aria-label="Close modal", so the actions don't need one.
 - Focus is moved to the dialog on open and restored to the previously focused element on close.
 - Focus is trapped inside the dialog — Tab and Shift+Tab cycle through focusable elements.
 - Body scroll is locked while the modal is open.
 - Escape key closes the modal by default (configurable via closeOnEscape).
 - Keyboard: Tab / Shift+Tab cycles through focusable elements within the dialog. Escape closes the modal.
 - Screen readers: Announced as a dialog with the title as its label. Actions are rendered as standard Button components with visible labels.
-- Focus: On open, focus moves to the dialog container. On close, focus returns to the element that triggered the modal.
+- Focus: On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return.
 
 ## Examples
 

@@ -6,6 +6,7 @@
 import fs from 'fs'
 import path from 'path'
 import { componentDocs } from './componentsData'
+import { iconSet } from '../types/iconSet'
 
 /* eslint-disable @typescript-eslint/no-require-imports -- the manifest scripts are CommonJS run by Node */
 const { extractProps } = require('../../scripts/component-manifest/extractProps.cjs')
@@ -78,6 +79,15 @@ describe('component manifest', () => {
         'Thing (thing): `whenNotToUse` names no other component as the alternative',
       ])
     })
+  })
+
+  it('lists every icon name that Icon draws, in Icon\'s entry', () => {
+    const manifest = buildManifest(componentDocs, sources)
+    const names = Object.keys(iconSet).sort()
+    expect(manifest.icons.map((i: { name: string }) => i.name).sort()).toEqual(names)
+    const entry = agentFiles(manifest)[`${COMPONENT_DIR}/Icon.md`]
+    expect(names.filter((name) => !entry.includes(`| \`${name}\` |`))).toEqual([])
+    expect(agentFiles(manifest)[`${COMPONENT_DIR}/Button.md`]).toContain('[`IconName`](Icon.md#icon-names)')
   })
 
   it('keeps a long union under its alias name', () => {

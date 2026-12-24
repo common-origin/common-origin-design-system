@@ -35,7 +35,7 @@ export const listItemDocs: ComponentDocumentation = {
       type: 'React.ReactNode',
       required: false,
       default: 'undefined',
-      description: 'Optional component displayed on the right side, typically a Chip, Badge, or count indicator.'
+      description: "The row's trailing slot, on the right: a Badge, Chip or count, or the row's own controls and actions, such as a Checkbox or a remove IconButton (put several in a Stack). Controls go here only when the item isn't interactive or expandable, because those items' content is a button."
     },
     {
       name: 'icon',
@@ -105,7 +105,7 @@ export const listItemDocs: ComponentDocumentation = {
       type: 'React.ReactNode',
       required: false,
       default: 'undefined',
-      description: 'Content revealed when item is expanded. Rendered with even padding on a subtle background.'
+      description: "Content revealed when the item is expanded, with even padding on a subtle background. Shown only when expandable is set, so a row's actions go in badge, not here."
     },
     {
       name: 'role',
@@ -256,6 +256,7 @@ export const listItemDocs: ComponentDocumentation = {
       'Selected items set aria-current; disabled items set aria-disabled',
       'For combobox or listbox patterns, pass role="option" with aria-selected, id and tabIndex, and handle keys with onKeyDown',
       'The leading icon container and the chevron are decorative (aria-hidden="true")',
+      'Put controls in badge only on an item that isn\'t interactive or expandable: those items\' content has role="button", and a control inside a button is invalid (axe nested-interactive)',
       'Destructive items rely on colour, so make the action clear in the text (for example "Delete")'
     ],
     keyboardNavigation: 'Tab moves to interactive and expandable items. Enter or Space activates or toggles them. A custom onKeyDown replaces the default Enter/Space handling.',

@@ -99,7 +99,7 @@ export const modalDocs: ComponentDocumentation = {
       type: 'boolean',
       required: true,
       default: undefined,
-      description: 'Controls whether the modal is visible. When false the component renders nothing and body scroll is restored.',
+      description: 'Controls whether the modal is open. Keep the Modal mounted and set this to false to close it: focus returns to the element that opened it only then, so don\'t mount it conditionally ({open && <Modal …>}). When false it renders nothing once its exit animation ends, and body scroll is restored.',
     },
     {
       name: 'onClose',
@@ -136,7 +136,7 @@ export const modalDocs: ComponentDocumentation = {
       required: false,
       default: undefined,
       description:
-        "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'.",
+        "Array of action objects rendered as Button components in the footer. Each object accepts label, onClick, variant, icon, and disabled. variant takes Button's variants: 'primary' | 'secondary' | 'naked' | 'accent' | 'danger'. The header always has its own close button, so don't add an action that only closes the modal, such as Close; a Cancel beside a confirming action is fine.",
     },
     {
       name: 'closeOnOverlayClick',
@@ -300,7 +300,7 @@ export const modalDocs: ComponentDocumentation = {
     notes: [
       'Renders with role="dialog" and aria-modal="true".',
       'aria-labelledby points to the title element; aria-label defaults to the title text.',
-      'Close button uses IconButton with aria-label="Close modal".',
+      'The header always has a close button, an IconButton with aria-label="Close modal", so the actions don\'t need one.',
       'Focus is moved to the dialog on open and restored to the previously focused element on close.',
       'Focus is trapped inside the dialog — Tab and Shift+Tab cycle through focusable elements.',
       'Body scroll is locked while the modal is open.',
@@ -313,7 +313,7 @@ export const modalDocs: ComponentDocumentation = {
     colorContrast:
       'Inherits contrast from Typography and Button atoms. Overlay uses a dark backdrop, dark in both themes (semantic.surface.scrim).',
     focusManagement:
-      'On open, focus moves to the dialog container. On close, focus returns to the element that triggered the modal.',
+      'On open, focus moves to the dialog container. On close, focus returns to the element that opened the modal, as long as the Modal stays mounted and isOpen turns false. Unmounting it skips the return.',
   },
 
   // ---------------------------------------------------------------------------
