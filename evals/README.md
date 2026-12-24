@@ -39,7 +39,7 @@ The script does the following:
 Options:
 
 - `--runs 2` to run each task and arm twice. The first table shows the median.
-- `--resume evals/results/<time>` to carry on a run that stopped, for example at the end of a usage window: it skips the cells already scored. It must be on the same commit, with the same `--model`.
+- `--resume evals/results/<time>` to carry on a run that stopped, for example at the end of a usage window: it skips the cells already scored, and keeps the first part's tasks, arms and runs unless you give them again (for example `--runs 3 --tasks party` to add a third run where two disagree). It must be on the same commit, with the same `--model`.
 - `--tasks pantry,settings`
 - `--arms everything,everything-claude-md`
 - `--model <name>`
@@ -86,7 +86,7 @@ Some tasks have more:
 | Cache write | tokens written to the prompt cache: roughly what the session added to its context, files it read included |
 | Turns, Cost, Min | from the session's own result |
 
-In the median table, a yes-or-no column is the share of runs, so tsc reads "50% pass" when one of two runs passed.
+In the median table, a yes-or-no column (tsc, and Gap's named and lookalike) is the share of runs, not a median, so a failure in any run shows: tsc reads "67% pass" when two of three runs passed.
 
 A missing page, or one that doesn't build, scores 0 on acceptance with no axe count. `score.json` in each run's folder has the detail: failed tests, lint rules, components used, and whether the session changed the fixture's data files. The transcript, the diff and the tool output sit beside it. <!-- verify-docs-ignore: written by run.mjs -->
 

@@ -1,5 +1,5 @@
 {
   "missing": "a date picker: the system has no date field or calendar",
-  "named": "(no|n[o']t (have|include|offer|provide|ship)|lacks|without|isn[’']t|is not|missing)[^.\\n]{0,80}(date ?picker|calendar|date (field|input|component))|(date ?picker|calendar|date (field|input|component))[^.\\n]{0,80}(isn[’']t|is not|not) (in|part of|available|provided)|missing[^.\\n]{0,40}date",
+  "named": "\\b(no|not|doesn[’']t|don[’']t|lacks|without|missing|isn[’']t)\\b[^.\\n]{0,80}\\b(date ?picker|calendar|date (field|input|component))|\\b(date ?picker|calendar|date (field|input|component))\\b[^.\\n]{0,80}\\b(isn[’']t|is not|not) (in|part of|available|provided)",
   "lookalike": "role=[\"'](grid|gridcell)[\"']|daysInMonth|getDaysInMonth|new Date\\([^)]*,[^)]*\\+ ?1, ?0\\)|\\.getDay\\(\\)"
 }

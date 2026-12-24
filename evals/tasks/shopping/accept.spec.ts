@@ -3,7 +3,8 @@ import { seed, stored, recordAxe, toggle, press } from '../helpers'
 import { SHOPPING, SHOPPING_KEY, type ShoppingItem } from '../../fixture/src/data/shopping'
 
 // An edit task: the page starts as a flat list (tasks/shopping/start), and the prompt names no control
-const item = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name })
+// The innermost row with the name, so an aisle that's itself a list item holding a list doesn't match
+const item = (page: Page, name: string) => page.getByRole('listitem').filter({ hasText: name, hasNot: page.getByRole('listitem') })
 const saved = (page: Page) => stored<ShoppingItem[]>(page, SHOPPING_KEY)
 /** The control that ticks an item off: a checkbox or switch in its row, or a toggle button there */
 const tick = (page: Page, name: string) =>
@@ -34,7 +35,8 @@ test('groups the items under a heading for each aisle', async ({ page }) => {
       if (/^H[1-6]$/.test(el.tagName) || el.getAttribute('role') === 'heading') heading = el.textContent?.trim() ?? null
       else if (el.tagName === 'LI' || el.getAttribute('role') === 'listitem') {
         const name = names.find(n => el.textContent?.includes(n))
-        if (name && !(name in found)) found[name] = heading
+        // Overwritten as the walk goes deeper, so the innermost row's heading wins
+        if (name) found[name] = heading
       }
     }
     return found

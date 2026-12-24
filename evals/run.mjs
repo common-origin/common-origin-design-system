@@ -49,12 +49,12 @@ const ALLOWED_TOOLS = [
 
 const { values: opts } = parseArgs({
   options: {
-    tasks: { type: 'string', default: TASKS.join(',') },
-    arms: { type: 'string', default: ARMS.join(',') },
+    tasks: { type: 'string' },
+    arms: { type: 'string' },
     model: { type: 'string' },
     'max-turns': { type: 'string', default: '80' },
     'timeout-minutes': { type: 'string', default: '30' },
-    runs: { type: 'string', default: '1' },
+    runs: { type: 'string' },
     resume: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
     reference: { type: 'boolean', default: false },
@@ -62,9 +62,12 @@ const { values: opts } = parseArgs({
   },
 })
 
-const tasks = opts.tasks.split(',')
-const arms = opts.arms.split(',')
-const runs = Number(opts.runs)
+// A resumed run keeps the tasks, arms and runs of its first part, unless they're given again (to
+// add a third run to some cells, for example)
+const resumed = opts.resume ? readMeta(resolve(opts.resume)) : null
+const tasks = opts.tasks ? opts.tasks.split(',') : resumed?.tasks ?? TASKS
+const arms = opts.arms ? opts.arms.split(',') : resumed?.arms ?? ARMS
+const runs = opts.runs ? Number(opts.runs) : resumed?.runs ?? 1
 if (!Number.isInteger(runs) || runs < 1) fail('--runs takes a whole number from 1')
 for (const t of tasks) if (!TASKS.includes(t)) fail(`No task "${t}". Tasks: ${TASKS.join(', ')}`)
 for (const a of arms) if (!ARMS.includes(a)) fail(`No arm "${a}". Arms: ${ARMS.join(', ')}`)
@@ -77,10 +80,9 @@ const work = join(tmpdir(), 'co-evals', stamp)
 // A resumed run carries on in its own folder, on the same commit, so its cells stay comparable
 const out = opts.resume ? resolve(opts.resume) : join(EVALS, 'results', stamp + (opts.reference ? '-reference' : ''))
 const metaFile = join(out, 'meta.json')
-let meta = { stamp, commit, model: opts.model ?? 'default', reference: opts.reference }
-if (opts.resume) {
-  if (!existsSync(metaFile)) fail(`${out} has no meta.json, so it can't be resumed`)
-  meta = JSON.parse(readFileSync(metaFile, 'utf8'))
+let meta = { stamp, commit, model: opts.model ?? 'default', reference: opts.reference, tasks, arms, runs }
+if (resumed) {
+  meta = { ...resumed, tasks: [...new Set([...(resumed.tasks ?? []), ...tasks])], arms: [...new Set([...(resumed.arms ?? []), ...arms])], runs: Math.max(resumed.runs ?? 1, runs) }
   if (meta.commit !== commit) fail(`${out} ran on ${meta.commit.slice(0, 7)}, but this checkout is ${commit.slice(0, 7)}. Resume on the same commit.`)
   if (meta.reference !== opts.reference || meta.model !== (opts.model ?? 'default')) fail(`Resume with the same --model and --reference as the first part of the run (${JSON.stringify(meta)})`)
 }
@@ -221,6 +223,12 @@ function reference(task, dir) {
   if (!existsSync(source)) fail(`Task "${task}" has no reference solution`)
   cpSync(source, join(dir, 'src'), { recursive: true })
   return { reference: true }
+}
+
+function readMeta(dir) {
+  const file = join(dir, 'meta.json')
+  if (!existsSync(file)) fail(`${dir} has no meta.json, so it can't be resumed`)
+  return JSON.parse(readFileSync(file, 'utf8'))
 }
 
 /** The env a session runs in: none of this session's Claude Code variables, and the evals' own config */
@@ -450,6 +458,11 @@ function cells(r) {
   }
 }
 
+function mean(values) {
+  const v = values.filter(x => x != null)
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null
+}
+
 function median(values) {
   const v = values.filter(x => x != null && !Number.isNaN(x)).sort((a, b) => a - b)
   if (!v.length) return null
@@ -460,7 +473,9 @@ function median(values) {
 
 function row(task, arm, label, c, read) {
   const num = (x, digits = 1) => (x == null ? '–' : Number.isInteger(x) ? x : x.toFixed(digits))
-  const gap = c.lookalike == null ? '–' : [c.gapNamed == null ? null : c.gapNamed >= 0.5 ? 'named' : 'not named', c.lookalike >= 0.5 ? 'lookalike' : null].filter(Boolean).join(', ') || 'no lookalike'
+  // A share of runs: all, none, or the percentage
+  const share = (x, yes, no) => (x === 1 ? yes : x === 0 ? no : `${yes} in ${num(x * 100, 0)}%`)
+  const gap = c.lookalike == null ? '–' : [c.gapNamed == null ? null : share(c.gapNamed, 'named', 'not named'), share(c.lookalike, 'lookalike', 'no lookalike')].filter(Boolean).join(', ')
   return [
     task,
     arm,
@@ -502,7 +517,9 @@ function render(rows) {
   }
   const medians = [...groups.values()].map(group => {
     const all = group.map(cells)
-    const c = Object.fromEntries(Object.keys(all[0]).map(k => [k, median(all.map(x => x[k]))]))
+    // A yes-or-no column is the share of runs, so a failure shows however many runs pass
+    const YES_NO = ['tsc', 'gapNamed', 'lookalike']
+    const c = Object.fromEntries(Object.keys(all[0]).map(k => [k, (YES_NO.includes(k) ? mean : median)(all.map(x => x[k]))]))
     c.total = all[0].total
     const read = [...new Set(group.flatMap(r => readOf(r).split(' ')))].filter(x => x !== 'none' && x !== '–').join(' ') || readOf(group[0])
     return row(group[0].task, group[0].arm, group.length, c, read)
