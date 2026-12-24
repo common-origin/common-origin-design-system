@@ -14,8 +14,9 @@ The harness started as the lighter version agreed on #428, and #441 made it able
 1. Install the Claude Code CLI.
 2. Sign in once for the evals. The sessions use their own config folder, `evals/.claude-config`, which git ignores, so your own skills, plugins and settings can't reach them (#441). Run this from the repository's root, sign in, then quit: <!-- verify-docs-ignore: made when you sign in -->
    ```bash
-   CLAUDE_CONFIG_DIR=evals/.claude-config claude
+   CLAUDE_CONFIG_DIR="$PWD/evals/.claude-config" claude
    ```
+   Use the full path, as here. Claude Code keys the sign-in to the path as written, and the sessions use the full path, so a sign-in with `evals/.claude-config` doesn't reach them.
    Install nothing in that config. The sessions use your subscription's usage, and each is a full screen build: the first run used about $1 to $1.70 a session.
 3. Install Playwright's Chromium, if `npm run test:e2e` hasn't already: `npx playwright install chromium`.
 
