@@ -22,6 +22,8 @@ export default tseslint.config(
       'evals/tasks/*/reference/**',
       'evals/tasks/*/start/**',
       'evals/results/**',
+      // The eval sessions' own Claude Code config (git-ignored): plugins and caches, not this repo's code
+      'evals/.claude-config/**',
     ],
   },
   js.configs.recommended,

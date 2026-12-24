@@ -60,6 +60,7 @@
     ".claude/worktrees",
     "evals/fixture",
     "evals/tasks/*/reference",
-    "evals/tasks/*/start"
+    "evals/tasks/*/start",
+    "evals/.claude-config"
   ]
 }
