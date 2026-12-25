@@ -14,11 +14,10 @@ Both need the same things in different forms: accurate docs, unambiguous rules, 
 | Product | Type | Character | Components it leans on |
 |---|---|---|---|
 | **Common Origin personal site** | Creative portfolio: music, generative art, design | Editorial, spacious, image-led | Typography, Chip filters, Button, cards, Breadcrumbs, GridSystem |
-| **A2UI** | AI financial proof of concept | Data-dense, structured, clarity first | DataView patterns, filters, TextField, Dropdown, Modal, Alert, Badge, StatusLabel, MoneyDisplay |
 | **Meal Agent** | Agentic AI meal planning | Clean, approachable, conversational | AgentInput, ActionSheet, List, Modal, Button, Icon, Stack |
 | **Smaller React projects** | Experiments, tools, creative work | Varies | Whatever they need — the system must stay light and composable |
 
-The personal site and A2UI mark the two ends of the range the system serves: **editorial and spacious** versus **dense and data-heavy**. A decision that serves only one end fails the other ([P9](principles.md#p9-serve-the-full-range)).
+The system serves a range with two ends: **editorial and spacious**, which the personal site marks, and **dense and data-heavy**: tools and dashboards where people scan, compare and act on many rows. No product marks the dense end today, but it's part of the range, and a product of that kind names it here when it adopts the system ([0068](decisions/0068-dense-end-is-a-kind-of-product.md)). A decision that serves only one end fails the other ([P9](principles.md#p9-serve-the-full-range)).
 
 The personal site may make its own site-specific choices (for example, heavier heading weights). Those belong to the site, not to the system.
 
@@ -30,7 +29,6 @@ The personal site may make its own site-specific choices (for example, heavier h
 | **AI agents** working in this repository or in consuming products | Source code, docs, and this foundation | Accurate, unambiguous rules and a record of why decisions were made |
 | **Creative audiences** | The personal site | Image quality, performance, quiet UI that lets the work speak |
 | **Listeners** | Music sections of the personal site | Clean media display, fast navigation |
-| **Financial product users** | A2UI | Information clarity, density, clear error and status states |
 | **People using assistive technology** | Every product | WCAG 2.2 AA as a baseline, everywhere ([P2](principles.md#p2-accessibility-is-the-floor)) |
 
 ## Consumer types

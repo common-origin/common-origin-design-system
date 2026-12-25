@@ -71,6 +71,7 @@ A record of significant decisions: what was decided, why, and what follows from 
 | [0065](0065-popover.md) | Popover is a non-modal disclosure (`role="dialog"`, focus moves in, Escape returns it) on Menu's panel; `AILabel` takes an `explanation` the product writes and becomes a button that opens it; AILabel moves to molecules | Accepted | 2026-12-20 |
 | [0066](0066-agent-ready-system.md) | Agents learn the system from generated files, a skill shipped in the package and an ESLint plugin of its own, and evals prove it: a component manifest first (with required when-to-use, when-not-to and related fields), then the skill, the plugin and evals; an MCP server only if the evals show the need; an A2UI catalogue from the manifest for future A2UI products | Accepted | 2026-12-23 | <!-- verify-docs-ignore: planned generated files -->
 | [0067](0067-mcp-server.md) | An MCP server, `@common-origin/mcp`, serves the generated component and token files and the skill as tools, resources and a prompt; a third package run locally with `npx`; built to learn MCP for a design system, amending 0066's "only if the evals show the need" | Accepted | 2026-12-25 |
+| [0068](0068-dense-end-is-a-kind-of-product.md) | The dense end of P9 is a kind of product, data-heavy tools and dashboards, not a named one; A2UI, parked, is no longer listed as a consumer | Accepted | 2026-12-25 |
 
 ## Template
 
