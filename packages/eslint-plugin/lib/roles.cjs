@@ -19,10 +19,10 @@ const roleOf = (token) => ROLES.find((role) => role.tokens.test(token))
 const CHECKED_PROPERTY = /^(color|background(-color)?|(border|outline)(-[a-z-]+)?|fill|stroke)$/
 
 /** The token families a property takes, for a message: `color.fill.* or surface.*` */
-function familiesFor(property) {
+function familiesFor(property, css = false) {
   if (!property) return null
-  const names = ROLES.filter((role) => role.properties.test(property) && role.name !== 'color.category').map(
-    (role) => `tokens.semantic.${role.name}.*`
+  const names = ROLES.filter((role) => role.properties.test(property) && role.name !== 'color.category').map((role) =>
+    css ? `var(--co-semantic-${role.name.split('.').join('-')}-*)` : `tokens.semantic.${role.name}.*`
   )
   return names.length ? names.join(' or ') : null
 }

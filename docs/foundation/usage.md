@@ -61,7 +61,7 @@ Before choosing a component, read node_modules/@common-origin/design-system/COMP
 Before choosing a token, read node_modules/@common-origin/design-system/TOKENS.md, then the entries for the categories you use.
 ```
 
-To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and each message names the token to use, so an agent can fix what it wrote in one step.
+To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and warns where a native element or a styled one rebuilds a component the system has, such as a `<button>` or a `styled.table`. Each message names the token or component to use, so an agent can fix what it wrote in one step. Its `css` config, with `@eslint/css`, checks `.css` files and CSS modules for the same hard-coded values.
 
 #### The agent skill
 

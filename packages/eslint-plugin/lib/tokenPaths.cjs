@@ -84,6 +84,16 @@ function display(path) {
   )
 }
 
+/** How a token path is written in CSS: var(--co-semantic-space-inset-2xl) */
+function cssVar(path) {
+  return `var(--co-${path.split('.').join('-')})`
+}
+
+/** How a family of tokens is written: tokens.semantic.color.fill.* in code, var(--co-semantic-color-fill-*) in CSS */
+function family(path, css) {
+  return css ? `var(--co-${path.split('.').join('-')}-*)` : `tokens.${path}.*`
+}
+
 /** Merge listeners from several sources into one object, calling each in turn */
 function merge(...sets) {
   const merged = {}
@@ -101,4 +111,4 @@ function merge(...sets) {
   return merged
 }
 
-module.exports = { tokenPaths, display, merge }
+module.exports = { tokenPaths, display, cssVar, family, merge }

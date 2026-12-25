@@ -1,6 +1,6 @@
 'use strict'
 const { toPx, keyName, isCssTemplate, declarationsIn } = require('../lib/css.cjs')
-const { display } = require('../lib/tokenPaths.cjs')
+const { display, cssVar } = require('../lib/tokenPaths.cjs')
 
 const SPACING = /^((padding|margin)(-(top|right|bottom|left|inline|block)(-(start|end))?)?|gap|row-gap|column-gap)$/
 
@@ -17,11 +17,10 @@ module.exports = (data) => ({
       .filter(([token]) => !token.includes('.inset.'))
       .sort((a, b) => a[1] - b[1])
     const inset = Object.entries(data.space).filter(([token]) => token.includes('.inset.'))
-    const named = ([token, px]) => `${display(token)} (${px}px)`
-
-    function fix(px, property) {
+    function fix(px, property, css) {
+      const named = ([token, value]) => `${(css ? cssVar : display)(token)} (${value}px)`
       const size = Math.abs(px)
-      const negate = px < 0 ? ' Negate it with calc(-1 * token).' : ''
+      const negate = px < 0 ? ` Negate it with calc(-1 * ${css ? 'var(…)' : 'token'}).` : ''
       const exact = [
         ...(property.startsWith('padding') ? inset.filter(([, value]) => value === size) : []),
         ...scale.filter(([, value]) => value === size),
@@ -33,10 +32,10 @@ module.exports = (data) => ({
       return `It's off the 4px grid: use the nearest token, ${nearest}.${negate}`
     }
 
-    function check(node, property, text) {
+    function check(node, property, text, css = false) {
       for (const part of String(text).trim().split(/\s+/)) {
         const px = toPx(part)
-        if (px) context.report({ node, messageId: 'raw', data: { value: part, property, fix: fix(px, property) } })
+        if (px) context.report({ node, messageId: 'raw', data: { value: part, property, fix: fix(px, property, css) } })
       }
     }
 
@@ -62,6 +61,11 @@ module.exports = (data) => ({
         for (const { quasi, property, value } of declarationsIn(node)) {
           if (SPACING.test(property)) check(quasi, property, value)
         }
+      },
+      // A declaration in a CSS file, with @eslint/css
+      Declaration(node) {
+        const property = node.property.toLowerCase()
+        if (SPACING.test(property)) check(node, property, context.sourceCode.getText(node.value), true)
       },
     }
   },
