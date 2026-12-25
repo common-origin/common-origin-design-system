@@ -1,6 +1,6 @@
 'use strict'
 const { keyName, isCssTemplate, declarationsIn } = require('../lib/css.cjs')
-const { display } = require('../lib/tokenPaths.cjs')
+const { display, cssVar } = require('../lib/tokenPaths.cjs')
 
 module.exports = (data) => ({
   meta: {
@@ -14,16 +14,17 @@ module.exports = (data) => ({
   create(context) {
     const layers = Object.entries(data.layer).sort((a, b) => a[1] - b[1])
 
-    function fix(n) {
+    function fix(n, css) {
+      const show = css ? cssVar : display
       const exact = layers.find(([, value]) => value === n)
-      if (exact) return `Use ${display(exact[0])}.`
-      return `Use the layer it belongs to: ${layers.map(([token, value]) => `${display(token)} (${value})`).join(', ')}.`
+      if (exact) return `Use ${show(exact[0])}.`
+      return `Use the layer it belongs to: ${layers.map(([token, value]) => `${show(token)} (${value})`).join(', ')}.`
     }
 
-    function check(node, text) {
+    function check(node, text, css = false) {
       const n = Number(String(text).trim())
       if (String(text).trim() !== '' && Number.isInteger(n) && Math.abs(n) > 1) {
-        context.report({ node, messageId: 'raw', data: { value: String(n), fix: fix(n) } })
+        context.report({ node, messageId: 'raw', data: { value: String(n), fix: fix(n, css) } })
       }
     }
 
@@ -40,6 +41,10 @@ module.exports = (data) => ({
         for (const { quasi, property, value } of declarationsIn(node)) {
           if (property === 'z-index') check(quasi, value)
         }
+      },
+      // A declaration in a CSS file, with @eslint/css
+      Declaration(node) {
+        if (node.property.toLowerCase() === 'z-index') check(node, context.sourceCode.getText(node.value), true)
       },
     }
   },

@@ -1,10 +1,10 @@
 'use strict'
 const { coloursIn, normaliseColour, keyName, propertyOf, propertyBefore, isCssTemplate, PLACEHOLDER } = require('../lib/css.cjs')
 const { roleOf, familiesFor } = require('../lib/roles.cjs')
-const { display } = require('../lib/tokenPaths.cjs')
+const { display, cssVar, family } = require('../lib/tokenPaths.cjs')
 
-const ANY_FAMILY =
-  'tokens.semantic.color.text.* for text, color.fill.* or surface.* for backgrounds, color.border.* for borders, color.icon.* for icons'
+const anyFamily = (css) =>
+  `${family('semantic.color.text', css)} for text, ${family('semantic.color.fill', css)} or ${family('semantic.surface', css)} for backgrounds, ${family('semantic.color.border', css)} for borders, ${family('semantic.color.icon', css)} for icons`
 
 // Properties a colour can be written to
 const COLOUR_PROPERTY =
@@ -27,16 +27,17 @@ module.exports = (data) => ({
       byColour.set(value, [...(byColour.get(value) || []), token])
     }
 
-    function fix(colour, property) {
+    // In a CSS file, tokens are named by their CSS variables
+    function fix(colour, property, css) {
       const same = byColour.get(normaliseColour(colour)) || []
       const fitting = property ? same.filter((token) => roleOf(token) && roleOf(token).properties.test(property)) : same
-      if (fitting.length) return `Use ${fitting.slice(0, 2).map(display).join(' or ')}, which is the same colour.`
-      const families = familiesFor(property)
-      return families ? `Use a ${property} token: ${families} (TOKENS.md lists them).` : `Use a semantic colour token: ${ANY_FAMILY}.`
+      if (fitting.length) return `Use ${fitting.slice(0, 2).map(css ? cssVar : display).join(' or ')}, which is the same colour.`
+      const families = familiesFor(property, css)
+      return families ? `Use a ${property} token: ${families} (TOKENS.md lists them).` : `Use a semantic colour token: ${anyFamily(css)}.`
     }
 
-    function report(node, colour, property) {
-      context.report({ node, messageId: 'raw', data: { colour, fix: fix(colour, property) } })
+    function report(node, colour, property, css = false) {
+      context.report({ node, messageId: 'raw', data: { colour, fix: fix(colour, property, css) } })
     }
 
     return {
@@ -54,6 +55,12 @@ module.exports = (data) => ({
         if (property || (colours.length === 1 && colours[0] === node.value.trim())) {
           for (const colour of colours) report(node, colour, property)
         }
+      },
+      // A declaration in a CSS file, with @eslint/css: every colour in it, as in a styled template
+      Declaration(node) {
+        const written = node.property.toLowerCase()
+        const property = COLOUR_PROPERTY.test(written) ? written : null
+        for (const colour of coloursIn(context.sourceCode.getText(node.value))) report(node, colour, property, true)
       },
       TemplateElement(node) {
         const raw = node.value.raw
