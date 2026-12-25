@@ -82,6 +82,16 @@ For other agents, add a line to the project's `AGENTS.md`: <!-- verify-docs-igno
 When building UI, follow node_modules/@common-origin/design-system/skills/common-origin/SKILL.md.
 ```
 
+#### The MCP server
+
+[`@common-origin/mcp`](../../packages/mcp/README.md) serves the same files through MCP ([0067](decisions/0067-mcp-server.md)): tools to list, get and search components and tokens, each file as a resource, and the skill's workflow as a prompt. It reads them from the design system the project has installed, so it can't drift from it. It's an option, not a replacement: the files and the skill work without it, and the evals haven't yet shown agents doing better with it. For Claude Code, from the product's root:
+
+```bash
+claude mcp add --scope project common-origin -- npx -y @common-origin/mcp
+```
+
+Its README covers other MCP clients, monorepos and checking it with the MCP Inspector.
+
 ### CSS custom properties
 
 For CSS that doesn't go through styled-components, import the tokens as custom properties once, at the root of the app:

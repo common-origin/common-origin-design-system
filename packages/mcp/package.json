@@ -1,0 +1,39 @@
+{
+  "name": "@common-origin/mcp",
+  "version": "0.1.0",
+  "description": "An MCP server for products built on @common-origin/design-system: its components, tokens and workflow, as tools, resources and a prompt",
+  "license": "MIT",
+  "main": "./server.cjs",
+  "bin": {
+    "common-origin-mcp": "./bin.cjs"
+  },
+  "exports": {
+    ".": "./server.cjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin.cjs",
+    "server.cjs",
+    "lib",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "common-origin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/common-origin/common-origin-design-system.git",
+    "directory": "packages/mcp"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25 || ^4.0"
+  }
+}

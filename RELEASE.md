@@ -1,6 +1,6 @@
 # Releasing
 
-This is the one release document for `@common-origin/design-system`, and for `@common-origin/eslint-plugin`, which is released on its own ([below](#the-eslint-plugin)). Commit message conventions are in [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-convention).
+This is the one release document for `@common-origin/design-system`, and for `@common-origin/eslint-plugin` and `@common-origin/mcp`, which are each released on their own ([the ESLint plugin](#the-eslint-plugin), [the MCP server](#the-mcp-server)). Commit message conventions are in [CONTRIBUTING.md](CONTRIBUTING.md#commit-message-convention).
 
 ## Quick reference
 
@@ -80,6 +80,20 @@ The publish workflow uses no npm token. npm trusts `.github/workflows/publish.ym
 3. **Verify.** The **📦 Publish ESLint plugin** run is green, and `npm view @common-origin/eslint-plugin version` shows the new version.
 
 **The first release is published by hand.** npm sets up Trusted Publishing in a package's settings, so the package has to exist first. The owner publishes 0.1.0 from a logged-in npm session (`cd packages/eslint-plugin && npm publish --access public`), then adds the trusted publisher on npmjs.com: `@common-origin/eslint-plugin` → Settings → Trusted Publisher → GitHub Actions (`common-origin` / `common-origin-design-system` / `publish-eslint-plugin.yml`). Every later release goes through the tag.
+
+## The MCP server
+
+`@common-origin/mcp` lives in `packages/mcp/` and has its own version and changelog ([decision 0067](docs/foundation/decisions/0067-mcp-server.md)). It holds no data: it reads the generated files of the design system a product has installed, so it doesn't need releasing when the components or tokens change. Release it when the server itself changes. It needs the design system at 4.0 or later, so its first release follows 4.0.
+
+1. **Version-bump PR.** On a branch from `main`, set the version in `packages/mcp/package.json` (semver: a new tool, resource or prompt is a minor while it's 0.x; removing or renaming one is a major from 1.0) and add its entry to `packages/mcp/CHANGELOG.md`. Review and merge it like any PR.
+2. **Tag.** On `main`:
+   ```bash
+   git tag mcp-vX.Y.Z && git push origin mcp-vX.Y.Z
+   ```
+   The tag triggers `.github/workflows/publish-mcp.yml`, which checks the tag equals `mcp-v` plus the package version, runs the server's tests and publishes it. Publishing can't be undone.
+3. **Verify.** The **📦 Publish MCP server** run is green, `npm view @common-origin/mcp version` shows the new version, and in a product on 4.0 or later, `npx -y @common-origin/mcp` starts under the MCP Inspector.
+
+**The first release is published by hand,** as the ESLint plugin's was: the owner publishes 0.1.0 from a logged-in npm session (`cd packages/mcp && npm publish --access public`), then adds the trusted publisher on npmjs.com: `@common-origin/mcp` → Settings → Trusted Publisher → GitHub Actions (`common-origin` / `common-origin-design-system` / `publish-mcp.yml`).
 
 ## Changelog
 

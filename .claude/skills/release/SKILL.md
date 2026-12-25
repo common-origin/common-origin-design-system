@@ -33,4 +33,5 @@ The flow is in `.github/agents/release.agent.md` and the background in `RELEASE.
   If either differs, stop and ask again. `release.sh` also refuses to run if `origin/main` has moved since the pull.
 - **Never** run `npm publish` or `npm run release` (both are denied in `.claude/settings.json`), push to `main`, or move a tag without Ollie's explicit approval and the recovery steps in `RELEASE.md`.
 - **The ESLint plugin** (`@common-origin/eslint-plugin`) is released on its own: follow "The ESLint plugin" in `RELEASE.md`. The same rules apply: a reviewed version-bump PR, then Ollie confirms the exact version and SHA before you push the `eslint-plugin-vX.Y.Z` tag. Its first release is Ollie's to publish by hand.
+- **The MCP server** (`@common-origin/mcp`) is released the same way: follow "The MCP server" in `RELEASE.md`, with an `mcp-vX.Y.Z` tag that Ollie confirms. Its first release follows 4.0 and is Ollie's to publish by hand.
 - After publishing: link the `📦 Publish Package` run, check `npm view @common-origin/design-system version`, and update the checklist in #42 if the release closes items there.

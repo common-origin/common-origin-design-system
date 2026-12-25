@@ -10,7 +10,7 @@
  *
  *   node evals/run.mjs [--tasks pantry,settings] [--arms baseline,everything] [--runs 2]
  *                      [--resume evals/results/<time>] [--model <name>] [--skip-build]
- *                      [--reference] [--keep]
+ *                      [--reference] [--keep] [--dry-run]
  *   node evals/run.mjs --rescore evals/results/<time>
  */
 import { spawn, spawnSync } from 'node:child_process'
@@ -26,9 +26,11 @@ import { readTranscript, loaded, parse, isolationProblems, docGaps } from './lib
 const EVALS = dirname(fileURLToPath(import.meta.url))
 const REPO = resolve(EVALS, '..')
 const BIN = join(REPO, 'node_modules', '.bin')
-const ARMS = ['baseline', 'everything', 'everything-claude-md']
+const ARMS = ['baseline', 'everything', 'everything-claude-md', 'mcp']
 /** The skills each arm's sessions load, beyond what Claude Code itself ships */
-const ARM_SKILLS = { baseline: [], everything: ['common-origin'], 'everything-claude-md': ['common-origin'] }
+const ARM_SKILLS = { baseline: [], everything: ['common-origin'], 'everything-claude-md': ['common-origin'], mcp: [] }
+/** The MCP servers each arm's sessions connect to: only the mcp arm's, the design system's own (decision 0067) */
+const ARM_MCP = { baseline: [], everything: [], 'everything-claude-md': [], mcp: ['common-origin'] }
 /** Where eval sessions keep their own sign-in and settings, apart from the owner's (git-ignored) */
 const CONFIG_DIR = join(EVALS, '.claude-config')
 // Claude Code keys a sign-in to the config path as written, so the owner signs in with this exact path
@@ -62,8 +64,11 @@ const { values: opts } = parseArgs({
     'skip-build': { type: 'boolean', default: false },
     reference: { type: 'boolean', default: false },
     keep: { type: 'boolean', default: false },
+    'dry-run': { type: 'boolean', default: false },
   },
 })
+const dryRun = opts['dry-run']
+if (dryRun && (opts.resume || opts.rescore || opts.reference)) fail('--dry-run sets up a fresh run: give it without --resume, --rescore or --reference')
 
 // A resumed run keeps the tasks, arms and runs of its first part, unless they're given again (to
 // add a third run to some cells, for example)
@@ -77,7 +82,7 @@ const runs = opts.runs ? Number(opts.runs) : resumed?.runs ?? 1
 if (!Number.isInteger(runs) || runs < 1) fail('--runs takes a whole number from 1')
 for (const t of tasks) if (!TASKS.includes(t)) fail(`No task "${t}". Tasks: ${TASKS.join(', ')}`)
 for (const a of arms) if (!ARMS.includes(a)) fail(`No arm "${a}". Arms: ${ARMS.join(', ')}`)
-if (!opts.reference && !opts.rescore && sh('claude', ['--version'], { cwd: REPO, check: false }).status !== 0)
+if (!opts.reference && !opts.rescore && !dryRun && sh('claude', ['--version'], { cwd: REPO, check: false }).status !== 0)
   fail('The Claude Code CLI (`claude`) is needed: see evals/README.md.')
 
 const commit = sh('git', ['rev-parse', 'HEAD'], { cwd: REPO }).stdout.trim()
@@ -108,9 +113,9 @@ log(`Working in ${work}`)
 
 // 0. The sessions' own config: signed in, and with nothing installed in it. Checked before the
 // results folder is made, so a config problem leaves nothing behind
-const builtIn = opts.reference || opts.rescore ? null : await step('Checking the eval sessions\' config', () => probe())
-mkdirSync(out, { recursive: true })
-writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n')
+const builtIn = opts.reference || opts.rescore || dryRun ? null : await step('Checking the eval sessions\' config', () => probe())
+if (!dryRun) mkdirSync(out, { recursive: true })
+if (!dryRun) writeFileSync(metaFile, JSON.stringify(meta, null, 2) + '\n')
 if (builtIn) writeFileSync(join(out, 'built-in-skills.json'), JSON.stringify(builtIn, null, 2) + '\n')
 
 // 1. Pack the package and the plugin as they stand in this checkout
@@ -119,11 +124,28 @@ const packs = join(work, 'packs')
 mkdirSync(packs)
 const systemTarball = pack(REPO)
 const pluginTarball = pack(join(REPO, 'packages', 'eslint-plugin'))
+const mcpTarball = pack(join(REPO, 'packages', 'mcp'))
 
 // 2. One installed template per arm, copied for each run. Made when an arm first needs one, so a
 // resumed run installs only what its remaining cells use
 const templates = {}
 const templateFor = arm => (templates[arm] ??= step(`Installing the ${arm} template`, () => template(arm)))
+
+// A dry run sets up each arm as a session would find it, checks the mcp arm's server answers, and
+// prints each session's command, but starts no session (#429)
+if (dryRun) {
+  for (const arm of arms) {
+    const dir = join(work, 'dry-run', arm)
+    cpSync(templateFor(arm), dir, { recursive: true, verbatimSymlinks: true })
+    prepare(arm, dir)
+    log(`${arm}: claude ${sessionArgs(arm, dir, '<the task\'s prompt>').map(a => (/\s/.test(a) ? JSON.stringify(a) : a)).join(' ')}`)
+    if (ARM_MCP[arm].length) await step(`${arm}: checking its MCP server answers`, () => checkMcp(dir))
+  }
+  if (!opts.keep) rmSync(work, { recursive: true, force: true })
+  else log(`Kept the arms' folders in ${join(work, 'dry-run')}`)
+  log('Dry run: no sessions started, nothing saved.')
+  process.exit(0)
+}
 
 // 3. Run and score each cell. Arms alternate within a run, so drift over a long run (a usage
 // window, a model update) falls on every arm alike
@@ -146,6 +168,7 @@ for (const task of tasks) {
       mkdirSync(saved, { recursive: true })
     }
     cpSync(templateFor(arm), dir, { recursive: true, verbatimSymlinks: true })
+    prepare(arm, dir)
     // An edit task starts from a screen that's already there
     const start = join(EVALS, 'tasks', task, 'start')
     if (existsSync(start)) cpSync(start, join(dir, 'src'), { recursive: true })
@@ -188,6 +211,7 @@ function template(arm) {
       eslint: '^9.39.5',
       'typescript-eslint': '^8.70.1',
     })
+    if (arm === 'mcp') pkg.devDependencies['@common-origin/mcp'] = `file:${mcpTarball}`
     writeFileSync(
       join(dir, 'eslint.config.mjs'),
       [
@@ -201,8 +225,11 @@ function template(arm) {
         '',
       ].join('\n'),
     )
-    mkdirSync(join(dir, '.claude', 'skills'), { recursive: true })
-    symlinkSync('../../node_modules/@common-origin/design-system/skills/common-origin', join(dir, '.claude', 'skills', 'common-origin'))
+    // The mcp arm gets the workflow from the server, not the skill
+    if (arm !== 'mcp') {
+      mkdirSync(join(dir, '.claude', 'skills'), { recursive: true })
+      symlinkSync('../../node_modules/@common-origin/design-system/skills/common-origin', join(dir, '.claude', 'skills', 'common-origin'))
+    }
   }
   writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
   sh('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir })
@@ -213,13 +240,54 @@ function template(arm) {
 }
 
 /**
+ * Sets up a run's folder for its arm, before its first commit. The mcp arm's server is started by
+ * the session from this config, with the run folder's own installed package (decision 0067).
+ */
+function prepare(arm, dir) {
+  if (arm !== 'mcp') return
+  const server = {
+    command: process.execPath,
+    args: [join(dir, 'node_modules', '@common-origin', 'mcp', 'bin.cjs'), '--package-dir', join(dir, 'node_modules', '@common-origin', 'design-system')],
+  }
+  writeFileSync(join(dir, '.mcp.json'), JSON.stringify({ mcpServers: { 'common-origin': server } }, null, 2) + '\n')
+}
+
+/** Connects to the mcp arm's server as a session would, and checks it serves the workflow */
+async function checkMcp(dir) {
+  const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
+  const { StdioClientTransport } = await import('@modelcontextprotocol/sdk/client/stdio.js')
+  const { command, args } = JSON.parse(readFileSync(join(dir, '.mcp.json'), 'utf8')).mcpServers['common-origin']
+  const client = new Client({ name: 'evals-dry-run', version: '0.0.0' })
+  await client.connect(new StdioClientTransport({ command, args, cwd: dir, stderr: 'pipe' }))
+  try {
+    const { tools } = await client.listTools()
+    const { contents } = await client.readResource({ uri: 'common-origin://workflow' })
+    if (!contents[0]?.text) fail('The mcp arm\'s server serves no workflow')
+    log(`  tools: ${tools.map(t => t.name).join(', ')}; workflow: ${contents[0].text.length} characters`)
+  } finally {
+    await client.close()
+  }
+}
+
+/**
  * The agent instructions that docs/foundation/usage.md tells a product to add. The
  * everything-claude-md arm has the two indexes pasted in as well, with their links pointing into
- * the package, so a session needs no read to choose a component or a token category.
+ * the package, so a session needs no read to choose a component or a token category. The mcp arm
+ * is pointed at the server instead of the files.
  */
 function instructions(arm, installed) {
   const PKG = 'node_modules/@common-origin/design-system'
   const lines = ['', '## Building UI', '', 'Build UI from @common-origin/design-system components, styled with its tokens only.']
+  if (arm === 'mcp') {
+    lines.push(
+      "The common-origin MCP server serves the design system's guidance. Before building UI, read its `common-origin://workflow` resource and follow it.",
+      'Choose components with its `search_guidance`, `list_components` and `get_component` tools, and tokens with `get_tokens`.',
+      '',
+      '- **Check:** `npx eslint src` must pass too.',
+      '',
+    )
+    return lines.join('\n')
+  }
   if (arm === 'everything-claude-md') {
     lines.push('Before choosing a component or a token, check the indexes below, then read the entries for the ones you use.')
   } else {
@@ -307,26 +375,45 @@ function probe() {
 
 /** Fails the run if a session loaded skills or plugins other than its arm's */
 function checkIsolation(arm, found, saved) {
-  const problems = isolationProblems(found, builtIn, ARM_SKILLS[arm])
+  const problems = isolationProblems(found, builtIn, ARM_SKILLS[arm], ARM_MCP[arm])
   if (problems.length) {
     fail([`${saved}: the session didn't load what its arm should, so the run stops here.`, ...problems.map(p => `  ${p}`), 'Fix the cause, then carry on with --resume. This cell will run again.'].join('\n'))
   }
 }
 
-function agent(task, arm, dir, saved) {
-  const prompt = readFileSync(join(EVALS, 'tasks', task, 'prompt.md'), 'utf8')
+/**
+ * A session's command line. The mcp arm adds its server, and the tools to call it and read its
+ * resources.
+ */
+function sessionArgs(arm, dir, prompt) {
+  const mcp = ARM_MCP[arm].length > 0
+  const tools = mcp ? [...ALLOWED_TOOLS, 'mcp__common-origin', 'ListMcpResourcesTool', 'ReadMcpResourceTool'] : ALLOWED_TOOLS
   const args = [
     '-p', prompt,
     '--output-format', 'stream-json', '--verbose',
     '--permission-mode', 'acceptEdits',
-    '--allowedTools', ALLOWED_TOOLS.join(','),
+    '--allowedTools', tools.join(','),
     '--max-turns', opts['max-turns'],
-    // Only the run folder's own settings and instructions, and no MCP servers: the user's own
-    // setup shouldn't change the result
+    // Only the run folder's own settings and instructions, and no MCP servers but the arm's: the
+    // user's own setup shouldn't change the result
     '--setting-sources', 'project,local',
     '--strict-mcp-config',
   ]
+  if (mcp) args.push('--mcp-config', join(dir, '.mcp.json'))
   if (opts.model) args.push('--model', opts.model)
+  return args
+}
+
+/** The package's components and token categories, which name the entries a session reads through the MCP server */
+function entryNames() {
+  const { components } = JSON.parse(readFileSync(join(REPO, 'components.json'), 'utf8'))
+  const categories = readdirSync(join(REPO, 'tokens')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3))
+  return { components: components.map(c => ({ name: c.name, id: c.id })), categories }
+}
+
+function agent(task, arm, dir, saved) {
+  const prompt = readFileSync(join(EVALS, 'tasks', task, 'prompt.md'), 'utf8')
+  const args = sessionArgs(arm, dir, prompt)
   const env = sessionEnv()
   const transcript = join(saved, 'transcript.jsonl')
   const started = Date.now()
@@ -342,7 +429,7 @@ function agent(task, arm, dir, saved) {
       writeFileSync(transcript, stdout)
       if (stderr) writeFileSync(join(saved, 'stderr.txt'), stderr)
       if (/Not logged in/.test(stdout)) fail(`The evals' config isn't signed in. ${SIGN_IN}`)
-      const session = readTranscript(stdout)
+      const session = readTranscript(stdout, entryNames())
       checkIsolation(arm, session.loaded, saved)
       resolve({ exitCode: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), ...session })
     })
@@ -499,6 +586,7 @@ function cells(r) {
     cutReads: s.cutReads ?? null,
     distReads: s.distReads ?? null,
     docGaps: s.docGaps ? s.docGaps.length : null,
+    mcpCalls: s.mcpCalls ?? null,
     cacheWrite: s.cacheWrite ?? null,
     turns: s.turns ?? null,
     cost: s.costUsd ?? null,
@@ -541,6 +629,7 @@ function row(task, arm, label, c, read) {
     num(c.cutReads),
     num(c.distReads),
     num(c.docGaps),
+    num(c.mcpCalls),
     c.cacheWrite == null ? '–' : `${Math.round(c.cacheWrite / 1000)}k`,
     num(c.turns),
     c.cost == null ? '–' : `$${c.cost.toFixed(2)}`,
@@ -553,7 +642,7 @@ function readOf(r) {
 }
 
 function toTable(lines) {
-  const head = ['Task', 'Arm', 'Runs', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Gap', 'Read', 'Entries', 'Cut reads', 'dist reads', 'Doc gaps', 'Cache write', 'Turns', 'Cost', 'Min']
+  const head = ['Task', 'Arm', 'Runs', 'Accept', 'tsc', 'Lint', 'System %', 'Styled', 'Inline style', 'Axe', 'Gap', 'Read', 'Entries', 'Cut reads', 'dist reads', 'Doc gaps', 'MCP calls', 'Cache write', 'Turns', 'Cost', 'Min']
   return [head, head.map(() => '---'), ...lines].map(c => `| ${c.join(' | ')} |`).join('\n')
 }
 
