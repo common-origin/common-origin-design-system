@@ -47,8 +47,13 @@ function createPlugin(data, components = defaultComponents) {
       let css
       try {
         css = require('@eslint/css')
-      } catch {
-        throw new Error('@common-origin/eslint-plugin: configs.css needs @eslint/css. Install it: npm install --save-dev @eslint/css')
+      } catch (error) {
+        // Not installed: say how to add it. Anything else, such as a Node that can't require an
+        // ES module (@eslint/css needs 20.19 or later), is passed on as it is
+        if (error && error.code === 'MODULE_NOT_FOUND' && String(error.message).includes("'@eslint/css'")) {
+          throw new Error('@common-origin/eslint-plugin: configs.css needs @eslint/css. Install it: npm install --save-dev @eslint/css')
+        }
+        throw new Error(`@common-origin/eslint-plugin: configs.css couldn't load @eslint/css (it needs Node 20.19 or later): ${error && error.message}`, { cause: error })
       }
       return {
         name: '@common-origin/css',

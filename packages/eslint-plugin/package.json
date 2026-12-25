@@ -31,6 +31,12 @@
     "node": ">=18.18"
   },
   "peerDependencies": {
-    "eslint": ">=9"
+    "eslint": ">=9",
+    "@eslint/css": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "@eslint/css": {
+      "optional": true
+    }
   }
 }

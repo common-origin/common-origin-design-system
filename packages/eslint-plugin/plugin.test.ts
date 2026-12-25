@@ -339,6 +339,38 @@ describe('the plugin', () => {
     expect(named.filter((name: string) => !names.has(name))).toEqual([])
   })
 
+  it('declares @eslint/css as an optional peer, so a strict installer lets the css config load it', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const pkg = require('./package.json')
+    expect(pkg.peerDependencies['@eslint/css']).toBeDefined()
+    expect(pkg.peerDependenciesMeta['@eslint/css']).toEqual({ optional: true })
+  })
+
+  // In Node, with Node's own loader made to fail as it would: Jest loads modules its own way
+  it("says how to install @eslint/css only when it isn't installed, and passes on any other failure", () => {
+    const messageWhen = (code: string, message: string) =>
+      execFileSync(
+        process.execPath,
+        [
+          '-e',
+          `const Module = require('module')
+          const load = Module._load
+          Module._load = function (request, ...rest) {
+            if (request === '@eslint/css') throw Object.assign(new Error(${JSON.stringify(message)}), { code: ${JSON.stringify(code)} })
+            return load.call(this, request, ...rest)
+          }
+          try { require(${JSON.stringify(path.join(__dirname, 'index.cjs'))}).configs.css } catch (error) { console.log(error.message) }`,
+        ],
+        { encoding: 'utf8' }
+      ).trim()
+    expect(messageWhen('MODULE_NOT_FOUND', "Cannot find module '@eslint/css'")).toBe(
+      '@common-origin/eslint-plugin: configs.css needs @eslint/css. Install it: npm install --save-dev @eslint/css'
+    )
+    expect(messageWhen('ERR_REQUIRE_ESM', 'require() of ES Module not supported')).toBe(
+      "@common-origin/eslint-plugin: configs.css couldn't load @eslint/css (it needs Node 20.19 or later): require() of ES Module not supported"
+    )
+  })
+
   it('has an up-to-date element map: run npm run build:eslint-plugin and commit the result', () => {
     const committed = JSON.parse(fs.readFileSync(path.join(__dirname, '../..', COMPONENTS_OUT), 'utf8'))
     expect(committed).toEqual(buildComponents())
