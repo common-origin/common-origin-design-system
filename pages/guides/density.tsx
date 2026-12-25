@@ -77,7 +77,7 @@ export default function DensityGuidePage() {
 
                   <Typography variant="h3">When to use it</Typography>
                   <Typography variant="body" color="subdued">
-                    Use compact for dense, data-heavy work: tables, filters and toolbars in A2UI, where people scan
+                    Use compact for dense, data-heavy work: tables, filters and toolbars in data-heavy tools and dashboards, where people scan
                     and act on many rows. Leave editorial pages, occasional tasks and touch-first screens at default.
                   </Typography>
 
