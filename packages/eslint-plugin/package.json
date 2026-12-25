@@ -1,7 +1,7 @@
 {
   "name": "@common-origin/eslint-plugin",
   "version": "0.1.0",
-  "description": "ESLint rules for products built on @common-origin/design-system: tokens, not hard-coded values",
+  "description": "ESLint rules for products built on @common-origin/design-system: tokens, not hard-coded values, and components, not hand-built lookalikes",
   "license": "MIT",
   "main": "./index.cjs",
   "exports": {
