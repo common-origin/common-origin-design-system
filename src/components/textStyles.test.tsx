@@ -116,13 +116,13 @@ describe('text styles are atoms', () => {
   })
 
   it.each([
-    ['display', 'tighter'],
-    ['h1', 'tighter'],
+    ['display', 'tight'],
+    ['h1', 'tight'],
     ['h2', 'tight'],
     ['h3', 'tight'],
     ['h4', 'tight'],
-    ['h5', 'normal'],
-    ['h6', 'normal'],
+    ['h5', 'tight'],
+    ['h6', 'tight'],
     ['body', 'normal'],
     ['caption', 'normal'],
     ['overline', 'wide'],

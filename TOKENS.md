@@ -51,4 +51,6 @@ Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16p
 
 ## Deprecated tokens
 
-None in this version.
+| Token | Why | Use instead |
+|---|---|---|
+| `letterSpacing.tighter` | Every heading uses letterSpacing.tight, which scales with the text size (decision 0069). | `letterSpacing.tight` |

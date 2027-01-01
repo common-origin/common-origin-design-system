@@ -138,15 +138,21 @@
       "$type": "dimension",
       "tighter": {
         "$value": "{base.letterSpacing.0}",
-        "$description": "Tightest tracking, for the largest headings: display and h1."
+        "$description": "Tightest tracking, at a fixed width. Was for the largest headings.",
+        "$deprecated": "Every heading uses letterSpacing.tight, which scales with the text size (decision 0069).",
+        "$extensions": {
+          "studio.commonorigin": {
+            "replacedBy": "semantic.letterSpacing.tight"
+          }
+        }
       },
       "tight": {
         "$value": "{base.letterSpacing.1}",
-        "$description": "Slightly tighter tracking for mid-size headings, h2 to h4."
+        "$description": "Heading tracking: display and h1 to h6. A share of the text size, so it scales with the heading."
       },
       "normal": {
         "$value": "{base.letterSpacing.2}",
-        "$description": "0: default tracking (h5, h6 and text)."
+        "$description": "0: default tracking, for every style that isn't a heading or an overline."
       },
       "wide": {
         "$value": "{base.letterSpacing.4}",

@@ -1682,12 +1682,12 @@
       }
     },
     "letterSpacing": {
-      "$description": "Letter spacing from 0 (tightest, -0.125rem) to 4 (widest, 0.125rem); 2 is normal.",
+      "$description": "Letter spacing from 0 (tightest, -0.125rem) to 4 (widest, 0.125rem); 2 is normal. Step 1 is a share of the text size (-0.04em), so headings keep the same look at every size (decision 0069).",
       "0": {
         "$value": "-0.125rem"
       },
       "1": {
-        "$value": "-0.0625rem"
+        "$value": "-0.04em"
       },
       "2": {
         "$value": "0rem"

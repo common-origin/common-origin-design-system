@@ -497,7 +497,7 @@
     },
     "letterSpacing": {
       "0": "-0.125rem",
-      "1": "-0.0625rem",
+      "1": "-0.04em",
       "2": "0rem",
       "3": "0.0625rem",
       "4": "0.125rem"
@@ -949,7 +949,7 @@
     },
     "letterSpacing": {
       "tighter": "-0.125rem",
-      "tight": "-0.0625rem",
+      "tight": "-0.04em",
       "normal": "0rem",
       "wide": "0.125rem"
     },

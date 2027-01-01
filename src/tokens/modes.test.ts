@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
 import resolver from './resolver.json'
 import { contrastRatio } from '../test-utils/contrast'
+import { cssVariableName } from '../lib/cssVariables'
 
 // Token modes (decision 0032): src/tokens/resolver.json describes them as DTCG Resolver modifiers,
 // and the token build writes a [data-co-<mode>="<context>"] block into tokens.css for each context.
@@ -13,7 +14,14 @@ const css = readFileSync(join(__dirname, '../styles/tokens.css'), 'utf8')
 const declarations = (text: string) =>
   new Map([...text.matchAll(/^\s*(--[a-z0-9-]+):\s*(.*?);(?:\s*\/\*\*.*\*\/)?\s*$/gm)].map((m) => [m[1], m[2]]))
 const root = declarations(css.split('/* Mode:')[0])
+// A mode that only follows its media query has no attribute block: read the query's :root instead
+const mediaBlock = (mode: string) => {
+  const match = css.split(`/* Mode: ${mode} `)[1]?.match(/@media [^{]+\{\n {2}:root \{([\s\S]*?)\n {2}\}\n\}/)
+  if (!match) throw new Error(`no media query block for the ${mode} mode in tokens.css`)
+  return declarations(match[1])
+}
 const block = (mode: string, context: string) => {
+  if (mode === 'screen') return mediaBlock(mode)
   const match = css.match(new RegExp(`\\[data-co-${mode}="${context}"\\] \\{([\\s\\S]*?)\\n\\}`))
   if (!match) throw new Error(`no [data-co-${mode}="${context}"] block in tokens.css`)
   return declarations(match[1])
@@ -39,6 +47,8 @@ const ALLOWED: Record<string, RegExp> = {
   theme: /^base\.(color\.|shadow\.|opacity\.scrim$)/,
   // Distance only (#226): durations are shared with colour and opacity fades
   motion: /^semantic\.motion\.distance\./,
+  // Display and headings only (decision 0069): body, labels and the rest keep one size
+  screen: /^semantic\.typography\.(display|h[1-6])$/,
 }
 
 type Node = { [key: string]: unknown }
@@ -264,5 +274,42 @@ describe('motion (#226)', () => {
   // Accessibility wins (P2): a region can force reduced motion, never undo the user's setting
   it('has no standard block that could switch motion back on', () => {
     expect(css).not.toMatch(/\[data-co-motion="standard"\]\s*\{/)
+  })
+})
+
+describe('screen (#484)', () => {
+  const phone = block('screen', 'phone')
+  const styles = ['display', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']
+  const parse = (style: string, overrides?: Map<string, string>) => {
+    const [, weight, size, line] = resolve(`var(${cssVariableName(['semantic', 'typography', style])})`, overrides).match(/^(\d+) ([\d.]+rem)\/([\d.]+rem) /) ?? []
+    return { weight, size: rem(size), line: rem(line) }
+  }
+
+  it('gives display and every heading its phone size and line height (decision 0069)', () => {
+    expect(styles.map((style) => { const { size, line } = parse(style, phone); return [style, size, line] })).toEqual([
+      ['display', 48, 48], ['h1', 32, 36], ['h2', 28, 36], ['h3', 24, 32], ['h4', 20, 28], ['h5', 18, 24], ['h6', 16, 24],
+    ])
+  })
+
+  it('drops each one exactly one step on the type scale, and keeps its weight', () => {
+    const scale = [...root.keys()].filter((name) => /^--co-base-font-size-\d+$/.test(name)).map((name) => rem(root.get(name) as string)).sort((a, b) => a - b)
+    for (const style of styles) {
+      const [from, to] = [parse(style), parse(style, phone)]
+      expect([style, scale.indexOf(from.size) - scale.indexOf(to.size)]).toEqual([style, 1])
+      expect([style, to.weight]).toEqual([style, from.weight])
+    }
+  })
+
+  // The query's width is breakpoint.md, written as a value because a media query can't read a variable
+  it('applies below breakpoint.md, on screens only, with no attribute', () => {
+    const md = resolve('var(--co-semantic-breakpoint-md)')
+    expect(css).toContain(`@media screen and (max-width: calc(${md} - 0.02px)) {`)
+    expect(css).not.toMatch(/\[data-co-screen/)
+  })
+
+  // WCAG 1.4.4: zooming a desktop page narrows it into the phone sizes, so text must still be able
+  // to reach 200%. Browsers zoom to 500%, so no style may drop below 2/5 of its size.
+  it('never drops a style so far that zoom cannot reach 200%', () => {
+    expect(styles.filter((style) => parse(style, phone).size * 5 < parse(style).size * 2)).toEqual([])
   })
 })

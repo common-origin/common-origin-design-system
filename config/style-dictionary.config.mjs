@@ -223,13 +223,21 @@ for (const [name, modifier] of Object.entries(resolver.modifiers)) {
   // Every block declares every token any context changes, so contexts nest: a compact region
   // inside a default one gets compact's value even where the outer context set something else
   for (const { context, tokens } of contexts) {
-    // A context a user setting chooses (`media`) also applies to the whole page under that query
-    const media = options.media?.[context]
+    // A context a user setting or the screen chooses (`media`) applies to the whole page under
+    // that query. A {token} in the query is replaced by its value, since a media query can't read
+    // a CSS variable (decision 0041).
+    const media = options.media?.[context]?.replace(/\{([^}]+)\}/g, (_, path) => {
+      if (!baseline.has(path)) throw new Error(`The ${name} mode's media query names ${path}, which isn't a token`)
+      return JSON.parse(baseline.get(path))
+    })
     if (media) {
       const root = await modeBlock(':root', tokens, all, extraDeclarations(modifier, context))
       blocks.push(`@media ${media} {\n${root.trim().replace(/^/gm, '  ')}\n}`)
     }
-    blocks.push(await modeBlock(`[data-co-${name}="${context}"]`, tokens, all, extraDeclarations(modifier, context)))
+    // A mode that only follows its media query has no attribute for a region (`region: false`)
+    if (options.region !== false) {
+      blocks.push(await modeBlock(`[data-co-${name}="${context}"]`, tokens, all, extraDeclarations(modifier, context)))
+    }
     // A context's resolved values, shaped like tokens.json, for tools that show them (the docs
     // site's tokens page shows each colour in both themes, #360). Not published in the package.
     if (modifier.$extensions?.['studio.commonorigin']?.resolvedJson) {

@@ -109,9 +109,11 @@ const ALLOWED: { file: string; paths?: RegExp; argumentOf?: string; reason: stri
     reason: 'Resolves token-path strings for docs pages; the strings themselves are checked by the text search below',
   },
   { file: 'src/lib/docsTokenPaths.test.ts', argumentOf: 'reduce', reason: 'Resolves the docs pages\' token-path strings (above)' },
-  // When a semantic token is next deprecated, add back:
+  { file: 'src/lib/agentSkill.test.ts', reason: 'Looks up the token names the product skill mentions; it reads no value' },
+  { file: 'pages/tokens.tsx', argumentOf: 'measure', reason: 'Passes the whole token set to the colour pairings, which read only colours' },
+  // When a semantic token in a group the tokens page lists is next deprecated, add back:
   // { file: 'pages/tokens.tsx', argumentOf: 'ownTokens', reason: 'The tokens page lists every token in a group, a deprecated one with its replacement (#203)' }
-  // The tokens page lists only semantic groups, so it can't match while only component tokens are deprecated
+  // The page doesn't pass letterSpacing to ownTokens, so the entry can't match while only letterSpacing.tighter is deprecated
 ]
 
 describe('deprecated tokens are not read', () => {
