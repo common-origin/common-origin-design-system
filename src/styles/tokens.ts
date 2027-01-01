@@ -831,7 +831,7 @@ export type Tokens = {
       '11': string;
       none: string;
     };
-    /** Letter spacing from 0 (tightest, -0.125rem) to 4 (widest, 0.125rem); 2 is normal. */
+    /** Letter spacing from 0 (tightest, -0.125rem) to 4 (widest, 0.125rem); 2 is normal. Step 1 is a share of the text size (-0.04em), so headings keep the same look at every size (decision 0069). */
     letterSpacing: {
       '0': string;
       '1': string;
@@ -1461,11 +1461,15 @@ export type Tokens = {
       normal: string;
     };
     letterSpacing: {
-      /** Tightest tracking, for the largest headings: display and h1. */
+      /**
+       * Tightest tracking, at a fixed width. Was for the largest headings.
+       *
+       * @deprecated Every heading uses letterSpacing.tight, which scales with the text size (decision 0069). Use `semantic.letterSpacing.tight`.
+       */
       tighter: string;
-      /** Slightly tighter tracking for mid-size headings, h2 to h4. */
+      /** Heading tracking: display and h1 to h6. A share of the text size, so it scales with the heading. */
       tight: string;
-      /** 0: default tracking (h5, h6 and text). */
+      /** 0: default tracking, for every style that isn't a heading or an overline. */
       normal: string;
       /** Wide tracking for small uppercase labels, such as SearchField section headers. */
       wide: string;

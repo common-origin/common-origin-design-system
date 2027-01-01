@@ -142,7 +142,7 @@ A strong fill mixes in its content colour at these opacities, as Material 3 does
 - **`base.fontSize`:** `1` (12px) to `10` (80px).
 - **`base.fontWeight`:** `1` (300) to `7` (900).
 - **`base.lineHeight`:** `1` (1rem) to `11` (5rem), plus `none` (1).
-- **`base.letterSpacing`:** `0` (−0.125rem) to `4` (0.125rem), where `2` is normal.
+- **`base.letterSpacing`:** `0` (−0.125rem) to `4` (0.125rem), where `2` is normal. Step `1`, for headings, is `-0.04em`: a share of the text size, so it scales with the heading ([decision 0069](../foundation/decisions/0069-type-drops-one-step-on-phones.md)).
 
 Components use the semantic type styles and their named parts, not these steps.
 

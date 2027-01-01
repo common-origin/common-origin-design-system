@@ -408,7 +408,7 @@
   --co-base-line-height-11: 5rem;
   --co-base-line-height-none: 1;
   --co-base-letter-spacing-0: -0.125rem;
-  --co-base-letter-spacing-1: -0.0625rem;
+  --co-base-letter-spacing-1: -0.04em;
   --co-base-letter-spacing-2: 0rem;
   --co-base-letter-spacing-3: 0.0625rem;
   --co-base-letter-spacing-4: 0.125rem;
@@ -475,9 +475,9 @@
   --co-semantic-line-height-none: var(--co-base-line-height-none); /** 1 (unitless): line box equals the font size. For single-line glyphs such as avatar initials and count indicators. */
   --co-semantic-line-height-tight: var(--co-base-line-height-3); /** Line height for compact multi-line text, such as Alert and CodeBlock. */
   --co-semantic-line-height-normal: var(--co-base-line-height-4); /** Line height for body text and multi-line entry, such as TextArea. */
-  --co-semantic-letter-spacing-tighter: var(--co-base-letter-spacing-0); /** Tightest tracking, for the largest headings: display and h1. */
-  --co-semantic-letter-spacing-tight: var(--co-base-letter-spacing-1); /** Slightly tighter tracking for mid-size headings, h2 to h4. */
-  --co-semantic-letter-spacing-normal: var(--co-base-letter-spacing-2); /** 0: default tracking (h5, h6 and text). */
+  --co-semantic-letter-spacing-tighter: var(--co-base-letter-spacing-0); /** Deprecated: Every heading uses letterSpacing.tight, which scales with the text size (decision 0069). */
+  --co-semantic-letter-spacing-tight: var(--co-base-letter-spacing-1); /** Heading tracking: display and h1 to h6. A share of the text size, so it scales with the heading. */
+  --co-semantic-letter-spacing-normal: var(--co-base-letter-spacing-2); /** 0: default tracking, for every style that isn't a heading or an overline. */
   --co-semantic-letter-spacing-wide: var(--co-base-letter-spacing-4); /** Wide tracking for small uppercase labels, such as SearchField section headers. */
   --co-semantic-font-weight-regular: var(--co-base-font-weight-2); /** 400. Body text, captions, most UI text. */
   --co-semantic-font-weight-medium: var(--co-base-font-weight-3); /** 500. Subtitle, buttons, emphasis within UI text. */

@@ -8,7 +8,7 @@ The `semantic.letterSpacing` tokens of `@common-origin/design-system`. The rules
 
 | Token | CSS variable | Value | Use |
 |---|---|---|---|
-| `letterSpacing.tighter` | `--co-semantic-letter-spacing-tighter` | `-0.125rem` | Tightest tracking, for the largest headings: display and h1. |
-| `letterSpacing.tight` | `--co-semantic-letter-spacing-tight` | `-0.0625rem` | Slightly tighter tracking for mid-size headings, h2 to h4. |
-| `letterSpacing.normal` | `--co-semantic-letter-spacing-normal` | `0rem` | 0: default tracking (h5, h6 and text). |
+| `letterSpacing.tighter` | `--co-semantic-letter-spacing-tighter` | `-0.125rem` | Tightest tracking, at a fixed width. Was for the largest headings. **Deprecated.** |
+| `letterSpacing.tight` | `--co-semantic-letter-spacing-tight` | `-0.04em` | Heading tracking: display and h1 to h6. A share of the text size, so it scales with the heading. |
+| `letterSpacing.normal` | `--co-semantic-letter-spacing-normal` | `0rem` | 0: default tracking, for every style that isn't a heading or an overline. |
 | `letterSpacing.wide` | `--co-semantic-letter-spacing-wide` | `0.125rem` | Wide tracking for small uppercase labels, such as SearchField section headers. |

@@ -5,6 +5,7 @@
 - **Decided by:** Ollie (owner)
 - **Principles:** P1, P3, P4, P5, P7, P9
 - **Amends:** [0014](0014-token-tiers.md) (components no longer depart from a text style through component tokens), [0032](0032-token-modes.md) (density never changes text), [0060](0060-sidebarnav-density-interim.md) (the interim SidebarNav text tokens go) and [0018](0018-indicators-and-labels.md) (labels take the label family)
+- **Amended by:** [0069](0069-type-drops-one-step-on-phones.md): every heading, `display` and `h1`–`h6`, shares one tracking, `letterSpacing.tight`, which is a share of the text size
 - **Issue:** [#401](https://github.com/common-origin/common-origin-design-system/issues/401)
 
 ## Context

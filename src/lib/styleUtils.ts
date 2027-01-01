@@ -210,11 +210,14 @@ export type TextStyleName = Exclude<keyof typeof tokens.semantic.typography, '$t
 const { typography, letterSpacing } = tokens.semantic
 
 const trackingOf: Partial<Record<TextStyleName, string>> = {
-  display: letterSpacing.tighter,
-  h1: letterSpacing.tighter,
+  // Headings share one tracking, a share of the text size, so it follows them on phones (0069)
+  display: letterSpacing.tight,
+  h1: letterSpacing.tight,
   h2: letterSpacing.tight,
   h3: letterSpacing.tight,
   h4: letterSpacing.tight,
+  h5: letterSpacing.tight,
+  h6: letterSpacing.tight,
   overline: letterSpacing.wide,
 }
 

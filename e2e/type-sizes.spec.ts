@@ -30,6 +30,24 @@ test('headings drop one step below 768px, and other text keeps its size', async 
   expect(await sizes(page)).toEqual(phone)
 })
 
+// One share of the text size, so it follows each heading to its phone size
+test('every heading is tightened by 4% of its size on desktop and phones, and body text is not', async ({ page }) => {
+  const shares = () =>
+    page.locator('[data-type] > *').evaluateAll((elements) =>
+      Object.fromEntries(
+        elements.map((el) => {
+          const { fontSize, letterSpacing } = getComputedStyle(el)
+          return [el.parentElement?.dataset.type, Math.round(((parseFloat(letterSpacing) || 0) / parseFloat(fontSize)) * 100)]
+        })
+      )
+    )
+  const expected = { display: -4, h1: -4, h2: -4, h3: -4, h4: -4, h5: -4, h6: -4, subtitle: 0, body: 0, small: 0, overline: 17, caption: 0, label: 0 }
+  await open(page, 1280)
+  expect(await shares()).toEqual(expected)
+  await page.setViewportSize({ width: 390, height: 800 })
+  expect(await shares()).toEqual(expected)
+})
+
 test('print keeps the desktop sizes, however narrow the paper', async ({ page }) => {
   await open(page, 390)
   await page.emulateMedia({ media: 'print' })

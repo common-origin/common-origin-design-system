@@ -73,7 +73,6 @@ export const typographyDocs: ComponentDocumentation = {
     'semantic.typography.labelLarge',
     'semantic.typography.labelMedium',
     'semantic.typography.labelSmall',
-    'semantic.letterSpacing.tighter',
     'semantic.letterSpacing.tight',
     'semantic.letterSpacing.normal',
     'semantic.letterSpacing.wide',
@@ -87,9 +86,9 @@ export const typographyDocs: ComponentDocumentation = {
     'semantic.color.text.success',
     'semantic.color.text.warning',
     // Letter spacing tokens
-    'semantic.letterSpacing.tighter', // Display and H1
-    'semantic.letterSpacing.tight', // H2-H4
-    'semantic.letterSpacing.normal'  // H5-H6
+    'semantic.letterSpacing.tight', // Display and H1-H6
+    'semantic.letterSpacing.normal', // Every other variant but overline
+    'semantic.letterSpacing.wide' // Overline
   ],
   
   examples: [
@@ -274,7 +273,7 @@ export const typographyDocs: ComponentDocumentation = {
     'Design Tokens: All styles derive from semantic typography tokens ensuring consistency across the design system',
     'Default Elements: Component automatically selects appropriate HTML elements: h1-h6 for headings, p for body/subtitle, span for inline text',
     'Line Height: Each variant takes the line height in its typography token',
-    'Tracking and Case: Each variant writes its style through textStyle(), which carries its tracking and case: headings are tracked tighter as they grow, overline is uppercase with wide tracking, and every other style, caption included, is in sentence case (decision 0062)',
+    'Tracking and Case: Each variant writes its style through textStyle(), which carries its tracking and case: headings share one tighter tracking, a share of the text size, overline is uppercase with wide tracking, and every other style, caption included, is in sentence case (decision 0062)',
     'Responsive Design: Typography scales appropriately with browser text scaling and system font size preferences'
   ]
   
