@@ -25,7 +25,7 @@ import { Breadcrumbs } from '@common-origin/design-system'
 
 - **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
 - **Width:** fills its container.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

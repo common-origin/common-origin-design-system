@@ -42,7 +42,7 @@ Other props (`React.ButtonHTMLAttributes<HTMLButtonElement>`): All standard HTML
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** At least the control size for its size, as a square. It's a block-level flex box, so in a column (a plain block, or a column Stack that stretches its children) it stretches to the full width: put it in a row, or a Stack with align set.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

@@ -31,7 +31,7 @@ import { Popover } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** It wraps its trigger without a box of its own, so the trigger sets its place and width. The panel floats over the page, outside the layout.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

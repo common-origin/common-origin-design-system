@@ -27,7 +27,7 @@ import { Typography } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** Below md (768px), display and h1 to h6 each drop one step on the type scale, when tokens.css is loaded. Every other variant keeps its size. Never set a smaller size for phones yourself.
 
 ## Accessibility
 
@@ -49,23 +49,23 @@ import { Typography } from '@common-origin/design-system'
 
 ### Typography Hierarchy
 
-All typography variants showing semantic hierarchy and text sizes
+Every variant, with its size and line height. On screens narrower than 768px, display and h1 to h6 each drop one step on the type scale, and every other variant keeps its size. It happens by itself when tokens.css is loaded (decision 0069).
 
 ```tsx
 <Stack direction="column" gap="md">
-  <Typography variant="display">Display - Largest heading</Typography>
-  <Typography variant="h1">Heading 1 - Main page title</Typography>
-  <Typography variant="h2">Heading 2 - Section title</Typography>
-  <Typography variant="h3">Heading 3 - Subsection title</Typography>
-  <Typography variant="h4">Heading 4 - Minor heading</Typography>
-  <Typography variant="h5">Heading 5 - Small heading</Typography>
-  <Typography variant="h6">Heading 6 - Smallest heading</Typography>
-  <Typography variant="subtitle">Subtitle - Supporting text</Typography>
-  <Typography variant="body">Body text - Main content</Typography>
-  <Typography variant="small">Small text - Fine print</Typography>
-  <Typography variant="overline">Overline - Section labels</Typography>
-  <Typography variant="label">Label text - Form labels</Typography>
-  <Typography variant="caption">Caption text - Image captions</Typography>
+  <Typography variant="display">Display - Largest heading</Typography> {/* 80 / 72px, or 48 / 48px on phones */}
+  <Typography variant="h1">Heading 1 - Main page title</Typography> {/* 48 / 48px, or 32 / 36px on phones */}
+  <Typography variant="h2">Heading 2 - Section title</Typography> {/* 32 / 40px, or 28 / 36px on phones */}
+  <Typography variant="h3">Heading 3 - Subsection title</Typography> {/* 28 / 36px, or 24 / 32px on phones */}
+  <Typography variant="h4">Heading 4 - Minor heading</Typography> {/* 24 / 32px, or 20 / 28px on phones */}
+  <Typography variant="h5">Heading 5 - Small heading</Typography> {/* 20 / 28px, or 18 / 24px on phones */}
+  <Typography variant="h6">Heading 6 - Smallest heading</Typography> {/* 18 / 24px, or 16 / 24px on phones */}
+  <Typography variant="subtitle">Subtitle - Supporting text</Typography> {/* 16 / 24px at every width */}
+  <Typography variant="body">Body text - Main content</Typography> {/* 16 / 24px at every width */}
+  <Typography variant="small">Small text - Fine print</Typography> {/* 14 / 20px at every width */}
+  <Typography variant="overline">Overline - Section labels</Typography> {/* 12 / 16px at every width */}
+  <Typography variant="label">Label text - Form labels</Typography> {/* 14 / 20px at every width */}
+  <Typography variant="caption">Caption text - Image captions</Typography> {/* 12 / 16px at every width */}
 </Stack>
 ```
 

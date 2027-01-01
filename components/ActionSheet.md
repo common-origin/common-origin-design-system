@@ -38,7 +38,7 @@ import { ActionSheet } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** It isn't in the layout: it rises over the page from the bottom edge.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

@@ -39,7 +39,7 @@ Other props: any other attribute of `<input>`, such as `aria-label`, is passed t
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** fills its container.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

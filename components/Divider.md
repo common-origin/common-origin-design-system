@@ -26,7 +26,7 @@ import { Divider } from '@common-origin/design-system'
 
 - **Margin:** Built in, set by size: space above and below a horizontal divider, or either side of a vertical one. Don't add more around it.
 - **Width:** A horizontal divider fills its container; a vertical one stretches to its row's height.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

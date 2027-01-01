@@ -5371,7 +5371,8 @@
       ],
       "layout": {
         "margin": "none",
-        "width": "Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text."
+        "width": "Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.",
+        "breakpoints": "Below md (768px), display and h1 to h6 each drop one step on the type scale, when tokens.css is loaded. Every other variant keeps its size. Never set a smaller size for phones yourself."
       },
       "accessibility": {
         "notes": [
@@ -5401,13 +5402,13 @@
         "Default Elements: Component automatically selects appropriate HTML elements: h1-h6 for headings, p for body/subtitle, span for inline text",
         "Line Height: Each variant takes the line height in its typography token",
         "Tracking and Case: Each variant writes its style through textStyle(), which carries its tracking and case: headings share one tighter tracking, a share of the text size, overline is uppercase with wide tracking, and every other style, caption included, is in sentence case (decision 0062)",
-        "Responsive Design: Typography scales appropriately with browser text scaling and system font size preferences"
+        "Responsive Design: Below md (768px), display and h1 to h6 each drop one step on the type scale, through tokens.css; without it, they keep their desktop size. Sizes are in rem, so they follow the browser's text size too (decision 0069)"
       ],
       "examples": [
         {
           "name": "Typography Hierarchy",
-          "description": "All typography variants showing semantic hierarchy and text sizes",
-          "code": "<Stack direction=\"column\" gap=\"md\">\n  <Typography variant=\"display\">Display - Largest heading</Typography>\n  <Typography variant=\"h1\">Heading 1 - Main page title</Typography>\n  <Typography variant=\"h2\">Heading 2 - Section title</Typography>\n  <Typography variant=\"h3\">Heading 3 - Subsection title</Typography>\n  <Typography variant=\"h4\">Heading 4 - Minor heading</Typography>\n  <Typography variant=\"h5\">Heading 5 - Small heading</Typography>\n  <Typography variant=\"h6\">Heading 6 - Smallest heading</Typography>\n  <Typography variant=\"subtitle\">Subtitle - Supporting text</Typography>\n  <Typography variant=\"body\">Body text - Main content</Typography>\n  <Typography variant=\"small\">Small text - Fine print</Typography>\n  <Typography variant=\"overline\">Overline - Section labels</Typography>\n  <Typography variant=\"label\">Label text - Form labels</Typography>\n  <Typography variant=\"caption\">Caption text - Image captions</Typography>\n</Stack>"
+          "description": "Every variant, with its size and line height. On screens narrower than 768px, display and h1 to h6 each drop one step on the type scale, and every other variant keeps its size. It happens by itself when tokens.css is loaded (decision 0069).",
+          "code": "<Stack direction=\"column\" gap=\"md\">\n  <Typography variant=\"display\">Display - Largest heading</Typography> {/* 80 / 72px, or 48 / 48px on phones */}\n  <Typography variant=\"h1\">Heading 1 - Main page title</Typography> {/* 48 / 48px, or 32 / 36px on phones */}\n  <Typography variant=\"h2\">Heading 2 - Section title</Typography> {/* 32 / 40px, or 28 / 36px on phones */}\n  <Typography variant=\"h3\">Heading 3 - Subsection title</Typography> {/* 28 / 36px, or 24 / 32px on phones */}\n  <Typography variant=\"h4\">Heading 4 - Minor heading</Typography> {/* 24 / 32px, or 20 / 28px on phones */}\n  <Typography variant=\"h5\">Heading 5 - Small heading</Typography> {/* 20 / 28px, or 18 / 24px on phones */}\n  <Typography variant=\"h6\">Heading 6 - Smallest heading</Typography> {/* 18 / 24px, or 16 / 24px on phones */}\n  <Typography variant=\"subtitle\">Subtitle - Supporting text</Typography> {/* 16 / 24px at every width */}\n  <Typography variant=\"body\">Body text - Main content</Typography> {/* 16 / 24px at every width */}\n  <Typography variant=\"small\">Small text - Fine print</Typography> {/* 14 / 20px at every width */}\n  <Typography variant=\"overline\">Overline - Section labels</Typography> {/* 12 / 16px at every width */}\n  <Typography variant=\"label\">Label text - Form labels</Typography> {/* 14 / 20px at every width */}\n  <Typography variant=\"caption\">Caption text - Image captions</Typography> {/* 12 / 16px at every width */}\n</Stack>"
         },
         {
           "name": "Color Variants",

@@ -31,7 +31,7 @@ import { EmptyState } from '@common-origin/design-system'
 
 - **Margin:** auto side margins, which centre it in its container. It has no top or bottom margin.
 - **Width:** Fills its container, up to a maximum width (the emptyState.maxWidth token).
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 
