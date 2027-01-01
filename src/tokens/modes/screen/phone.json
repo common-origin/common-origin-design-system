@@ -1,0 +1,28 @@
+{
+  "$description": "Screen phone (decision 0069): display and every heading take the next size down the type scale, on screens narrower than breakpoint.md. Weights don't change, and neither does any other text style. Only $value is overridden; each token keeps its description and type from the semantic tier.",
+  "semantic": {
+    "typography": {
+      "display": {
+        "$value": "{semantic.fontWeight.bold} {base.fontSize.9}/{base.lineHeight.9} {base.fontFamily.heading}"
+      },
+      "h1": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.8}/{base.lineHeight.7} {base.fontFamily.heading}"
+      },
+      "h2": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.7}/{base.lineHeight.7} {base.fontFamily.heading}"
+      },
+      "h3": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.6}/{base.lineHeight.6} {base.fontFamily.heading}"
+      },
+      "h4": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.5}/{base.lineHeight.5} {base.fontFamily.heading}"
+      },
+      "h5": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.4}/{base.lineHeight.4} {base.fontFamily.heading}"
+      },
+      "h6": {
+        "$value": "{semantic.fontWeight.semibold} {base.fontSize.3}/{base.lineHeight.4} {base.fontFamily.heading}"
+      }
+    }
+  }
+}

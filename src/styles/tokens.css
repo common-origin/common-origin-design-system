@@ -1880,3 +1880,17 @@
 [data-co-motion="reduced"] {
   --co-semantic-motion-distance-sm: var(--co-base-dimension-0); /** How far a small element travels as it enters, such as a Dropdown menu dropping in. */
 }
+
+/* Mode: screen (decision 0032). The type sizes for the width of the screen: under phone, narrower than breakpoint.md, display and h1 to h6 each drop one step on the type scale (decision 0069). It follows the screen by itself, so there is no data-co-screen attribute. Print keeps the default sizes. */
+
+@media screen and (max-width: calc(768px - 0.02px)) {
+  :root {
+    --co-semantic-typography-display: var(--co-semantic-font-weight-bold) var(--co-base-font-size-9)/var(--co-base-line-height-9) var(--co-base-font-family-heading); /** The largest heading, for hero titles. */
+    --co-semantic-typography-h1: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-8)/var(--co-base-line-height-7) var(--co-base-font-family-heading); /** Heading 1: the page title, one per page. */
+    --co-semantic-typography-h2: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-7)/var(--co-base-line-height-7) var(--co-base-font-family-heading); /** Heading 2: major sections of a page. */
+    --co-semantic-typography-h3: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-6)/var(--co-base-line-height-6) var(--co-base-font-family-heading); /** Heading 3: the third heading level in a page outline. */
+    --co-semantic-typography-h4: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-5)/var(--co-base-line-height-5) var(--co-base-font-family-heading); /** Heading 4: the fourth heading level in a page outline. */
+    --co-semantic-typography-h5: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-4)/var(--co-base-line-height-4) var(--co-base-font-family-heading); /** Heading 5: the fifth heading level in a page outline. */
+    --co-semantic-typography-h6: var(--co-semantic-font-weight-semibold) var(--co-base-font-size-3)/var(--co-base-line-height-4) var(--co-base-font-family-heading); /** The smallest heading; Alert's title builds on it. */
+  }
+}

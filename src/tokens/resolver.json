@@ -1,7 +1,7 @@
 {
   "name": "Common Origin design tokens",
   "version": "2025.10",
-  "description": "How the token sets and modes combine, in the DTCG 2025.10 Resolver format (decision 0032). config/style-dictionary.config.mjs builds tokens.json, tokens.ts and the :root block of tokens.css from the sets, and a [data-co-density], [data-co-theme] or [data-co-motion] block in tokens.css for each context.",
+  "description": "How the token sets and modes combine, in the DTCG 2025.10 Resolver format (decision 0032). config/style-dictionary.config.mjs builds tokens.json, tokens.ts and the :root block of tokens.css from the sets, and a block in tokens.css for each context: [data-co-density], [data-co-theme], [data-co-motion], or a media query for the screen.",
   "sets": {
     "base": { "sources": [{ "$ref": "base/index.json" }] },
     "component": { "sources": [{ "$ref": "component/index.json" }] },
@@ -33,6 +33,15 @@
       },
       "default": "standard",
       "$extensions": { "studio.commonorigin": { "reset": false, "media": { "reduced": "(prefers-reduced-motion: reduce)" } } }
+    },
+    "screen": {
+      "description": "The type sizes for the width of the screen: under phone, narrower than breakpoint.md, display and h1 to h6 each drop one step on the type scale (decision 0069). It follows the screen by itself, so there is no data-co-screen attribute. Print keeps the default sizes.",
+      "contexts": {
+        "default": [],
+        "phone": [{ "$ref": "modes/screen/phone.json" }]
+      },
+      "default": "default",
+      "$extensions": { "studio.commonorigin": { "reset": false, "region": false, "media": { "phone": "screen and (max-width: calc({base.breakpoint.md} - 0.02px))" } } }
     }
   },
   "resolutionOrder": [
@@ -41,6 +50,7 @@
     { "$ref": "#/sets/semantic" },
     { "$ref": "#/modifiers/density" },
     { "$ref": "#/modifiers/theme" },
-    { "$ref": "#/modifiers/motion" }
+    { "$ref": "#/modifiers/motion" },
+    { "$ref": "#/modifiers/screen" }
   ]
 }

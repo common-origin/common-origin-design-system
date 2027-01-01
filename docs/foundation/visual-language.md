@@ -35,6 +35,7 @@ Concrete rules that apply the [principles](principles.md). Exact values live in 
 | Products may use heavier heading weights as a site-specific choice. | Exception ([0011](decisions/0011-heading-weights-follow-tokens.md)) |
 | Font weights come from `semantic.fontWeight`: `regular` 400, `medium` 500, `semibold` 600, `bold` 700. The typography tokens reference them; components never use base weight keys or literal weights ([P3](principles.md#p3-tokens-not-values)). | Enforced |
 | Components use text styles unchanged: a component picks a style by job and never changes its weight, size, line height, tracking or case. A departure needs a decision record. A style carries its tracking and case through `textStyle()`, which Typography and every component use. ([0062](decisions/0062-text-styles-are-atoms.md)) | Enforced — `src/components/textStyles.test.tsx` |
+| On screens narrower than 768px (`breakpoint.md`), `display` and every heading take the next size down the type scale. Body text, labels and every other style keep their size, and nothing scales by a percentage or with the width of the screen. ([0069](decisions/0069-type-drops-one-step-on-phones.md)) | Enforced with `tokens.css` — `src/tokens/modes.test.ts`, `e2e/type-sizes.spec.ts` |
 | Code and token labels: monospace, small, on a light pill background. | Guideline |
 
 ## Buttons and actions

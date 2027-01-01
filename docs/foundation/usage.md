@@ -109,7 +109,7 @@ import '@common-origin/design-system/tokens.css'
 
 Every variable is `--co-` plus the token's tier and path in kebab case ([0024](decisions/0024-css-variable-names-keep-tier.md)). Use `--co-semantic-*` in product code, as with the JS tokens. Most semantic variables reference base variables (`var(--co-base-…)`), so the file defines all three tiers. Six semantic tokens hold their own value instead (`elevation.inset`, `border.radius.none` and the four background overlays), so overriding a base variable doesn't change them. 
 
-The components read these same variables, each with its resolved value as the fallback (`var(--co-semantic-color-text-default, #222222)`, [0041](decisions/0041-components-read-css-variables.md)). So **loading `tokens.css` is optional**: without it, components render exactly the resolved values. It's needed for your own CSS above, and for the modes: density, the dark theme, and motion. Don't override the variables yourself to restyle components: a variable that references another is resolved where `tokens.css` declares it, so an override on an element doesn't reach the variables built on it, and the modes will be the supported way.
+The components read these same variables, each with its resolved value as the fallback (`var(--co-semantic-color-text-default, #222222)`, [0041](decisions/0041-components-read-css-variables.md)). So **loading `tokens.css` is optional**: without it, components render exactly the resolved values. It's needed for your own CSS above, and for the modes: density, the dark theme, and motion. The smaller headings on phones need it too. Don't override the variables yourself to restyle components: a variable that references another is resolved where `tokens.css` declares it, so an override on an element doesn't reach the variables built on it, and the modes will be the supported way.
 
 ### Density
 
@@ -128,6 +128,12 @@ Density changes control heights by one 8px step (compact 24 / 32 / 40px, default
 `tokens.css` has a dark theme: set `data-co-theme="dark"` on any element, and everything inside it takes the dark colours ([0054](decisions/0054-dark-mode-theme-mode.md)). It changes colour and shadow only, regions nest, `data-co-theme="light"` resets one, and density and theme can be set on the same element. `tokens.css` never turns dark by itself from the system setting: a product that wants that sets the attribute.
 
 It's ready for products from the first release after 3.1.0. The docs site uses it: pick a theme in its header, and see its [dark mode guide](https://common-origin-design-system.vercel.app/guides/dark-mode) for how it sets the attribute before the page paints. Every token pairing meets WCAG AA in both themes, and the components on the e2e fixture pages are checked in a browser in both ([#359](https://github.com/common-origin/common-origin-design-system/issues/359)); components without a fixture are covered by the token checks only. Two things are the product's job: load `tokens.css`, since without it components render their light fallbacks, and take any colours in your own CSS from the `--co-*` variables, so they switch too.
+
+### Type on phones
+
+With `tokens.css` loaded, `display` and the headings each drop one step on the type scale on screens narrower than 768px: `h1` goes from 48px to 32px, for example. Body text, labels and the other styles keep their size ([0069](decisions/0069-type-drops-one-step-on-phones.md)). There is nothing to set, and CSS of your own that reads a style's variable, such as `font: var(--co-semantic-typography-h1)`, follows too. Without `tokens.css`, headings keep their desktop size everywhere. Don't set a heading size of your own for small screens.
+
+`display` is for short hero titles: at 48px, a word of about 12 letters or more can be wider than the narrowest phones.
 
 ### Reduced motion
 
