@@ -307,6 +307,20 @@ describe('screen (#484)', () => {
     expect(css).not.toMatch(/\[data-co-screen/)
   })
 
+  // Agents read tokens/typography.md, not tokens.css, so it has to give the phone value too (#485)
+  it('is listed for agents: each style gives its phone value, or says it has none', () => {
+    const rows = readFileSync(join(__dirname, '../../tokens/typography.md'), 'utf8')
+      .split('\n')
+      .filter((line) => line.startsWith('| `typography.'))
+      .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim().replace(/`/g, '')))
+    expect(rows.length).toBeGreaterThan(styles.length)
+    for (const [token, name, value, onPhones] of rows) {
+      const resolved = resolve(`var(${name})`, phone)
+      expect([token, onPhones]).toEqual([token, resolved === value ? 'No change' : resolved])
+    }
+    expect(rows.filter(([, , , onPhones]) => onPhones !== 'No change').map(([token]) => token.replace('typography.', ''))).toEqual(styles)
+  })
+
   // WCAG 1.4.4: zooming a desktop page narrows it into the phone sizes, so text must still be able
   // to reach 200%. Browsers zoom to 500%, so no style may drop below 2/5 of its size.
   it('never drops a style so far that zoom cannot reach 200%', () => {

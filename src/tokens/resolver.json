@@ -41,7 +41,7 @@
         "phone": [{ "$ref": "modes/screen/phone.json" }]
       },
       "default": "default",
-      "$extensions": { "studio.commonorigin": { "reset": false, "region": false, "media": { "phone": "screen and (max-width: calc({base.breakpoint.md} - 0.02px))" } } }
+      "$extensions": { "studio.commonorigin": { "reset": false, "region": false, "resolvedJson": true, "media": { "phone": "screen and (max-width: calc({base.breakpoint.md} - 0.02px))" } } }
     }
   },
   "resolutionOrder": [

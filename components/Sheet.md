@@ -42,7 +42,7 @@ import { Sheet } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** It isn't in the layout: it slides over the page from the edge position names. width sets a left or right sheet's width and height a top or bottom one's.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

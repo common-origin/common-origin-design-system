@@ -267,7 +267,7 @@ function renderComponent(c, manifest) {
     section('Layout', [
       `- **Margin:** ${margin === 'none' ? 'none. Space it with Stack\'s `gap` or its parent\'s padding.' : margin === 'centred' ? 'auto side margins, which centre it in its container. It has no top or bottom margin.' : cell(margin)}`,
       `- **Width:** ${width === 'fills' ? 'fills its container.' : width === 'hugs' ? 'as wide as its content.' : cell(width)}`,
-      `- **Breakpoints:** ${breakpoints ? cell(breakpoints) : 'none. It looks the same at every width.'}`,
+      `- **Breakpoints:** ${breakpoints ? cell(breakpoints) : 'none. Its layout is the same at every width.'}`,
     ])
   }
   const a = c.accessibility

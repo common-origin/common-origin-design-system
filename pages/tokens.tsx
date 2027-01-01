@@ -22,6 +22,8 @@ import tokens from '@/styles/tokens.json'
 // Styles read the CSS-variable mirror, so the page follows the theme (#360); `tokens` is the data it lists
 import styleTokens from '@/lib/cssTokens'
 import darkTokens from '@/styles/tokens.theme-dark.json'
+import phoneTokens from '@/styles/tokens.screen-phone.json'
+import { textStyle, type TextStyleName } from '@/lib/styleUtils'
 import semanticSource from '@/tokens/semantic/index.json'
 import { measure } from '@/tokens/pairings'
 
@@ -261,8 +263,9 @@ const SpacingSwatch = styled.div<{ $size: string }>`
   box-shadow: ${styleTokens.base.shadow[1]};
 `
 
-const FontSample = styled.div<{ $font: string }>`
-  font: ${props => props.$font};
+// The whole style, with its letter spacing, from the CSS variables: it changes size on phones, as in a product
+const FontSample = styled.div<{ $style: TextStyleName }>`
+  ${props => textStyle(props.$style)}
   margin: ${tokens.semantic.space[100]} 0;
   color: ${color.text.default};
 `
@@ -545,7 +548,8 @@ const renderIconSizeTokensTable = (iconSizeTokens: any) => {
 }
 
 // Helper function to render typography tokens as table
-const renderTypographyTokensTable = (typographyTokens: any) => {
+const renderTypographyTokensTable = (typographyTokens: Record<string, unknown>) => {
+  const phone: Record<string, unknown> = phoneTokens.semantic.typography
   return (
     <Box mb="7xl">
       <Typography variant="h3" color="default">Typography</Typography>
@@ -554,6 +558,7 @@ const renderTypographyTokensTable = (typographyTokens: any) => {
           <tr>
             <TableHeader>Token Name</TableHeader>
             <TableHeader>Value</TableHeader>
+            <TableHeader>On Phones</TableHeader>
             <TableHeader>Usage</TableHeader>
             <TableHeader>Example</TableHeader>
           </tr>
@@ -568,10 +573,13 @@ const renderTypographyTokensTable = (typographyTokens: any) => {
                 <TokenValue>{value as string}</TokenValue>
               </TableCell>
               <TableCell>
+                <TokenValue>{phone[key] === value ? 'No change' : (phone[key] as string)}</TokenValue>
+              </TableCell>
+              <TableCell>
                 <TokenNotes path={`semantic.typography.${key}`} />
               </TableCell>
               <TableCell>
-                <FontSample $font={value as string}>
+                <FontSample $style={key as TextStyleName}>
                   Aa Bb Cc
                 </FontSample>
               </TableCell>
@@ -1057,7 +1065,7 @@ export default function Tokens() {
     },
     {
       id: 'typography',
-      intent: 'Use a complete text style wherever one fits, with heading levels that follow the page outline. The named parts (sizes, weights, line heights) are for the rare component that departs from a style. Hierarchy comes from weight and scale, not colour.',
+      intent: 'Use a complete text style wherever one fits, with heading levels that follow the page outline. On screens narrower than 768px, display and the headings each drop one step on the type scale, through tokens.css. The named parts (sizes, weights, line heights) are for the rare component that departs from a style. Hierarchy comes from weight and scale, not colour.',
       docs: 'https://github.com/common-origin/common-origin-design-system/blob/main/docs/tokens/semantic.md#typography',
       label: 'Typography',
       isHeader: true,
@@ -1140,7 +1148,7 @@ export default function Tokens() {
                         Tokens are the named decisions the system is built from, in three tiers. Base tokens are the raw palette and scales. Semantic tokens say what a value is for, and they're what components read. Component tokens hold a component&apos;s own departures. This page lists the semantic tokens.
                       </Typography>
                       <Typography variant="body" color="subdued">
-                        For the theory behind them (the tiers, the naming grammar and how the colour ramps work), read the 
+                        For the theory behind them (the tiers, the naming grammar and how the colour ramps work), read the{' '}
                         <a href="https://github.com/common-origin/common-origin-design-system/blob/main/docs/tokens/README.md">token documentation</a>.
                       </Typography>
                     </Stack>

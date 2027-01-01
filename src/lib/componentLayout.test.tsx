@@ -16,6 +16,8 @@ const exportOf = (doc: ComponentDocumentation) => doc.component || doc.name
 const NOT_IN_LAYOUT = new Set(['Modal', 'Sheet', 'ActionSheet'])
 // Files that hold several components, so a breakpoint in the file needn't be in each of them
 const SHARED_FILES = new Set(['GridSystem.tsx'])
+// Typography changes with the screen through tokens.css, not a query of its own (decision 0069)
+const CHANGES_IN_TOKENS = new Set(['Typography'])
 
 beforeAll(() => {
   window.matchMedia =
@@ -103,7 +105,7 @@ describe('component layout docs', () => {
   it.each(docs.map(doc => [doc.name, doc] as const))('%s names breakpoints only if its source has them', (_, doc) => {
     const source = sourceOf(exportOf(doc))
     if (!source) throw new Error(`${doc.name}: no source file exports ${exportOf(doc)}`)
-    const has = WIDTH_QUERY.test(source.text)
+    const has = WIDTH_QUERY.test(source.text) || CHANGES_IN_TOKENS.has(doc.name)
     if (doc.layout.breakpoints) expect(has).toBe(true)
     else if (!SHARED_FILES.has(path.basename(source.file))) expect(has).toBe(false)
   })

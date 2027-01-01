@@ -1,6 +1,35 @@
 import { ComponentDocumentation } from '../../../lib/docgen/types'
+import tokens from '@/styles/tokens.json'
+import phoneTokens from '@/styles/tokens.screen-phone.json'
 import { Stack } from '../Stack'
-import { Typography } from './Typography'
+import { Typography, type TypographyProps } from './Typography'
+
+// Each style's size and line height, and its phone ones where they differ (decision 0069), read
+// from the built tokens so this page can't drift from them
+const px = (font: string) => {
+  const [, size, line] = font.match(/ ([\d.]+)rem\/([\d.]+)rem /) ?? []
+  return `${Number(size) * 16} / ${Number(line) * 16}px`
+}
+const styles: { variant: NonNullable<TypographyProps['variant']>; label: string; token: keyof typeof tokens.semantic.typography }[] = [
+  { variant: 'display', label: 'Display - Largest heading', token: 'display' },
+  { variant: 'h1', label: 'Heading 1 - Main page title', token: 'h1' },
+  { variant: 'h2', label: 'Heading 2 - Section title', token: 'h2' },
+  { variant: 'h3', label: 'Heading 3 - Subsection title', token: 'h3' },
+  { variant: 'h4', label: 'Heading 4 - Minor heading', token: 'h4' },
+  { variant: 'h5', label: 'Heading 5 - Small heading', token: 'h5' },
+  { variant: 'h6', label: 'Heading 6 - Smallest heading', token: 'h6' },
+  { variant: 'subtitle', label: 'Subtitle - Supporting text', token: 'subtitle' },
+  { variant: 'body', label: 'Body text - Main content', token: 'body' },
+  { variant: 'small', label: 'Small text - Fine print', token: 'small' },
+  { variant: 'overline', label: 'Overline - Section labels', token: 'overline' },
+  { variant: 'label', label: 'Label text - Form labels', token: 'labelMedium' },
+  { variant: 'caption', label: 'Caption text - Image captions', token: 'caption' },
+]
+const sizes = styles.map(({ variant, label, token }) => {
+  const desktop = px(tokens.semantic.typography[token])
+  const phone = px(phoneTokens.semantic.typography[token])
+  return { variant, label, size: phone === desktop ? `${desktop} at every width` : `${desktop}, or ${phone} on phones` }
+})
 
 /**
  * Typography component documentation
@@ -18,6 +47,7 @@ export const typographyDocs: ComponentDocumentation = {
   layout: {
     margin: 'none',
     width: 'Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.',
+    breakpoints: 'Below md (768px), display and h1 to h6 each drop one step on the type scale, when tokens.css is loaded. Every other variant keeps its size. Never set a smaller size for phones yourself.',
   },
   
   // Props extracted with full type safety from TypographyProps interface
@@ -94,37 +124,18 @@ export const typographyDocs: ComponentDocumentation = {
   examples: [
     {
       name: 'Typography Hierarchy',
-      description: 'All typography variants showing semantic hierarchy and text sizes',
+      description: 'Every variant, with its size and line height. On screens narrower than 768px, display and h1 to h6 each drop one step on the type scale, and every other variant keeps its size. It happens by itself when tokens.css is loaded (decision 0069).',
       code: `<Stack direction="column" gap="md">
-  <Typography variant="display">Display - Largest heading</Typography>
-  <Typography variant="h1">Heading 1 - Main page title</Typography>
-  <Typography variant="h2">Heading 2 - Section title</Typography>
-  <Typography variant="h3">Heading 3 - Subsection title</Typography>
-  <Typography variant="h4">Heading 4 - Minor heading</Typography>
-  <Typography variant="h5">Heading 5 - Small heading</Typography>
-  <Typography variant="h6">Heading 6 - Smallest heading</Typography>
-  <Typography variant="subtitle">Subtitle - Supporting text</Typography>
-  <Typography variant="body">Body text - Main content</Typography>
-  <Typography variant="small">Small text - Fine print</Typography>
-  <Typography variant="overline">Overline - Section labels</Typography>
-  <Typography variant="label">Label text - Form labels</Typography>
-  <Typography variant="caption">Caption text - Image captions</Typography>
+${sizes.map(({ variant, label, size }) => `  <Typography variant="${variant}">${label}</Typography> {/* ${size} */}`).join('\n')}
 </Stack>`,
       renderComponent: () => (
         <Stack direction="column" gap="md">
-          <Typography variant="display">Display - Largest heading</Typography>
-          <Typography variant="h1">Heading 1 - Main page title</Typography>
-          <Typography variant="h2">Heading 2 - Section title</Typography>
-          <Typography variant="h3">Heading 3 - Subsection title</Typography>
-          <Typography variant="h4">Heading 4 - Minor heading</Typography>
-          <Typography variant="h5">Heading 5 - Small heading</Typography>
-          <Typography variant="h6">Heading 6 - Smallest heading</Typography>
-          <Typography variant="subtitle">Subtitle - Supporting text</Typography>
-          <Typography variant="body">Body text - Main content</Typography>
-          <Typography variant="small">Small text - Fine print</Typography>
-          <Typography variant="overline">Overline - Section labels</Typography>
-          <Typography variant="label">Label text - Form labels</Typography>
-          <Typography variant="caption">Caption text - Image captions</Typography>
+          {sizes.map(({ variant, label, size }) => (
+            <Stack key={variant} direction="column" gap="xs">
+              <Typography variant={variant}>{label}</Typography>
+              <Typography variant="caption" color="subdued">{size}</Typography>
+            </Stack>
+          ))}
         </Stack>
       )
     },
@@ -274,7 +285,7 @@ export const typographyDocs: ComponentDocumentation = {
     'Default Elements: Component automatically selects appropriate HTML elements: h1-h6 for headings, p for body/subtitle, span for inline text',
     'Line Height: Each variant takes the line height in its typography token',
     'Tracking and Case: Each variant writes its style through textStyle(), which carries its tracking and case: headings share one tighter tracking, a share of the text size, overline is uppercase with wide tracking, and every other style, caption included, is in sentence case (decision 0062)',
-    'Responsive Design: Typography scales appropriately with browser text scaling and system font size preferences'
+    'Responsive Design: Below md (768px), display and h1 to h6 each drop one step on the type scale, through tokens.css; without it, they keep their desktop size. Sizes are in rem, so they follow the browser\'s text size too (decision 0069)'
   ]
   
 }

@@ -28,7 +28,7 @@ import { StatusLabel } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** as wide as its content.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

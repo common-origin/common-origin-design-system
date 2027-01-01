@@ -33,7 +33,7 @@ import { SidebarNav } from '@common-origin/design-system'
 
 - **Margin:** none. Space it with Stack's `gap` or its parent's padding.
 - **Width:** A fixed width, set by width (the sidebarNav width tokens), and the narrow rail when collapsed. It doesn't shrink with its container.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 

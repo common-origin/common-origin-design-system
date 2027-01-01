@@ -71,11 +71,11 @@ jobs:
       # a deleted file would be rebuilt as an untracked one, which git diff doesn't see.
       - name: 🔍 Check generated token files are current
         run: |
-          for file in src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json TOKENS.md packages/eslint-plugin/lib/tokens.json; do
+          for file in src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json src/styles/tokens.screen-phone.json TOKENS.md packages/eslint-plugin/lib/tokens.json; do
             git ls-files --error-unmatch "$file" > /dev/null 2>&1 \
               || { echo "::error::$file is not committed. Run npm run build:tokens and commit it."; exit 1; }
           done
-          git diff --exit-code -- src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json TOKENS.md tokens/ packages/eslint-plugin/lib/tokens.json \
+          git diff --exit-code -- src/styles/tokens.json src/styles/tokens.css src/styles/tokens.ts src/styles/tokens.theme-dark.json src/styles/tokens.screen-phone.json TOKENS.md tokens/ packages/eslint-plugin/lib/tokens.json \
             || { echo "::error::Generated token files are out of date. Run npm run build:tokens and commit src/styles/, TOKENS.md, tokens/ and packages/eslint-plugin/lib/tokens.json."; exit 1; }
           # tokens/ holds a file per category (#439): a new category is an untracked file
           test -z "$(git status --porcelain -- tokens/)" \

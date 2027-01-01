@@ -86,7 +86,7 @@ import { Box } from '@common-origin/design-system'
 
 - **Margin:** None by default. Its margin props (m, mx, my, mt, mr, mb, ml) add one.
 - **Width:** As a block it fills its container; its display, width, minWidth and maxWidth props change that.
-- **Breakpoints:** none. It looks the same at every width.
+- **Breakpoints:** none. Its layout is the same at every width.
 
 ## Accessibility
 
