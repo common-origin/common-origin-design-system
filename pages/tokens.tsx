@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { darkModeGuide } from '../src/lib/docgen/darkModeGuide'
+import { typographyGuide } from '../src/lib/docgen/typographyGuide'
 import styled from 'styled-components'
 import { Fragment } from 'react'
 import { useRouter } from 'next/router'
@@ -1065,7 +1066,7 @@ export default function Tokens() {
     },
     {
       id: 'typography',
-      intent: 'Use a complete text style wherever one fits, with heading levels that follow the page outline. On screens narrower than 768px, display and the headings each drop one step on the type scale, through tokens.css. The named parts (sizes, weights, line heights) are for the rare component that departs from a style. Hierarchy comes from weight and scale, not colour.',
+      intent: 'Use a complete text style wherever one fits, with heading levels that follow the page outline. On screens narrower than 768px, display and the headings each drop one step on the type scale, through tokens.css. The named parts (sizes, weights, line heights) build the styles: use a style unchanged, not its parts. Hierarchy comes from weight and scale, not colour.',
       docs: 'https://github.com/common-origin/common-origin-design-system/blob/main/docs/tokens/semantic.md#typography',
       label: 'Typography',
       isHeader: true,
@@ -1162,6 +1163,11 @@ export default function Tokens() {
                       <Typography variant="small" color="subdued">
                         <a href={activeTabData.docs}>How to choose {activeTabData.label.toLowerCase()} tokens</a>
                       </Typography>
+                      {activeTabData.id === 'typography' && (
+                        <Typography variant="small" color="subdued">
+                          <Link href={typographyGuide.href}>{typographyGuide.label}</Link>
+                        </Typography>
+                      )}
                       {activeTabData.id === 'color' && (
                         <>
                           <Typography variant="small" color="subdued">

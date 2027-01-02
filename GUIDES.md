@@ -13,6 +13,10 @@ How to set up `@common-origin/design-system`, and use the parts of it that no si
 - [Versions and upgrading](guides/upgrading.md): What a new version can change, how deprecations work and where the migration guides are. Read it before upgrading the system.
 - [Known issues](guides/known-issues.md): Problems and gaps in the current version, and what to do about each. Read it when something looks wrong, or the system seems to be missing something.
 
+## Foundations
+
+- [Typography](guides/typography.md): Which text style to use for each job, how to order headings, and what changes on phones. Read it before adding headings or text to a screen, or setting text in your own CSS.
+
 ## Use the system
 
 - [Dark mode](guides/dark-mode.md): How to turn on the dark theme, follow the device setting without a flash, and what it changes. Read it before adding a theme to a product, or writing CSS with colours of its own.

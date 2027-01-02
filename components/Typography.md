@@ -11,6 +11,7 @@ import { Typography } from '@common-origin/design-system'
 - **Use it** for every piece of text, with a text style and colour from the system, so headings and body text stay consistent.
 - **Don't use it** for code samples (use CodeBlock) or amounts (use MoneyDisplay); never set text sizes or colours by hand.
 - **Related:** [CodeBlock](CodeBlock.md), [MoneyDisplay](MoneyDisplay.md), [DateFormatter](DateFormatter.md)
+- **Guides:** [Typography: choosing a style, heading order and phone sizes](../guides/typography.md)
 - **Group:** Content. **Tier:** Atom.
 
 ## Props

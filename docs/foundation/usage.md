@@ -10,6 +10,7 @@ How a product uses the system is written in the guides, each from one source ([0
 | Browsers, React, styled-components and Node | [Browsers and dependencies](../guides/requirements.md) |
 | Version numbers, deprecations and migration guides | [Versions and upgrading](../guides/upgrading.md) |
 | Problems and gaps, and what to do about each | [Known issues](../guides/known-issues.md) |
+| Text styles, heading order and phone sizes | [Typography](../guides/typography.md) |
 | Compact regions | [Density](../guides/density.md) |
 | The dark theme | [Dark mode](../guides/dark-mode.md) |
 | Badge, StatusLabel, CategoryLabel, Tag and the chips | [Which label do I use?](../guides/labels.md) |
@@ -29,12 +30,6 @@ See [Next.js and server rendering](../guides/server-rendering.md).
 ## CSS custom properties
 
 Every variable is `--co-` plus the token's tier and path in kebab case ([0024](decisions/0024-css-variable-names-keep-tier.md)). The components read these same variables, each with its resolved value as the fallback ([0041](decisions/0041-components-read-css-variables.md)). So loading `tokens.css` is optional for the components, and needed for the modes, the phone type sizes and CSS that uses the variables.
-
-## Type on phones
-
-With `tokens.css` loaded, `display` and the headings each drop one step on the type scale on screens narrower than 768px: `h1` goes from 48px to 32px, for example. Body text, labels and the other styles keep their size ([0069](decisions/0069-type-drops-one-step-on-phones.md)). There is nothing to set, and CSS of your own that reads a style's variable, such as `font: var(--co-semantic-typography-h1)`, follows too. Without `tokens.css`, headings keep their desktop size everywhere. Don't set a heading size of your own for small screens.
-
-`display` is for short hero titles: at 48px, a word of about 12 letters or more can be wider than the narrowest phones.
 
 ## Reduced motion
 

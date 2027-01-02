@@ -17,7 +17,7 @@ covers:
 ---
 ```
 
-`section` is `Get started` or `Use the system`. `order` is optional: guides without one come last in their section, by title.
+`section` is `Get started`, `Foundations` or `Use the system`. `order` is optional: guides without one come last in their section, by title.
 
 `covers` lists the files the guide describes. When a branch changes one of them and not the guide, `npm run verify:guides` fails until you update the guide, or say why it's still right in a commit message:
 
@@ -32,7 +32,8 @@ List only files whose change could make the guide wrong, never a whole folder. V
 | Write | For |
 |---|---|
 | `{{size.control.sm}}` | A semantic token's value. Start with `base.` or `component.` for another tier |
-| `{{size.control.sm compact}}` | Its value in a mode: any value of a `data-co` attribute |
+| `{{size.control.sm compact}}` | Its value in a mode: any value of a `data-co` attribute, or `phone` |
+| `{{typography.h1}}` | A text style's size and line height, such as `48 / 48px` |
 | `{{version react}}` | The version of a dependency, or of `node`, that `package.json` asks for, in words |
 | `{{example density: The same controls, compact and default}}` | A live example on the site, and the words after the colon for agents. Put it in a paragraph of its own, or in a table cell |
 
