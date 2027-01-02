@@ -178,6 +178,18 @@ describe('the check on known issues', () => {
     ])
   })
 
+  it('names an open issue that merging the pull request closes', async () => {
+    const found = await knownIssues.findProblems(table(`A ${link(1)}`), async () => 'open', new Set([1]))
+    expect(found).toEqual([expect.stringMatching(/^Merging this pull request closes #1\./)])
+  })
+
+  it('finds the issues a pull request closes as GitHub does', () => {
+    const repo = 'common-origin/common-origin-design-system'
+    const closed = (description: string, commits?: string) => [...knownIssues.closedByMerging(description, commits)]
+    expect(closed(`Closes #1, fixes: #2\nresolved ${repo}#3\nFIX https://github.com/${repo}/issues/4`, 'fix: a\n\nCloses #5')).toEqual([1, 2, 3, 4, 5])
+    expect(closed('Part of #1. See #2. Closes other/repo#3. `Closes #4` <!-- Closes #5 --> prefix #6')).toEqual([])
+  })
+
   it('reads every row of the guide', () => {
     const text = fs.readFileSync(path.join(root, 'docs/guides/known-issues.md'), 'utf8')
     const listed = knownIssues.listedIssues(text)

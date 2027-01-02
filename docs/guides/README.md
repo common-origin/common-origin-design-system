@@ -44,7 +44,7 @@ Live examples are in `src/page-components/guideExamples.tsx`. Never type a value
 
 ## Known issues
 
-Every row in `known-issues.md` links to an open issue. CI fails when one closes (`npm run verify:known-issues`), so take its row out.
+Every row in `known-issues.md` links to an open issue. CI fails when one has closed, or when the pull request would close it (`npm run verify:known-issues`), so take the row out with the fix.
 
 ## Links and Markdown
 
