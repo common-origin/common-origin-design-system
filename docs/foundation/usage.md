@@ -53,19 +53,22 @@ The package includes `TOKENS.md`, generated from the tokens with each release ([
 
 It also includes `COMPONENTS.md` and `components.json`, generated from the component source and docs ([0066](decisions/0066-agent-ready-system.md)). For every component they give what it's for, when to use it and when not to, related components, its props with types taken from the TypeScript source, its accessibility notes and examples. `components.json` holds the same data for tools.
 
-Both Markdown files are indexes, so an agent reads only what it needs ([#439](https://github.com/common-origin/common-origin-design-system/issues/439)). `COMPONENTS.md` has a line per component that links to its entry in the `components/` folder. `TOKENS.md` has the rules and every token's name, with a file per category in the `tokens/` folder.
+`GUIDES.md` covers what no single component or token explains, such as density and dark mode ([0070](decisions/0070-guides-have-one-source.md)).
+
+The Markdown files are indexes, so an agent reads only what it needs ([#439](https://github.com/common-origin/common-origin-design-system/issues/439)). `COMPONENTS.md` has a line per component that links to its entry in the `components/` folder. `TOKENS.md` has the rules and every token's name, with a file per category in the `tokens/` folder. `GUIDES.md` has a line per guide, in the `guides/` folder.
 
 ```md
 Build UI from @common-origin/design-system components, styled with its tokens only.
 Before choosing a component, read node_modules/@common-origin/design-system/COMPONENTS.md, then the entries for the components you use.
 Before choosing a token, read node_modules/@common-origin/design-system/TOKENS.md, then the entries for the categories you use.
+Before work a guide covers, such as density or dark mode, read it: node_modules/@common-origin/design-system/GUIDES.md lists them.
 ```
 
 To check the result, add [`@common-origin/eslint-plugin`](../../packages/eslint-plugin/README.md) to the product's ESLint config. It flags hard-coded colours, spacing and z-index, base and deprecated tokens, and colour tokens used on the wrong property, and warns where a native element or a styled one rebuilds a component the system has, such as a `<button>` or a `styled.table`. Each message names the token or component to use, so an agent can fix what it wrote in one step. Its `css` config, with `@eslint/css`, checks `.css` files and CSS modules for the same hard-coded values.
 
 #### The agent skill
 
-The package also ships a skill, `skills/common-origin/SKILL.md`, in the Agent Skills format ([0066](decisions/0066-agent-ready-system.md)). It's the workflow for building with the system: check the setup, read `COMPONENTS.md` and `TOKENS.md` before choosing, compose components rather than rebuild them, keep the accessibility floor, run the type check and the ESLint plugin, and say so when nothing fits. It holds no component or token facts of its own, so it can't go out of date with them.
+The package also ships a skill, `skills/common-origin/SKILL.md`, in the Agent Skills format ([0066](decisions/0066-agent-ready-system.md)). It's the workflow for building with the system: check the setup, read `COMPONENTS.md`, `TOKENS.md` and the guides before choosing, compose components rather than rebuild them, keep the accessibility floor, run the type check and the ESLint plugin, and say so when nothing fits. It holds no component or token facts of its own, so it can't go out of date with them.
 
 For Claude Code, link it into the project's skills from the root of the product, so it always matches the installed version:
 
@@ -84,7 +87,7 @@ When building UI, follow node_modules/@common-origin/design-system/skills/common
 
 #### The MCP server
 
-[`@common-origin/mcp`](../../packages/mcp/README.md) serves the same files through MCP ([0067](decisions/0067-mcp-server.md)): tools to list, get and search components and tokens, each file as a resource, and the skill's workflow as a prompt. It reads them from the design system the project has installed, so it can't drift from it. It's an option, not a replacement: the files and the skill work without it, and the evals haven't yet shown agents doing better with it. For Claude Code, from the product's root:
+[`@common-origin/mcp`](../../packages/mcp/README.md) serves the same files through MCP ([0067](decisions/0067-mcp-server.md)): tools to list, get and search components and tokens and to read guides, each file as a resource, and the skill's workflow as a prompt. It reads them from the design system the project has installed, so it can't drift from it. It's an option, not a replacement: the files and the skill work without it, and the evals haven't yet shown agents doing better with it. For Claude Code, from the product's root:
 
 ```bash
 claude mcp add --scope project common-origin -- npx -y @common-origin/mcp
@@ -111,23 +114,16 @@ Every variable is `--co-` plus the token's tier and path in kebab case ([0024](d
 
 The components read these same variables, each with its resolved value as the fallback (`var(--co-semantic-color-text-default, #222222)`, [0041](decisions/0041-components-read-css-variables.md)). So **loading `tokens.css` is optional**: without it, components render exactly the resolved values. It's needed for your own CSS above, and for the modes: density, the dark theme, and motion. The smaller headings on phones need it too. Don't override the variables yourself to restyle components: a variable that references another is resolved where `tokens.css` declares it, so an override on an element doesn't reach the variables built on it, and the modes will be the supported way.
 
-### Density
+### Density and dark theme
 
-A product can make any region compact: load `tokens.css` once, then set `data-co-density` on an element, and every control inside it takes that density. Regions nest, and `data-co-density="default"` resets one.
+Both are modes: load `tokens.css` once, then set an attribute on any element, and everything inside it follows.
 
-```tsx
-<section data-co-density="compact">
-  <TransactionsTable />
-</section>
-```
+| Mode | Attribute | Guide |
+|---|---|---|
+| Density | `data-co-density="compact"` | [Density](../guides/density.md) |
+| Theme | `data-co-theme="dark"` | [Dark mode](../guides/dark-mode.md) |
 
-Density changes control heights by one 8px step (compact 24 / 32 / 40px, default 32 / 40 / 48px) and the padding inside controls by one step. Rows share the same height scale, so they move with it ([0061](decisions/0061-two-densities-one-height-scale.md)). Text, colour and layout spacing don't change, and compact never goes below the 24px pointer target ([0032](decisions/0032-token-modes.md), [0034](decisions/0034-control-heights.md)). Without `tokens.css`, everything renders at the default density. The docs site's density guide shows the two side by side.
-
-### Dark theme
-
-`tokens.css` has a dark theme: set `data-co-theme="dark"` on any element, and everything inside it takes the dark colours ([0054](decisions/0054-dark-mode-theme-mode.md)). It changes colour and shadow only, regions nest, `data-co-theme="light"` resets one, and density and theme can be set on the same element. `tokens.css` never turns dark by itself from the system setting: a product that wants that sets the attribute.
-
-It's ready for products, and has been since 3.2.0. The docs site uses it: pick a theme in its header, and see its [dark mode guide](https://common-origin-design-system.vercel.app/guides/dark-mode) for how it sets the attribute before the page paints. Every token pairing meets WCAG AA in both themes, and the components on the e2e fixture pages are checked in a browser in both ([#359](https://github.com/common-origin/common-origin-design-system/issues/359)); components without a fixture are covered by the token checks only. Two things are the product's job: load `tokens.css`, since without it components render their light fallbacks, and take any colours in your own CSS from the `--co-*` variables, so they switch too.
+The guides say what each changes, when to use it and what's left to the product. They're on the [docs site](https://common-origin-design-system.vercel.app/guides) with live examples, and in the package for agents.
 
 ### Type on phones
 

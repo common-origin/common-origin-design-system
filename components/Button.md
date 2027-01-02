@@ -11,6 +11,7 @@ import { Button } from '@common-origin/design-system'
 - **Use it** for an action, or a link styled as an action, with a text label: submitting a form, opening a dialog, starting a task.
 - **Don't use it** for an action with only an icon (use IconButton), a list of actions from one trigger (use Menu), or a link inside running text (use a plain link).
 - **Related:** [IconButton](IconButton.md), [Menu](Menu.md), [ActionSheet](ActionSheet.md)
+- **Guides:** [Density: compact regions](../guides/density.md)
 - **Group:** Actions. **Tier:** Atom.
 
 ## Props

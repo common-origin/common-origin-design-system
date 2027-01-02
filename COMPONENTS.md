@@ -2,7 +2,7 @@
 
 # Components
 
-Every component in `@common-origin/design-system`, grouped by what it's for. Each line says when to use the component and links to its entry in `components/`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in `components.json`, for tools; tokens are in `TOKENS.md`.
+Every component in `@common-origin/design-system`, grouped by what it's for. Each line says when to use the component and links to its entry in `components/`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in `components.json`, for tools; tokens are in `TOKENS.md`, and guides to density, dark mode and more in `GUIDES.md`.
 
 Rules that hold for every component:
 

@@ -1,6 +1,6 @@
 import { ComponentDocumentation } from '../../../lib/docgen/types'
 import { StatusLabel } from './StatusLabel'
-import { labelGuide, labelGuideNotes } from '../../../lib/docgen/labelGuide'
+import { labelGuide } from '../../../lib/docgen/labelGuide'
 
 export const statusLabelDocs: ComponentDocumentation = {
   id: 'status-label',
@@ -297,7 +297,6 @@ export const statusLabelDocs: ComponentDocumentation = {
 
   guides: [labelGuide],
   notes: [
-    'Renamed from StatusBadge in 2.16 (decision 0018); StatusBadge was removed in 3.0. Migrate by renaming: status, size, label and liveRegion are unchanged, and showIcon is gone because the icon is always shown.',
-    ...labelGuideNotes
+    'Renamed from StatusBadge in 2.16 (decision 0018); StatusBadge was removed in 3.0. Migrate by renaming: status, size, label and liveRegion are unchanged, and showIcon is gone because the icon is always shown.'
   ]
 }

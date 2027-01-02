@@ -2,7 +2,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server for products built on [`@common-origin/design-system`](https://www.npmjs.com/package/@common-origin/design-system). It gives a coding agent the system's components, tokens and workflow as tools, resources and a prompt, read from the design system the product has installed. It holds nothing of its own, so it always matches that version ([decision 0067](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/decisions/0067-mcp-server.md)).
 
-It serves the same generated files the package already ships for agents (`COMPONENTS.md`, `TOKENS.md`, their entries and the skill). Use it if your agent works better through MCP than by reading files. The [usage guide](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/usage.md#for-agents) covers both.
+It serves the same files the package already ships for agents (`COMPONENTS.md`, `TOKENS.md`, `GUIDES.md`, their entries and the skill). Use it if your agent works better through MCP than by reading files. The [usage guide](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/usage.md#for-agents) covers both.
 
 ## Add it
 
@@ -37,7 +37,8 @@ The server finds the design system the way Node would from the folder it starts 
 | `list_components` | Every component, by group, with when to use it. Takes an optional `group`. |
 | `get_component` | A component's entry: when to use it and when not to, related components, props, layout, accessibility and examples. Takes `name`, such as `Button` or `list-item`. |
 | `get_tokens` | One token category: each token's use, value and CSS variable, and for a colour, its contrast. Takes `category`, such as `color` or `space`. |
-| `search_guidance` | Components and tokens whose guidance matches a need, such as `confirm before deleting`. Takes `query`. |
+| `get_guide` | A guide to something no single component or token explains, such as density or dark mode. Takes `name`. Only where the installed design system has guides. |
+| `search_guidance` | Components, tokens and guides whose guidance matches a need, such as `confirm before deleting`. Takes `query`. |
 
 **Resources**, as Markdown:
 
@@ -47,6 +48,8 @@ The server finds the design system the way Node would from the folder it starts 
 | `common-origin://components/{name}` | A component's entry |
 | `common-origin://tokens` | The token rules, the naming grammar and every token name |
 | `common-origin://tokens/{category}` | A token category |
+| `common-origin://guides` | The guide index, where the installed design system has guides |
+| `common-origin://guides/{name}` | A guide |
 | `common-origin://workflow` | How to build with the system: what to read, the rules to keep and how to check the result (the package's skill) |
 
 **Prompt:** `build-with-common-origin`, the same workflow with an optional `task`. A prompt is for a person to pick (in Claude Code it's the `/mcp__common-origin__build-with-common-origin` command); an agent can't fetch one itself. So the workflow is also the `common-origin://workflow` resource, and the server's instructions tell the agent to read it before building UI.

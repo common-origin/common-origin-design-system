@@ -9,8 +9,8 @@ Run checks through `npm run check`, not the separate commands. It prints one lin
 
 | When | Command | Runs |
 |---|---|---|
-| While iterating | `npm run check -- --changed` | typecheck, eslint on the changed files, the Jest tests related to the changed files, `verify:docs`, and `verify:examples` when components or tokens changed |
-| Before "done", a commit for review, or a push to a PR | `npm run check` | tokens, then typecheck, lint (with the ratchet), all tests, `verify:docs` and `verify:examples` side by side, then `build:package` and `verify:package` (about 2 minutes) |
+| While iterating | `npm run check -- --changed` | typecheck, eslint on the changed files, the Jest tests related to the changed files, `verify:docs`, `verify:guides`, and `verify:examples` when components or tokens changed |
+| Before "done", a commit for review, or a push to a PR | `npm run check` | tokens, then typecheck, lint (with the ratchet), all tests, `verify:docs`, `verify:examples` and `verify:guides` side by side, then `build:package` and `verify:package` (about 2 minutes) |
 
 The full run always rebuilds the tokens first, as CI does, and fails if the generated files in `src/styles/` didn't match the sources. `--changed` does that only when the branch touches the token sources, `config/`, the palette scripts or the generated files. If `origin/main` is missing, `--changed` says so and counts only uncommitted changes: run `git fetch origin main`. "Changed" means anything that differs from the merge base with `origin/main`, committed or not, plus untracked files.
 
@@ -22,5 +22,6 @@ The full run always rebuilds the tokens first, as CI does, and fails if the gene
 - **Lint warnings:** a lint failure shows errors anywhere, but only the warnings in files the branch changed, since the rest predate it. `--changed` doesn't fail on warnings: it prints a `note` with the count in the changed files, and new ones will fail the full run's ratchet, so fix them as you go.
 - **Lint ratchet:** when the check prints a `note` that lint has fewer warnings than `--max-warnings`, lower the number in `package.json` to that count in the same change. Never raise it.
 - **A stale-tokens failure has already rebuilt the files.** Review the diff in `src/styles/` and commit it with the token source change (see the `token-change` skill).
+- **A `verify:guides` failure asks a question:** the change touches code a guide describes. Read the guide. Update it if it's no longer right; if it is, say why in a line of the commit message, as the failure shows ([0070](../../../docs/foundation/decisions/0070-guides-have-one-source.md)). Never add the line without reading the guide.
 - **The docs site build is separate.** CI also runs `npm run build`. Run it too when the change touches `pages/`, `src/page-components/`, `src/patterns/`, a `.docs.tsx` example or the Next config.
 - **Browser checks are separate.** `npm run check` doesn't run Playwright. When the change affects layout, motion, focus, forced colours, density or theme, also run the relevant spec: `npx playwright test e2e/name.spec.ts`. CI runs them all on every PR.

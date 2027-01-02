@@ -20,6 +20,12 @@ const SOURCES = {
   skill: 'skills/common-origin/SKILL.md',
 }
 
+// Files that came after 4.0 (decision 0070): served where the installed package has them
+const OPTIONAL_SOURCES = {
+  guideIndex: 'GUIDES.md',
+  guideDir: 'guides',
+}
+
 /**
  * Finds the folder of the @common-origin/design-system a project depends on: the one Node would
  * load from `from`, so the server serves the version the product uses.
@@ -135,6 +141,12 @@ function loadSource(packageDir) {
     }
   }
 
+  // Each guide is a line of the index: - [Title](guides/name.md): when to read it
+  const hasGuides = Object.values(OPTIONAL_SOURCES).every((relative) => fs.existsSync(at(relative)))
+  const guides = hasGuides
+    ? [...read(OPTIONAL_SOURCES.guideIndex).matchAll(/^- \[([^\]]+)\]\(guides\/([\w-]+)\.md\): (.+)$/gm)].map(([, title, name, description]) => ({ name, title, description }))
+    : []
+
   const findComponent = (name) => {
     const key = String(name).trim().toLowerCase()
     return components.find((c) => c.name.toLowerCase() === key || c.id === key)
@@ -147,20 +159,23 @@ function loadSource(packageDir) {
     components,
     categories,
     tokens,
+    guides,
     findComponent,
     componentIndex: () => stripGeneratedComment(read(SOURCES.componentIndex)),
     componentEntry: (component) => stripGeneratedComment(read(entryFile(component.name))),
     tokenIndex: () => stripGeneratedComment(read(SOURCES.tokenIndex)),
     tokenEntry: (category) => stripGeneratedComment(read(`${SOURCES.tokenDir}/${category}.md`)),
+    guideIndex: () => stripGeneratedComment(read(OPTIONAL_SOURCES.guideIndex)),
+    guideEntry: (name) => stripGeneratedComment(read(`${OPTIONAL_SOURCES.guideDir}/${name}.md`)),
     skill: () => stripFrontmatter(read(SOURCES.skill)),
     /**
-     * Ranks components and tokens by how many of the query's words their guidance has, as whole
+     * Ranks components, tokens and guides by how many of the query's words their guidance has, as whole
      * words. A word in the name counts three times. A component's "don't use it" isn't counted,
      * because it says what the component isn't for.
      */
     search(query, limit = 8) {
       const terms = words(query)
-      if (!terms.length) return { components: [], tokens: [] }
+      if (!terms.length) return { components: [], tokens: [], guides: [] }
       const nameWords = (name) => name.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[.]/g, ' ')
       const rank = (items, scoreOf) =>
         items
@@ -172,9 +187,10 @@ function loadSource(packageDir) {
       return {
         components: rank(components, (c) => 3 * matches(terms, nameWords(c.name)) + matches(terms, `${c.whenToUse} ${c.description}`)),
         tokens: rank(tokens, (t) => 3 * matches(terms, nameWords(t.name)) + matches(terms, t.use)),
+        guides: rank(guides, (g) => 3 * matches(terms, g.title) + matches(terms, g.description)),
       }
     },
   }
 }
 
-module.exports = { PACKAGE_NAME, SOURCES, findPackageDir, loadSource }
+module.exports = { PACKAGE_NAME, SOURCES, OPTIONAL_SOURCES, findPackageDir, loadSource }

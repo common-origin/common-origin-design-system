@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: 🛒 Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # verify:guides compares the branch with main
 
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
@@ -49,6 +51,10 @@ jobs:
       # Every docs example's code must compile against the package (#491)
       - name: 🧩 Check docs examples
         run: npm run verify:examples
+
+      # Code a guide describes can't change unless the guide does, or a commit says why not (#492)
+      - name: 🧭 Check guides
+        run: npm run verify:guides
 
   test:
     name: test

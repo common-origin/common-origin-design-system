@@ -14,6 +14,8 @@ const uri = {
   component: (name) => `${SCHEME}://components/${name}`,
   tokens: `${SCHEME}://tokens`,
   tokenCategory: (category) => `${SCHEME}://tokens/${category}`,
+  guides: `${SCHEME}://guides`,
+  guide: (name) => `${SCHEME}://guides/${name}`,
   workflow: `${SCHEME}://workflow`,
 }
 
@@ -27,16 +29,18 @@ const markdown = (href, body) => ({ contents: [{ uri: href, mimeType: 'text/mark
  */
 function createServer({ packageDir }) {
   const source = loadSource(packageDir)
+  // A package from before the guides has none, and the server then doesn't mention them
+  const hasGuides = source.guides.length > 0
   // The skill's workflow, with the files it names mapped to what this server serves
   const workflow = () =>
     [
-      `This MCP server serves the files the workflow below names, from the installed @common-origin/design-system ${source.version}: \`COMPONENTS.md\` is list_components or ${uri.components}, a component's entry is get_component, \`TOKENS.md\` is ${uri.tokens}, a token category's entry is get_tokens, and search_guidance finds both.`,
+      `This MCP server serves the files the workflow below names, from the installed @common-origin/design-system ${source.version}: \`COMPONENTS.md\` is list_components or ${uri.components}, a component's entry is get_component, \`TOKENS.md\` is ${uri.tokens}, a token category's entry is get_tokens, ${hasGuides ? `\`GUIDES.md\` is ${uri.guides}, a guide is get_guide, and search_guidance finds them all` : 'and search_guidance finds both'}.`,
       source.skill(),
     ].join('\n\n')
   const server = new McpServer(
     { name: 'common-origin', title: 'Common Origin design system', version },
     {
-      instructions: `Guidance for building UI with @common-origin/design-system ${source.version}, the version this project has installed. Before building UI, read the ${uri.workflow} resource and follow it. Before choosing a component, read its entry with get_component; before choosing a token, read its category with get_tokens.`,
+      instructions: `Guidance for building UI with @common-origin/design-system ${source.version}, the version this project has installed. Before building UI, read the ${uri.workflow} resource and follow it. Before choosing a component, read its entry with get_component; before choosing a token, read its category with get_tokens.${hasGuides ? ` Before work a guide covers, read it with get_guide: ${uri.guides} lists them.` : ''}`,
     }
   )
 
@@ -90,18 +94,31 @@ function createServer({ packageDir }) {
     ({ category }) => text(source.tokenEntry(category))
   )
 
+  if (hasGuides) {
+    server.registerTool(
+      'get_guide',
+      {
+        title: 'Get a guide',
+        description: `How to use a part of the design system that no single component or token explains. ${source.guides.map((g) => `${g.name}: ${g.description}`).join(' ')}`,
+        inputSchema: { name: z.enum(source.guides.map((g) => g.name)).describe('The guide') },
+        annotations: { readOnlyHint: true, openWorldHint: false },
+      },
+      ({ name }) => text(source.guideEntry(name))
+    )
+  }
+
   server.registerTool(
     'search_guidance',
     {
       title: 'Search the guidance',
       description:
-        "Finds components and tokens whose guidance matches a need, such as 'confirm before deleting' or 'space between sections'. Then read a component with get_component, or a token's category with get_tokens.",
+        `Finds components${hasGuides ? ', tokens and guides' : ' and tokens'} whose guidance matches a need, such as 'confirm before deleting' or 'space between sections'. Then read a component with get_component${hasGuides ? ", a token's category with get_tokens, or a guide with get_guide" : ", or a token's category with get_tokens"}.`,
       inputSchema: { query: z.string().min(1).describe('What the UI needs, in a few words') },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     ({ query }) => {
       const found = source.search(query)
-      if (!found.components.length && !found.tokens.length) {
+      if (!found.components.length && !found.tokens.length && !found.guides.length) {
         return text(`Nothing in the guidance matches "${query}". Try other words, or list_components.`)
       }
       const parts = []
@@ -110,6 +127,9 @@ function createServer({ packageDir }) {
       }
       if (found.tokens.length) {
         parts.push(['## Tokens', ...found.tokens.map((t) => `- \`${t.name}\` (\`${t.cssVariable}\`, ${t.category}): ${t.use}`)].join('\n'))
+      }
+      if (found.guides.length) {
+        parts.push(['## Guides', ...found.guides.map((g) => `- ${g.name} (${g.title}): ${g.description}`)].join('\n'))
       }
       return text(parts.join('\n\n'))
     }
@@ -161,6 +181,30 @@ function createServer({ packageDir }) {
       return markdown(href.href, source.tokenEntry(category))
     }
   )
+
+  if (hasGuides) {
+    server.registerResource(
+      'guides',
+      uri.guides,
+      { title: 'Guides', description: 'The guide index: a line per guide saying when to read it', mimeType: 'text/markdown' },
+      (href) => markdown(href.href, source.guideIndex())
+    )
+
+    server.registerResource(
+      'guide',
+      new ResourceTemplate(uri.guide('{name}'), {
+        list: () => ({
+          resources: source.guides.map((g) => ({ uri: uri.guide(g.name), name: g.title, description: g.description, mimeType: 'text/markdown' })),
+        }),
+        complete: { name: (value) => source.guides.map((g) => g.name).filter((n) => n.startsWith(String(value))) },
+      }),
+      { title: 'Guide', description: 'How to use one part of the system', mimeType: 'text/markdown' },
+      (href, { name }) => {
+        if (!source.guides.some((g) => g.name === name)) throw new Error(`There's no guide called ${name}.`)
+        return markdown(href.href, source.guideEntry(name))
+      }
+    )
+  }
 
   // The workflow, as a resource an agent can read for itself, and as a prompt a person picks
   server.registerResource(

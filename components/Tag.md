@@ -11,6 +11,7 @@ import { Tag } from '@common-origin/design-system'
 - **Use it** for a static label that classifies content, such as a topic or type.
 - **Don't use it** for something the user clicks (use FilterChip or InputChip), for a status (use StatusLabel) or for a colour-coded category (use CategoryLabel).
 - **Related:** [Chip](Chip.md), [CategoryLabel](CategoryLabel.md), [StatusLabel](StatusLabel.md)
+- **Guides:** [Which label do I use?](../guides/labels.md)
 - **Group:** Labels. **Tier:** Atom.
 
 ## Props

@@ -11,6 +11,7 @@ import { IconButton } from '@common-origin/design-system'
 - **Use it** for an action shown as an icon alone, where the icon is well known, such as close, more or send; it always needs an aria-label.
 - **Don't use it** where a text label fits and the action isn't obvious from an icon (use Button).
 - **Related:** [Button](Button.md), [Tooltip](Tooltip.md), [Menu](Menu.md)
+- **Guides:** [Density: compact regions](../guides/density.md)
 - **Group:** Actions. **Tier:** Atom.
 
 ## Contents

@@ -75,7 +75,13 @@ const DesktopNavMenu = styled.nav`
 `
 
 const DesktopNavLink = styled(Link)<{ $isActive: boolean }>`
-  padding: ${space[600]} ${space[1200]};
+  /* Tighter on small desktops and tablets, so every link fits beside the logo */
+  padding: ${space[600]} ${space[400]};
+
+  @media (min-width: ${tokens.base.breakpoint.lg}) {
+    padding: ${space[600]} ${space[1200]};
+  }
+
   border-left: ${border.default};
   background-color: ${tokens.semantic.surface.base};
   transition: background-color 0.15s ease-in-out;
@@ -143,6 +149,7 @@ export const Navigation: React.FC = () => {
   // The route, not asPath: asPath carries the query (/components?component=…) on the client but
   // not in the prerendered HTML, so the active link would differ at hydration (#368)
   const { pathname } = router
+  const inGuides = pathname.startsWith('/guides')
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
@@ -179,6 +186,9 @@ export const Navigation: React.FC = () => {
             <MobileNavLink href="/tokens" $isActive={pathname === '/tokens'}>
               <Typography variant="h6" color="default">Tokens</Typography>
             </MobileNavLink>
+            <MobileNavLink href="/guides" $isActive={inGuides}>
+              <Typography variant="h6" color="default">Guides</Typography>
+            </MobileNavLink>
             <MobileNavLink href="/releases" $isActive={pathname === '/releases'}>
               <Typography variant="h6" color="default">Releases</Typography>
             </MobileNavLink>
@@ -200,6 +210,9 @@ export const Navigation: React.FC = () => {
               </DesktopNavLink>
               <DesktopNavLink href="/tokens" $isActive={pathname === '/tokens'}>
                 <Typography variant="subtitle" color={pathname === '/tokens' ? 'default' : 'subdued'}>Tokens</Typography>
+              </DesktopNavLink>
+              <DesktopNavLink href="/guides" $isActive={inGuides}>
+                <Typography variant="subtitle" color={inGuides ? 'default' : 'subdued'}>Guides</Typography>
               </DesktopNavLink>
               <DesktopNavLink href="/releases" $isActive={pathname === '/releases'}>
                 <Typography variant="subtitle" color={pathname === '/releases' ? 'default' : 'subdued'}>Releases</Typography>

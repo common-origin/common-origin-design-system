@@ -11,6 +11,7 @@ import { StatusLabel } from '@common-origin/design-system'
 - **Use it** to show the status of something, such as a payment or task, with a status colour, icon and text.
 - **Don't use it** for a category (use CategoryLabel), for a count of new items (use Badge) or for a message (use InlineAlert).
 - **Related:** [CategoryLabel](CategoryLabel.md), [Badge](Badge.md), [InlineAlert](InlineAlert.md)
+- **Guides:** [Which label do I use?](../guides/labels.md)
 - **Group:** Labels. **Tier:** Atom.
 
 ## Props
