@@ -333,7 +333,6 @@ export const iconDocs: ComponentDocumentation = {
     'Accessibility: decorative unless given aria-label or title; give a name only when the icon carries information nothing else shows',
     'Consistent Proportions: All icons use 24x24 viewBox for uniform visual weight and predictable spacing',
     'Missing Icon Handling: Component gracefully handles missing icons with console warnings for development debugging',
-    'Browser Support: SVG and CSS currentColor supported in all modern browsers with consistent rendering',
     'Design Token Integration: All sizing and colors derive from semantic design tokens ensuring system consistency',
     'Responsive Design: Vector format scales cleanly at all screen densities and zoom levels without pixelation',
     'Theme Support: Color variants work automatically with light/dark theme switching through semantic tokens'

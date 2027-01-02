@@ -74,6 +74,7 @@ A record of significant decisions: what was decided, why, and what follows from 
 | [0068](0068-dense-end-is-a-kind-of-product.md) | The dense end of P9 is a kind of product, data-heavy tools and dashboards, not a named one; A2UI, parked, is no longer listed as a consumer | Accepted | 2026-12-25 |
 | [0069](0069-type-drops-one-step-on-phones.md) | On screens narrower than 768px, `display` and `h1`–`h6` each drop one step on the type scale; body text and every other style keep their size; automatic through `tokens.css`, as a `screen` mode with no attribute; steps, never fluid sizes; all headings share one letter spacing, `-0.04em`, and `letterSpacing.tighter` is deprecated; amends 0032 and 0062 | Accepted | 2027-01-01 |
 | [0070](0070-guides-have-one-source.md) | A guide is one Markdown file in `docs/guides/`, with values and live examples filled in by markers; the docs site and the package's `GUIDES.md` and `guides/` come from it; a change to code a guide describes is blocked until the guide is updated or a commit says why it's still right; amends 0066 | Accepted | 2027-01-02 |
+| [0071](0071-supported-browsers.md) | Supported browsers are a fixed minimum where everything works: Chrome and Edge 114, Firefox 125 and Safari 17; raising it is a major version | Accepted | 2027-01-02 |
 
 ## Template
 

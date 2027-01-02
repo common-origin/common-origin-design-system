@@ -1,6 +1,7 @@
 ---
 title: Density
 description: How to make a region of a product compact, what changes and when to use it. Read it before building tables, filters, toolbars and other dense screens.
+section: Use the system
 covers:
   - src/tokens/modes/density/compact.json
   - src/components/controlHeights.test.tsx

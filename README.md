@@ -2,7 +2,7 @@
 
 React components and design tokens for Common Origin products, published as [`@common-origin/design-system`](https://www.npmjs.com/package/@common-origin/design-system). Components work in any React app (Next.js, Vite, React Router and so on), are built from design tokens, and meet WCAG 2.2 AA.
 
-- **Docs site:** https://common-origin-design-system.vercel.app/ (components at `/components`, tokens at `/tokens`)
+- **Docs site:** https://common-origin-design-system.vercel.app/ (guides at `/guides`, components at `/components`, tokens at `/tokens`)
 - **Why it exists, who it serves and how decisions are made:** [docs/foundation/](docs/foundation/README.md)
 
 ## Install
@@ -10,8 +10,6 @@ React components and design tokens for Common Origin products, published as [`@c
 ```bash
 npm install @common-origin/design-system react react-dom styled-components
 ```
-
-Peer dependencies: `react` and `react-dom` 18 or 19, and `styled-components` 6.
 
 ```tsx
 import { Button, Stack, Typography } from '@common-origin/design-system'
@@ -26,7 +24,13 @@ export function Welcome() {
 }
 ```
 
-Tokens are exported from the main entry and from `@common-origin/design-system/tokens`. For agents, the package includes `TOKENS.md`: every semantic token with its use, value, CSS variable and contrast, and the rule to use only those tokens. Point your agent at `node_modules/@common-origin/design-system/TOKENS.md`. `COMPONENTS.md` (and `components.json`) does the same for components: when to use each one, its props and examples. Both are indexes, with an entry per component in `components/` and per token category in `tokens/`, so an agent reads only what it needs. `skills/common-origin/SKILL.md` is a skill an agent can load for the workflow: what to read, how to compose, and how to check the result. Fonts, links and routing, server rendering and known issues are covered in the [usage guide](docs/foundation/usage.md). `GUIDES.md` lists guides to what no single component or token explains, such as density and dark mode.
+The guides on the docs site have the rest:
+
+- [Set up a product](https://common-origin-design-system.vercel.app/guides/setup): the stylesheet, the font, your router and tokens
+- [Next.js and server rendering](https://common-origin-design-system.vercel.app/guides/server-rendering)
+- [Set up a coding agent](https://common-origin-design-system.vercel.app/guides/agents): the package carries its own guidance for agents, in `COMPONENTS.md`, `TOKENS.md`, `GUIDES.md` and a skill
+- [Browsers and dependencies](https://common-origin-design-system.vercel.app/guides/requirements)
+- [Known issues](https://common-origin-design-system.vercel.app/guides/known-issues)
 
 Upgrading from 3.x? See [MIGRATION-V4.md](MIGRATION-V4.md). From 2.x, see [MIGRATION-V3.md](MIGRATION-V3.md), and from v1, [MIGRATION-V2.md](MIGRATION-V2.md).
 
@@ -77,7 +81,7 @@ npm run docs:dev         # build tokens, then start the docs site at http://loca
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint, with a warnings ratchet: never raise the limit, lower it when you fix warnings |
 | `npm run verify:docs` | Fails if a doc references a missing file, folder or npm script, or names a token, CSS variable, icon or colour that doesn't exist |
-| `npm run verify:examples` | Type-checks every component example's code against the package |
+| `npm run verify:examples` | Type-checks every component example's code, and the guides', against the package |
 | `npm run check` | All the checks a change needs, with quiet output |
 
 Before proposing a change, run `npm run check`.

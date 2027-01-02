@@ -34,6 +34,10 @@ const Measure = styled.div`
   max-width: ${size[19200]};
 `
 
+/** The guides in their sections. They come in section order already. */
+export const bySection = (guides: GuideSummary[]) =>
+  [...new Set(guides.map((g) => g.section))].map((section) => ({ section, guides: guides.filter((g) => g.section === section) }))
+
 interface GuideLayoutProps {
   title: string
   description: string
@@ -65,7 +69,10 @@ export function GuideLayout({ title, description, guides, current, children }: G
             <Columns>
               <DocsSidebar
                 label="Guides"
-                sections={[{ items: guides.map((g) => ({ id: g.name, label: g.title, url: `/guides/${g.name}` })) }]}
+                sections={bySection(guides).map(({ section, guides: items }) => ({
+                  label: section,
+                  items: items.map((g) => ({ id: g.name, label: g.title, url: `/guides/${g.name}` })),
+                }))}
                 currentId={current?.name ?? ''}
               />
               <Content>

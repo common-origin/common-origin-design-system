@@ -12,12 +12,14 @@ import { darkModeGuide } from './docgen/darkModeGuide'
 /* eslint-disable @typescript-eslint/no-require-imports -- the guide scripts are CommonJS run by Node */
 const { agentFiles, buildGuide, examplesIn, loadGuides, loadSystem } = require('../../scripts/guides/guides.cjs')
 const { findProblems } = require('../../scripts/guides/verify-guides.cjs')
+const knownIssues = require('../../scripts/guides/verify-known-issues.cjs')
+const { checkExamples } = require('../../scripts/verify-examples.cjs')
 /* eslint-enable @typescript-eslint/no-require-imports */
 
 const root = path.join(__dirname, '../..')
 const guides = loadGuides(root)
 const system = loadSystem(root)
-const build = (body: string, front = 'title: Test\ndescription: A test.\ncovers:\n  - package.json') =>
+const build = (body: string, front = 'title: Test\ndescription: A test.\nsection: Get started\ncovers:\n  - package.json') =>
   buildGuide(system, 'test', `---\n${front}\n---\n\n${body}\n`)
 
 describe('the guides', () => {
@@ -52,6 +54,14 @@ describe('building a guide', () => {
     expect(dark).toBe(darkTokens.semantic.surface.base)
   })
 
+  it("puts the package's own version ranges in words", () => {
+    const withRanges = { ...system, package: { engines: { node: '>=20.9.0' }, dependencies: { a: '^4.1.0', b: '~1.2.3' }, peerDependencies: { c: '^18.0.0 || ^19.0.0', d: '^6.0.0' } } }
+    const words = (name: string) => buildGuide(withRanges, 'test', `---\ntitle: T\ndescription: T.\nsection: Get started\ncovers:\n  - package.json\n---\n\n{{version ${name}}}\n`).markdown
+    expect(['node', 'a', 'c', 'd'].map(words)).toEqual(['20.9 or later', '4, from 4.1', '18 or 19', '6'])
+    expect(() => words('b')).toThrow(/can't put the version range of b in words/)
+    expect(() => words('gone')).toThrow(/dependency the package doesn't have: gone/)
+  })
+
   it('gives each audience its own links and examples', () => {
     const guide = build('See [density](density.md), [Badge](../../components/Badge.md) and [0070](../foundation/decisions/0070-guides-have-one-source.md).\n\n{{example density: Two sizes}}')
     expect(guide.markdown).toContain('[density](density.md), [Badge](../components/Badge.md) and [0070](https://github.com/')
@@ -75,7 +85,7 @@ describe('building a guide', () => {
   it('gives both audiences the same code, with only token markers filled in', () => {
     const { blocks, markdown } = build('```tsx\n<!-- kept -->\n<Box style={{ gap: 4 }} data-size="{{size.control.sm}}" />\n{{example chip: Design}}\n```\n\n<!-- dropped, with `code` in it -->\n\nText, `style={{ gap }}`.')
     const code = '<!-- kept -->\n<Box style={{ gap: 4 }} data-size="32px" />\n{{example chip: Design}}'
-    expect(blocks[0]).toEqual({ type: 'code', text: code })
+    expect(blocks[0]).toEqual({ type: 'code', lang: 'tsx', text: code })
     expect(markdown).toContain(code)
     expect(markdown).not.toContain('dropped')
     expect(markdown).toContain('`style={{ gap }}`')
@@ -100,8 +110,10 @@ describe('building a guide', () => {
 
   it.each([
     ['no description', 'title: Test\ncovers:\n  - package.json', /has no description/],
-    ['no covered files', 'title: Test\ndescription: A test.', /covers no files/],
-    ['a covered file that does not exist', 'title: Test\ndescription: A test.\ncovers:\n  - src/gone.ts', /covers a file that doesn't exist: src\/gone\.ts/],
+    ['no section', 'title: Test\ndescription: A test.\ncovers:\n  - package.json', /has no section/],
+    ['a section that does not exist', 'title: Test\ndescription: A test.\nsection: Extras\ncovers:\n  - package.json', /section that doesn't exist: Extras/],
+    ['no covered files', 'title: Test\ndescription: A test.\nsection: Get started', /covers no files/],
+    ['a covered file that does not exist', 'title: Test\ndescription: A test.\nsection: Get started\ncovers:\n  - src/gone.ts', /covers a file that doesn't exist: src\/gone\.ts/],
   ])('fails on %s', (_, front, message) => {
     expect(() => build('Text.', front)).toThrow(message)
   })
@@ -148,5 +160,39 @@ describe('the check on code a guide describes', () => {
 
   it('names a guide that does not exist', () => {
     expect(run([changed([], 'x\n\nDocs-unchanged: lables - a typo')])[0]).toMatch(/no guide called lables/)
+  })
+})
+
+describe('the check on known issues', () => {
+  const link = (n: number) => `[#${n}](https://github.com/common-origin/common-origin-design-system/issues/${n})`
+  const table = (...rows: string[]) => ['| Issue | What to do |', '|---|---|', ...rows.map((row) => `| ${row} | Wait |`)].join('\n')
+  const states: Record<number, string> = { 1: 'open', 2: 'closed' }
+  const problems = (text: string): Promise<string[]> => knownIssues.findProblems(text, async (n: number) => states[n] ?? 'missing')
+
+  it('passes open issues, and names a closed one, a missing one and a row without a link', async () => {
+    expect(await problems(table(`A ${link(1)}`))).toEqual([])
+    expect(await problems(`${table(`A ${link(1)}`, `B ${link(2)}`)}\n\nText.\n\n${table(`C ${link(3)}`, 'D')}`)).toEqual([
+      expect.stringMatching(/^#2 is closed/),
+      expect.stringMatching(/^#3 is not an issue/),
+      expect.stringMatching(/links to no issue: \| D/),
+    ])
+  })
+
+  it('reads every row of the guide', () => {
+    const text = fs.readFileSync(path.join(root, 'docs/guides/known-issues.md'), 'utf8')
+    const listed = knownIssues.listedIssues(text)
+    expect(listed.length).toBeGreaterThan(0)
+    expect(listed.filter((row: { issue: number | null }) => !row.issue)).toEqual([])
+  })
+})
+
+describe('the code in guides', () => {
+  const example = (name: string, code: string) => ({ component: 'test', name, code, path: `test/${name}` })
+
+  it('is checked as the file it names, which the other blocks can import', () => {
+    const registry = example('app/registry.tsx', "// app/registry.tsx\n'use client'\n\nimport type { ReactNode } from 'react'\n\nexport default function Registry({ children }: { children: ReactNode }) {\n  return <>{children}</>\n}")
+    const layout = (attribute: string) => example('app/layout.tsx', `// app/layout.tsx\nimport Registry from './registry'\n\nexport const Layout = () => <Registry${attribute}>Text</Registry>`)
+    expect(checkExamples([registry, layout('')])).toEqual([])
+    expect(checkExamples([registry, layout(' theme="dark"')])).toEqual([expect.objectContaining({ name: 'app/layout.tsx', line: 4 })])
   })
 })

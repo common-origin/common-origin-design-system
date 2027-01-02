@@ -251,8 +251,7 @@ All tests pass with zero accessibility violations.
 
 ## Browser Support
 
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Mobile browsers (iOS Safari, Chrome for Android)
+- The browsers in [Browsers and dependencies](../../../../docs/guides/requirements.md)
 - Screen readers (NVDA, JAWS, VoiceOver)
 
 ## Future Enhancements

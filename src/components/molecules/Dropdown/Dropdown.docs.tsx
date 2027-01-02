@@ -684,7 +684,6 @@ export const dropdownDocs: ComponentDocumentation = {
     'Click Outside Handling: Automatic click-outside detection closes dropdown. Escape key also closes without selection',
     'Visual Feedback: Quick animations (semantic.motion.duration.fast, semantic.motion.easing.decelerate), icon rotation, and focus indicators provide clear interaction feedback',
     'Design Token Integration: All spacing, colors, borders, shadows derive from semantic design tokens ensuring theme consistency',
-    'Browser Support: Works in all modern browsers. Fallbacks ensure functionality even without CSS custom property support',
     'Form Integration: Works with form libraries (Formik, React Hook Form) via standard controlled component patterns',
     'Error Handling: Gracefully handles missing options, invalid values, and provides console warnings in development',
     'Mobile Responsiveness: Touch-friendly interaction with appropriate tap targets and mobile-optimized spacing'

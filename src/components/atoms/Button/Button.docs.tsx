@@ -457,8 +457,7 @@ export const buttonDocs: ComponentDocumentation = {
     'Disabled State: Prevents all interaction (click, keyboard, form submission) and provides visual/ARIA feedback. All variants share consistent disabled styling.',
     'Hover/Active States: All variants use background-color changes (not opacity) for consistent behavior matching Chip and IconButton components',
     'Design Token Usage: All styling derives from component tokens ensuring consistency and theme support',
-    'Performance: Efficient rendering with proper prop forwarding and styled-components optimization',
-    'Browser Support: Works across all modern browsers with graceful degradation for older environments'
+    'Performance: Efficient rendering with proper prop forwarding and styled-components optimization'
   ],
 
   anatomy: {

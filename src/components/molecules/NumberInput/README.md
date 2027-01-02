@@ -298,8 +298,7 @@ const handleChange = (newValue: number | '') => {
 
 ## Browser Support
 
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Mobile browsers (iOS Safari, Chrome Mobile)
+- The browsers in [Browsers and dependencies](../../../../docs/guides/requirements.md)
 - Assistive technologies (NVDA, JAWS, VoiceOver)
 
 ## Related Components
