@@ -36,6 +36,20 @@ const DOM_GLOBALS = ['close', 'event', 'find', 'history', 'length', 'location', 
 // 'Cannot find name', with and without a suggestion, and the shorthand-property and namespace forms
 const CANNOT_FIND_NAME = new Set([2304, 2552, 18004, 2503])
 
+/** The names a module declares at its top level, its imports included */
+function topLevelNames(source) {
+  const names = new Set()
+  const add = name => (ts.isIdentifier(name) ? names.add(name.text) : name.elements.forEach(element => element.name && add(element.name)))
+  for (const statement of ts.createSourceFile('example.tsx', source, ts.ScriptTarget.Latest, false, ts.ScriptKind.TSX).statements) {
+    if (ts.isVariableStatement(statement)) statement.declarationList.declarations.forEach(({ name }) => add(name))
+    else if (ts.isImportDeclaration(statement)) {
+      const { name, namedBindings } = statement.importClause ?? {}
+      for (const binding of [name, namedBindings?.name, ...(namedBindings?.elements ?? []).map(element => element.name)]) if (binding) add(binding)
+    } else if (statement.name) add(statement.name)
+  }
+  return names
+}
+
 /** Where the JSX starts, when an example declares things and then shows bare JSX */
 const firstBareJsx = lines => lines.findIndex(line => /^(<|\{\/\*)/.test(line))
 
@@ -88,14 +102,19 @@ function checkExamples(examples) {
     return parsed.get(file)
   }
 
-  const entries = examples.map((example, i) => ({
-    ...example,
-    wrapped: wrap(example.code),
-    path: path.join(OUT, `example${i}.tsx`),
-    package: new Set(),
-    react: new Set(),
-    unknown: new Set(DOM_GLOBALS),
-  }))
+  const entries = examples.map((example, i) => {
+    const wrapped = wrap(example.code)
+    // An example that's a module of its own can declare these names beside the filled-in ones
+    const own = topLevelNames(wrapped.before + wrapped.body + wrapped.after)
+    return {
+      ...example,
+      wrapped,
+      path: path.join(OUT, `example${i}.tsx`),
+      package: new Set(),
+      react: new Set(),
+      unknown: new Set(DOM_GLOBALS.filter(name => !own.has(name))),
+    }
+  })
   const write = entry => {
     const filledIn = [
       entry.package.size ? `import { ${[...entry.package].join(', ')} } from '${PACKAGE}';` : '',

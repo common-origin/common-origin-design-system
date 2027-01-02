@@ -16,6 +16,7 @@ const good = {
   'declarations, then jsx': `const [open, setOpen] = useState(false)\n\n<Modal isOpen={open} onClose={() => setOpen(false)} title="Hi">Hi</Modal>`,
   'a body with a return': `const [on, setOn] = React.useState(false)\nreturn (\n  <FilterChip selected={on} onClick={() => setOn(!on)}>On</FilterChip>\n)`,
   'a module': `import { Button } from '@common-origin/design-system'\n\nexport const Save = () => <Button variant="primary">Save</Button>`,
+  'a module that declares a name the DOM also has': `import { Button } from '@common-origin/design-system'\n\nconst open = true\nconst { name } = { name: 'Save' }\nexport const Save = () => <Button variant="primary" disabled={open}>{name}</Button>`,
 }
 const bad: Record<string, { code: string; line: number; message: RegExp }> = {
   'an icon that does not exist': { code: `<IconButton\n  variant="naked"\n  iconName="plus"\n  aria-label="Add"\n/>`, line: 3, message: /"plus"/ },
