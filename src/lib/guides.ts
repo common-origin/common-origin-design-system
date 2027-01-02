@@ -11,7 +11,7 @@ export type GuideInline =
 export type GuideBlock =
   | { type: 'heading'; depth: number; id: string; text: string }
   | { type: 'paragraph'; children: GuideInline[] }
-  | { type: 'code'; text: string }
+  | { type: 'code'; lang: string | null; text: string }
   | { type: 'list'; ordered: boolean; items: GuideInline[][] }
   | { type: 'table'; header: GuideInline[][]; rows: GuideInline[][][] }
   | { type: 'example'; id: string; text: string; block: true }
@@ -20,6 +20,8 @@ export interface GuideSummary {
   name: string
   title: string
   description: string
+  /** The group it's listed in, such as "Get started" */
+  section: string
 }
 
 export interface Guide extends GuideSummary {
@@ -29,10 +31,10 @@ export interface Guide extends GuideSummary {
 const all = () => loadGuides(process.cwd()) as Guide[]
 
 export function getGuideList(): GuideSummary[] {
-  return all().map(({ name, title, description }) => ({ name, title, description }))
+  return all().map(({ name, title, description, section }) => ({ name, title, description, section }))
 }
 
 export function getGuide(name: string): Guide | undefined {
   const guide = all().find((g) => g.name === name)
-  return guide && { name, title: guide.title, description: guide.description, blocks: guide.blocks }
+  return guide && { name, title: guide.title, description: guide.description, section: guide.section, blocks: guide.blocks }
 }

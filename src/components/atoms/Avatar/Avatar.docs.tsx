@@ -306,7 +306,6 @@ export const avatarDocs: ComponentDocumentation = {
     'Performance: Efficient image loading with error boundaries and minimal re-renders on prop changes',
     'Semantic Design: Background uses semantic avatar tokens ensuring proper theme integration and color consistency',
     'Responsive Behavior: Fixed aspect ratio prevents layout shift during image loading or fallback transitions',
-    'Browser Support: Works across all modern browsers with proper image loading and error handling',
     'Cultural Considerations: Initials logic respects different naming conventions and character systems',
     'Design System Integration: Consistent sizing with other components and proper spacing in layout contexts',
     'Testing: Handles edge cases like empty names, special characters, and various image formats gracefully',

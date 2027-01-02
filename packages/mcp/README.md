@@ -2,7 +2,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server for products built on [`@common-origin/design-system`](https://www.npmjs.com/package/@common-origin/design-system). It gives a coding agent the system's components, tokens and workflow as tools, resources and a prompt, read from the design system the product has installed. It holds nothing of its own, so it always matches that version ([decision 0067](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/decisions/0067-mcp-server.md)).
 
-It serves the same files the package already ships for agents (`COMPONENTS.md`, `TOKENS.md`, `GUIDES.md`, their entries and the skill). Use it if your agent works better through MCP than by reading files. The [usage guide](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/usage.md#for-agents) covers both.
+It serves the same files the package already ships for agents (`COMPONENTS.md`, `TOKENS.md`, `GUIDES.md`, their entries and the skill). Use it if your agent works better through MCP than by reading files. The guide to [setting up a coding agent](https://common-origin-design-system.vercel.app/guides/agents) covers both.
 
 ## Add it
 

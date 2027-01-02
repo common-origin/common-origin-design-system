@@ -1,6 +1,7 @@
 ---
 title: Dark mode
 description: How to turn on the dark theme, follow the device setting without a flash, and what it changes. Read it before adding a theme to a product, or writing CSS with colours of its own.
+section: Use the system
 covers:
   - scripts/generate-palette.mjs
   - scripts/palette/params.mjs
@@ -17,7 +18,7 @@ Dark mode is a theme, not a prop. Set it on any element and everything inside it
 import '@common-origin/design-system/tokens.css'
 
 // Then on any element: everything inside it takes the dark theme
-<html data-co-theme="dark">
+<html data-co-theme="dark">…</html>
 ```
 
 Two things are the product's job:

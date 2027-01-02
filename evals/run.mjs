@@ -270,7 +270,7 @@ async function checkMcp(dir) {
 }
 
 /**
- * The agent instructions that docs/foundation/usage.md tells a product to add. The
+ * The agent instructions that docs/guides/agents.md tells a product to add. The
  * everything-claude-md arm has the two indexes pasted in as well, with their links pointing into
  * the package, so a session needs no read to choose a component or a token category. The mcp arm
  * is pointed at the server instead of the files.
@@ -296,7 +296,8 @@ function instructions(arm, installed) {
       `Before choosing a token, read ${PKG}/TOKENS.md, then the entries for the categories you use.`,
     )
   }
-  lines.push(`When building UI, follow ${PKG}/skills/common-origin/SKILL.md.`, '', '- **Check:** `npx eslint src` must pass too.', '')
+  lines.push('Before any UI change, call the common-origin skill.')
+  lines.push(`Before work a guide covers, such as density or dark mode, read it: ${PKG}/GUIDES.md lists them.`, `When building UI, follow ${PKG}/skills/common-origin/SKILL.md.`, '', '- **Check:** `npx eslint src` must pass too.', '')
   if (arm === 'everything-claude-md') {
     for (const index of ['COMPONENTS.md', 'TOKENS.md']) {
       const text = readFileSync(join(installed, index), 'utf8').replace(/\]\((components|tokens)\//g, `](${PKG}/$1/`)

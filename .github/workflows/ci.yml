@@ -56,6 +56,12 @@ jobs:
       - name: 🧭 Check guides
         run: npm run verify:guides
 
+      # The known issues guide lists open issues only (#493)
+      - name: 🐛 Check known issues are still open
+        run: npm run verify:known-issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
   test:
     name: test
     runs-on: ubuntu-latest

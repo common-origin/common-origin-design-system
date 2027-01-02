@@ -13,6 +13,11 @@ const TextLink = styled(Link)`
   text-decoration: underline;
 `
 
+// A long path breaks where it must, so it never widens a phone's page
+const InlineCode = styled.code`
+  overflow-wrap: anywhere;
+`
+
 const GuideList = styled.ul`
   margin: 0;
   padding-left: ${semantic.space[600]};
@@ -70,7 +75,7 @@ function Inline({ nodes }: { nodes: GuideInline[] }) {
           case 'text':
             return <Fragment key={i}>{node.text}</Fragment>
           case 'code':
-            return <code key={i}>{node.text}</code>
+            return <InlineCode key={i}>{node.text}</InlineCode>
           case 'strong':
             return <strong key={i}><Inline nodes={node.children} /></strong>
           case 'em':

@@ -87,6 +87,7 @@
     "verify:docs": "node scripts/verify-docs.cjs && node scripts/verify-doc-names.cjs",
     "verify:examples": "node scripts/verify-examples.cjs",
     "verify:guides": "node scripts/guides/verify-guides.cjs",
+    "verify:known-issues": "node scripts/guides/verify-known-issues.cjs",
     "verify:package": "npm run verify:types && npm run verify:no-nextjs && npm run verify:directives && npm run verify:load && npm run verify:consumer && npm run verify:size && publint && attw --pack .",
     "prepublishOnly": "npm run build:tokens && npm run build:package && npm run verify:package",
     "version": "auto-changelog -p && git add CHANGELOG.md",

@@ -24,6 +24,9 @@ const SKIP_DIRS = new Set(['node_modules', '.git', '.next', 'dist', 'coverage', 
 // files in tokens/ (#439) are built from the tokens, whose names (such as `radius.md`) aren't paths
 const SKIP_FILES = new Set(['CHANGELOG.md', 'TOKENS.md'])
 const SKIP_GENERATED = ['tokens/']
+// The guides agents read (#492) are built from docs/guides/, without its verify-docs-ignore notes.
+// The paths they name are checked there; their links are rewritten for the package, so they're checked here
+const LINKS_ONLY = ['GUIDES.md', 'guides/']
 // Top-level folders of this repo: a path starting with one must exist
 const TOP_LEVEL_DIRS = fs
   .readdirSync(root, { withFileTypes: true })
@@ -63,6 +66,19 @@ const allFiles = walk(root)
 // Bare file names (`package.json`, `.babelrc`, `tokens.json`) pass if a file with that name exists
 const fileNames = new Set(allFiles.map(file => path.basename(file)))
 
+// A Mac's file system ignores case and GitHub's doesn't, so `AGENTS.md` must not pass for `agents.md`
+const entries = new Map()
+const entriesOf = dir => {
+  if (!entries.has(dir)) entries.set(dir, new Set(fs.readdirSync(dir)))
+  return entries.get(dir)
+}
+const existsExactly = full => {
+  if (!fs.existsSync(full)) return false
+  const segments = path.relative(root, full).split(path.sep).filter(Boolean)
+  if (segments[0] === '..') return true
+  return segments.every((segment, i) => entriesOf(path.join(root, ...segments.slice(0, i))).has(segment))
+}
+
 // Placeholders and patterns, not real paths: Name/, X.Y.Z, <…>, {a,b}, globs, ellipses
 const isPlaceholder = p => /[*{}<>…]|\bName\b|ComponentName|X\.Y\.Z|yourtype|\.\.\.$/.test(p)
 
@@ -101,8 +117,10 @@ for (const file of allFiles.filter(file => file.endsWith('.md'))) {
       if (/^(https?:|mailto:|#)/.test(target)) continue
       const clean = decodeURI(target.split('#')[0])
       if (!clean || isPlaceholder(clean)) continue
-      if (!fs.existsSync(path.resolve(path.dirname(file), clean))) problems.push(`${where}: broken link ${target}`)
+      if (!existsExactly(path.resolve(path.dirname(file), clean))) problems.push(`${where}: broken link ${target}`)
     }
+
+    if (LINKS_ONLY.some(start => rel.startsWith(start))) return
 
     // Repo paths in inline code
     for (const [, code] of line.matchAll(/`([^`\s]+)`/g)) {
@@ -110,8 +128,8 @@ for (const file of allFiles.filter(file => file.endsWith('.md'))) {
       if (!isRepoPath(candidate) || isPlaceholder(candidate)) continue
       // Relative to the repo root or the doc; a bare file name may be anywhere in the repo
       const exists =
-        fs.existsSync(path.join(root, candidate)) ||
-        fs.existsSync(path.resolve(path.dirname(file), candidate)) ||
+        existsExactly(path.join(root, candidate)) ||
+        existsExactly(path.resolve(path.dirname(file), candidate)) ||
         (!candidate.includes('/') && fileNames.has(candidate))
       if (!exists) problems.push(`${where}: missing path ${candidate}`)
     }

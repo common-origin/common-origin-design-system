@@ -326,7 +326,6 @@ export const stackDocs: ComponentDocumentation = {
     'CSS Custom Properties: Uses CSS custom properties internally for optimal performance and style isolation',
     'Nested Layouts: Stack components can be nested to create complex layout patterns while maintaining performance',
     'Default Gap: Medium gap (16px) applied by default - explicitly set gap="none" for no spacing',
-    'Browser Support: Supports all modern browsers with CSS Flexbox and custom properties support',
     'Performance: Lightweight implementation with minimal DOM overhead and efficient re-rendering'
   ]
 }

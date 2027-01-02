@@ -1,6 +1,7 @@
 ---
 title: Which label do I use?
 description: How to choose between Badge, StatusLabel, CategoryLabel, Tag and the chips. Read it before showing a count, a status, a category or a filter.
+section: Use the system
 covers:
   - src/components/atoms/Badge/Badge.tsx
   - src/components/atoms/StatusLabel/StatusLabel.tsx

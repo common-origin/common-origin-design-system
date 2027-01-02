@@ -9,7 +9,9 @@ This project builds its UI from `@common-origin/design-system`. This skill is ho
 
 - `node_modules/@common-origin/design-system/COMPONENTS.md`: a line per component saying when to use it. Each links to its entry in `node_modules/@common-origin/design-system/components/`: when to use it and when not to, related components, its props, how it sits in a layout (its margin, its width and what changes at each breakpoint), accessibility notes and examples.
 - `node_modules/@common-origin/design-system/TOKENS.md`: the rules for tokens, the naming grammar, and every token name by category. Each category links to its entry in `node_modules/@common-origin/design-system/tokens/`: each token's use, value, CSS variable and the contrast of each colour.
-- `node_modules/@common-origin/design-system/GUIDES.md`: a line per guide saying when to read it, for what no single component or token explains, such as density and dark mode. Each links to its guide in `node_modules/@common-origin/design-system/guides/`.
+- `node_modules/@common-origin/design-system/GUIDES.md`: a line per guide saying when to read it, for setting up a project, and for what no single component or token explains, such as density and dark mode. Each links to its guide in `node_modules/@common-origin/design-system/guides/`.
+
+These paths start from the package that depends on the design system. In a monorepo that may be an app's folder, such as `apps/web`, rather than the repository's root.
 
 Read an index whole, then only the entries you need. Don't read every entry.
 
@@ -19,11 +21,11 @@ Don't rely on what you remember of the system: read these files for the installe
 
 ## 1. Check the setup once
 
-Before the first screen in a project, check it against the package's [usage guide](https://github.com/common-origin/common-origin-design-system/blob/main/docs/foundation/usage.md), and fix what's missing:
+Before the first screen in a project, check it against the guides under **Get started** in `GUIDES.md`, and fix what's missing:
 
 - `react`, `react-dom` and `styled-components` are installed at the versions the package's peer dependencies name.
 - Inter is loaded under the family name `Inter` (Fontsource or `@font-face`, not `next/font`, which renames it).
-- `@common-origin/design-system/tokens.css` is imported once at the root, if the product uses its own CSS, density, the dark theme or the reduced-motion mode.
+- `@common-origin/design-system/tokens.css` is imported once at the root, if the product uses the variables in its own CSS, density, the dark theme or the reduced-motion mode, or is used on phones: headings are smaller there only with it.
 - Server rendering collects styled-components styles (a `_document` for the Pages Router, a registry for the App Router).
 
 ## 2. Read before you write

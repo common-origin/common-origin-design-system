@@ -43,11 +43,20 @@ export default function Home() {
               </Typography>
             </Stack>
             
-            <Stack direction="row" gap="lg" alignItems="center">
+            <Stack direction="row" gap="lg" alignItems="center" justifyContent="center" wrap>
+              <Button 
+                purpose="link" 
+                url="/guides/setup" 
+                variant="primary" 
+                size="large"
+              >
+                Get started
+              </Button>
+              
               <Button 
                 purpose="link" 
                 url="/components" 
-                variant="primary" 
+                variant="secondary" 
                 size="large"
               >
                 View Components

@@ -13,7 +13,7 @@ If another document in this repository contradicts the foundation, the foundatio
 | [Brand](brand.md) | What is Common Origin, and what should the system feel like? |
 | [Principles](principles.md) | The numbered principles and the decision hierarchy used to resolve conflicts |
 | [Visual language](visual-language.md) | Concrete visual rules, each marked with its current status |
-| [Usage](usage.md) | How consumers install and set up the package |
+| [Usage](usage.md) | Where each topic about using the package is written |
 | [Decisions](decisions/README.md) | The record of significant decisions: context, choice, and consequences |
 
 ## Sources of truth

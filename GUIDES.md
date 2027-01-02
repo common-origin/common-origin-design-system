@@ -2,7 +2,18 @@
 
 # Guides
 
-How to use the parts of `@common-origin/design-system` that no single component or token explains. Read the guide that covers what you're doing. Components are in `COMPONENTS.md` and tokens in `TOKENS.md`.
+How to set up `@common-origin/design-system`, and use the parts of it that no single component or token explains. Read the guide that covers what you're doing. Components are in `COMPONENTS.md` and tokens in `TOKENS.md`.
+
+## Get started
+
+- [Set up a product](guides/setup.md): How to install the system, load its stylesheet and font, and connect your router. Read it before the first screen in a project.
+- [Next.js and server rendering](guides/server-rendering.md): How to collect styles on the server in the Next.js App Router and Pages Router, and what Server Components can do. Read it before setting up a product that renders on the server.
+- [Set up a coding agent](guides/agents.md): How to give a coding agent the system's guidance, including in a monorepo, and check what it builds. Read it when adding the system to a project that agents work in.
+- [Browsers and dependencies](guides/requirements.md): The browsers, React, styled-components and Node versions the system supports. Read it before adding the system to a product or choosing which browsers the product supports.
+- [Versions and upgrading](guides/upgrading.md): What a new version can change, how deprecations work and where the migration guides are. Read it before upgrading the system.
+- [Known issues](guides/known-issues.md): Problems and gaps in the current version, and what to do about each. Read it when something looks wrong, or the system seems to be missing something.
+
+## Use the system
 
 - [Dark mode](guides/dark-mode.md): How to turn on the dark theme, follow the device setting without a flash, and what it changes. Read it before adding a theme to a product, or writing CSS with colours of its own.
 - [Density](guides/density.md): How to make a region of a product compact, what changes and when to use it. Read it before building tables, filters, toolbars and other dense screens.

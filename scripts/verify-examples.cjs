@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Type-checks the `code` of every example in the component docs against the package's source (#491).
+ * Type-checks the `code` of every example in the component docs against the package's source (#491),
+ * and every `ts` and `tsx` block in the guides (#493).
  *
  * An example has two halves: `renderComponent`, which the docs site runs and `tsc` checks, and
  * `code`, the text that people copy and agents read in `components/`. Nothing compiled the text, so
@@ -16,6 +17,7 @@ const fs = require('fs')
 const path = require('path')
 const ts = require('typescript')
 const { loadDocs } = require('./component-manifest/loadDocs.cjs')
+const { SOURCE_DIR, loadGuides } = require('./guides/guides.cjs')
 
 const root = path.resolve(__dirname, '..')
 const PACKAGE = '@common-origin/design-system'
@@ -24,6 +26,7 @@ const OUT = path.join(root, 'src', '__examples__')
 // Components an example takes from the product around it, not from the package
 const PRODUCT_NAMES = new Set([
   'Link', // the router's link, for linkComponent
+  'TransactionsTable', // the density guide's region
 ])
 
 // Examples that can't compile on their own, as 'Component: example name', each with the reason.
@@ -56,7 +59,7 @@ const firstBareJsx = lines => lines.findIndex(line => /^(<|\{\/\*)/.test(line))
 /** The example as the body of a module, and how many lines that adds above it */
 function wrap(code) {
   const source = code.replace(/\s+$/, '')
-  if (/^\s*(\/\/.*\n\s*)*import\s/.test(source)) return { before: '', body: source, after: '' }
+  if (/^\s*((\/\/.*|['"]use client['"];?)\n\s*)*import\s/.test(source)) return { before: '', body: source, after: '' }
   const lines = source.split('\n')
   const indent = Math.min(...lines.filter(line => line.trim()).map(line => line.match(/^\s*/)[0].length))
   const flat = lines.map(line => line.slice(indent))
@@ -85,7 +88,8 @@ function compilerOptions() {
 }
 
 /**
- * @param {{ component: string, name: string, code: string, file?: string }[]} examples
+ * @param {{ component: string, name: string, code: string, file?: string, path?: string }[]} examples
+ *   `path` is where the code says it goes, so that examples can import each other
  * @returns {{ component: string, name: string, file?: string, line: number, message: string }[]}
  */
 function checkExamples(examples) {
@@ -93,6 +97,8 @@ function checkExamples(examples) {
   const sources = new Map()
   const host = ts.createCompilerHost(options, true)
   const { fileExists, readFile, getSourceFile } = host
+  // An example's folder isn't on disk, and a file in it can import the one beside it
+  host.directoryExists = undefined
   const parsed = new Map()
   host.fileExists = file => sources.has(file) || fileExists(file)
   host.readFile = file => sources.get(file) ?? readFile(file)
@@ -109,7 +115,7 @@ function checkExamples(examples) {
     return {
       ...example,
       wrapped,
-      path: path.join(OUT, `example${i}.tsx`),
+      path: path.join(OUT, example.path ?? `example${i}.tsx`),
       package: new Set(),
       react: new Set(),
       unknown: new Set(DOM_GLOBALS.filter(name => !own.has(name))),
@@ -187,6 +193,21 @@ function docsFiles() {
   return files
 }
 
+/**
+ * The TypeScript a guide shows. A block that starts with its file's path, such as
+ * `// app/layout.tsx`, is checked as that file, beside the guide's others.
+ */
+function guideExamples() {
+  return loadGuides(root).flatMap(({ name, blocks }) =>
+    blocks
+      .filter(block => block.type === 'code' && /^tsx?$/.test(block.lang))
+      .map(({ text }, i) => {
+        const at = text.match(/^\/\/ ([\w./-]+\.tsx?)\n/)?.[1]
+        return { component: name, name: at ?? `code block ${i + 1}`, code: text, file: `${SOURCE_DIR}/${name}.md`, path: at && path.join(name, at) }
+      })
+  )
+}
+
 function main() {
   const files = docsFiles()
   const all = loadDocs(root).flatMap(doc =>
@@ -199,6 +220,7 @@ function main() {
     process.exit(1)
   }
   const examples = all.filter(example => !(key(example) in SKIP))
+  examples.push(...guideExamples())
   const problems = checkExamples(examples)
   if (problems.length) {
     console.error(`${new Set(problems.map(key)).size} docs example(s) don't compile. Fix the example's \`code\` (line numbers are within it):\n`)
@@ -208,5 +230,5 @@ function main() {
   console.log(`Docs examples OK (${examples.length} checked${Object.keys(SKIP).length ? `, ${Object.keys(SKIP).length} skipped` : ''})`)
 }
 
-module.exports = { checkExamples }
+module.exports = { checkExamples, guideExamples }
 if (require.main === module) main()

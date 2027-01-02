@@ -15,7 +15,7 @@ Dark mode is a theme, not a prop. Set it on any element and everything inside it
 import '@common-origin/design-system/tokens.css'
 
 // Then on any element: everything inside it takes the dark theme
-<html data-co-theme="dark">
+<html data-co-theme="dark">…</html>
 ```
 
 Two things are the product's job:

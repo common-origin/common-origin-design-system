@@ -494,7 +494,6 @@
         "Performance: Efficient image loading with error boundaries and minimal re-renders on prop changes",
         "Semantic Design: Background uses semantic avatar tokens ensuring proper theme integration and color consistency",
         "Responsive Behavior: Fixed aspect ratio prevents layout shift during image loading or fallback transitions",
-        "Browser Support: Works across all modern browsers with proper image loading and error handling",
         "Cultural Considerations: Initials logic respects different naming conventions and character systems",
         "Design System Integration: Consistent sizing with other components and proper spacing in layout contexts",
         "Testing: Handles edge cases like empty names, special characters, and various image formats gracefully",
@@ -1574,8 +1573,7 @@
         "Disabled State: Prevents all interaction (click, keyboard, form submission) and provides visual/ARIA feedback. All variants share consistent disabled styling.",
         "Hover/Active States: All variants use background-color changes (not opacity) for consistent behavior matching Chip and IconButton components",
         "Design Token Usage: All styling derives from component tokens ensuring consistency and theme support",
-        "Performance: Efficient rendering with proper prop forwarding and styled-components optimization",
-        "Browser Support: Works across all modern browsers with graceful degradation for older environments"
+        "Performance: Efficient rendering with proper prop forwarding and styled-components optimization"
       ],
       "examples": [
         {
@@ -3366,7 +3364,6 @@
         "Click Outside Handling: Automatic click-outside detection closes dropdown. Escape key also closes without selection",
         "Visual Feedback: Quick animations (semantic.motion.duration.fast, semantic.motion.easing.decelerate), icon rotation, and focus indicators provide clear interaction feedback",
         "Design Token Integration: All spacing, colors, borders, shadows derive from semantic design tokens ensuring theme consistency",
-        "Browser Support: Works in all modern browsers. Fallbacks ensure functionality even without CSS custom property support",
         "Form Integration: Works with form libraries (Formik, React Hook Form) via standard controlled component patterns",
         "Error Handling: Gracefully handles missing options, invalid values, and provides console warnings in development",
         "Mobile Responsiveness: Touch-friendly interaction with appropriate tap targets and mobile-optimized spacing"
@@ -3527,7 +3524,6 @@
         "Accessibility: decorative unless given aria-label or title; give a name only when the icon carries information nothing else shows",
         "Consistent Proportions: All icons use 24x24 viewBox for uniform visual weight and predictable spacing",
         "Missing Icon Handling: Component gracefully handles missing icons with console warnings for development debugging",
-        "Browser Support: SVG and CSS currentColor supported in all modern browsers with consistent rendering",
         "Design Token Integration: All sizing and colors derive from semantic design tokens ensuring system consistency",
         "Responsive Design: Vector format scales cleanly at all screen densities and zoom levels without pixelation",
         "Theme Support: Color variants work automatically with light/dark theme switching through semantic tokens"
@@ -5167,7 +5163,6 @@
         "CSS Custom Properties: Uses CSS custom properties internally for optimal performance and style isolation",
         "Nested Layouts: Stack components can be nested to create complex layout patterns while maintaining performance",
         "Default Gap: Medium gap (16px) applied by default - explicitly set gap=\"none\" for no spacing",
-        "Browser Support: Supports all modern browsers with CSS Flexbox and custom properties support",
         "Performance: Lightweight implementation with minimal DOM overhead and efficient re-rendering"
       ],
       "examples": [
