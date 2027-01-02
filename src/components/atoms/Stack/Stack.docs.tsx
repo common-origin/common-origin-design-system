@@ -184,8 +184,8 @@ export const stackDocs: ComponentDocumentation = {
 </Stack>
 
 {/* Stretch alignment */}
-<Stack direction="row" gap="md" alignItems="stretch" style={{height: '80px'}}>
-  <Box>Stretched</Box>
+<Stack direction="row" gap="md" alignItems="stretch">
+  <Box height="80px">Stretched</Box>
   <Box>Height</Box>
 </Stack>`,
       renderComponent: () => (
@@ -207,12 +207,10 @@ export const stackDocs: ComponentDocumentation = {
           </Box>
           <Box>
             <Typography variant="label" color="subdued">Stretch alignment</Typography>
-            <Box style={{height: '80px'}}>
-              <Stack direction="row" gap="md" alignItems="stretch">
-                <Box bg="color.fill.muted" border="default" p="md" borderRadius="sm"><Typography>Stretched</Typography></Box>
-                <Box bg="color.fill.muted" border="default" p="md" borderRadius="sm"><Typography>Height</Typography></Box>
-              </Stack>
-            </Box>
+            <Stack direction="row" gap="md" alignItems="stretch">
+              <Box bg="color.fill.muted" border="default" p="md" borderRadius="sm" height="80px"><Typography>Stretched</Typography></Box>
+              <Box bg="color.fill.muted" border="default" p="md" borderRadius="sm"><Typography>Height</Typography></Box>
+            </Stack>
           </Box>
         </Stack>
       )

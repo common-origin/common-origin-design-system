@@ -26,7 +26,7 @@ Colour keys combine three closed vocabularies, joined with hyphens:
 
 So `fill.accent-muted-pressed` is the accent role, muted, pressed. `text.muted` is neutral and muted. Three words stand alone because they replace emphasis: `disabled`, `focus` (the one focus ring) and `none` (no fill or an invisible border).
 
-Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16px and `size.1200` is 48px. A step can be inserted later (`space.150` is 6px) without renaming anything.
+Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16px and `size.1200` is 48px. A step can be inserted later without renaming anything: 6px would be 150.
 
 ## Categories
 

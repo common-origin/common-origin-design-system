@@ -17,7 +17,7 @@ import { InlineAlert } from '@common-origin/design-system'
 
 | Prop | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `variant` | `"success" \| "warning" \| "info" \| "error"` | no | `'info'` | Severity, shown by the icon and the text colour: text.error, text.warning, text.interactive (info) or text.success. |
+| `variant` | `"success" \| "warning" \| "info" \| "error"` | no | `'info'` | Severity, shown by the icon and the text colour: text.danger (error), text.warning, text.accent (info) or text.success. |
 | `size` | `"small" \| "medium"` | no | `'medium'` | Size on the label scale (decision 0018): small (20px minimum height, 12px text) for dense places such as tables; medium (24px, 14px text) for forms and content. Medium shows the status icon; small shows the status shape, because a 12px outline icon is too small to read (decision 0045). The message can wrap. |
 | `children` | `React.ReactNode` | no |  | The message: short text only. No title, action or dismiss button; use Alert for those. With no message, InlineAlert renders an empty live region (no icon, no height), so it can stay mounted and announce a message set later. |
 | `ariaLive` | `'polite' \| 'assertive' \| 'off'` | no | `'polite'` | How urgently a change is announced: polite (after the current speech), assertive (interrupting) or off. It applies to every severity: errors use role="alert" and the others role="status", but the aria-live value sets the urgency, so use assertive for an error that must interrupt. |
@@ -36,7 +36,7 @@ import { InlineAlert } from '@common-origin/design-system'
 - A live region is announced reliably only when it exists before its content changes: keep InlineAlert mounted (an empty one renders nothing visible) and set its message, rather than mounting it with the message already in it
 - The icon is decorative and hidden from assistive technology; the text carries the message
 - Severity is shown by the icon and the colour together, and the message text should say what is wrong
-- Text meets WCAG 2.2 AA in every severity on the page (5.1:1), white (5.4:1) and grey surface (4.54:1) backgrounds, enforced by tests. Check contrast before using it on other backgrounds
+- Text meets WCAG 2.2 AA in every severity on the page, white and grey fill backgrounds (at least 4.5:1), enforced by tests. Check contrast before using it on other backgrounds
 - As field feedback, the control references the InlineAlert's id with aria-describedby
 - Keyboard: Not focusable and has no interactive parts.
 - Screen readers: When the message of a mounted InlineAlert changes, it is announced through the live region with the ariaLive urgency: polite by default, assertive to interrupt. As field feedback, the message is also read as the control's description when it is focused.

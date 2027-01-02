@@ -2,8 +2,6 @@
 
 Semantic tokens say what a value is **for**: primary text, the resting edge of a control, padding inside a component. Components read them by default ([decision 0014](../foundation/decisions/0014-token-tiers.md)). Names follow one grammar, `{category}.{property}.{key}`; see the [overview](README.md#naming-grammar). Each token's `$description` gives its job and, for colours, its contrast. This page explains each category: what it's for, how to choose within it, and the decisions behind it. For the scales underneath, see [Base tokens](base.md).
 
-A category marked **moving** is changing in the palette retune ([#190](https://github.com/common-origin/common-origin-design-system/issues/190)).
-
 ## Colour
 
 Colour is split by **property**: what the colour is painted on.
@@ -37,7 +35,7 @@ Colour is split by **property**: what the colour is painted on.
 - `-text` is the outlined and minimal text (1100)
 - `-muted` is the minimal fill (300)
 
-A category never uses a role colour, and a role is never shown with a category colour. A trend, for example, is a differential indicator in the success or danger role, not a green or red label ([decision 0045](../foundation/decisions/0045-status-indication.md)). Beyond five categories, the icon and text tell them apart. The old hue names are deprecated aliases of the nearest display hue until 3.0.
+A category never uses a role colour, and a role is never shown with a category colour. A trend, for example, is a differential indicator in the success or danger role, not a green or red label ([decision 0045](../foundation/decisions/0045-status-indication.md)). Beyond five categories, the icon and text tell them apart.
 
 **Data colours.** `color.data.*` is for charts and other data display. Each chart type has its own set, and a chart never mixes sets ([decision 0043](../foundation/decisions/0043-data-colours.md)):
 
@@ -57,11 +55,11 @@ Every series also has a legend or a direct label. Positive green and categorical
 - `surface.base` is the page, the off-white everything sits on ([decision 0006](../foundation/decisions/0006-page-background.md)).
 - `surface.raised` is white content on the page: cards, inputs and code blocks.
 - `surface.overlay` is a floating layer above raised content: menus, dropdown lists, action sheets, modals and sheets.
-- `surface.scrim` is the backdrop behind a modal: the dark ink at `opacity.scrim`, so it stays dark in every theme.
+- `surface.scrim` is the backdrop behind a modal: the dark ink at `base.opacity.scrim`, so it stays dark in every theme.
 
 They read `base.color.surface.*`, where higher is lighter in every theme: white, white in light (the scale tops out, so shadows separate them), and one and two steps above the page in dark ([decision 0056](../foundation/decisions/0056-one-set-of-colour-rules.md)).
 
-A surface pairs with an `elevation` token. `sunken` and `overlay` surfaces join only when something needs them ([P4](../foundation/principles.md#p4-earn-its-place)). Surfaces are for areas; the backgrounds of controls are `color.fill`.
+A surface pairs with an `elevation` token. A `sunken` surface joins only when something needs it ([P4](../foundation/principles.md#p4-earn-its-place)). Surfaces are for areas; the backgrounds of controls are `color.fill`.
 
 ## Space
 

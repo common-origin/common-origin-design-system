@@ -320,11 +320,12 @@ common-origin-design-system/
 ├── config/                     # Style Dictionary config
 ├── docs/
 │   ├── foundation/             # Purpose, users, principles, visual language, decisions
-│   └── tokens/                 # Token pipeline
+│   └── tokens/                 # What the tokens mean, and the token pipeline
 ├── src/
 │   ├── components/             # The published package
 │   │   ├── atoms/
 │   │   ├── molecules/
+│   │   ├── organisms/
 │   │   ├── layout/
 │   │   └── index.ts
 │   ├── tokens/                 # Token sources (base, semantic, component)

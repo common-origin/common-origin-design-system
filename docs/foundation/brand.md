@@ -35,7 +35,7 @@ Two overlapping solid circles — an asymmetric Venn diagram.
 - The wordmark sits in white inside the overlap: meaning lives at the intersection.
 - The wordmark typeface is a heavy, rounded geometric sans — warmer than Inter. It is part of the logo, not the component system.
 - Works from ~16px (circles only) to the full lockup.
-- **Colour:** the logo uses pure black `#000000` and pure white. It is the only place pure black appears; UI uses near-black `#212529` so the logo stays distinct.
+- **Colour:** the logo uses pure black `#000000` and pure white. It is the only place pure black appears; UI uses near-black `#222222` so the logo stays distinct.
 
 The logo communicates mathematical precision, intersection and connection, directional movement, and human warmth within precision.
 

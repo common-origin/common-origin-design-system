@@ -216,9 +216,9 @@ export const checkboxDocs: ComponentDocumentation = {
   <Typography as="legend" variant="label">Dietary needs</Typography>
   <Box mt="sm">
     <Stack direction="column" gap="sm">
-      <Checkbox label="Vegetarian" checked={diet.vegetarian} onChange={…} />
-      <Checkbox label="Gluten free" checked={diet.glutenFree} onChange={…} />
-      <Checkbox label="Nut free" checked={diet.nutFree} onChange={…} />
+      <Checkbox label="Vegetarian" checked={diet.vegetarian} onChange={(e) => setDiet({ ...diet, vegetarian: e.target.checked })} />
+      <Checkbox label="Gluten free" checked={diet.glutenFree} onChange={(e) => setDiet({ ...diet, glutenFree: e.target.checked })} />
+      <Checkbox label="Nut free" checked={diet.nutFree} onChange={(e) => setDiet({ ...diet, nutFree: e.target.checked })} />
     </Stack>
   </Box>
 </fieldset>`,

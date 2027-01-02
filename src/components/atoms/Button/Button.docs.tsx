@@ -473,14 +473,14 @@ export const buttonDocs: ComponentDocumentation = {
 └─────────────────────────────────┘
 
 Variant Colors:
-┌─────────┐ ┌─────────┐ ┌─────────┐
-│ Primary │ │Secondary│ │  Naked  │
-│ #212529 │ │ #dee2e6 │ │ transp. │
-└─────────┘ └─────────┘ └─────────┘
-┌─────────┐ ┌─────────┐
-│ Accent  │ │ Danger  │
-│ #0265DC │ │ #D31510 │
-└─────────┘ └─────────┘
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Primary  │ │Secondary │ │  Naked   │
+│near-black│ │light grey│ │   none   │
+└──────────┘ └──────────┘ └──────────┘
+┌──────────┐ ┌──────────┐
+│  Accent  │ │  Danger  │
+│   blue   │ │   red    │
+└──────────┘ └──────────┘
     `,
     parts: [
       {

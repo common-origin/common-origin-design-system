@@ -9,8 +9,8 @@ Run checks through `npm run check`, not the separate commands. It prints one lin
 
 | When | Command | Runs |
 |---|---|---|
-| While iterating | `npm run check -- --changed` | typecheck, eslint on the changed files, the Jest tests related to the changed files, `verify:docs` |
-| Before "done", a commit for review, or a push to a PR | `npm run check` | tokens, then typecheck, lint (with the ratchet), all tests and `verify:docs` side by side, then `build:package` and `verify:package` (about 2 minutes) |
+| While iterating | `npm run check -- --changed` | typecheck, eslint on the changed files, the Jest tests related to the changed files, `verify:docs`, and `verify:examples` when components or tokens changed |
+| Before "done", a commit for review, or a push to a PR | `npm run check` | tokens, then typecheck, lint (with the ratchet), all tests, `verify:docs` and `verify:examples` side by side, then `build:package` and `verify:package` (about 2 minutes) |
 
 The full run always rebuilds the tokens first, as CI does, and fails if the generated files in `src/styles/` didn't match the sources. `--changed` does that only when the branch touches the token sources, `config/`, the palette scripts or the generated files. If `origin/main` is missing, `--changed` says so and counts only uncommitted changes: run `git fetch origin main`. "Changed" means anything that differs from the merge base with `origin/main`, committed or not, plus untracked files.
 

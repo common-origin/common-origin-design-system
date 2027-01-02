@@ -397,7 +397,11 @@ export const agentInputDocs: ComponentDocumentation = {
       name: 'Docked',
       description: 'Docked to the bottom of a scrolling list, as on a plan or chat page. Scroll the list: the input stays in view on its page-background band.',
       code: `<main>
-  <List items={plan} />
+  <List>
+    {plan.map((meal) => (
+      <ListItem key={meal.day} primary={meal.day} secondary={meal.name} />
+    ))}
+  </List>
   <AgentInput docked helperText="Tell me what to change" onSubmit={updatePlan} />
 </main>`,
       renderComponent: () => (
@@ -417,7 +421,7 @@ export const agentInputDocs: ComponentDocumentation = {
       name: 'Multiline',
       description: 'The field starts at one line and grows to six as the user types, then scrolls. Enter sends; Shift+Enter adds a line, and the submitted text keeps its line breaks.',
       code: `<AgentInput
-  defaultValue={"Swap Tuesday for something lighter\nDrop Wednesday, we're out\nKeep Friday as pizza night"}
+  defaultValue={"Swap Tuesday for something lighter\\nDrop Wednesday, we're out\\nKeep Friday as pizza night"}
   onSubmit={async ({ text }) => {
     await updatePlan(text)
   }}

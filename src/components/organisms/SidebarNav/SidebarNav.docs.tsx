@@ -110,13 +110,13 @@ export const sidebarNavDocs: ComponentDocumentation = {
     {
       name: 'Sidebar',
       description: 'A workspace switcher, top-level items and a collapsible section of chats. Hover the rows to see the highlight glide; the toggle collapses it to the rail.',
-      code: `<SidebarNav label="Main" header={<WorkspaceSwitcher … />} linkComponent={Link}>
+      code: `<SidebarNav label="Main" header={<WorkspaceSwitcher workspaces={workspaces} value={workspace} onChange={setWorkspace} />} linkComponent={Link}>
   <SidebarNavItem label="New chat" icon="edit" onClick={startChat} />
   <SidebarNavItem label="Home" icon="home" url="/" current />
   <SidebarNavItem label="Invite users" icon="userBox" url="/invite" meta="3/10" />
-  <SidebarNavSection label="Chats" collapsible action={<IconButton … aria-label="Search chats" />}>
+  <SidebarNavSection label="Chats" collapsible action={<IconButton variant="naked" size="small" iconName="search" aria-label="Search chats" />}>
     <SidebarNavItem label="Supplier records" url="/chats/1" />
-    …
+    <SidebarNavItem label="Workload summary" url="/chats/2" />
   </SidebarNavSection>
 </SidebarNav>`,
       renderComponent: () => (

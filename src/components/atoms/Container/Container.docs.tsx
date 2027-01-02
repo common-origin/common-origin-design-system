@@ -67,7 +67,7 @@ export const containerDocs: ComponentDocumentation = {
   </Stack>
 </Container>`,
       renderComponent: () => (
-        <Container style={{ border: '1px dashed #ccc', minHeight: '120px' }}>
+        <Container style={{ border: '1px dashed var(--co-semantic-color-border-default)', minHeight: '120px' }}>
           <Stack direction="column" gap="lg">
             <Typography variant="h1">Welcome to Our Platform</Typography>
             <Typography variant="body">
@@ -100,7 +100,7 @@ export const containerDocs: ComponentDocumentation = {
   </article>
 </Container>`,
       renderComponent: () => (
-        <Container style={{ border: '1px dashed #ccc', minHeight: '140px' }}>
+        <Container style={{ border: '1px dashed var(--co-semantic-color-border-default)', minHeight: '140px' }}>
           <article>
             <Stack direction="column" gap="md">
               <Typography variant="h2">Design System Principles</Typography>
@@ -138,8 +138,8 @@ export const containerDocs: ComponentDocumentation = {
       <Stack direction="column" gap="sm">
         <Typography variant="h3">Installation Guide</Typography>
         <Typography variant="body">
-          Install the package using your preferred package manager and configure 
-          the theme provider in your application root for full design token access.
+          Install the package using your preferred package manager, then load its 
+          tokens stylesheet once at the root of your app.
         </Typography>
       </Stack>
     </section>
@@ -148,15 +148,15 @@ export const containerDocs: ComponentDocumentation = {
       <Stack direction="column" gap="sm">
         <Typography variant="h3">Configuration Options</Typography>
         <Typography variant="body">
-          Customize tokens and component behavior through the provided configuration 
-          options to align with your brand guidelines and user experience requirements.
+          Set the density and theme on any part of the page, and every component 
+          inside it follows.
         </Typography>
       </Stack>
     </section>
   </Stack>
 </Container>`,
       renderComponent: () => (
-        <Container style={{ border: '1px dashed #ccc', minHeight: '280px' }}>
+        <Container style={{ border: '1px dashed var(--co-semantic-color-border-default)', minHeight: '280px' }}>
           <Stack direction="column" gap="xl">
             <section>
               <Stack direction="column" gap="sm">
@@ -172,8 +172,8 @@ export const containerDocs: ComponentDocumentation = {
               <Stack direction="column" gap="sm">
                 <Typography variant="h3">Installation Guide</Typography>
                 <Typography variant="body">
-                  Install the package using your preferred package manager and configure 
-                  the theme provider in your application root for full design token access.
+                  Install the package using your preferred package manager, then load its 
+                  tokens stylesheet once at the root of your app.
                 </Typography>
               </Stack>
             </section>
@@ -182,8 +182,8 @@ export const containerDocs: ComponentDocumentation = {
               <Stack direction="column" gap="sm">
                 <Typography variant="h3">Configuration Options</Typography>
                 <Typography variant="body">
-                  Customize tokens and component behavior through the provided configuration 
-                  options to align with your brand guidelines and user experience requirements.
+                  Set the density and theme on any part of the page, and every component 
+                  inside it follows.
                 </Typography>
               </Stack>
             </section>
@@ -195,11 +195,14 @@ export const containerDocs: ComponentDocumentation = {
       name: 'Semantic Landmarks with Custom Styling',
       description: 'Container with semantic HTML attributes and custom styling for advanced layout needs',
       code: `<Container 
-  as="main"
+  role="main"
   className="custom-page-container"
   id="main-content"
   data-testid="page-container"
-  style={{ backgroundColor: '#f8f9fa', borderRadius: '8px' }}
+  style={{
+    backgroundColor: 'var(--co-semantic-color-fill-muted)',
+    borderRadius: 'var(--co-semantic-radius-md)'
+  }}
 >
   <Stack direction="column" gap="lg">
     <Typography variant="h2">Customized Container</Typography>
@@ -220,9 +223,8 @@ export const containerDocs: ComponentDocumentation = {
           id="demo-content"
           data-testid="demo-container"
           style={{ 
-            backgroundColor: '#f8f9fa', 
-            border: '1px solid #dee2e6',
-            borderRadius: '8px',
+            backgroundColor: 'var(--co-semantic-color-fill-muted)',
+            borderRadius: 'var(--co-semantic-radius-md)',
             minHeight: '140px'
           }}
         >

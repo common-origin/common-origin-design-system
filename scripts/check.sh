@@ -5,10 +5,11 @@
 #   npm run check                 # everything CLAUDE.md asks for before a change is done
 #   npm run check -- --changed    # fast inner loop: only what the branch's changes can affect
 #
-# Full run: tokens, then typecheck, lint, test and verify:docs side by side, then
+# Full run: tokens, then typecheck, lint, test, verify:docs and verify:examples side by side, then
 # build:package and verify:package.
 # --changed: tokens (when token sources or generated files changed), typecheck, eslint on the
-# changed files, the Jest tests related to the changed files (jest --findRelatedTests), verify:docs.
+# changed files, the Jest tests related to the changed files (jest --findRelatedTests), verify:docs, and
+# verify:examples when components, tokens or icons changed.
 # Neither builds the docs site (npm run build), which CI also runs.
 #
 # "Changed" means files that differ from the merge base with origin/main, staged or not,
@@ -171,8 +172,9 @@ if [ "$mode" = full ]; then
   run_step lint eslint lint_with_ratchet &
   run_step test jest npx jest --ci --maxWorkers=50% &
   run_step verify:docs tail npm run verify:docs &
+  run_step verify:examples tail npm run verify:examples &
   wait
-  report typecheck lint test verify:docs
+  report typecheck lint test verify:docs verify:examples
   if step build:package tail npm run build:package; then
     step verify:package tail npm run verify:package
   else
@@ -194,6 +196,11 @@ else
     skip test "no changed files with related tests"
   fi
   step verify:docs tail npm run verify:docs
+  if printf '%s\n' "$changed_files" | grep -qE '^(src/(components|styles|types|tokens|lib)/|scripts/(verify-examples|component-manifest))'; then
+    step verify:examples tail npm run verify:examples
+  else
+    skip verify:examples "no changed components"
+  fi
 fi
 
 [ -f "$logs/lint.note" ] && echo "  note  $(cat "$logs/lint.note")"

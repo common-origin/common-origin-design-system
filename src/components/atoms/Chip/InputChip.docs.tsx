@@ -71,7 +71,7 @@ export const inputChipDocs: ComponentDocumentation = {
       required: false,
       default: 'false',
       description:
-        'Whether the filter is in its selected/applied state. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. Typically true for filters that are actively filtering results, false for filter options that exist but are not yet applied.'
+        'Whether the filter is in its selected/applied state. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue accent-muted fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. Typically true for filters that are actively filtering results, false for filter options that exist but are not yet applied.'
     },
     {
       name: 'onDismiss',
@@ -249,7 +249,7 @@ return (
     focusManagement:
       'The close button uses component.chip.focus.outline (2px solid outline) and semantic.border.focusOffset (2px offset) for focus visibility, consistent with FilterChip and Button. The chip container itself is not keyboard-focusable. Disabled close buttons do not receive focus.',
     colorContrast:
-      'Unselected text meets WCAG AA (4.5:1). An enabled selected chip uses blue text on the light-blue fill: 4.70:1 (text.interactive on background.interactive-subtle). The checkmark and close icon take the text colour. A selected disabled chip uses the disabled colours instead, with its checkmark kept; disabled text is exempt from the contrast minimum (WCAG 1.4.3).'
+      'Unselected text meets WCAG AA (4.5:1). An enabled selected chip uses blue text on the light-blue fill, color.text.accent on color.fill.accent-muted: at least 4.5:1 in both themes. The checkmark and close icon take the text colour. A selected disabled chip uses the disabled colours instead, with its checkmark kept; disabled text is exempt from the contrast minimum (WCAG 1.4.3).'
   },
 
   anatomy: {

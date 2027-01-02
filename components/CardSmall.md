@@ -63,7 +63,7 @@ Standard card with all essential information
 Multiple cards in a responsive grid layout
 
 ```tsx
-<Stack direction="row" gap="md" style={{ flexWrap: 'wrap' }}>
+<Stack direction="row" gap="md" wrap>
   <CardSmall
     title="Electronic Dreams"
     picture="/electronic-cover.jpg"

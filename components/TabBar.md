@@ -39,7 +39,7 @@ import { TabBar } from '@common-origin/design-system'
 - Disabled tabs have aria-disabled="true" and cannot be activated
 - Badge counts include aria-label for screen reader announcement (e.g., "5 items")
 - Focus management syncs with activeTab prop changes for external state updates
-- Selected tab text meets WCAG 2.2 AA in every state: 4.70:1 at rest, 5.60:1 on hover and 6.65:1 when pressed (decision 0016)
+- Selected tab text meets WCAG 2.2 AA in every state: at least 4.5:1 at rest, on hover and when pressed, in both themes (decision 0016)
 - The selected state does not rely on colour alone: the selected tab also has the underline and aria-selected="true"
 - No accessibility violations detected by jest-axe
 - Keyboard: Tab key focuses the tab group (enters first or currently active tab). ArrowLeft moves to previous tab, ArrowRight moves to next tab (both wrap around ends). Home jumps to first tab, End jumps to last tab. All navigation automatically skips disabled tabs. Click or tap to activate focused tab.

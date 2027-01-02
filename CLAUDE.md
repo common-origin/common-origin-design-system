@@ -36,7 +36,8 @@ npm run check            # all the checks below, quiet: one line per step, failu
 npm run check -- --changed  # inner loop: typecheck, eslint and related tests for the branch's changes
 npm run typecheck        # tsc --noEmit
 npm run lint             # eslint; --max-warnings ratchet — never raise the number, lower it when you fix warnings
-npm run verify:docs      # docs must not reference missing files, folders or npm scripts
+npm run verify:docs      # docs must not reference missing files, folders or npm scripts, or name tokens, icons or colours that don't exist
+npm run verify:examples  # every docs example's `code` must compile against the package
 npm test                 # jest (includes jest-axe)
 npm run test:e2e         # Playwright browser checks (forced colours); needs `npx playwright install chromium` once
 npm run build:package    # rollup → dist/
@@ -45,7 +46,7 @@ npm run build            # docs site
 npm run icon:add -- <lucide-name> --as <ourName>  # add an icon from Lucide (decision 0058)
 ```
 
-Run `npm run check` (typecheck, lint, tests, `verify:docs`, `build:package`, `verify:package`) before proposing any change as done, and use it rather than the separate commands to see whether they pass: see the `check` skill.
+Run `npm run check` (typecheck, lint, tests, `verify:docs`, `verify:examples`, `build:package`, `verify:package`) before proposing any change as done, and use it rather than the separate commands to see whether they pass: see the `check` skill.
 
 ## Gotchas
 
