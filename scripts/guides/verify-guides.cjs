@@ -14,7 +14,8 @@ const path = require('path')
 const { execFileSync } = require('child_process')
 const { SOURCE_DIR, parseFrontMatter } = require('./guides.cjs')
 
-const REASON = /^Docs-unchanged:\s*([\w-]+?)\s*(?:\s[-–—]\s|:\s)\s*(\S.*)$/gim
+// Spaces and tabs, never a line break: the next line, such as a co-author, isn't a reason
+const REASON = /^Docs-unchanged:[ \t]*([\w-]+?)[ \t]*(?:[ \t][-–—][ \t]|:[ \t])[ \t]*(\S.*)$/gim
 
 /**
  * What's wrong with a branch.

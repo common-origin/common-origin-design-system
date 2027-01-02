@@ -72,6 +72,16 @@ describe('building a guide', () => {
     expect(markdown).toContain('`[x](missing.md)`')
   })
 
+  it('gives both audiences the same code, with only token markers filled in', () => {
+    const { blocks, markdown } = build('```tsx\n<!-- kept -->\n<Box style={{ gap: 4 }} data-size="{{size.control.sm}}" />\n{{example chip: Design}}\n```\n\n<!-- dropped, with `code` in it -->\n\nText, `style={{ gap }}`.')
+    const code = '<!-- kept -->\n<Box style={{ gap: 4 }} data-size="32px" />\n{{example chip: Design}}'
+    expect(blocks[0]).toEqual({ type: 'code', text: code })
+    expect(markdown).toContain(code)
+    expect(markdown).not.toContain('dropped')
+    expect(markdown).toContain('`style={{ gap }}`')
+    expect(() => build('```tsx\n{{size.control.huge}}\n```')).toThrow(/token that doesn't exist/)
+  })
+
   it.each([
     ['a token that does not exist', '{{size.control.huge}}', /token that doesn't exist: size\.control\.huge/],
     ['a mode that does not exist', '{{size.control.sm cosy}}', /mode that doesn't exist: cosy/],
@@ -131,6 +141,9 @@ describe('the check on code a guide describes', () => {
     expect(run([changed(['compact.json'], reason)])).toHaveLength(1)
     expect(run([changed(['Tag.tsx'], 'x\n\nDocs-unchanged: labels')])).toHaveLength(1)
     expect(run([changed(['Tag.tsx'], 'x\n\nDocs-unchanged: labels - ')])).toHaveLength(1)
+    // The line after it isn't its reason
+    expect(run([changed(['Tag.tsx'], 'x\n\nDocs-unchanged: labels - \nCo-Authored-By: A Person')])).toHaveLength(1)
+    expect(run([changed(['Tag.tsx'], 'x\n\nDocs-unchanged: labels:\nCo-Authored-By: A Person')])).toHaveLength(1)
   })
 
   it('names a guide that does not exist', () => {

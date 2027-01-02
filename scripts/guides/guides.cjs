@@ -94,14 +94,30 @@ function check(system, body) {
   }
 }
 
-/** Replaces every token marker with its value, and leaves the example markers */
+// Code and comments, whichever starts first, so neither is mistaken for the other
+const CODE_OR_COMMENT = /(<!--[\s\S]*?-->|^```[\s\S]*?^```|^~~~[\s\S]*?^~~~|`[^`\n]*`)/gm
+
+/** Rewrites a guide's prose and its code separately, and drops or keeps its comments */
+function rewrite(text, { prose, code = (part) => part, comment = (part) => part }) {
+  return text
+    .split(CODE_OR_COMMENT)
+    .map((part, i) => (i % 2 === 0 ? prose(part) : part.startsWith('<!--') ? comment(part) : code(part)))
+    .join('')
+}
+
+/**
+ * Replaces every token marker with its value, and leaves the example markers. In code, other double
+ * braces are the code's own, such as `style={{ gap }}`.
+ */
 function fillTokens(system, body) {
-  return body.replace(/\{\{([^{}]*)\}\}/g, (marker, inside) => {
+  const fill = (inCode) => (part) => part.replace(/\{\{([^{}]*)\}\}/g, (marker, inside) => {
     if (EXAMPLE.test(marker)) return marker
     const match = inside.trim().match(/^([\w-]+(?:\.[\w-]+)+)(?:\s+([a-z]+))?$/)
-    if (!match) throw new Error(`has a marker it can't read: ${marker}`)
-    return tokenValue(system, match[1], match[2])
+    if (match) return tokenValue(system, match[1], match[2])
+    if (inCode) return marker
+    throw new Error(`has a marker it can't read: ${marker}`)
   })
+  return rewrite(body, { prose: fill(false), code: fill(true) })
 }
 
 // Links in a source file are relative to docs/guides/, so verify:docs checks them like any other
@@ -129,15 +145,11 @@ function linkFor(audience, href, system) {
 // --- For agents: the source's own Markdown, with its markers and links rewritten
 
 function forAgents(system, name, filled) {
-  const examples = filled
-    .replace(/<!--[\s\S]*?-->/g, '')
+  const prose = (part) => part
     .replace(new RegExp(`^${EXAMPLE.source}$`, 'gm'), (_, id, words) => `[Live example](${SITE}/guides/${name}): ${words.trim()}.`)
     .replace(new RegExp(EXAMPLE.source, 'g'), (_, id, words) => words.trim())
-  // Links in code are examples, so split the code out first
-  return examples
-    .split(/(^```[\s\S]*?^```|`[^`\n]*`)/gm)
-    .map((part, i) => (i % 2 ? part : part.replace(/\]\(([^()\s]+)\)/g, (_, href) => `](${linkFor('agents', href, system)})`)))
-    .join('')
+    .replace(/\]\(([^()\s]+)\)/g, (_, href) => `](${linkFor('agents', href, system)})`)
+  return rewrite(filled, { prose, comment: () => '' })
 }
 
 const slug = (heading) => heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')

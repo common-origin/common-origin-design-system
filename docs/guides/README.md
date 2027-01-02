@@ -31,7 +31,7 @@ List only files whose change could make the guide wrong, never a whole folder. V
 | `{{size.control.sm compact}}` | Its value in a mode: any value of a `data-co` attribute |
 | `{{example density: The same controls, compact and default}}` | A live example on the site, and the words after the colon for agents. Put it in a paragraph of its own, or in a table cell |
 
-Live examples are in `src/page-components/guideExamples.tsx`. Never type a value a token has: the build fails on one in `px`, `rem` or `ms`.
+Live examples are in `src/page-components/guideExamples.tsx`. Never type a value a token has: the build fails on one in `px`, `rem` or `ms`. In code, only a token's marker is filled in, so `style={{ gap }}` stays as it is.
 
 ## Links and Markdown
 
