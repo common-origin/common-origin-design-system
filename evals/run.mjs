@@ -38,7 +38,7 @@ const SIGN_IN = `Sign in once for the evals: run \`CLAUDE_CONFIG_DIR="${CONFIG_D
 const TASKS = readdirSync(join(EVALS, 'tasks'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
 
 /** What the baseline arm can't see: the package's agent-facing files */
-const AGENT_FILES = ['COMPONENTS.md', 'components', 'TOKENS.md', 'tokens', 'components.json', 'skills']
+const AGENT_FILES = ['COMPONENTS.md', 'components', 'TOKENS.md', 'tokens', 'GUIDES.md', 'guides', 'components.json', 'skills']
 
 /**
  * The tools a session may use; anything else is refused. Only fixed commands: no `npm run`, whose

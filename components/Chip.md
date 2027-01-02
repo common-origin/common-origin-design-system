@@ -11,6 +11,7 @@ import { Chip } from '@common-origin/design-system'
 - **Use it** for a static label of a category or piece of metadata, such as a recipe's cuisine.
 - **Don't use it** for anything the user clicks: a filter (use FilterChip), a removable value (use InputChip) or a prompt (use SuggestionChip); for status, use StatusLabel.
 - **Related:** [Tag](Tag.md), [FilterChip](FilterChip.md), [ChipGroup](ChipGroup.md)
+- **Guides:** [Which label do I use?](../guides/labels.md)
 - **Group:** Labels. **Tier:** Atom.
 
 ## Props

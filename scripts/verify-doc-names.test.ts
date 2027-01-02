@@ -53,9 +53,9 @@ describe('verify-doc-names', () => {
   })
 
   it('reads guidance, and leaves out history and generated files', () => {
-    for (const file of ['README.md', 'docs/foundation/visual-language.md', 'pages/guides/dark-mode.tsx', 'skills/common-origin/SKILL.md'])
+    for (const file of ['README.md', 'docs/foundation/visual-language.md', 'docs/guides/dark-mode.md', 'skills/common-origin/SKILL.md'])
       expect([file, isChecked(file)]).toEqual([file, true])
-    for (const file of ['CHANGELOG.md', 'docs/foundation/decisions/0016-x.md', 'docs/release-notes/v3.0.0.md', 'tokens/color.md', 'src/index.ts'])
+    for (const file of ['CHANGELOG.md', 'docs/foundation/decisions/0016-x.md', 'docs/release-notes/v3.0.0.md', 'tokens/color.md', 'guides/density.md', 'src/index.ts'])
       expect([file, isChecked(file)]).toEqual([file, false])
   })
 })

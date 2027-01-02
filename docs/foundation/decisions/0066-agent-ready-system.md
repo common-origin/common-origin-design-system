@@ -53,6 +53,7 @@ Sources, found by web search on 2026-12-22. The figures come from search summari
     - `COMPONENTS.md` is a line per component, saying when to use it, with a link to its entry in `components/`. An entry has the component's guidance, props, accessibility notes and its first two examples. The rest of its examples stay on the docs site and in `components.json`, which stays one file for tools.
     - `TOKENS.md` holds the rules, the naming grammar and every token's name by category, with an entry per category in `tokens/`.
     - A test holds the indexes under 12 KB, each entry and the skill under 500 lines (with a table of contents over 100), and every file agents read under 100 KB. These follow the pattern of MUI's and Next.js's docs for agents, and Anthropic's guidance for skills and their reference files.
+    **Amended 2027-01-02 by [0070](0070-guides-have-one-source.md):** guides are hand-written too, from one source, with their values filled in from the tokens.
 3. **Every component says when to use it.** `ComponentDocumentation` gains three required fields:
     - when to use the component;
     - when not to, naming the alternative;

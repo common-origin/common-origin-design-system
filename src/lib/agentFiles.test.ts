@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 // The files agents read (decision 0066, #439) stay small enough to read whole. An agent reads an
-// index (COMPONENTS.md, TOKENS.md), then only the entries it needs, in components/ and tokens/.
+// index (COMPONENTS.md, TOKENS.md, GUIDES.md), then only the entries it needs, in the folder beside it.
 // The limits follow Anthropic's guidance for skills and their reference files: under 500 lines,
 // with a table of contents over 100. components.json is for tools, which parse it rather than read
 // it into context, so it has no limit.
@@ -16,7 +16,7 @@ const FILE_LIMIT = 100 * KB
 const LINE_LIMIT = 500
 const CONTENTS_FROM = 100
 
-const indexes = { 'COMPONENTS.md': 'components', 'TOKENS.md': 'tokens' }
+const indexes = { 'COMPONENTS.md': 'components', 'TOKENS.md': 'tokens', 'GUIDES.md': 'guides' }
 // Only the Markdown files: a Mac's Finder leaves a .DS_Store, which isn't an entry
 const entries = Object.values(indexes).flatMap((dir) =>
   fs.readdirSync(path.join(root, dir)).filter((name) => name.endsWith('.md')).map((name) => `${dir}/${name}`)

@@ -90,6 +90,8 @@ function buildManifest(docs, sources) {
         props,
       }
       if (doc.parentId) component.parentId = doc.parentId
+      // The guides that cover it alongside others (decision 0070), by name: /guides/density is guides/density.md
+      if (doc.guides && doc.guides.length) component.guides = doc.guides.map((g) => ({ name: g.href.replace('/guides/', ''), label: g.label }))
       if (parts.length) component.parts = parts
       if (rest) component.rest = rest
       component.tokens = doc.tokens || []
@@ -205,7 +207,7 @@ function renderIndex(manifest) {
     '',
     '# Components',
     '',
-    `Every component in \`${manifest.package}\`, grouped by what it's for. Each line says when to use the component and links to its entry in \`components/\`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in \`components.json\`, for tools; tokens are in \`TOKENS.md\`.`,
+    `Every component in \`${manifest.package}\`, grouped by what it's for. Each line says when to use the component and links to its entry in \`components/\`: when to use it and when not to, related components, its props, how it sits in a layout, accessibility notes and examples. Read this index, then only the entries you need. The same data is in \`components.json\`, for tools; tokens are in \`TOKENS.md\`, and guides to density, dark mode and more in \`GUIDES.md\`.`,
     '',
     'Rules that hold for every component:',
     '',
@@ -317,6 +319,7 @@ function renderComponent(c, manifest) {
     `- **Use it** ${c.whenToUse}`,
     `- **Don't use it** ${c.whenNotToUse}`,
     `- **Related:** ${c.related.map(link).join(', ')}`,
+    ...(c.guides ? [`- **Guides:** ${c.guides.map((g) => `[${g.label}](../guides/${g.name}.md)`).join(', ')}`] : []),
     `- **Group:** ${c.group}. **Tier:** ${c.tier}.`,
   ]
   // A long entry starts with its contents, so an agent can jump to the section it needs

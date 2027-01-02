@@ -10,8 +10,8 @@
  *   below `semantic`, `semantic.color`, `base` or `base.color`
  * - icon names in `iconName="…"` and `<Icon name="…">`
  * - hex colours
- * In `.docs.tsx` files and the docs site's guides it checks the same, with the short names found in
- * their plain prose (`text.accent on fill.accent-muted`). The compiler checks their props.
+ * In `.docs.tsx` files it checks the same, with the short names found in their plain prose
+ * (`text.accent on fill.accent-muted`). The compiler checks their props.
  *
  * A single word, such as `muted` after `color.text`, is too ambiguous to check, so write the
  * short name in full where you can.
@@ -34,7 +34,7 @@ const icons = new Set(Object.keys(JSON.parse(read('src/styles/iconDrawings.json'
 const SKIP = [
   [/^CHANGELOG\.md$|^MIGRATION-V\d+\.md$|^docs\/release-notes\//, 'history: it names what was true then'],
   [/^docs\/foundation\/decisions\//, 'history: a decision and its line in the index name what was true when it was made'],
-  [/^(TOKENS|COMPONENTS)\.md$|^(tokens|components)\//, 'generated, and its own tests keep it current'],
+  [/^(TOKENS|COMPONENTS|GUIDES)\.md$|^(tokens|components|guides)\//, 'generated, and its own tests keep it current'],
   [/^\.github\//, 'older guidance, being retired in #495; the foundation wins over it'],
   [/^evals\//, 'prompts and fixtures for the agent evals, not docs'],
 ]
@@ -119,7 +119,7 @@ function checkText(file, text) {
 }
 
 const isChecked = file =>
-  (file.endsWith('.md') || file.endsWith('.docs.tsx') || /^pages\/guides\/.*\.tsx$/.test(file)) &&
+  (file.endsWith('.md') || file.endsWith('.docs.tsx')) &&
   !SKIP.some(([pattern]) => pattern.test(file))
 
 function main() {

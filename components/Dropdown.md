@@ -11,6 +11,7 @@ import { Dropdown } from '@common-origin/design-system'
 - **Use it** to choose one value from a list of options in a form.
 - **Don't use it** for actions (use Menu), for a few options that fit on screen (use Checkbox, FilterChip or TabBar), or to search a long list (use SearchField).
 - **Related:** [Menu](Menu.md), [SearchField](SearchField.md), [TextField](TextField.md)
+- **Guides:** [Density: compact regions](../guides/density.md)
 - **Group:** Inputs. **Tier:** Molecule.
 
 ## Props

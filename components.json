@@ -591,6 +591,12 @@
           "description": "Test identifier for automated testing, applied to the root element"
         }
       ],
+      "guides": [
+        {
+          "name": "labels",
+          "label": "Which label do I use?"
+        }
+      ],
       "tokens": [
         "semantic.color.fill.emphasis",
         "semantic.color.fill.accent",
@@ -625,10 +631,6 @@
         "keyboardNavigation": "Badge is non-interactive and does not receive keyboard focus. Navigation focuses on the wrapped child component.",
         "screenReader": "Announces count or presence status. Example: \"Button, Notifications. Status: 5 notifications\" or \"Button, Messages. Status: New notification indicator\""
       },
-      "notes": [
-        "Which label do I use? Badge: a count or dot anchored to another element (a button, tab or icon). StatusLabel: the status of something (pending, completed, failed…), always with an icon. CategoryLabel: colour-codes an item's category, such as a transaction's; category colours carry no status meaning. Tag: neutral metadata in dense compositions, default or emphasis (its status and interactive variants are deprecated). Chip: a static label; use InputChip for a removable value and FilterChip for a filter toggle (decisions 0016, 0018 and 0029).",
-        "Label sizes share one scale: small 20px, medium 24px, large 32px (semantic.size.label). StatusLabel and Tag take small and medium; CategoryLabel takes medium and large."
-      ],
       "examples": [
         {
           "name": "Basic Usage with Count",
@@ -1479,6 +1481,12 @@
           "description": "Data test id for automated testing"
         }
       ],
+      "guides": [
+        {
+          "name": "density",
+          "label": "Density: compact regions"
+        }
+      ],
       "rest": {
         "type": "React.ButtonHTMLAttributes<HTMLButtonElement> | React.AnchorHTMLAttributes<HTMLAnchorElement>",
         "description": "Any other attribute, such as aria-label, aria-pressed or rel, goes to the <button>, or to the <a> (or linkComponent) when purpose is link."
@@ -2102,6 +2110,12 @@
           "description": "Legacy alternative to children, used when children is not provided. Prefer children."
         }
       ],
+      "guides": [
+        {
+          "name": "labels",
+          "label": "Which label do I use?"
+        }
+      ],
       "tokens": [
         "component.chip.default.backgroundColor",
         "component.chip.default.textColor",
@@ -2133,9 +2147,7 @@
         "One of four chip types, each grouped on the docs site by its job (decisions 0016, 0046 and 0057): Chip, a static label, is in Labels; FilterChip and InputChip are in Inputs; SuggestionChip is in Actions.",
         "Chip types (decision 0016): Chip for a static label, FilterChip to toggle a filter, InputChip for a removable value. No chip has emphasis levels, and chips are fully round while Buttons have 8px corners, so the shapes signal different jobs.",
         "Renamed in 3.0: the toggle chip, BooleanChip, is now FilterChip, and the removable chip once called FilterChip is InputChip. Migrate in that order: FilterChip → InputChip first, then BooleanChip → FilterChip. Plain JavaScript projects get no error if they skip the first step, because the name FilterChip changed meaning.",
-        "Removed in 3.0: the static Chip's emphasis, subtle, interactive, light and dark variants, its onClick, LegacyChip, and every chip's size prop (chips have one size, 24px, decision 0035). For a clickable action use a Button; for a toggle use FilterChip.",
-        "Which label do I use? Badge: a count or dot anchored to another element (a button, tab or icon). StatusLabel: the status of something (pending, completed, failed…), always with an icon. CategoryLabel: colour-codes an item's category, such as a transaction's; category colours carry no status meaning. Tag: neutral metadata in dense compositions, default or emphasis (its status and interactive variants are deprecated). Chip: a static label; use InputChip for a removable value and FilterChip for a filter toggle (decisions 0016, 0018 and 0029).",
-        "Label sizes share one scale: small 20px, medium 24px, large 32px (semantic.size.label). StatusLabel and Tag take small and medium; CategoryLabel takes medium and large."
+        "Removed in 3.0: the static Chip's emphasis, subtle, interactive, light and dark variants, its onClick, LegacyChip, and every chip's size prop (chips have one size, 24px, decision 0035). For a clickable action use a Button; for a toggle use FilterChip."
       ],
       "examples": [
         {
@@ -3265,6 +3277,12 @@
           "description": "Test identifier for automated testing, applied to the root element"
         }
       ],
+      "guides": [
+        {
+          "name": "density",
+          "label": "Density: compact regions"
+        }
+      ],
       "tokens": [
         "semantic.size.menu.maxHeight",
         "semantic.space.200",
@@ -3636,6 +3654,12 @@
           "type": "string",
           "required": false,
           "description": "Testing identifier for automated test location and interaction. Supports consistent test implementation across the component lifecycle and integration testing scenarios."
+        }
+      ],
+      "guides": [
+        {
+          "name": "density",
+          "label": "Density: compact regions"
         }
       ],
       "rest": {
@@ -5223,6 +5247,12 @@
           "description": "Test identifier for automated testing"
         }
       ],
+      "guides": [
+        {
+          "name": "labels",
+          "label": "Which label do I use?"
+        }
+      ],
       "tokens": [
         "semantic.border.width.thin",
         "semantic.color.fill.muted",
@@ -5253,10 +5283,6 @@
         "keyboardNavigation": "Tags are static labels and do not support keyboard interaction. For interactive tagging, consider using Chip components with onClick handlers.",
         "screenReader": "Announces as status region. For string children, announces \"Tag: [content]\" to provide context. Complex children are announced as-is without additional context."
       },
-      "notes": [
-        "Which label do I use? Badge: a count or dot anchored to another element (a button, tab or icon). StatusLabel: the status of something (pending, completed, failed…), always with an icon. CategoryLabel: colour-codes an item's category, such as a transaction's; category colours carry no status meaning. Tag: neutral metadata in dense compositions, default or emphasis (its status and interactive variants are deprecated). Chip: a static label; use InputChip for a removable value and FilterChip for a filter toggle (decisions 0016, 0018 and 0029).",
-        "Label sizes share one scale: small 20px, medium 24px, large 32px (semantic.size.label). StatusLabel and Tag take small and medium; CategoryLabel takes medium and large."
-      ],
       "examples": [
         {
           "name": "Basic Usage",
@@ -7052,6 +7078,12 @@
           "description": "Test identifier for automated testing"
         }
       ],
+      "guides": [
+        {
+          "name": "density",
+          "label": "Density: compact regions"
+        }
+      ],
       "rest": {
         "element": "input"
       },
@@ -7685,6 +7717,12 @@
           "description": "Testing identifier for automated test location and interaction verification. Supports consistent testing patterns across different label states and variants."
         }
       ],
+      "guides": [
+        {
+          "name": "labels",
+          "label": "Which label do I use?"
+        }
+      ],
       "tokens": [
         "semantic.color.category.olive",
         "semantic.color.category.olive-strong",
@@ -7735,9 +7773,7 @@
         "screenReader": "Without an aria-label, screen readers read the visible category text as part of the surrounding content, and the icon (if any) is also announced by its internal name, such as \"bell\" (#85). With an aria-label, only that label is read: the visible text and icon are hidden from assistive technology (#78). A blank aria-label is ignored."
       },
       "notes": [
-        "Renamed from CategoryBadge in 2.16 (decision 0018); CategoryBadge was removed in 3.0. Migrate by renaming, with size=\"small\" → \"medium\" and size=\"medium\" (or no size) → \"large\". color and variant are unchanged.",
-        "Which label do I use? Badge: a count or dot anchored to another element (a button, tab or icon). StatusLabel: the status of something (pending, completed, failed…), always with an icon. CategoryLabel: colour-codes an item's category, such as a transaction's; category colours carry no status meaning. Tag: neutral metadata in dense compositions, default or emphasis (its status and interactive variants are deprecated). Chip: a static label; use InputChip for a removable value and FilterChip for a filter toggle (decisions 0016, 0018 and 0029).",
-        "Label sizes share one scale: small 20px, medium 24px, large 32px (semantic.size.label). StatusLabel and Tag take small and medium; CategoryLabel takes medium and large."
+        "Renamed from CategoryBadge in 2.16 (decision 0018); CategoryBadge was removed in 3.0. Migrate by renaming, with size=\"small\" → \"medium\" and size=\"medium\" (or no size) → \"large\". color and variant are unchanged."
       ],
       "examples": [
         {
@@ -7818,6 +7854,12 @@
           "description": "Testing identifier for automated test location and interaction verification."
         }
       ],
+      "guides": [
+        {
+          "name": "labels",
+          "label": "Which label do I use?"
+        }
+      ],
       "tokens": [
         "component.status.pending.text",
         "component.status.pending.background",
@@ -7863,9 +7905,7 @@
         "screenReader": "By default the status is named \"Status: {label}\", and screen readers read its content: the visible text, then hidden context text \"{status} status\" (and the icon, until #85). When aria-label is provided, it becomes both the name and the only content read; the visible text, icon and context text are hidden from assistive technology (#78). With liveRegion (the default) changes are announced politely; liveRegion={false} sets aria-live=\"off\"."
       },
       "notes": [
-        "Renamed from StatusBadge in 2.16 (decision 0018); StatusBadge was removed in 3.0. Migrate by renaming: status, size, label and liveRegion are unchanged, and showIcon is gone because the icon is always shown.",
-        "Which label do I use? Badge: a count or dot anchored to another element (a button, tab or icon). StatusLabel: the status of something (pending, completed, failed…), always with an icon. CategoryLabel: colour-codes an item's category, such as a transaction's; category colours carry no status meaning. Tag: neutral metadata in dense compositions, default or emphasis (its status and interactive variants are deprecated). Chip: a static label; use InputChip for a removable value and FilterChip for a filter toggle (decisions 0016, 0018 and 0029).",
-        "Label sizes share one scale: small 20px, medium 24px, large 32px (semantic.size.label). StatusLabel and Tag take small and medium; CategoryLabel takes medium and large."
+        "Renamed from StatusBadge in 2.16 (decision 0018); StatusBadge was removed in 3.0. Migrate by renaming: status, size, label and liveRegion are unchanged, and showIcon is gone because the icon is always shown."
       ],
       "examples": [
         {

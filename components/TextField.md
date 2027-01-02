@@ -11,6 +11,7 @@ import { TextField } from '@common-origin/design-system'
 - **Use it** for a line or more of free text in a form, with a visible label, helper text and errors.
 - **Don't use it** for a password (use PasswordField), a number (use NumberInput), a search with suggestions (use SearchField), a message to an agent (use AgentInput), or a choice from set options (use Dropdown).
 - **Related:** [PasswordField](PasswordField.md), [NumberInput](NumberInput.md), [SearchField](SearchField.md)
+- **Guides:** [Density: compact regions](../guides/density.md)
 - **Group:** Inputs. **Tier:** Molecule.
 
 ## Props

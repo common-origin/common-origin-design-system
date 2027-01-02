@@ -7,7 +7,7 @@ The harness started as the lighter version agreed on #428, and #441 made it able
 ## When to run it
 
 - Before deciding #429 (an MCP server).
-- After a change to what agents read: the skill, `COMPONENTS.md` or a component's guidance, `TOKENS.md`, or the plugin's rules.
+- After a change to what agents read: the skill, `COMPONENTS.md` or a component's guidance, `TOKENS.md`, a guide, or the plugin's rules.
 
 ## Before the first run
 
@@ -31,7 +31,7 @@ The script does the following:
 1. Checks the evals' config with a one-turn session in an empty folder: it must be signed in, with no skills or plugins installed. The skills that session loads are the ones Claude Code itself ships.
 2. Builds the package from this checkout and packs it with the ESLint plugin and the MCP server.
 3. Installs one template of the [fixture app](fixture/) for each arm, in a temporary folder outside this repository, so no session sees the repository's own instructions:
-   - **baseline**: the package alone. Its `COMPONENTS.md`, `components/`, `TOKENS.md`, `tokens/`, `components.json` and `skills/` are removed after install, so an API change between releases doesn't count as a docs effect.
+   - **baseline**: the package alone. Its `COMPONENTS.md`, `components/`, `TOKENS.md`, `tokens/`, `GUIDES.md`, `guides/`, `components.json` and `skills/` are removed after install, so an API change between releases doesn't count as a docs effect.
    - **everything**: the package as shipped, set up the way [usage.md](../docs/foundation/usage.md) tells a product to: the `CLAUDE.md` lines that point at the indexes and the skill, the skill linked into `.claude/skills/`, and the plugin in `eslint.config.mjs`.
    - **everything-claude-md**: the same, with `COMPONENTS.md` and `TOKENS.md` pasted into `CLAUDE.md`, so a session can choose without reading them (#439, decision 2).
    - **mcp**: the package and the plugin, with the design system's MCP server ([0067](../docs/foundation/decisions/0067-mcp-server.md)) in place of the skill: no skill, and `CLAUDE.md` lines that point at the server's workflow resource and tools instead of the files. The files stay installed, because the server reads them, as in a product. Compare it with **everything**.

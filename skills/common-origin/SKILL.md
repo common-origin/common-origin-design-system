@@ -5,10 +5,11 @@ description: How to build UI in a product with @common-origin/design-system. Use
 
 # Building with the Common Origin design system
 
-This project builds its UI from `@common-origin/design-system`. This skill is how to work: what to read, the rules to keep and how to check the result. It holds no component, prop or token facts. Those are generated with each release into the installed package, and they are the only source for them. Each is an index, with an entry per item in a folder beside it:
+This project builds its UI from `@common-origin/design-system`. This skill is how to work: what to read, the rules to keep and how to check the result. It holds no component, prop or token facts. Those come with each release, in the installed package, and they are the only source for them. Each is an index, with an entry per item in a folder beside it:
 
 - `node_modules/@common-origin/design-system/COMPONENTS.md`: a line per component saying when to use it. Each links to its entry in `node_modules/@common-origin/design-system/components/`: when to use it and when not to, related components, its props, how it sits in a layout (its margin, its width and what changes at each breakpoint), accessibility notes and examples.
 - `node_modules/@common-origin/design-system/TOKENS.md`: the rules for tokens, the naming grammar, and every token name by category. Each category links to its entry in `node_modules/@common-origin/design-system/tokens/`: each token's use, value, CSS variable and the contrast of each colour.
+- `node_modules/@common-origin/design-system/GUIDES.md`: a line per guide saying when to read it, for what no single component or token explains, such as density and dark mode. Each links to its guide in `node_modules/@common-origin/design-system/guides/`.
 
 Read an index whole, then only the entries you need. Don't read every entry.
 
@@ -29,13 +30,14 @@ Before the first screen in a project, check it against the package's [usage guid
 
 - **Before choosing a component**, find it in `COMPONENTS.md` and read its entry: the "Use it", "Don't use it" and "Related" lines say whether it's the right one, and which to use instead.
 - **Before choosing a token**, read the rules in `TOKENS.md`, then the entry for its category. Choose by the job a token's description gives, not by its value: two tokens with the same value aren't interchangeable.
+- **Before work a guide covers**, such as a dense table, a theme or choosing between labels, find it in `GUIDES.md` and read it.
 - Use only the props listed. Where a component takes `className` or `style`, use them for placement in your layout, not to restyle it.
 
 ## 3. Compose, don't rebuild
 
 - **Components first.** If a component does the job, use it. Never rebuild one that exists with styled elements, even a simplified one.
 - **Layout components for layout.** Spacing, alignment and grids come from the layout group in `COMPONENTS.md` (`Stack`, `Box`, `Container` and the grids), not from your own flex or margin styles.
-- **No density prop.** Components never take one. To make a region compact, set `data-co-density="compact"` on its element.
+- **No density prop.** Components never take one. To make a region compact, set `data-co-density="compact"` on its element, as its guide in `GUIDES.md` explains.
 - **Your own styles use tokens only.** Where you must write CSS, take every colour, space, size, radius, shadow, z-index and duration from `TOKENS.md`: the `--co-semantic-*` CSS variables, or `tokens.semantic.*` in TypeScript. Never hex, rgb, px or ms values, and never `tokens.base.*`.
 
 ## 4. Keep the accessibility floor

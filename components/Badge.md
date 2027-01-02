@@ -11,6 +11,7 @@ import { Badge } from '@common-origin/design-system'
 - **Use it** to show a count of new or unread items, or a dot for something new, on a control such as an IconButton.
 - **Don't use it** to convey a status (use StatusLabel) or to label a category (use CategoryLabel or Tag).
 - **Related:** [IconButton](IconButton.md), [StatusLabel](StatusLabel.md), [TabBar](TabBar.md)
+- **Guides:** [Which label do I use?](../guides/labels.md)
 - **Group:** Labels. **Tier:** Atom.
 
 ## Props

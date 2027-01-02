@@ -11,6 +11,7 @@ import { CategoryLabel } from '@common-origin/design-system'
 - **Use it** to colour-code an item's category, such as a transaction's, where the colour helps scanning but carries no meaning.
 - **Don't use it** for a status (use StatusLabel) or for a label without a colour scheme (use Tag or Chip).
 - **Related:** [StatusLabel](StatusLabel.md), [Tag](Tag.md), [Chip](Chip.md)
+- **Guides:** [Which label do I use?](../guides/labels.md)
 - **Group:** Labels. **Tier:** Atom.
 
 ## Contents
