@@ -5359,6 +5359,12 @@
           "description": "Data test id for testing purposes"
         }
       ],
+      "guides": [
+        {
+          "name": "typography",
+          "label": "Typography: choosing a style, heading order and phone sizes"
+        }
+      ],
       "tokens": [
         "semantic.typography.display",
         "semantic.typography.h1",

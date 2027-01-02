@@ -110,7 +110,7 @@ const padding = tokens.semantic.space[300]
 ## Helpful links
 
 - [The package on npm](https://www.npmjs.com/package/@common-origin/design-system)
-- [The repository](https://github.com/common-origin/common-origin-design-system), and [its releases](https://github.com/common-origin/common-origin-design-system/releases)
+- [The repository](https://github.com/common-origin/common-origin-design-system), and [its changelog](https://github.com/common-origin/common-origin-design-system/blob/main/CHANGELOG.md)
 - [Report a problem or ask for something](https://github.com/common-origin/common-origin-design-system/issues)
 - [Lucide](https://lucide.dev/icons/), where most of the icons come from
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/), the accessibility standard the components meet at level AA

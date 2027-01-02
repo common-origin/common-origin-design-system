@@ -15,7 +15,7 @@ The system follows [semantic versioning](https://semver.org/):
 - **Minor:** new components, props or tokens. Existing code keeps working.
 - **Major:** something was removed or renamed, or an older browser is no longer supported. Each has a migration guide.
 
-A component can look slightly different after any upgrade, for example when a colour's contrast is corrected. The [release notes](https://github.com/common-origin/common-origin-design-system/releases) say what changed.
+A component can look slightly different after any upgrade, for example when a colour's contrast is corrected. The [changelog](../../CHANGELOG.md) says what changed.
 
 ## Deprecations
 

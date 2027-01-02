@@ -8,6 +8,7 @@ import path from 'path'
 import { guideExamples } from '../page-components/guideExamples'
 import { componentDocs } from './componentsData'
 import { darkModeGuide } from './docgen/darkModeGuide'
+import { typographyGuide } from './docgen/typographyGuide'
 
 /* eslint-disable @typescript-eslint/no-require-imports -- the guide scripts are CommonJS run by Node */
 const { agentFiles, buildGuide, examplesIn, loadGuides, loadSystem } = require('../../scripts/guides/guides.cjs')
@@ -38,7 +39,7 @@ describe('the guides', () => {
   })
 
   it('are the ones the component docs and the tokens page link to', () => {
-    const links = [darkModeGuide, ...componentDocs.flatMap((doc) => doc.guides ?? [])].map((g) => g.href)
+    const links = [darkModeGuide, typographyGuide, ...componentDocs.flatMap((doc) => doc.guides ?? [])].map((g) => g.href)
     const pages = guides.map((g: { name: string }) => `/guides/${g.name}`)
     expect(links.filter((href) => !pages.includes(href))).toEqual([])
   })
@@ -52,6 +53,11 @@ describe('building a guide', () => {
     expect(light).toBe(system.tokens.semantic.surface.base)
     const darkTokens = JSON.parse(fs.readFileSync(path.join(root, 'src/styles/tokens.theme-dark.json'), 'utf8'))
     expect(dark).toBe(darkTokens.semantic.surface.base)
+  })
+
+  it("gives a text style's size and line height, and the ones it takes on phones", () => {
+    const { markdown } = build('{{typography.h1}}, {{typography.h1 phone}}, {{typography.body}}, {{typography.body phone}}')
+    expect(markdown.split(', ')).toEqual(['48 / 48px', '32 / 36px', '16 / 24px', '16 / 24px'])
   })
 
   it("puts the package's own version ranges in words", () => {

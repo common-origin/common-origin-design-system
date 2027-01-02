@@ -1,6 +1,7 @@
 import { ComponentDocumentation } from '../../../lib/docgen/types'
 import tokens from '@/styles/tokens.json'
 import phoneTokens from '@/styles/tokens.screen-phone.json'
+import { typographyGuide } from '../../../lib/docgen/typographyGuide'
 import { Stack } from '../Stack'
 import { Typography, type TypographyProps } from './Typography'
 
@@ -44,6 +45,7 @@ export const typographyDocs: ComponentDocumentation = {
   whenToUse: "for every piece of text, with a text style and colour from the system, so headings and body text stay consistent.",
   whenNotToUse: "for code samples (use CodeBlock) or amounts (use MoneyDisplay); never set text sizes or colours by hand.",
   related: ["CodeBlock", "MoneyDisplay", "DateFormatter"],
+  guides: [typographyGuide],
   layout: {
     margin: 'none',
     width: 'Headings and paragraphs fill their container; the small, overline and caption variants are inline and hug their text.',
