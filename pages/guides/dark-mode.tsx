@@ -93,8 +93,9 @@ export default function DarkModeGuidePage() {
 
                   <Typography variant="h3">Status</Typography>
                   <Typography variant="body" color="subdued">
-                    The docs site is the first to use it. Browser checks of every component in both themes are still to
-                    come, so products shouldn&apos;t turn it on yet.
+                    It&apos;s ready for products, and has been since 3.2.0. This site uses it. Every token pairing is
+                    checked in both themes, and so are the components on the browser test pages. Load tokens.css, and
+                    take the colours in your own CSS from the --co-* variables, so they switch too.
                   </Typography>
 
                   <Typography variant="caption" color="subdued">

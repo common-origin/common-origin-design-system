@@ -88,7 +88,7 @@ console.log(calculateTotal(cart)) // 1029.98`}
     <CodeBlock showCopyButton onCopy={() => console.log('Async example copied')}>
 {`async function fetchUserData(userId) {
   try {
-    const response = await fetch(`/api/users/${userId}`)
+    const response = await fetch(\`/api/users/\${userId}\`)
     if (!response.ok) {
       throw new Error('Failed to fetch user data')
     }
@@ -113,7 +113,7 @@ React component code with JSX syntax and component patterns for frontend documen
     <Typography variant="h4">Functional Component with Hooks</Typography>
     <CodeBlock showCopyButton>
 {`import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/atoms/Button'
+import { Button } from '@common-origin/design-system'
 
 export const UserProfile = ({ userId }) => {
   const [user, setUser] = useState(null)

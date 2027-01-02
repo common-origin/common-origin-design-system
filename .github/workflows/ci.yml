@@ -41,9 +41,14 @@ jobs:
       - name: 🧹 Lint
         run: npm run lint
 
-      # Docs must not reference missing files, folders or npm scripts (#37)
+      # Docs must not reference missing files, folders or npm scripts (#37), or name tokens, icons
+      # or colours that don't exist (#491)
       - name: 📚 Check doc references
         run: npm run verify:docs
+
+      # Every docs example's code must compile against the package (#491)
+      - name: 🧩 Check docs examples
+        run: npm run verify:examples
 
   test:
     name: test

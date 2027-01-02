@@ -39,7 +39,7 @@ export const inlineAlertDocs: ComponentDocumentation = {
       type: "'error' | 'warning' | 'info' | 'success'",
       required: false,
       default: "'info'",
-      description: 'Severity, shown by the icon and the text colour: text.error, text.warning, text.interactive (info) or text.success.'
+      description: 'Severity, shown by the icon and the text colour: text.danger (error), text.warning, text.accent (info) or text.success.'
     },
     {
       name: 'size',
@@ -165,7 +165,7 @@ export const inlineAlertDocs: ComponentDocumentation = {
       'A live region is announced reliably only when it exists before its content changes: keep InlineAlert mounted (an empty one renders nothing visible) and set its message, rather than mounting it with the message already in it',
       'The icon is decorative and hidden from assistive technology; the text carries the message',
       'Severity is shown by the icon and the colour together, and the message text should say what is wrong',
-      'Text meets WCAG 2.2 AA in every severity on the page (5.1:1), white (5.4:1) and grey surface (4.54:1) backgrounds, enforced by tests. Check contrast before using it on other backgrounds',
+      'Text meets WCAG 2.2 AA in every severity on the page, white and grey fill backgrounds (at least 4.5:1), enforced by tests. Check contrast before using it on other backgrounds',
       'As field feedback, the control references the InlineAlert\'s id with aria-describedby'
     ],
     keyboardNavigation: 'Not focusable and has no interactive parts.',

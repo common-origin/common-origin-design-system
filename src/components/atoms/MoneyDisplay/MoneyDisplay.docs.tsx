@@ -180,7 +180,7 @@ export const moneyDisplayDocs: ComponentDocumentation = {
     {
       name: 'Alignment Options',
       description: 'Text alignment for different layouts.',
-      code: `<div style={{ width: '200px', border: '1px solid #e0e0e0' }}>
+      code: `<div style={{ width: '200px', border: 'var(--co-semantic-border-default)' }}>
   <Stack direction="column" gap="sm">
     <MoneyDisplay amount={99.99} align="left" />
     <MoneyDisplay amount={99.99} align="center" />
@@ -188,7 +188,7 @@ export const moneyDisplayDocs: ComponentDocumentation = {
   </Stack>
 </div>`,
       renderComponent: () => (
-        <div style={{ width: '200px', border: '1px solid #e0e0e0' }}>
+        <div style={{ width: '200px', border: 'var(--co-semantic-border-default)' }}>
           <Stack direction="column" gap="sm">
             <MoneyDisplay amount={99.99} align="left" />
             <MoneyDisplay amount={99.99} align="center" />

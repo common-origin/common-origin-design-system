@@ -234,7 +234,7 @@ The NumberInput component uses the following design tokens from the Common Origi
 - `component.field.label.typography` - Label text style
 - `component.field.label.color` / `component.field.label.colorDisabled` - Label colour, and when disabled
 - `semantic.space.100` - Spacing between the label and the required indicator
-- `component.field.requiredIndicator.color` / `component.field.requiredIndicator.fontWeight` - Required indicator
+- `component.field.requiredIndicator.color` - Required indicator
 - `component.field.helperText.typography` - Helper text style (caption)
 - `component.field.helperText.color` / `component.field.helperText.colorError` - Helper text colour, and for errors
 

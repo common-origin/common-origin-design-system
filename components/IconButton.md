@@ -72,7 +72,7 @@ High-emphasis icon buttons for primary actions with strong visual hierarchy
   <IconButton 
     variant="primary" 
     size="medium" 
-    iconName="plus" 
+    iconName="add" 
     aria-label="Add new item"
     onClick={() => console.log('Add item')}
   />
@@ -100,35 +100,35 @@ Different sizes optimized for various interface contexts and accessibility requi
 ```tsx
 <Stack direction="column" gap="lg">
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Small - Compact interfaces, toolbars
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="small" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="small" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="small" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="small" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="small" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
   
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Medium - Default interface elements
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="medium" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="medium" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="medium" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="medium" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="medium" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
   
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Large - Prominent actions, mobile interfaces
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="large" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="large" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="large" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="large" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="large" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
 </Stack>

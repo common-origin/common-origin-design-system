@@ -32,8 +32,9 @@ Upgrading from 3.x? See [MIGRATION-V4.md](MIGRATION-V4.md). From 2.x, see [MIGRA
 
 ## What's in the package
 
-- **Atoms** (`src/components/atoms/`): 18 components, including Button, Typography, Stack, Box, Chip and Icon
-- **Molecules** (`src/components/molecules/`): 25 components, including Alert, Dropdown, List, Modal, TextField and TabBar
+- **Atoms** (`src/components/atoms/`): the smallest pieces, including Button, Typography, Stack, Box, Chip and Icon
+- **Molecules** (`src/components/molecules/`): built from atoms, including Alert, Dropdown, List, Modal, TextField and TabBar
+- **Organisms** (`src/components/organisms/`): molecules composed into a region of a product, such as SidebarNav
 - **Layout** (`src/components/layout/`): GridSystem (Grid, GridCol, ResponsiveGrid)
 - **Tokens** (`src/tokens/`): base, semantic and component tiers, compiled by Style Dictionary to `src/styles/tokens.json`, `.css` and `.d.ts` ([pipeline](docs/tokens/pipeline.md))
 
@@ -43,14 +44,14 @@ The docs site lists every component with its props, examples and accessibility n
 
 ```
 src/
-├── components/        # The published package: atoms, molecules, layout
+├── components/        # The published package: atoms, molecules, organisms, layout
 ├── tokens/            # Token sources
 ├── styles/            # Generated tokens (JSON, CSS, types) and icon data
 ├── lib/               # Shared helpers (styleUtils, usePresence) and docs-site data (componentsData.ts registers each .docs.tsx)
 ├── page-components/   # Docs-site only (layout, navigation, footer, hero)
 ├── patterns/          # Docs-site only (pattern examples)
 └── index.ts           # Package entry
-pages/                 # Docs site (Next.js): /, /components, /tokens, /patterns, /releases
+pages/                 # Docs site (Next.js): /, /components, /tokens, /patterns, /releases and /guides
 docs/foundation/       # Purpose, users, principles, visual language, decisions
 ```
 
@@ -75,9 +76,11 @@ npm run docs:dev         # build tokens, then start the docs site at http://loca
 | `npm test` | Jest, including jest-axe accessibility tests |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint, with a warnings ratchet: never raise the limit, lower it when you fix warnings |
-| `npm run verify:docs` | Fails if a doc references a missing file, folder or npm script |
+| `npm run verify:docs` | Fails if a doc references a missing file, folder or npm script, or names a token, CSS variable, icon or colour that doesn't exist |
+| `npm run verify:examples` | Type-checks every component example's code against the package |
+| `npm run check` | All the checks a change needs, with quiet output |
 
-Before proposing a change: `typecheck`, `lint`, `test`, `build:package` and `verify:package`.
+Before proposing a change, run `npm run check`.
 
 ## Contributing and releases
 

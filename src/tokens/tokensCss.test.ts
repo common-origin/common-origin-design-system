@@ -57,10 +57,11 @@ describe('tokens.css', () => {
   // fails silently in CSS, so check every use in the repository's code and CSS against the file.
   // The ESLint plugin's tests are left out: they name token families, such as every surface variable,
   // and check the variables the plugin names against this file themselves.
+  // So are the docs check's tests, which name variables that don't exist on purpose (#491).
   it('declares every token variable the repository uses, under its current name', () => {
     let used = ''
     try {
-      used = execFileSync('git', ['grep', '-hoE', 'var\\(--(co|base|semantic|component)-[a-z0-9-]+', '--', '*.css', '*.ts', '*.tsx', '*.js', '*.mjs', ':!src/styles/tokens.css', ':!dist', ':!packages/eslint-plugin/plugin.test.ts'], { encoding: 'utf8' })
+      used = execFileSync('git', ['grep', '-hoE', 'var\\(--(co|base|semantic|component)-[a-z0-9-]+', '--', '*.css', '*.ts', '*.tsx', '*.js', '*.mjs', ':!src/styles/tokens.css', ':!dist', ':!packages/eslint-plugin/plugin.test.ts', ':!scripts/verify-doc-names.test.ts'], { encoding: 'utf8' })
     } catch (error) {
       // git grep exits 1 when nothing matches; anything else is a real failure
       if ((error as { status?: number }).status !== 1) throw error

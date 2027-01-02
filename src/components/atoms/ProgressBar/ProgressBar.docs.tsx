@@ -371,7 +371,7 @@ export const progressBarDocs: ComponentDocumentation = {
   <div>
     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
       <Typography variant="small">Uploading document.pdf</Typography>
-      <Typography variant="small" style={{ color: '#666' }}>78%</Typography>
+      <Typography variant="small" color="subdued">78%</Typography>
     </div>
     <ProgressBar aria-label="Uploading document.pdf" value={78} color="default" />
   </div>
@@ -379,7 +379,7 @@ export const progressBarDocs: ComponentDocumentation = {
   <div>
     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
       <Typography variant="small">Installation Complete</Typography>
-      <span style={{ fontSize: '14px', color: '#16a34a' }}>100%</span>
+      <Typography variant="small" color="success">100%</Typography>
     </div>
     <ProgressBar aria-label="Installation" value={100} color="success" />
   </div>
@@ -387,7 +387,7 @@ export const progressBarDocs: ComponentDocumentation = {
   <div>
     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
       <Typography variant="small">Upload Failed</Typography>
-      <span style={{ fontSize: '14px', color: '#dc2626' }}>45%</span>
+      <Typography variant="small" color="error">45%</Typography>
     </div>
     <ProgressBar aria-label="Upload" value={45} color="error" />
   </div>
@@ -395,7 +395,7 @@ export const progressBarDocs: ComponentDocumentation = {
   <div>
     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
       <Typography variant="small">Loading resources...</Typography>
-      <span style={{ fontSize: '14px', color: '#666' }}>23%</span>
+      <Typography variant="small" color="subdued">23%</Typography>
     </div>
     <ProgressBar aria-label="Loading resources" value={23} color="default" height="sm" />
   </div>
@@ -405,7 +405,7 @@ export const progressBarDocs: ComponentDocumentation = {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
               <Typography variant="small">Uploading document.pdf</Typography>
-              <span style={{ fontSize: '14px', color: '#666' }}>78%</span>
+              <Typography variant="small" color="subdued">78%</Typography>
             </div>
             <ProgressBar aria-label="Uploading document.pdf" value={78} color="default" />
           </div>
@@ -413,7 +413,7 @@ export const progressBarDocs: ComponentDocumentation = {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
               <Typography variant="small">Installation Complete</Typography>
-              <span style={{ fontSize: '14px', color: '#16a34a' }}>100%</span>
+              <Typography variant="small" color="success">100%</Typography>
             </div>
             <ProgressBar aria-label="Installation" value={100} color="success" />
           </div>
@@ -421,7 +421,7 @@ export const progressBarDocs: ComponentDocumentation = {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
               <Typography variant="small">Upload Failed</Typography>
-              <span style={{ fontSize: '14px', color: '#dc2626' }}>45%</span>
+              <Typography variant="small" color="error">45%</Typography>
             </div>
             <ProgressBar aria-label="Upload" value={45} color="error" />
           </div>
@@ -429,7 +429,7 @@ export const progressBarDocs: ComponentDocumentation = {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
               <Typography variant="small">Loading resources...</Typography>
-              <span style={{ fontSize: '14px', color: '#666' }}>23%</span>
+              <Typography variant="small" color="subdued">23%</Typography>
             </div>
             <ProgressBar aria-label="Loading resources" value={23} color="default" height="sm" />
           </div>

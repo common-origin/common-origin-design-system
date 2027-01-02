@@ -93,7 +93,7 @@
       "type": "\"success\" | \"warning\" | \"info\" | \"error\"",
       "required": false,
       "default": "'info'",
-      "description": "Severity, shown by the icon and the text colour: text.error, text.warning, text.interactive (info) or text.success."
+      "description": "Severity, shown by the icon and the text colour: text.danger (error), text.warning, text.accent (info) or text.success."
     },
     {
       "name": "size",
@@ -484,7 +484,7 @@
       "name": "bg",
       "type": "BoxBackground",
       "required": false,
-      "description": "Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The old keys (default, subtle, surface and the rest of semantic.color.background) were removed in 3.0."
+      "description": "Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The keys it took before 3.0 (default, subtle, surface) were removed."
     },
     {
       "name": "color",
@@ -970,7 +970,7 @@
       "type": "boolean",
       "required": false,
       "default": "false",
-      "description": "Whether the filter is in its selected/applied state. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. Typically true for filters that are actively filtering results, false for filter options that exist but are not yet applied."
+      "description": "Whether the filter is in its selected/applied state. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue accent-muted fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. Typically true for filters that are actively filtering results, false for filter options that exist but are not yet applied."
     },
     {
       "name": "onDismiss",
@@ -1022,7 +1022,7 @@
       "name": "selected",
       "type": "boolean",
       "required": true,
-      "description": "Controls the checked state of the chip. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. This is a controlled prop — the parent is responsible for toggling it via the onClick handler."
+      "description": "Controls the checked state of the chip. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue accent-muted fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. This is a controlled prop — the parent is responsible for toggling it via the onClick handler."
     },
     {
       "name": "onClick",

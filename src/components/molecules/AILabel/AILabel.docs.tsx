@@ -133,9 +133,9 @@ export const aiLabelDocs: ComponentDocumentation = {
     notes: [
       'The label is visible text, read in place with the item it marks. It is not a live region: AgentInput\'s review bar announces the proposal (decision 0046).',
       'The AI icon is decorative (aria-hidden, decision 0028), because the label says it.',
-      'Text and icon use color.text.ai and color.icon.ai: 5.99:1 on white and 5.68:1 on the page.',
+      'Text and icon use color.text.ai and color.icon.ai: at least 4.5:1 on the page and on white, in both themes.',
       'Strikethrough on removed content is not required: screen readers don\'t announce it and it is harder to read. "Will be removed" carries the meaning.',
-      'To quieten a removed item, give its text the muted text colour (still 4.5:1). Never lower its opacity: the marker inside would drop below 4.5:1 (3.93:1 at 70% on white).',
+      'To quieten a removed item, give its text the muted text colour (still 4.5:1). Never lower its opacity: the marker inside would drop below 4.5:1.',
       'Without an explanation it is not interactive. With one, it is a button with aria-expanded that opens a Popover, a non-modal dialog named by the label (decision 0065).',
       'The button\'s hit area is at least the 24px pointer target, even at the small (20px) size (decision 0051).',
       'Don\'t put a label with an explanation inside a paragraph: the popover\'s panel is a div, which a paragraph can\'t contain. Put it beside the text, as in the examples.',

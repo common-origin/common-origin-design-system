@@ -34,9 +34,9 @@ import { StatusLabel } from '@common-origin/design-system'
 
 - Uses role="status" for semantic ARIA landmark
 - ARIA live region (aria-live="polite", aria-atomic="true") enabled by default for screen reader announcements
-- The icon is decorative, but Icon does not yet honour aria-hidden, so screen readers may announce it as an image (for example "refresh") unless an aria-label is provided, which hides it. Making icons decorative by default is #85.
+- The icon and shape are decorative and hidden from assistive technology, so only the text is announced (decision 0028)
 - Hidden "{status} status" text adds context beyond the visible label, unless an aria-label replaces the content (#78)
-- Every status meets WCAG 2.2 AA (4.5:1) for its text and icon on its background, enforced by tests. Pending uses yellow.1000 (#825800), 5.69:1 (#115).
+- Every status meets WCAG 2.2 AA (4.5:1) for its text and icon on its background, enforced by tests.
 - Accessible name: the aria-label if provided, otherwise "Status: {label}". A provided aria-label also replaces the announced content (#78)
 - No accessibility violations detected by jest-axe across all variants
 - Non-interactive element (no keyboard navigation needed)

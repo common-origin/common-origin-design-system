@@ -267,7 +267,7 @@ export const emptyStateDocs: ComponentDocumentation = {
 </Stack>`,
       renderComponent: () => (
         <Stack direction="column" gap="xl">
-          <div style={{ border: '1px dashed #ccc', padding: '16px' }}>
+          <div style={{ border: '1px dashed var(--co-semantic-color-border-default)', padding: '16px' }}>
             <EmptyState
               illustration="empty"
               title="Small Size"
@@ -275,7 +275,7 @@ export const emptyStateDocs: ComponentDocumentation = {
               size="small"
             />
           </div>
-          <div style={{ border: '1px dashed #ccc', padding: '16px' }}>
+          <div style={{ border: '1px dashed var(--co-semantic-color-border-default)', padding: '16px' }}>
             <EmptyState
               illustration="empty"
               title="Medium Size"
@@ -283,7 +283,7 @@ export const emptyStateDocs: ComponentDocumentation = {
               size="medium"
             />
           </div>
-          <div style={{ border: '1px dashed #ccc', padding: '16px' }}>
+          <div style={{ border: '1px dashed var(--co-semantic-color-border-default)', padding: '16px' }}>
             <EmptyState
               illustration="empty"
               title="Large Size"

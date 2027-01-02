@@ -106,7 +106,7 @@ console.log(calculateTotal(cart)) // 1029.98\`}
     <CodeBlock showCopyButton onCopy={() => console.log('Async example copied')}>
 {\`async function fetchUserData(userId) {
   try {
-    const response = await fetch(\`/api/users/\${userId}\`)
+    const response = await fetch(\\\`/api/users/\\\${userId}\\\`)
     if (!response.ok) {
       throw new Error('Failed to fetch user data')
     }
@@ -165,7 +165,7 @@ console.log(calculateTotal(cart)) // 1029.98`}
     <Typography variant="h4">Functional Component with Hooks</Typography>
     <CodeBlock showCopyButton>
 {\`import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/atoms/Button'
+import { Button } from '@common-origin/design-system'
 
 export const UserProfile = ({ userId }) => {
   const [user, setUser] = useState(null)
@@ -229,7 +229,7 @@ export const useLocalStorage = (key, initialValue) => {
             <Typography variant="h4">Functional Component with Hooks</Typography>
             <CodeBlock showCopyButton>
 {`import React, { useState, useEffect } from 'react'
-import { Button } from '@/components/atoms/Button'
+import { Button } from '@common-origin/design-system'
 
 export const UserProfile = ({ userId }) => {
   const [user, setUser] = useState(null)
@@ -323,21 +323,19 @@ export const useLocalStorage = (key, initialValue) => {
     <Typography variant="h4">CSS-in-JS Styling</Typography>
     <CodeBlock showCopyButton>
 {\`import styled from 'styled-components'
-import tokens from '@/styles/tokens.json'
+import { tokens } from '@common-origin/design-system'
 
-const StyledCard = styled.div\`
-  background: \${tokens.semantic.surface.base};
-  border: \${tokens.semantic.border.default};
-  border-radius: \${tokens.semantic.radius.sm};
-  padding: \${tokens.semantic.space[300]};
-  box-shadow: \${tokens.semantic.elevation.low};
+const StyledCard = styled.div\\\`
+  background: \\\${tokens.semantic.surface.base};
+  border: \\\${tokens.semantic.border.default};
+  border-radius: \\\${tokens.semantic.radius.sm};
+  padding: \\\${tokens.semantic.space[300]};
+  box-shadow: \\\${tokens.semantic.elevation.raised};
   
   &:hover {
-    box-shadow: \${tokens.semantic.elevation.medium};
-    transform: translateY(-2px);
-    transition: all 0.2s ease;
+    box-shadow: \\\${tokens.semantic.elevation.floating};
   }
-\`;
+\\\`;
 
 export const Card = ({ children, ...props }) => (
   <StyledCard {...props}>{children}</StyledCard>
@@ -377,19 +375,17 @@ export const Card = ({ children, ...props }) => (
             <Typography variant="h4">CSS-in-JS Styling</Typography>
             <CodeBlock showCopyButton>
 {`import styled from 'styled-components'
-import tokens from '@/styles/tokens.json'
+import { tokens } from '@common-origin/design-system'
 
 const StyledCard = styled.div\`
   background: \${tokens.semantic.surface.base};
   border: \${tokens.semantic.border.default};
   border-radius: \${tokens.semantic.radius.sm};
   padding: \${tokens.semantic.space[300]};
-  box-shadow: \${tokens.semantic.elevation.low};
+  box-shadow: \${tokens.semantic.elevation.raised};
   
   &:hover {
-    box-shadow: \${tokens.semantic.elevation.medium};
-    transform: translateY(-2px);
-    transition: all 0.2s ease;
+    box-shadow: \${tokens.semantic.elevation.floating};
   }
 \`;
 
@@ -611,12 +607,12 @@ console.log("The CodeBlock component maintains proper formatting and provides ho
       code: `<Stack direction="column" gap="lg">
   <div>
     <Typography variant="h4">Collapsed by Default (maxHeight: 150px)</Typography>
-    <Typography variant="body2" color="subdued">Long code is collapsed with a gradient overlay. Click "Show more" to expand.</Typography>
+    <Typography variant="body" color="subdued">Long code is collapsed with a gradient overlay. Click "Show more" to expand.</Typography>
     <CodeBlock maxHeight={150} showCopyButton>
 {\`// This is a long code example that will be collapsed
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import styled from 'styled-components'
-import tokens from '@/styles/tokens.json'
+import { tokens } from '@common-origin/design-system'
 
 interface UserProfile {
   id: string
@@ -631,12 +627,12 @@ interface UserProfile {
   }
 }
 
-const StyledProfileCard = styled.div\`
-  background: \${tokens.semantic.color.fill.muted};
-  border-radius: \${tokens.semantic.radius.md};
-  padding: \${tokens.semantic.space[400]};
-  box-shadow: \${tokens.semantic.elevation.low};
-\`
+const StyledProfileCard = styled.div\\\`
+  background: \\\${tokens.semantic.color.fill.muted};
+  border-radius: \\\${tokens.semantic.radius.md};
+  padding: \\\${tokens.semantic.space[400]};
+  box-shadow: \\\${tokens.semantic.elevation.raised};
+\\\`
 
 export const UserProfileCard: React.FC<{ userId: string }> = ({ userId }) => {
   const [profile, setProfile] = useState<UserProfile | null>(null)
@@ -646,7 +642,7 @@ export const UserProfileCard: React.FC<{ userId: string }> = ({ userId }) => {
   const fetchProfile = useCallback(async () => {
     try {
       setLoading(true)
-      const response = await fetch(\`/api/users/\${userId}\`)
+      const response = await fetch(\\\`/api/users/\\\${userId}\\\`)
       if (!response.ok) throw new Error('Failed to fetch profile')
       const data = await response.json()
       setProfile(data)
@@ -703,7 +699,7 @@ export default config\`}
 {`// This is a long code example that will be collapsed
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import styled from 'styled-components'
-import tokens from '@/styles/tokens.json'
+import { tokens } from '@common-origin/design-system'
 
 interface UserProfile {
   id: string
@@ -722,7 +718,7 @@ const StyledProfileCard = styled.div\`
   background: \${tokens.semantic.color.fill.muted};
   border-radius: \${tokens.semantic.radius.md};
   padding: \${tokens.semantic.space[400]};
-  box-shadow: \${tokens.semantic.elevation.low};
+  box-shadow: \${tokens.semantic.elevation.raised};
 \`
 
 export const UserProfileCard: React.FC<{ userId: string }> = ({ userId }) => {

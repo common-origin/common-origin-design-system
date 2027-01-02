@@ -86,7 +86,6 @@ Dark mode keeps every ramp's names, and each step keeps its job ([decision 0054]
 - **The dark grey ramp** is a list of OKLCH lightness values. The page is near-black (`#0f0f0f`). The floors hold against the dark surfaces: 800 is at least 3:1 on 100, 200 and 300, and 1100 at least 4.5:1 on 100 to 500.
 - **Hue ramps** take each step's luminance from the dark grey step, as in light (0044). They keep the light ramp's hue and chroma, and only lightness moves. Chroma is capped where sRGB runs out.
 - **Alpha twins** composite over the dark page instead of white.
-- **Alpha twins** composite over the dark page instead of white.
 
 ### Role tokens
 
@@ -106,7 +105,7 @@ The script checks that the signed-off light ramps and role tokens still follow t
 
 - `base.color.transparent`.
 - `base.color.white`: pure white, outside the ramps, for raised surfaces on the `gray.100` page ([decision 0049](../foundation/decisions/0049-where-white-lives.md)). Inverse text and icons use `gray.100`, not white.
-- **The older palettes** (`neutral.*`, from Bootstrap, and `blue`, `green`, `red`, `orange`, `purple`, `pink`, `yellow`, from Spectrum 1) were removed in 3.0 ([#99](https://github.com/common-origin/common-origin-design-system/issues/99)).
+- **The older palettes**, from Bootstrap and Spectrum 1, were removed in 3.0 ([#99](https://github.com/common-origin/common-origin-design-system/issues/99)).
 
 ## Dimension and size
 

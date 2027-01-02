@@ -105,7 +105,7 @@ export const filterChipDocs: ComponentDocumentation = {
       type: 'boolean',
       required: true,
       description:
-        'Controls the checked state of the chip. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue interactive-subtle fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. This is a controlled prop — the parent is responsible for toggling it via the onClick handler.'
+        'Controls the checked state of the chip. When true, a checkmark icon appears on the left and, when enabled, the chip takes the selected treatment: the light-blue accent-muted fill with blue text. A selected disabled chip keeps the checkmark but uses the disabled colours. This is a controlled prop — the parent is responsible for toggling it via the onClick handler.'
     },
     {
       name: 'onClick',
@@ -163,7 +163,7 @@ export const filterChipDocs: ComponentDocumentation = {
     'component.chip.variants.subtle.active.backgroundColor',
     'component.chip.variants.subtle.disabled.backgroundColor',
     'component.chip.variants.subtle.disabled.textColor',
-    // Selected treatment (decision 0016): the text darkens with the fill
+    // Selected treatment (decision 0016): the fill shows hover and press, and the text stays one blue
     'semantic.color.fill.accent-muted',
     'semantic.color.text.accent',
     'semantic.color.fill.accent-muted-hover',
@@ -304,7 +304,7 @@ return (
     focusManagement:
       'Focus outline uses component.chip.focus.outline (2px solid) and semantic.border.focusOffset tokens. Focus is visible on keyboard navigation only (focus-visible). Disabled chips cannot receive focus.',
     colorContrast:
-      'Unselected text meets WCAG AA (4.5:1). On an enabled selected chip the text is blue and darkens with the fill so every state stays above 4.5:1: 4.70:1 at rest, 5.60:1 on hover and 6.65:1 when pressed (decision 0016). The checkmark takes the text colour. A selected disabled chip uses the disabled colours instead, with its checkmark kept; disabled text is exempt from the contrast minimum (WCAG 1.4.3).'
+      'Unselected text meets WCAG AA (4.5:1). On an enabled selected chip the text is one blue, at least 4.5:1 on the fill at rest, on hover and when pressed, in both themes (decision 0016). The checkmark takes the text colour. A selected disabled chip uses the disabled colours instead, with its checkmark kept; disabled text is exempt from the contrast minimum (WCAG 1.4.3).'
   },
 
   anatomy: {

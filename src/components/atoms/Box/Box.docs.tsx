@@ -259,7 +259,7 @@ export const boxDocs: ComponentDocumentation = {
       name: 'bg',
       type: 'BoxBackground',
       required: false,
-      description: 'Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The old keys (default, subtle, surface and the rest of semantic.color.background) were removed in 3.0.'
+      description: 'Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The keys it took before 3.0 (default, subtle, surface) were removed.'
     },
     {
       name: 'color',
@@ -417,8 +417,8 @@ export const boxDocs: ComponentDocumentation = {
     <Typography>Right content</Typography>
   </Box>
   <Box display="flex" gap="sm">
-    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" flex="1">Box 1</Box>
-    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" flex="1">Box 2</Box>
+    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" style={{ flex: 1 }}>Box 1</Box>
+    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" style={{ flex: 1 }}>Box 2</Box>
   </Box>
 </Box>`,
       renderComponent: () => (

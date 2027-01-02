@@ -61,9 +61,9 @@ export const gridSystemDocs: ComponentDocumentation = {
 </ResponsiveGrid>`,
       renderComponent: () => (
         <ResponsiveGrid cols={1} colsMd={2} colsXl={3} gap="4">
-          <div style={{ background: '#e9ecef', padding: 16 }}><Typography>Item 1</Typography></div>
-          <div style={{ background: '#e9ecef', padding: 16 }}><Typography>Item 2</Typography></div>
-          <div style={{ background: '#e9ecef', padding: 16 }}><Typography>Item 3</Typography></div>
+          <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16 }}><Typography>Item 1</Typography></div>
+          <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16 }}><Typography>Item 2</Typography></div>
+          <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16 }}><Typography>Item 3</Typography></div>
         </ResponsiveGrid>
       )
     },
@@ -112,32 +112,32 @@ export const gridSystemDocs: ComponentDocumentation = {
       renderComponent: () => (
         <Grid cols={12} gap="4">
           <GridCol span={12} spanMd={8} spanLg={9}>
-            <div style={{ background: '#007bff', color: 'white', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="h3">Main Content</Typography>
               <div style={{ marginTop: '1rem' }}>
                 <Grid cols={6} gap="2">
                   <GridCol span={2}>
-                    <div style={{ background: 'rgba(255,255,255,0.2)', padding: 8, borderRadius: 2 }}>
+                    <div style={{ background: 'var(--co-semantic-surface-raised)', padding: 8, borderRadius: 2 }}>
                       <Typography variant="caption">Sub 1</Typography>
                     </div>
                   </GridCol>
                   <GridCol span={2}>
-                    <div style={{ background: 'rgba(255,255,255,0.2)', padding: 8, borderRadius: 2 }}>
+                    <div style={{ background: 'var(--co-semantic-surface-raised)', padding: 8, borderRadius: 2 }}>
                       <Typography variant="caption">Sub 2</Typography>
                     </div>
                   </GridCol>
                   <GridCol span={2}>
-                    <div style={{ background: 'rgba(255,255,255,0.2)', padding: 8, borderRadius: 2 }}>
+                    <div style={{ background: 'var(--co-semantic-surface-raised)', padding: 8, borderRadius: 2 }}>
                       <Typography variant="caption">Sub 3</Typography>
                     </div>
                   </GridCol>
                   <GridCol span={3}>
-                    <div style={{ background: 'rgba(255,255,255,0.2)', padding: 8, borderRadius: 2 }}>
+                    <div style={{ background: 'var(--co-semantic-surface-raised)', padding: 8, borderRadius: 2 }}>
                       <Typography variant="caption">Sub 4</Typography>
                     </div>
                   </GridCol>
                   <GridCol span={3}>
-                    <div style={{ background: 'rgba(255,255,255,0.2)', padding: 8, borderRadius: 2 }}>
+                    <div style={{ background: 'var(--co-semantic-surface-raised)', padding: 8, borderRadius: 2 }}>
                       <Typography variant="caption">Sub 5</Typography>
                     </div>
                   </GridCol>
@@ -146,27 +146,27 @@ export const gridSystemDocs: ComponentDocumentation = {
             </div>
           </GridCol>
           <GridCol span={12} spanMd={4} spanLg={3}>
-            <div style={{ background: '#6c757d', color: 'white', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="body">Sidebar</Typography>
             </div>
           </GridCol>
           <GridCol span={6} spanMd={4}>
-            <div style={{ background: '#28a745', color: 'white', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="body">Card 1</Typography>
             </div>
           </GridCol>
           <GridCol span={6} spanMd={4}>
-            <div style={{ background: '#ffc107', color: 'black', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="body">Card 2</Typography>
             </div>
           </GridCol>
           <GridCol span={12} spanMd={4}>
-            <div style={{ background: '#dc3545', color: 'white', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="body">Card 3</Typography>
             </div>
           </GridCol>
           <GridCol span={12}>
-            <div style={{ background: '#e9ecef', padding: 16, borderRadius: 4 }}>
+            <div style={{ background: 'var(--co-semantic-color-fill-muted)', padding: 16, borderRadius: 4 }}>
               <Typography variant="body">Footer Content</Typography>
             </div>
           </GridCol>

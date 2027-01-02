@@ -108,7 +108,7 @@ export const cardSmallDocs: ComponentDocumentation = {
     {
       name: 'CardSmall Grid',
       description: 'Multiple cards in a responsive grid layout',
-      code: `<Stack direction="row" gap="md" style={{ flexWrap: 'wrap' }}>
+      code: `<Stack direction="row" gap="md" wrap>
   <CardSmall
     title="Electronic Dreams"
     picture="/electronic-cover.jpg"
@@ -132,7 +132,7 @@ export const cardSmallDocs: ComponentDocumentation = {
   />
 </Stack>`,
       renderComponent: () => (
-        <Stack direction="row" gap="md">
+        <Stack direction="row" gap="md" wrap>
           <div style={{ maxWidth: '150px' }}>
             <CardSmall
               title="Electronic Dreams"

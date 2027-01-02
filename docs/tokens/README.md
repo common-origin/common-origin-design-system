@@ -27,7 +27,7 @@ The rules:
 1. **Components never read base tokens.** Base tokens exist only to build semantic tokens. If a component needs something the semantic tier lacks, a semantic token is added first. A lint rule enforces this (see [Pipeline](pipeline.md#token-tiers)).
 2. **Components use semantic tokens by default.**
 3. **A component token exists only when** the component departs from the semantic tier (Alert's tighter title line height), a family shares the decision (`component.badge`, `component.input`), or there's a variant-and-state matrix (Button). Component tokens reference semantic tokens, never base tokens. Decision 0036's interim exception for domain tokens is resolved: none references a base token.
-4. **No component spacing tokens.** Padding, margins and gaps come from the semantic `space` scales, so density can change them in one place ([decision 0022](../foundation/decisions/0022-no-component-spacing-tokens.md)). The one interim exception is SidebarNav's icon-to-label gap ([decision 0060](../foundation/decisions/0060-sidebarnav-density-interim.md)).
+4. **No component spacing tokens.** Padding, margins and gaps come from the semantic `space` scales, so density can change them in one place ([decision 0022](../foundation/decisions/0022-no-component-spacing-tokens.md)).
 5. **Tokens hold design decisions only:** colour, typography, spacing, size, radius, border, shadow, motion and layer. Layout mechanics such as `display` and flex alignment stay in component code.
 6. **Every new token needs the owner's sign-off**, with a reason no existing token does the job ([decision 0022](../foundation/decisions/0022-no-component-spacing-tokens.md)).
 
@@ -56,7 +56,7 @@ Colour keys combine three closed vocabularies, joined with hyphens:
 
 So `fill.accent-muted-pressed` is the accent role, muted, pressed. `text.muted` is neutral and muted. Three words stand alone because they replace emphasis: `disabled`, `focus` (the one focus ring) and `none` (no fill or an invisible border).
 
-Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16px and `size.1200` is 48px. A step can be inserted later (`space.150` is 6px) without renaming anything.
+Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16px and `size.1200` is 48px. A step can be inserted later without renaming anything: 6px would be 150.
 
 ## Descriptions, deprecation and versions
 
@@ -68,13 +68,4 @@ Numbered scales use the multiple of the 4px grid unit × 100: `space.400` is 16p
 
 - **Components read tokens as CSS variables with their resolved value as the fallback,** for example `var(--co-semantic-color-text-default, #222222)` ([decision 0041](../foundation/decisions/0041-components-read-css-variables.md)). A product that doesn't load `tokens.css` still renders correctly. Loading it turns on modes and overrides.
 - **Variable names keep their tier,** for example `--co-semantic-…` and `--co-component-…` ([decision 0024](../foundation/decisions/0024-css-variable-names-keep-tier.md)).
-- **Modes are token values applied to a region, not component props.** Density (`data-co-density="compact"` or `default`) changes the one height scale that controls and rows share, and the padding inside them, wherever a product sets it ([decision 0032](../foundation/decisions/0032-token-modes.md), [P9](../foundation/principles.md#p9-serve-the-full-range)). As an interim exception it also changes SidebarNav's text and icon-to-label gap, through three component tokens ([decision 0060](../foundation/decisions/0060-sidebarnav-density-interim.md)). The dark theme (`data-co-theme="dark"`) works the same way: each ramp step keeps its job, and one set of colour rules derives both themes, so the dark context swaps base values only ([decisions 0054](../foundation/decisions/0054-dark-mode-theme-mode.md) and [0056](../foundation/decisions/0056-one-set-of-colour-rules.md)).
-
-## What's changing
-
-The palette retune ([#190](https://github.com/common-origin/common-origin-design-system/issues/190)) is moving the semantic tier onto the new ramps in parts:
-
-- **Done:** the neutrals; the role colours (accent, danger, success, warning to yellow, and the new serious and AI tokens); the category labels, on the display ramps; and the `color.data.*` chart colours.
-- **Also done:** the component status and transaction tokens, which resolve decision 0036's interim exception.
-
-[Semantic tokens](semantic.md) marks the categories still moving.
+- **Modes are token values applied to a region, not component props.** Density (`data-co-density="compact"` or `default`) changes the one height scale that controls and rows share, and the padding inside them, wherever a product sets it ([decision 0032](../foundation/decisions/0032-token-modes.md), [P9](../foundation/principles.md#p9-serve-the-full-range)). The dark theme (`data-co-theme="dark"`) works the same way: each ramp step keeps its job, and one set of colour rules derives both themes, so the dark context swaps base values only ([decisions 0054](../foundation/decisions/0054-dark-mode-theme-mode.md) and [0056](../foundation/decisions/0056-one-set-of-colour-rules.md)).

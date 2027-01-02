@@ -148,7 +148,7 @@ export const iconButtonDocs: ComponentDocumentation = {
   <IconButton 
     variant="primary" 
     size="medium" 
-    iconName="plus" 
+    iconName="add" 
     aria-label="Add new item"
     onClick={() => console.log('Add item')}
   />
@@ -179,14 +179,14 @@ export const iconButtonDocs: ComponentDocumentation = {
           <IconButton 
             variant="primary" 
             size="medium" 
-            iconName="copy" 
+            iconName="save" 
             aria-label="Save changes"
             onClick={() => console.log('Save')}
           />
           <IconButton 
             variant="primary" 
             size="medium" 
-            iconName="link" 
+            iconName="share" 
             aria-label="Share content"
             onClick={() => console.log('Share')}
           />
@@ -198,35 +198,35 @@ export const iconButtonDocs: ComponentDocumentation = {
       description: 'Different sizes optimized for various interface contexts and accessibility requirements',
       code: `<Stack direction="column" gap="lg">
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Small - Compact interfaces, toolbars
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="small" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="small" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="small" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="small" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="small" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
   
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Medium - Default interface elements
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="medium" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="medium" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="medium" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="medium" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="medium" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
   
   <div>
-    <Typography variant="small" style={{ marginBottom: '8px', display: 'block' }}>
+    <Typography variant="small">
       Large - Prominent actions, mobile interfaces
     </Typography>
     <Stack direction="row" gap="sm">
       <IconButton variant="secondary" size="large" iconName="edit" aria-label="Edit item" />
-      <IconButton variant="secondary" size="large" iconName="delete" aria-label="Delete item" />
-      <IconButton variant="secondary" size="large" iconName="more" aria-label="More options" />
+      <IconButton variant="secondary" size="large" iconName="trash" aria-label="Delete item" />
+      <IconButton variant="secondary" size="large" iconName="kebab" aria-label="More options" />
     </Stack>
   </div>
 </Stack>`,
@@ -237,9 +237,9 @@ export const iconButtonDocs: ComponentDocumentation = {
               Small - Compact interfaces, toolbars
             </Typography>
             <Stack direction="row" gap="sm">
-              <IconButton variant="secondary" size="small" iconName="copy" aria-label="Edit item" />
-              <IconButton variant="secondary" size="small" iconName="close" aria-label="Delete item" />
-              <IconButton variant="secondary" size="small" iconName="menu" aria-label="More options" />
+              <IconButton variant="secondary" size="small" iconName="edit" aria-label="Edit item" />
+              <IconButton variant="secondary" size="small" iconName="trash" aria-label="Delete item" />
+              <IconButton variant="secondary" size="small" iconName="kebab" aria-label="More options" />
             </Stack>
           </div>
           
@@ -248,9 +248,9 @@ export const iconButtonDocs: ComponentDocumentation = {
               Medium - Default interface elements
             </Typography>
             <Stack direction="row" gap="sm">
-              <IconButton variant="secondary" size="medium" iconName="copy" aria-label="Edit item" />
-              <IconButton variant="secondary" size="medium" iconName="close" aria-label="Delete item" />
-              <IconButton variant="secondary" size="medium" iconName="menu" aria-label="More options" />
+              <IconButton variant="secondary" size="medium" iconName="edit" aria-label="Edit item" />
+              <IconButton variant="secondary" size="medium" iconName="trash" aria-label="Delete item" />
+              <IconButton variant="secondary" size="medium" iconName="kebab" aria-label="More options" />
             </Stack>
           </div>
           
@@ -259,9 +259,9 @@ export const iconButtonDocs: ComponentDocumentation = {
               Large - Prominent actions, mobile interfaces
             </Typography>
             <Stack direction="row" gap="sm">
-              <IconButton variant="secondary" size="large" iconName="copy" aria-label="Edit item" />
-              <IconButton variant="secondary" size="large" iconName="close" aria-label="Delete item" />
-              <IconButton variant="secondary" size="large" iconName="menu" aria-label="More options" />
+              <IconButton variant="secondary" size="large" iconName="edit" aria-label="Edit item" />
+              <IconButton variant="secondary" size="large" iconName="trash" aria-label="Delete item" />
+              <IconButton variant="secondary" size="large" iconName="kebab" aria-label="More options" />
             </Stack>
           </div>
         </Stack>
@@ -319,7 +319,7 @@ export const iconButtonDocs: ComponentDocumentation = {
               <IconButton 
                 variant="secondary" 
                 size="medium" 
-                iconName="userBox" 
+                iconName="bookmark" 
                 aria-label="Bookmark item"
                 aria-pressed={false}
                 onClick={() => console.log('Toggle bookmark')}
@@ -327,7 +327,7 @@ export const iconButtonDocs: ComponentDocumentation = {
               <IconButton 
                 variant="primary" 
                 size="medium" 
-                iconName="userBox" 
+                iconName="bookmark" 
                 aria-label="Remove bookmark"
                 aria-pressed={true}
                 onClick={() => console.log('Toggle bookmark')}
@@ -383,7 +383,7 @@ export const iconButtonDocs: ComponentDocumentation = {
     <IconButton 
       variant="naked" 
       size="medium" 
-      iconName="external" 
+      iconName="export" 
       aria-label="Open in new window"
       url="https://example.com"
     />
@@ -400,9 +400,9 @@ export const iconButtonDocs: ComponentDocumentation = {
     <IconButton 
       variant="secondary" 
       size="medium" 
-      iconName="print" 
-      aria-label="Print document"
-      onClick={() => window.print()}
+      iconName="link" 
+      aria-label="Copy link"
+      onClick={() => console.log('Link copied')}
     />
   </Stack>
 </Stack>`,
@@ -423,14 +423,14 @@ export const iconButtonDocs: ComponentDocumentation = {
               <IconButton 
                 variant="naked" 
                 size="medium" 
-                iconName="directionRight" 
+                iconName="home" 
                 aria-label="Go to homepage"
                 onClick={() => console.log('Navigate home')}
               />
               <IconButton 
                 variant="naked" 
                 size="medium" 
-                iconName="link" 
+                iconName="export" 
                 aria-label="Open in new window"
                 onClick={() => console.log('External link')}
               />
@@ -445,16 +445,16 @@ export const iconButtonDocs: ComponentDocumentation = {
               <IconButton 
                 variant="secondary" 
                 size="medium" 
-                iconName="copy" 
+                iconName="download" 
                 aria-label="Download file"
                 onClick={() => console.log('Download initiated')}
               />
               <IconButton 
                 variant="secondary" 
                 size="medium" 
-                iconName="lineOut" 
-                aria-label="Print document"
-                onClick={() => console.log('Print document')}
+                iconName="link" 
+                aria-label="Copy link"
+                onClick={() => console.log('Link copied')}
               />
             </Stack>
           </div>
@@ -483,7 +483,7 @@ export const iconButtonDocs: ComponentDocumentation = {
     <IconButton 
       variant="naked" 
       size="medium" 
-      iconName="delete" 
+      iconName="trash" 
       aria-label="Delete item"
       disabled={true}
     />
@@ -500,21 +500,21 @@ export const iconButtonDocs: ComponentDocumentation = {
             <IconButton 
               variant="primary" 
               size="medium" 
-              iconName="copy" 
+              iconName="save" 
               aria-label="Save changes"
               disabled={true}
             />
             <IconButton 
               variant="secondary" 
               size="medium" 
-              iconName="message" 
+              iconName="edit" 
               aria-label="Edit item"
               disabled={true}
             />
             <IconButton 
               variant="naked" 
               size="medium" 
-              iconName="close" 
+              iconName="trash" 
               aria-label="Delete item"
               disabled={true}
             />

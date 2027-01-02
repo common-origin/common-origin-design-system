@@ -70,7 +70,7 @@ export const tabBarDocs: ComponentDocumentation = {
     'semantic.color.text.muted',
     'semantic.color.text.default',
     'semantic.motion.transition.feedback',
-    // Selected tab (decisions 0016, 0020): the text darkens with the fill
+    // Selected tab (decisions 0016, 0020): the fill shows hover and press, and the text stays one blue
     'semantic.color.fill.accent-muted',
     'semantic.color.text.accent',
     'semantic.color.fill.accent-muted-hover',
@@ -337,7 +337,7 @@ return (
       'Disabled tabs have aria-disabled="true" and cannot be activated',
       'Badge counts include aria-label for screen reader announcement (e.g., "5 items")',
       'Focus management syncs with activeTab prop changes for external state updates',
-      'Selected tab text meets WCAG 2.2 AA in every state: 4.70:1 at rest, 5.60:1 on hover and 6.65:1 when pressed (decision 0016)',
+      'Selected tab text meets WCAG 2.2 AA in every state: at least 4.5:1 at rest, on hover and when pressed, in both themes (decision 0016)',
       'The selected state does not rely on colour alone: the selected tab also has the underline and aria-selected="true"',
       'No accessibility violations detected by jest-axe'
     ],

@@ -61,7 +61,7 @@ import { Box } from '@common-origin/design-system'
 | `borderRight` | `keyof Tokens['semantic']['color']['border']` | no |  | Right border using semantic border color tokens |
 | `borderBottom` | `keyof Tokens['semantic']['color']['border']` | no |  | Bottom border using semantic border color tokens |
 | `borderLeft` | `keyof Tokens['semantic']['color']['border']` | no |  | Left border using semantic border color tokens |
-| `bg` | `BoxBackground` | no |  | Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The old keys (default, subtle, surface and the rest of semantic.color.background) were removed in 3.0. |
+| `bg` | `BoxBackground` | no |  | Background colour as a semantic token path: surface.base (the page), surface.raised (cards), surface.overlay (floating layers such as menus and dialogs), surface.scrim, or a color.fill.* fill such as color.fill.muted. The keys it took before 3.0 (default, subtle, surface) were removed. |
 | `color` | `keyof Tokens['semantic']['color']['text']` | no |  | Text color using semantic text color tokens |
 | `shadow` | `keyof Tokens['semantic']['elevation']` | no |  | Box shadow using a semantic elevation token: none, raised, floating, overlay, sticky or inset |
 | `hoverShadow` | `keyof Tokens['semantic']['elevation']` | no |  | Elevation token applied on hover: none, raised, floating, overlay, sticky or inset |
@@ -116,8 +116,8 @@ Using Box for flexible layouts with gap and alignment
     <Typography>Right content</Typography>
   </Box>
   <Box display="flex" gap="sm">
-    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" flex="1">Box 1</Box>
-    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" flex="1">Box 2</Box>
+    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" style={{ flex: 1 }}>Box 1</Box>
+    <Box p="sm" bg="color.fill.emphasis" color="inverse" borderRadius="xs" style={{ flex: 1 }}>Box 2</Box>
   </Box>
 </Box>
 ```

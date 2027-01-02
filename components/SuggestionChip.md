@@ -33,7 +33,7 @@ import { SuggestionChip } from '@common-origin/design-system'
 - A native button with type="button": Enter and Space pick it, and it is in the Tab order.
 - Its accessible name is the suggestion text, so a screen reader user hears exactly what will go into the input.
 - Picking a suggestion fills the input and moves focus there (AgentInput does this for you), so the user can review the text before sending.
-- The outline is color.border.input, 4.69:1 on white, so the chip's edge meets the 3:1 a control needs (WCAG 1.4.11, decision 0025) on white, the page and AgentInput's docked band.
+- The outline is color.border.input, so the chip's edge meets the 3:1 a control needs (WCAG 1.4.11, decision 0025) on white, the page and AgentInput's docked band.
 - In forced colours the edge is ButtonBorder, and GrayText when disabled (decision 0038).
 - One chip height, 24px minimum (decision 0035), which meets the 24px target size (decision 0039).
 - Keyboard: Tab: focus the chip \| Enter or Space: pick the suggestion

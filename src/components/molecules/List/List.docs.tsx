@@ -253,7 +253,7 @@ export const listDocs: ComponentDocumentation = {
     secondary="Create a new entry"
   />
   <ListItem 
-    icon={<Icon name="caretRight" iconColor="default" size="lg" />}
+    icon={<Icon name="settings" iconColor="default" size="lg" />}
     primary="Edit Settings"
     secondary="Modify preferences"
   />
@@ -271,7 +271,7 @@ export const listDocs: ComponentDocumentation = {
             secondary="Create a new entry"
           />
           <ListItem 
-            icon={<Icon name="arrowRight" iconColor="default" size="lg" />}
+            icon={<Icon name="settings" iconColor="default" size="lg" />}
             primary="Edit Settings"
             secondary="Modify preferences"
           />
@@ -576,7 +576,7 @@ return (
           
           return (
             <div style={{ position: 'relative' }}>
-              <ul role="listbox" style={{ listStyle: 'none', padding: 0, margin: 0, border: '1px solid #dee2e6', borderRadius: '4px' }}>
+              <ul role="listbox" style={{ listStyle: 'none', padding: 0, margin: 0, border: 'var(--co-semantic-border-default)', borderRadius: 'var(--co-semantic-radius-sm)' }}>
                 {options.map((opt) => (
                   <ListItem
                     key={opt.id}
